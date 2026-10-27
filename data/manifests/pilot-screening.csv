@@ -1,0 +1,4 @@
+case_id,seed_source,scope_status,original_replay_status,pilot_quota_eligible,primary_stratum,baseline_prefilter_result,selection_independence,background_same_pool_swaps,disposition,exclusion_or_limit
+R0_TSE_standard_sandwich,author_test_commit_4544163,OUT_OF_SCOPE,INCONCLUSIVE_MISSING_STATE,false,,,NOT_APPLICABLE,,SCREENED_OUT,"pSAFEMOON proxy/implementation has ERC-777 hooks at parent; outside strict ordinary-transfer scope"
+R1_ETHZ_UNN_single_hop,ETHZ_BA_2021_07,UNVERIFIED,NOT_RUN,false,,,NOT_APPLICABLE,,SCREENED_OUT,"UNN token source/runtime and ordinary-transfer behavior not verified"
+R2_WETH_USDC_single_hop,public_rpc_mixed_mevblocker_blastapi,VERIFIED,ORIGINAL_REPLAY_MATCHED,false,NOT_ASSIGNED,"81 pairs; 3 with victim between legs; 1 exact suspect-pair overlap",POST_HOC_KNOWN_CASE,0,CASE_STUDY_ONLY,"Preselected before prefilter; legs at indices 120/182 around victim 170; not adjacent; no same-pool background Swap"

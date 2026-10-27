@@ -16,7 +16,10 @@ uv run python -m unittest discover -s tests -v
 ```
 
 There are no scripts that submit transactions, repair counterfactual nonces,
-train an AI model, or claim historical EVM replay.
+train an AI model, or claim historical EVM replay. The SandWatch first-stage
+prefilter run documented in `docs/pilot-protocol.md` was an exploratory one-off;
+its complete receipt window and candidate list are not yet packaged as a
+reproducible maintainer script or checked-in data artifact.
 
 `build_evm_fixture.py` creates the SYNTHETIC_EVM bundle with signed transactions
 and parent-root proofs. Expected gas, status, logs and account observations are

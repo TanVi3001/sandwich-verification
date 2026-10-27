@@ -1,6 +1,20 @@
-# Planning configuration only: no historical pilot has been executed.
+# Phase 2 pilot plan. Current evidence is a retrospective screening, not a 30-case pilot.
 sampling:
   seed: 42
   pilot_target: 30
+  selection_design: purposive_pilot
+  independent_case_count: 0
+  strata:
+    adjacent: 10
+    background_same_pool_swap: 10
+    disagreement_revert_ambiguous: 10
+  count_unit: victim_event
+  assign_one_primary_stratum: true
+baseline:
+  name: sandwatch_transfer_pattern_prefilter
+  source_commit: b63c9a4c41f4d5e2f7f0d4e264c9b2ed631ad1b5
+  role: candidate_generation_only
+  full_model_reproduced: false
+  output_is_ground_truth: false
 rpc:
   max_transactions: 200
