@@ -6,7 +6,28 @@ from ..schemas import SeedCase
 from .rpc import RpcClient, RpcError
 
 
-def collect(seed: SeedCase, rpc: RpcClient, raw_root: Path, max_transactions: int = 200):
+def _validate_bulk_receipts(receipts, block):
+    txs = block["transactions"]
+    if not isinstance(receipts, list) or len(receipts) != len(txs):
+        raise RpcError("bulk receipt response does not cover the complete block")
+    block_hash, block_number = block["hash"], block["number"]
+    for index, (receipt, tx) in enumerate(zip(receipts, txs)):
+        if not isinstance(receipt, dict):
+            raise RpcError("bulk receipt response has an invalid entry")
+        try:
+            valid = (receipt.get("blockHash", "").lower() == block_hash.lower()
+                and receipt.get("blockNumber", "").lower() == block_number.lower()
+                and receipt.get("transactionHash", "").lower() == tx["hash"].lower()
+                and int(receipt.get("transactionIndex", "-1"), 16) == index)
+        except (AttributeError, TypeError, ValueError):
+            valid = False
+        if not valid:
+            raise RpcError("bulk receipt response does not match block order")
+    return receipts
+
+
+def collect(seed: SeedCase, rpc: RpcClient, raw_root: Path, max_transactions: int = 200,
+            include_raw_transactions: bool = True, full_block: bool = False):
     if not 1 <= max_transactions <= 1000:
         raise ValueError("max_transactions must be in 1..1000")
     directory = new_directory(raw_root, seed.case_id)
@@ -49,7 +70,7 @@ def collect(seed: SeedCase, rpc: RpcClient, raw_root: Path, max_transactions: in
         if parent.get("hash") != block["parentHash"] or int(parent["number"], 16) + 1 != int(block["number"], 16):
             raise RpcError("invalid parent linkage")
         indices = [int(tx["transactionIndex"], 16) for tx in transactions.values()]
-        horizon = max(indices) + 1
+        horizon = len(block["transactions"]) if full_block else max(indices) + 1
         if horizon > max_transactions:
             raise RpcError("prefix exceeds transaction limit; rerun with an explicit larger bound")
         for tx_hash, tx in transactions.items():
@@ -61,18 +82,26 @@ def collect(seed: SeedCase, rpc: RpcClient, raw_root: Path, max_transactions: in
                 or receipt.get("transactionIndex") != tx["transactionIndex"]
                 or receipt.get("blockNumber") != block["number"]):
                 raise RpcError("receipt is inconsistent with block")
+        bulk_receipts = None
+        try:
+            bulk_receipts = _validate_bulk_receipts(rpc.call("eth_getBlockReceipts", [block_hash]), block)
+        except RpcError:
+            # Providers may omit this optional method; validated per-transaction reads remain the fallback.
+            issues.append("bulk block receipts unavailable or inconsistent; used per-transaction receipt reads")
         for i, tx in enumerate(block["transactions"][:horizon]):
             if int(tx["transactionIndex"], 16) != i:
                 raise RpcError("block transactions are not ordered")
             tx_hash = tx["hash"]
-            receipt = save(f"prefix_receipt_{i:04d}.json", rpc.call("eth_getTransactionReceipt", [tx_hash]))
+            receipt_value = bulk_receipts[i] if bulk_receipts is not None else rpc.call("eth_getTransactionReceipt", [tx_hash])
+            receipt = save(f"prefix_receipt_{i:04d}.json", receipt_value)
             if (receipt.get("blockHash") != block_hash or receipt.get("transactionHash") != tx_hash
                 or int(receipt.get("transactionIndex", "-1"), 16) != i):
                 raise RpcError("prefix receipt does not match block position")
-            try:
-                save(f"raw_tx_{i:04d}.json", rpc.call("eth_getRawTransactionByHash", [tx_hash]))
-            except RpcError:
-                issues.append(f"raw signed transaction unavailable at index {i}")
+            if include_raw_transactions:
+                try:
+                    save(f"raw_tx_{i:04d}.json", rpc.call("eth_getRawTransactionByHash", [tx_hash]))
+                except RpcError:
+                    issues.append(f"raw signed transaction unavailable at index {i}")
         victim = transactions[seed.victim_tx]
         # This checks one historic state lookup, NOT completeness of archive state.
         try:
@@ -86,7 +115,8 @@ def collect(seed: SeedCase, rpc: RpcClient, raw_root: Path, max_transactions: in
             "block_hash": block_hash, "block_number": int(block["number"], 16),
             "parent_hash": block["parentHash"], "prefix_length": horizon,
             "victim_tx": seed.victim_tx, "suspected_attacker_txs": seed.suspected_attacker_txs,
-            "scope_verified": False, "hardfork": seed.hardfork})
+            "scope_verified": False, "hardfork": seed.hardfork,
+            "full_block_requested": full_block})
         status = "PARTIAL"
     except RpcError as error:
         # RpcClient only emits sanitized, locally constructed error messages.
@@ -99,6 +129,7 @@ def collect(seed: SeedCase, rpc: RpcClient, raw_root: Path, max_transactions: in
         source=rpc.source, rpc_calls=rpc.calls, bytes_received=rpc.bytes_received,
         historical_balance_probe_passed=archive_probe, files=files, issues=issues,
         original_replay_performed=False, scope_verified=False,
+        raw_transactions_requested=include_raw_transactions, full_block_requested=full_block,
         blockers=["original EVM prefix replay has not been performed", "pool/factory/runtime/token-behavior scope evidence required",
                   "verified EIP-1186 parent-state witness and supported pre-Merge context required"],
         note="Receipts, signed transactions and one balance probe are not a standalone EVM state snapshot.")

@@ -1,0 +1,20 @@
+{
+  "case_id": "R1_ETHZ_UNN_single_hop",
+  "kind": "ETHEREUM_SEED",
+  "chain_id": 1,
+  "candidate_source": "https://pub.tik.ee.ethz.ch/students/2021-FS/BA-2021-07.pdf",
+  "source_commit": "ETHZ-BA-2021-07",
+  "sampling_group": "published_seed",
+  "intervention_spec_version": "remove-suspects-v1",
+  "victim_tx": "0xea1f0d4b4e427671350db3c2c24d48bf06460eb08f901bc1b02e43221d1c7a1c",
+  "suspected_attacker_txs": [
+    "0x87b5d812c93001ec0d9f95c1922efed54b78b30e91805c09f86b1048e17c66d6",
+    "0xf493d8254568a7c89f4e2ad9e9fb5a7243374d3cd873dea3657e9b7d83be4054"
+  ],
+  "block_hash": null,
+  "block_number": 11876244,
+  "parent_hash": null,
+  "hardfork": null,
+  "scope_verified": false,
+  "note": "Paper-reported WETH-to-UNN sandwich seed. Transaction hash fragments, block, swap ordering, pool and token behavior must be independently verified on-chain; this seed is not ground truth."
+}

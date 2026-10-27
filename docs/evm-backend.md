@@ -80,13 +80,22 @@ verdict remains INCONCLUSIVE. `replay_status=ORIGINAL_REPLAY_MATCHED` reports th
 separate fact that the checked original observations match; it is not a sandwich
 certification or evidence of intent.
 
+`replay-counterfactual <bundle> <original-run>` requires that exact matched
+original run and a scope sidecar pinned to the same block, parent hash and state
+root. It drops only the resolved suspect transaction hashes, retaining every
+other signed transaction and its order. Branch receipts are not compared to
+canonical receipts. Nonce gaps and insufficient upfront balances are not repaired.
+Output delta is emitted only for successful victim runs with the same token and
+is derived from reproduced Transfer logs; independent prefix token/native
+balances are still unchecked unless separately observed.
+
 ## Explicitly unsupported
 
 - Post-Merge blocks, withdrawals, beacon-root/system calls or later fork transitions.
 - Pre-Byzantium receipts with intermediate state roots.
 - Block finalization/rewards, PoW/consensus and full end-of-block state root validation.
-- EVM counterfactual execution, nonce repair, selective replay, final sandwich labels.
-- Automatically certifying canonical V2 factory/runtime or ordinary ERC-20 behavior.
+- Nonce repair, selective replay beyond remove-suspects-v1, final sandwich labels.
+- Generalized automatic scope discovery; verified scope is recorded per case in a sidecar.
 
 ## Commands and exit codes
 
@@ -96,10 +105,12 @@ uv run sandwich-verification evm-demo
 uv run sandwich-verification replay-actual tests/fixtures/evm/bytecode-prefix --offline
 uv run sandwich-verification replay-actual data/raw/<bundle> --max-rpc-calls 1000
 uv run sandwich-verification replay-actual data/raw/<bundle> --offline --witness artifacts/runs/<previous>/state-witness.json
+uv run sandwich-verification replay-counterfactual data/raw/<bundle> artifacts/runs/<matched-original>
 ```
 
-The EVM commands return 0 only for ORIGINAL_REPLAY_MATCHED; missing evidence,
-unsupported scope, protocol invalidity and mismatch return 2. `run` and the pool
+`replay-actual` returns 0 only for ORIGINAL_REPLAY_MATCHED;
+`replay-counterfactual` returns 0 only for COUNTERFACTUAL_REPLAYED. Missing
+evidence, unsupported scope, protocol invalidity and mismatch return 2. `run` and the pool
 `demo` retain their previous report-creation exit-code behavior. Read doctor for
 separate capability and mainnet-validation flags.
 
@@ -118,6 +129,10 @@ code hashes, uv.lock hash, Py-EVM version, Git state, elapsed time and RPC count
 - [EIP-1186](https://eips.ethereum.org/EIPS/eip-1186) and
   [EIP-1898](https://eips.ethereum.org/EIPS/eip-1898) define the proof API and hash selector.
 
-R0's explorer discovery is in data/manifests/R0.discovery.json. Public RPC attempts
-and the mainnet blocker are recorded in docs/r0-phase1-status.json. Mainnet replay
-is not claimed complete.
+R0's explorer discovery is in data/manifests/R0.discovery.json. It is excluded from
+the strict token scope because its historical pSAFEMOON proxy implementation uses
+ERC-777 transfer hooks. R1 remains unqualified because the UNN source/runtime is
+not verified. R2 is scope-qualified in data/manifests/R2_WETH_USDC_single_hop.scope.json.
+Its full 194-transaction replay and the 192-transaction removal branch are
+recorded as separate immutable runs. Scope evidence does not establish suspect
+ownership, intent, independent prefix balances, or a final sandwich verdict.

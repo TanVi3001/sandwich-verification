@@ -9,11 +9,12 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from eth.db.atomic import AtomicDB
+from eth.constants import BLANK_ROOT_HASH
 
 from sandwich_verification.cli import main
 from sandwich_verification.evaluation.report import digest, read_run
 from sandwich_verification.ingest.rpc import RpcError
-from sandwich_verification.replay.historical import replay_bundle
+from sandwich_verification.replay.historical import replay_bundle, replay_counterfactual
 from sandwich_verification.replay.witness import ReplayError, Witness, account_db_class
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -176,6 +177,34 @@ class EVMReplayTests(unittest.TestCase):
         self.assertEqual(report["reason_codes"],["PROTOCOL_INVALID"])
         self.assertFalse(report["actual_replay"]["valid"])
 
+    def test_removal_branch_retains_remaining_order_and_does_not_compare_original_receipts(self):
+        block = load(self.source/"block.json")
+        removed = block["transactions"][2]["hash"]
+        _,report = self.run_replay(removed_transactions={removed})
+        branch = report["counterfactual_execution"]
+        self.assertEqual(report["replay_status"],"COUNTERFACTUAL_REPLAYED")
+        self.assertIsNone(report["actual_replay"])
+        self.assertIsNone(report["original_comparison"])
+        self.assertEqual([step["index"] for step in branch["steps"]],[0,1])
+        self.assertEqual(branch["removed_transactions"],[{"tx_hash":removed,"index":2}])
+        self.assertTrue(branch["execution_complete"])
+        self.assertTrue(branch["receipt_comparison_performed"] is False)
+
+    def test_removal_branch_does_not_repair_nonce_gaps(self):
+        block = load(self.source/"block.json")
+        removed = block["transactions"][1]["hash"]
+        _,report = self.run_replay(removed_transactions={removed})
+        self.assertEqual(report["reason_codes"],["PROTOCOL_INVALID"])
+        self.assertFalse(report["counterfactual_execution"]["valid"])
+        self.assertEqual([step["index"] for step in report["counterfactual_execution"]["steps"]],[0])
+
+    def test_counterfactual_cli_gate_rejects_synthetic_original_run(self):
+        original_run, report = self.run_replay()
+        self.assertEqual(report["replay_status"],"ORIGINAL_REPLAY_MATCHED")
+        with self.assertRaises(ReplayError) as raised:
+            replay_counterfactual(self.source,self.root,original_run)
+        self.assertEqual(raised.exception.code,"INSUFFICIENT_EVIDENCE")
+
     def test_post_merge_context_is_explicitly_unsupported(self):
         block = load(self.source/"block.json")
         block["number"] = hex(15_537_394)
@@ -211,6 +240,24 @@ class EVMReplayTests(unittest.TestCase):
         self.assertFalse(database.account_exists(bytes([0x44])*20))
         with self.assertRaises(ReplayError):
             database.get_balance(bytes([0x55])*20)
+
+    def test_absent_account_zero_hash_encoding_requires_valid_absence_proof(self):
+        address = "0x"+"44"*20
+        parent_hash = "0x"+"11"*32
+        state_root = "0x"+BLANK_ROOT_HASH.hex()
+        entry = {"method":"eth_getProof", "params":[address,[],
+            {"blockHash":parent_hash,"requireCanonical":True}],
+            "result":{"address":address,"balance":"0x0","nonce":"0x0",
+                "codeHash":"0x"+"00"*32,"storageHash":"0x"+"00"*32,
+                "accountProof":[],"storageProof":[]}}
+        cache = {"format":"eip1186-cache-v1","parent_hash":parent_hash,
+            "parent_state_root":state_root,"entries":[entry]}
+        witness = Witness(parent_hash,state_root,cache)
+        account,_ = witness.proof(bytes.fromhex(address[2:]),[])
+        self.assertEqual((account.balance,account.nonce),(0,0))
+        entry["result"]["balance"] = "0x1"
+        with self.assertRaises(ReplayError):
+            Witness(parent_hash,state_root,cache).proof(bytes.fromhex(address[2:]),[])
 
     def test_proven_zero_storage_is_allowed(self):
         cache = load(self.source/"state-witness.json")

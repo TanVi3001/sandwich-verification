@@ -1,0 +1,20 @@
+{
+  "case_id": "R2_WETH_USDC_single_hop",
+  "kind": "ETHEREUM_SEED",
+  "chain_id": 1,
+  "candidate_source": "https://rpc.mevblocker.io",
+  "source_commit": "public_rpc_discovery_2026-10-27",
+  "sampling_group": "outside_detector",
+  "intervention_spec_version": "remove-suspects-v1",
+  "victim_tx": "0xded32160d46157f1315c99ac57414b634aecd72fa985a1f00d7ca700071746c8",
+  "suspected_attacker_txs": [
+    "0xf65a9e8cc12449b96e8552528b8dd662b4cc0d3dbd8f5d6aca56149e530589c8",
+    "0xbf6e1f11f53890455990ec10f3078549b12e05894eeb55f45c24267118038a6a"
+  ],
+  "block_hash": "0x676bc1877b088054078b7eab080385cccb0fd6d5ddc1420d9cf40948cff0652e",
+  "block_number": 11876661,
+  "parent_hash": "0x958858369075bdf35355edf05b4db6d541fc0e06ca59e41a2babd1d11b0acce2",
+  "hardfork": null,
+  "scope_verified": false,
+  "note": "Scope-qualified from pinned parent-state calls and proofs: canonical Uniswap V2 WETH/USDC pair; victim at index 170 is one-hop swapExactETHForTokens. Indices 120/182 remain suspect hypotheses for remove-suspects-v1, not ground truth or same-owner attribution. See matching R2_WETH_USDC_single_hop.scope.json."
+}

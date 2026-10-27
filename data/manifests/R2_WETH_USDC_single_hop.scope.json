@@ -1,0 +1,73 @@
+{
+  "case_id": "R2_WETH_USDC_single_hop",
+  "scope_verified": true,
+  "eligible_for_remove_suspects_v1": true,
+  "chain_id": 1,
+  "block_number": 11876661,
+  "block_hash": "0x676bc1877b088054078b7eab080385cccb0fd6d5ddc1420d9cf40948cff0652e",
+  "parent_hash": "0x958858369075bdf35355edf05b4db6d541fc0e06ca59e41a2babd1d11b0acce2",
+  "parent_state_root": "0xfb7c7b2ccf5c01fb6cd27f3207bf2431b45fa5602110374a8f254f0e9038d3e2",
+  "block_transaction_count": 194,
+  "original_replay_compared_transactions": 194,
+  "evidence": {
+    "bundle": "data/raw/20261027T144155558074Z_R2_WETH_USDC_single_hop_468c844c",
+    "original_replay": "artifacts/runs/20261027T144218804422Z_evm_original_cec72ce1",
+    "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+    "original_replay_witness_sha256": "25cd5ce1c5236df468920400f838ced243f15bda6595fb534c74b5c03edf8427",
+    "rpc_source_hosts": ["https://rpc.mevblocker.io", "https://eth-mainnet.public.blastapi.io"]
+  },
+  "roles": {
+    "front_candidate": {"index": 120, "tx_hash": "0xf65a9e8cc12449b96e8552528b8dd662b4cc0d3dbd8f5d6aca56149e530589c8"},
+    "victim": {"index": 170, "tx_hash": "0xded32160d46157f1315c99ac57414b634aecd72fa985a1f00d7ca700071746c8"},
+    "back_candidate": {"index": 182, "tx_hash": "0xbf6e1f11f53890455990ec10f3078549b12e05894eeb55f45c24267118038a6a"},
+    "interpretation": "The two suspect roles are hypotheses only. Sender overlap, common router use, or ordering does not establish common ownership, intent, or ground-truth attack labels."
+  },
+  "victim_scope": {
+    "router": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+    "selector": "0x7ff36ab5",
+    "method": "swapExactETHForTokens",
+    "token_in": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token_out": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "path": ["0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2", "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"],
+    "hop_count": 1,
+    "amount_in_raw_wei": "21218977762962504685",
+    "amount_out_min_raw": "38602083357",
+    "receipt_status": 1,
+    "gas_used": 121324
+  },
+  "canonical_uniswap_v2": {
+    "router_factory_call_at_parent": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "router_weth_call_at_parent": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "factory_getPair_at_parent": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+    "pair_factory_at_parent": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "pair_token0_at_parent": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "pair_token1_at_parent": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "pair_runtime_code_hash_at_parent": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "read_method": "eth_call pinned to parent block hash; account/code proofs are verified against parent_state_root",
+    "official_deployments": "https://developers.uniswap.org/docs/protocols/v2/deployments"
+  },
+  "token_behavior": {
+    "token": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "decimals_at_parent": 6,
+    "decimals_read_method": "eth_call decimals() pinned to the parent block hash",
+    "parent_proxy_runtime_code_hash": "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505",
+    "implementation_storage_slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+    "implementation_address_from_parent_proof": "0xb7277a6e95992041568d9391d09d0122023778a2",
+    "implementation_runtime_code_hash_at_parent": "0x6585b3e681cfbce2d13afdb0454af969e56e1bcc874f5445defd939a81d578d3",
+    "source_identity": "Explorer-verified FiatTokenV2; Circle reference implementation is ERC-20 based and its inherited transfer path updates balances and emits Transfer without fee-on-transfer, rebasing, or transfer callbacks.",
+    "official_source": "https://github.com/circlefin/stablecoin-evm/blob/master/contracts/v2/FiatTokenV2.sol",
+    "historical_implementation_explorer": "https://etherscan.io/address/0xb7277a6e95992041568d9391d09d0122023778a2#code",
+    "observed_transfer_raw": 38776710501,
+    "observed_pair_swap_amount_out_raw": 38776710501,
+    "observed_amounts_equal": true,
+    "qualification": "Ordinary transfer behavior is established for this victim transfer from the parent-proven implementation and matching pair/recipient logs; this does not claim the token has no pause or blacklist controls."
+  },
+  "assessment": {
+    "canonical_v2": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true,
+    "ordinary_transfer_for_observed_case": true,
+    "qualified_for_counterfactual": true,
+    "not_established": ["common ownership of suspect transactions", "attacker intent", "final sandwich/economic verdict", "independent historical balances at the prefix horizon"]
+  }
+}

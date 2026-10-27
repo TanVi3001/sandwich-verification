@@ -99,11 +99,20 @@ class Witness:
                 raise ValueError("Account address mismatch")
             nodes = [rlp.decode(unhex(node)) for node in response["accountProof"]]
             encoded = HexaryTrie.get_from_proof(self.state_root, keccak(address), nodes)
-            account = rlp.decode(encoded, sedes=Account) if encoded else Account()
+            account_exists = bool(encoded)
+            account = rlp.decode(encoded, sedes=Account) if account_exists else Account()
+            claimed_code_hash = unhex(response["codeHash"], 32)
+            claimed_storage_root = unhex(response["storageHash"], 32)
+            # Some clients encode a proven absent account with zero hashes;
+            # the state trie absence proof is the evidence, not those fields.
+            allowed_absent_code_hashes = {account.code_hash, bytes(32)}
+            allowed_absent_storage_roots = {account.storage_root, bytes(32)}
             if (account.balance != quantity(response["balance"])
                 or account.nonce != quantity(response["nonce"])
-                or account.code_hash != unhex(response["codeHash"], 32)
-                or account.storage_root != unhex(response["storageHash"], 32)):
+                or (claimed_code_hash != account.code_hash if account_exists
+                    else claimed_code_hash not in allowed_absent_code_hashes)
+                or (claimed_storage_root != account.storage_root if account_exists
+                    else claimed_storage_root not in allowed_absent_storage_roots)):
                 raise ValueError("Account fields do not match proof")
             storage_nodes = []
             supplied = {quantity(item["key"]): item for item in response["storageProof"]}

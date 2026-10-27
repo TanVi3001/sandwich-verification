@@ -48,4 +48,10 @@ Input case snapshot, source/version, config/code hashes, git commit/dirty, raw m
 
 Lệnh replay-actual không áp dụng can thiệp: chỉ thực thi lịch sử gốc trước. Signed type 0/1/2 phải khớp sender/hash, toàn bộ transaction trie phải khớp header; account/storage proof và bytecode phải khớp parent root. Kiểm tra status, gasUsed, cumulativeGasUsed và thứ tự log; quan sát balance/nonce/storage chỉ so khi có nguồn và horizon rõ ràng. Mismatch dừng ngay, thiếu proof không được điền zero.
 
-Report tách replay_status khỏi verdict: ORIGINAL_REPLAY_MATCHED chỉ xác nhận các trường đã kiểm tra, không cấp nhãn sandwich. PoW/consensus, full end-of-block state root, scope canonical V2/token và token output độc lập chưa được chứng nhận. EVM counterfactual chưa triển khai. Xem docs/evm-backend.md.
+Report tách replay_status khỏi verdict: ORIGINAL_REPLAY_MATCHED chỉ xác nhận các trường đã kiểm tra, không cấp nhãn sandwich. PoW/consensus, full end-of-block state root, token balance và output độc lập vẫn là các giới hạn riêng. Scope được đánh giá trong sidecar `data/manifests/<case>.scope.json` và phải ghép đúng block/parent trước khi chạy can thiệp.
+
+## EVM remove-suspects-v1
+
+`replay-counterfactual <bundle> <original-run>` chỉ chạy khi original run khớp đầy đủ các receipt được kiểm tra, đúng checksum bundle, và có scope sidecar đã xác nhận. Nhánh dùng lại parent-state witness, bỏ đúng suspect hashes, rồi áp dụng nguyên chữ ký, nonce, calldata, gas limit và thứ tự tương đối của mọi giao dịch còn lại. Không so receipt nhánh với receipt canonical vì can thiệp làm chúng thay đổi. Nonce gap hoặc thiếu upfront balance dừng với PROTOCOL_INVALID; không tự sửa.
+
+Victim output được đọc từ ERC-20 Transfer log của victim và so với output log của original run khi cùng token, cả hai SUCCESS. Delta là hiệu ứng có điều kiện của tập giao dịch bị bỏ, không phải nhãn sandwich hay tổn thất/profit. Historical token/native balances tại prefix horizon vẫn chưa được đối chiếu độc lập nếu thiếu nguồn state chính xác tại horizon.

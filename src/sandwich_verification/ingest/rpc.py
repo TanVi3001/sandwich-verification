@@ -3,6 +3,7 @@ import json
 import urllib.error
 import urllib.parse
 import urllib.request
+from itertools import count
 
 
 class RpcError(Exception):
@@ -10,8 +11,8 @@ class RpcError(Exception):
 
 
 class RpcClient:
-    METHODS = frozenset({"eth_chainId", "web3_clientVersion", "eth_getTransactionByHash",
-                         "eth_getTransactionReceipt", "eth_getBlockByHash", "eth_getBalance",
+    METHODS = frozenset({"eth_call", "eth_chainId", "web3_clientVersion", "eth_getTransactionByHash",
+                         "eth_getTransactionReceipt", "eth_getBlockReceipts", "eth_getBlockByHash", "eth_getBalance",
                          "eth_getCode", "eth_getProof", "eth_getStorageAt",
                          "eth_getRawTransactionByHash", "debug_traceTransaction"})
 
@@ -54,3 +55,36 @@ class RpcClient:
         if data.get("result") is None:
             raise RpcError(f"RPC returned no result for {method}")
         return data["result"]
+
+
+class RpcPool:
+    """Round-robin read-only endpoints with per-call failover."""
+
+    def __init__(self, clients):
+        if not clients:
+            raise ValueError("RPC pool needs at least one endpoint")
+        self.clients = tuple(clients)
+        self._next = count()
+
+    @property
+    def calls(self):
+        return sum(client.calls for client in self.clients)
+
+    @property
+    def bytes_received(self):
+        return sum(client.bytes_received for client in self.clients)
+
+    @property
+    def source(self):
+        return ";".join(client.source for client in self.clients)
+
+    def call(self, method: str, params: list):
+        first = next(self._next) % len(self.clients)
+        last_error = None
+        for offset in range(len(self.clients)):
+            client = self.clients[(first + offset) % len(self.clients)]
+            try:
+                return client.call(method, params)
+            except RpcError as error:
+                last_error = error
+        raise last_error

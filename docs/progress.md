@@ -1,32 +1,33 @@
 # Tiến độ có bằng chứng — 27/10/2026
 
-| Hạng mục | Trạng thái | Bằng chứng / giới hạn |
-|---|---|---|
-| Repo private và cấu trúc người dùng yêu cầu | DONE | TanVi3001/sandwich-verification; source package sandwich_verification |
-| Phase 0, schema, đặc tả, inventory | DONE | PROJECT_BRIEF, AGENTS, schemas/, docs/ |
-| Mô hình pool synthetic | DONE | 13 fixture, original/counterfactual gates, các kiểm thử trước vẫn pass |
-| Backend original-prefix EVM | DONE | Py-EVM 0.12.1b1; Byzantium đến trước Merge; signed type 0/1/2 |
-| Witness parent state | DONE | EIP-1186 account/storage proof và code hash, pinned parent hash, budget, lưu cache; missing không thành zero |
-| Đối chiếu original EVM | DONE | Header hash, full transaction trie, status, gasUsed, cumulativeGasUsed, logs; balance/nonce/storage khi có quan sát rõ nguồn và horizon |
-| EVM fixture offline | DONE | 3 transaction ký: ghi/xóa storage, log và revert; gas 26898 / 22086 / 21006 được tính trước |
-| Kiểm thử local | DONE | 58/58 PASS, 13.782 giây, Windows/Python 3.13.5; docs/test-output.txt và docs/validation.json |
-| Discovery R0 public | PARTIAL | Etherscan victim ở block 13,503,172; selector/path đã trích; chưa xác minh scope đầy đủ |
-| Thu thập/replay R0 thật | BLOCKED | PublicNode trả null cho eth_getTransactionByHash; chưa có bundle/witness đủ; docs/r0-phase1-status.json |
-| Phase 1: replay đúng một case thật | PARTIAL | Backend/local validation đã có; R0 historical replay chưa hoàn thành |
-| EVM counterfactual / post-Merge | NOT_STARTED | Chờ original mainnet replay khớp; không gán tính năng pool model cho EVM |
-| Baseline / pilot / gap / selective replay / AI | NOT_STARTED | Chưa qua gate dữ liệu thật và đánh giá phương pháp |
-| GitHub CI phiên bản 0.3.0 | DONE | Run 40512090893 completed/success trên Ubuntu, commit triển khai 3e728cd |
+## Case thật được chọn
 
-Lệnh mới: `uv run sandwich-verification evm-demo`, `replay-actual <bundle> --offline`, `replay-actual <bundle> --witness <cache> --offline`. Mô hình pool vẫn dùng `demo`.
+R0 không đủ scope cho nghiên cứu strict: token pSAFEMOON là proxy và implementation tại parent có ERC-777 hooks. R1 ETHZ/UNN không được chọn vì chưa xác minh được source/runtime token. Cả hai manifest và raw attempts được giữ nguyên.
 
-`ORIGINAL_REPLAY_MATCHED` nghĩa là các trường original đã kiểm tra khớp. Nhãn nghiên cứu `verdict=INCONCLUSIVE` vẫn giữ vì chưa chứng nhận sandwich. Một fixture EVM synthetic không chứng minh original mainnet replay, scope canonical V2, lợi ích ròng hay ý định tấn công.
+R2 `R2_WETH_USDC_single_hop` được scope-qualified: block 11,876,661, transaction victim ở index 170 gọi Router02 `swapExactETHForTokens` với path WETH→USDC đúng một hop. Router `factory()` trả canonical Uniswap V2 factory; `getPair(WETH,USDC)` trả `0xb4e16d...c9dc`, và pair `factory()`, `token0`, `token1` khớp. USDC proxy implementation slot có parent-state proof trỏ tới `0xb7277a6e...2023778a2` (FiatTokenV2); code được xác minh bằng hash dưới đúng parent state root. `decimals()` đọc tại parent trả về 6. Transfer từ pair tới victim là 38,776,710,501 raw USDC, bằng đúng `amount0Out` trong pair Swap log. Xem [scope assessment](../data/manifests/R2_WETH_USDC_single_hop.scope.json).
 
-Theo lựa chọn người dùng, tác vụ này chỉ dùng public/local, không đăng ký hay mua RPC. PublicNode trả chain ID 1 nhưng không trả transaction R0; các lần thử explorer/RPC được lưu local. Trang Etherscan đọc được, HTML có checksum; metadata discovery không thay thế receipt/state proof hoặc signed transaction từ lịch sử.
+Hai suspect hashes ở index 120 và 182 chỉ là vai trò giả thuyết. Không có khẳng định cùng chủ sở hữu, ý định, hay ground truth attack label.
 
-Đã giữ dữ liệu/run cũ và các báo cáo phiên bản trước trong docs/history. Một số tài liệu tiếng Việt từ lần ghi trước bị lỗi mã hóa; README và tiến độ đã được ghi lại bằng UTF-8. PROJECT_BRIEF và các nguồn gốc không bị sửa.
+## Dữ liệu và replay
 
-Giới hạn: chỉ pre-Merge transaction prefix; không PoW/consensus, không block rewards/finalization, không bảo đảm final block root, không đầy đủ token balance/output độc lập cho R0. Header/root được tin từ nguồn cung cấp. Proof sai hoặc thiếu phải dừng. Py-EVM upstream archived, phiên bản được khóa để tái lập legacy execution.
+Bundle R2 full-block thu từ public MEVblocker có block, parent, 194 signed txs/receipts và parent balance probe; bulk receipt response được kiểm thứ tự/hash. 206 file checksum hợp lệ. Parent-state proof/code được lấy qua MEVblocker và BlastAPI, pinned bằng parent hash/root; full-block replay dùng thêm 115 witness RPC calls sau khi tái sử dụng cache.
 
-Bước tiếp theo: tìm nguồn miễn phí có thể trả body/receipt cho R0 và proof/code tại parent hash; nếu không có, giữ blocker và tiếp tục kiểm thử local. Khi có dữ liệu đủ, chạy original rồi kiểm tra scope/token/balance/output còn thiếu trước khi chuyển sang đối chứng thật.
+Original replay `ORIGINAL_REPLAY_MATCHED` (`artifacts/runs/20261027T144218804422Z_evm_original_cec72ce1`): 194/194 tx khớp signed hash/sender, full transaction trie root, header hashes, receipt status, gasUsed, cumulativeGasUsed và ordered logs. Victim status 1, gas 121,324. Token output đọc từ Transfer log đã replay và khớp receipt log: 38,776,710,501 raw = 38,776.710501 USDC (6 decimals). Số dư token/native độc lập tại cuối block chưa được kiểm tra; output vẫn phụ thuộc log.
 
-CI đã xác minh: https://github.com/TanVi3001/sandwich-verification/actions/runs/40512090893. Các bước cài dependency theo lock và kiểm thử đều pass. Commit ghi nhận kết quả CI sau đó chỉ cập nhật tài liệu.
+Counterfactual `COUNTERFACTUAL_REPLAYED` (`artifacts/runs/20261027T144402906014Z_evm_remove_suspects_5bdf04a4`): chỉ bỏ giao dịch nghi vấn ở index 120 và 182; giữ nguyên 192 giao dịch còn lại của block cùng signed fields và thứ tự. Tất cả 192 giao dịch được EVM thực thi, victim vẫn SUCCESS. Transfer log của victim cho 38,781.067461 USDC; chênh lệch so original là +4.356960 USDC (`+4,356,960` raw). Đây chỉ là hiệu ứng có điều kiện của phép bỏ đúng hai hash, không phải kết luận sandwich, attacker profit hay victim loss. Balances ở cuối block vẫn chưa được đối chiếu độc lập.
+
+## Cấu hình và kiểm thử
+
+Collector hỗ trợ `eth_getBlockReceipts` có kiểm tra đầy đủ, fallback per-tx, bỏ raw-tx endpoint tùy chọn, và nhiều RPC read-only round-robin/failover qua `ETH_RPC_FALLBACK_URLS`. EIP-1186 proof cho account absent chỉ chấp nhận zero-hash encoding sau khi Merkle absence proof hợp lệ.
+
+64 kiểm thử local pass trong 14.068 giây; gồm EVM thực thi legacy/access-list/dynamic-fee, gas/refund, fee, nonce gap, revert, BLOCKHASH, proof sai/thiếu, RPC failover, scope gate và remove-suspects replay. Đây là bằng chứng engineering, không thay thế kết quả nghiên cứu về ownership/intent hay economics.
+
+Lệnh:
+
+```powershell
+uv run sandwich-verification check-bundle data/raw/20261027T144155558074Z_R2_WETH_USDC_single_hop_468c844c
+uv run sandwich-verification replay-actual <bundle> --offline --witness <original-run>\state-witness.json --max-rpc-calls 0
+uv run sandwich-verification replay-counterfactual <bundle> <matched-original-run>
+```
+
+Verdict nghiên cứu vẫn `INCONCLUSIVE`: chưa có liên kết ownership/intent, economics đầy đủ, đối chiếu số dư ở prefix, PoW/consensus hoặc end-of-block state root. Không gửi giao dịch lên mainnet.

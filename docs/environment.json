@@ -9,8 +9,8 @@
   "backends": {
     "pool-model": true,
     "pre-merge-evm-original-prefix": true,
-    "evm-counterfactual": false,
-    "mainnet-replay-validated": false
+    "evm-counterfactual": true,
+    "mainnet-replay-validated": true
   },
   "rpc_endpoint": "not displayed"
 }

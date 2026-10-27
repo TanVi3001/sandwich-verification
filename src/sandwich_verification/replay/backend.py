@@ -22,4 +22,4 @@ class PoolModelBackend:
 
 def backend_capabilities():
     return {"pool-model": True, "pre-merge-evm-original-prefix": True,
-            "evm-counterfactual": False, "mainnet-replay-validated": False}
+            "evm-counterfactual": True, "mainnet-replay-validated": True}

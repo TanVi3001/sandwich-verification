@@ -5,24 +5,27 @@
   "command": "uv run python -m unittest discover -s tests -v",
   "python": "3.13.5",
   "platform": "Windows",
-  "tests_run": 58,
-  "duration_seconds": 13.782,
+  "tests_run": 64,
+  "duration_seconds": 14.068,
   "failures": 0,
   "errors": 0,
   "result": "PASS",
   "synthetic_pool_fixture_count": 13,
   "versioned_synthetic_evm_prefixes": 1,
   "synthetic_evm_prefix_transactions": 3,
-  "historical_evm_replays_verified": 0,
-  "github_ci_executed_for_this_version": true,
+  "historical_evm_replays_verified": 1,
+  "historical_evm_counterfactuals_executed": 1,
+  "github_ci_executed_for_current_worktree": false,
   "limitations": [
     "Original EVM prefix only, Byzantium through pre-Merge",
     "Supplied header/root trust anchors, no consensus or end-block root validation",
-    "R0 historical bundle/proofs unavailable from tested public RPC",
-    "No EVM counterfactual or final sandwich classification"
+    "R0 excluded because token implementation has ERC-777 hooks; R1 excluded because UNN source/runtime is unverified",
+    "No same-owner/intent evidence or final sandwich/economic classification",
+    "Historical token/native balances at the exact prefix horizon are not independently observed",
+    "No PoW/consensus or end-of-block state root validation"
   ],
-  "github_ci_conclusion": "success",
-  "github_ci_run_id": 40512090893,
-  "github_ci_head_sha": "3e728cd4530b373fe5a6268e0a2cb54d4f76a947",
-  "github_ci_url": "https://github.com/TanVi3001/sandwich-verification/actions/runs/40512090893"
+  "previous_github_ci_conclusion": "success",
+  "previous_github_ci_run_id": 40512090893,
+  "previous_github_ci_head_sha": "3e728cd4530b373fe5a6268e0a2cb54d4f76a947",
+  "previous_github_ci_url": "https://github.com/TanVi3001/sandwich-verification/actions/runs/40512090893"
 }

@@ -18,15 +18,22 @@ from .evaluation.metrics import summarize_reports
 from .evaluation.report import read_run, save_run
 from .ingest.fetch import collect
 from .ingest.manifest import check_bundle
-from .ingest.rpc import RpcClient
+from .ingest.rpc import RpcClient, RpcPool
 from .replay.backend import backend_capabilities
-from .replay.historical import replay_bundle
+from .replay.historical import ReplayError, replay_bundle, replay_counterfactual
 from .schemas import SeedCase, SyntheticCase, load_case
 from .verification.verdict import verify
 
 
 def emit(value):
     print(json.dumps(value, ensure_ascii=True, indent=2))
+
+
+def rpc_client(endpoint, timeout):
+    clients = [RpcClient(endpoint, timeout=timeout)]
+    fallbacks = [value.strip() for value in os.environ.get("ETH_RPC_FALLBACK_URLS", "").split(";") if value.strip()]
+    clients.extend(RpcClient(value, timeout=timeout) for value in fallbacks)
+    return clients[0] if len(clients) == 1 else RpcPool(clients)
 
 
 def main(argv=None):
@@ -47,9 +54,19 @@ def main(argv=None):
     evm.add_argument("--offline", action="store_true", help="forbid live archive RPC calls")
     evm.add_argument("--witness", type=Path, help="additional previously recorded parent-state witness")
     evm.add_argument("--max-rpc-calls", type=int, help="bounded witness acquisition budget, 0..5000")
+    removal = commands.add_parser("replay-counterfactual", help="remove only resolved suspects after a matched original replay")
+    removal.add_argument("bundle", type=Path)
+    removal.add_argument("original_run", type=Path)
+    removal.add_argument("--offline", action="store_true", help="forbid live archive RPC calls")
+    removal.add_argument("--witness", type=Path, help="additional parent-state witness for branch-only accesses")
+    removal.add_argument("--max-rpc-calls", type=int, help="bounded witness acquisition budget, 0..5000")
     acquire = commands.add_parser("collect", help="download one historical seed, read-only")
     acquire.add_argument("case", type=Path)
     acquire.add_argument("--max-transactions", type=int)
+    acquire.add_argument("--skip-raw-transactions", action="store_true",
+                         help="skip optional raw-transaction endpoint; signed transactions remain in block.json")
+    acquire.add_argument("--full-block", action="store_true",
+                         help="collect/replay receipts through the last transaction in the block")
     integrity = commands.add_parser("check-bundle", help="verify raw snapshot file hashes")
     integrity.add_argument("directory", type=Path)
     sample = commands.add_parser("sample", help="select manifests deterministically by sampling group")
@@ -80,7 +97,7 @@ def main(argv=None):
         elif args.command in {"evm-demo", "replay-actual"}:
             bundle = root/"tests"/"fixtures"/"evm"/"bytecode-prefix" if args.command=="evm-demo" else args.bundle
             endpoint = None if args.command=="evm-demo" or args.offline else os.environ.get(config.rpc.url_env)
-            rpc = RpcClient(endpoint, timeout=config.rpc.timeout_seconds) if endpoint else None
+            rpc = rpc_client(endpoint, config.rpc.timeout_seconds) if endpoint else None
             budget = config.evm.max_witness_rpc_calls
             if args.command=="replay-actual" and args.max_rpc_calls is not None:
                 budget = args.max_rpc_calls
@@ -93,6 +110,20 @@ def main(argv=None):
                 compared_transactions=(report.get("original_comparison") or {}).get("compared_transactions",0),
                 verdict=report["verdict"], artifacts=str(output)))
             return 0 if report["replay_status"]=="ORIGINAL_REPLAY_MATCHED" else 2
+        elif args.command == "replay-counterfactual":
+            endpoint = None if args.offline else os.environ.get(config.rpc.url_env)
+            rpc = rpc_client(endpoint, config.rpc.timeout_seconds) if endpoint else None
+            budget = config.evm.max_witness_rpc_calls if args.max_rpc_calls is None else args.max_rpc_calls
+            if not 0 <= budget <= 5000:
+                raise ValueError("EVM RPC budget must be 0..5000")
+            output, report = replay_counterfactual(args.bundle, root, args.original_run, rpc,
+                args.witness, budget)
+            emit(dict(case_id=report["case_id"], kind=report["kind"], replay_status=report["replay_status"],
+                reason_codes=report["reason_codes"], detail=report.get("detail"),
+                executed_transactions=len((report.get("counterfactual_execution") or {}).get("steps", [])),
+                victim_output_comparison=report.get("victim_output_comparison"),
+                verdict=report["verdict"], artifacts=str(output)))
+            return 0 if report["replay_status"]=="COUNTERFACTUAL_REPLAYED" else 2
         elif args.command in {"run", "demo"}:
             paths = [args.case] if args.command == "run" else sorted((root / config.demo_fixtures).glob("S*.json"))
             if not paths:
@@ -115,8 +146,10 @@ def main(argv=None):
                 emit(dict(status="BLOCKED", reason=f"{config.rpc.url_env} is not configured", network_calls=0))
                 return 2
             limit = config.rpc.max_transactions if args.max_transactions is None else args.max_transactions
-            rpc = RpcClient(endpoint, timeout=config.rpc.timeout_seconds)
-            directory, manifest = collect(case, rpc, root / "data" / "raw", limit)
+            rpc = rpc_client(endpoint, config.rpc.timeout_seconds)
+            directory, manifest = collect(case, rpc, root / "data" / "raw", limit,
+                                          include_raw_transactions=not args.skip_raw_transactions,
+                                          full_block=args.full_block)
             emit(dict(directory=str(directory), manifest=manifest))
             return 2 if manifest["status"] == "BLOCKED" else 0
         elif args.command == "check-bundle":
@@ -135,6 +168,9 @@ def main(argv=None):
     except ValidationError as error:
         # Avoid embedding input values (which might accidentally contain secrets).
         emit(dict(error="INVALID_CASE", fields=[list(e["loc"]) for e in error.errors(include_input=False)]))
+        return 2
+    except ReplayError as error:
+        emit(dict(replay_status="INCONCLUSIVE", reason_codes=[error.code], detail=str(error)))
         return 2
     except (ValueError, OSError, KeyError, TypeError):
         emit(dict(error="INVALID_INPUT_OR_IO", detail="Check case schema, paths and configuration; existing files are never overwritten."))
