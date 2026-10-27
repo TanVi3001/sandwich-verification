@@ -14,11 +14,15 @@
   "versioned_synthetic_evm_prefixes": 1,
   "synthetic_evm_prefix_transactions": 3,
   "historical_evm_replays_verified": 0,
-  "github_ci_executed_for_this_version": false,
+  "github_ci_executed_for_this_version": true,
   "limitations": [
     "Original EVM prefix only, Byzantium through pre-Merge",
     "Supplied header/root trust anchors, no consensus or end-block root validation",
     "R0 historical bundle/proofs unavailable from tested public RPC",
     "No EVM counterfactual or final sandwich classification"
-  ]
+  ],
+  "github_ci_conclusion": "success",
+  "github_ci_run_id": 40512090893,
+  "github_ci_head_sha": "3e728cd4530b373fe5a6268e0a2cb54d4f76a947",
+  "github_ci_url": "https://github.com/TanVi3001/sandwich-verification/actions/runs/40512090893"
 }

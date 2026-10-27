@@ -15,7 +15,7 @@
 | Phase 1: replay đúng một case thật | PARTIAL | Backend/local validation đã có; R0 historical replay chưa hoàn thành |
 | EVM counterfactual / post-Merge | NOT_STARTED | Chờ original mainnet replay khớp; không gán tính năng pool model cho EVM |
 | Baseline / pilot / gap / selective replay / AI | NOT_STARTED | Chưa qua gate dữ liệu thật và đánh giá phương pháp |
-| GitHub CI phiên bản 0.3.0 | PARTIAL | Sẽ ghi kết quả remote sau khi push; CI phiên bản trước đã pass |
+| GitHub CI phiên bản 0.3.0 | DONE | Run 40512090893 completed/success trên Ubuntu, commit triển khai 3e728cd |
 
 Lệnh mới: `uv run sandwich-verification evm-demo`, `replay-actual <bundle> --offline`, `replay-actual <bundle> --witness <cache> --offline`. Mô hình pool vẫn dùng `demo`.
 
@@ -28,3 +28,5 @@ Theo lựa chọn người dùng, tác vụ này chỉ dùng public/local, khôn
 Giới hạn: chỉ pre-Merge transaction prefix; không PoW/consensus, không block rewards/finalization, không bảo đảm final block root, không đầy đủ token balance/output độc lập cho R0. Header/root được tin từ nguồn cung cấp. Proof sai hoặc thiếu phải dừng. Py-EVM upstream archived, phiên bản được khóa để tái lập legacy execution.
 
 Bước tiếp theo: tìm nguồn miễn phí có thể trả body/receipt cho R0 và proof/code tại parent hash; nếu không có, giữ blocker và tiếp tục kiểm thử local. Khi có dữ liệu đủ, chạy original rồi kiểm tra scope/token/balance/output còn thiếu trước khi chuyển sang đối chứng thật.
+
+CI đã xác minh: https://github.com/TanVi3001/sandwich-verification/actions/runs/40512090893. Các bước cài dependency theo lock và kiểm thử đều pass. Commit ghi nhận kết quả CI sau đó chỉ cập nhật tài liệu.
