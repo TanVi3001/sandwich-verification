@@ -12,7 +12,7 @@
   "result": "PASS",
   "synthetic_fixture_count": 13,
   "historical_evm_replays": 0,
-  "github_ci_executed": false,
+  "github_ci_executed": true,
   "cli_smoke_checks": [
     "doctor",
     "legacy nckh alias",
@@ -28,5 +28,8 @@
     "Pool/account model and mocked RPC only",
     "No historical EVM backend or configured archive RPC",
     "No final sandwich classification or novelty result"
-  ]
+  ],
+  "github_ci_conclusion": "success",
+  "github_ci_run_id": 40496092254,
+  "github_ci_head_sha": "396243da5771b9d66a2662edd542b1ffac77fbf0"
 }

@@ -1,0 +1,19 @@
+{
+  "repository": "TanVi3001/sandwich-verification",
+  "url": "https://github.com/TanVi3001/sandwich-verification",
+  "private": true,
+  "visibility": "private",
+  "default_branch": "main",
+  "initial_commit": "396243da5771b9d66a2662edd542b1ffac77fbf0",
+  "initial_remote_file_count": 87,
+  "initial_remote_matches_local": true,
+  "verified_date_local": "2026-10-27",
+  "timezone": "Asia/Saigon",
+  "ci": {
+    "run_id": 40496092254,
+    "status": "completed",
+    "url": "https://github.com/TanVi3001/sandwich-verification/actions/runs/40496092254",
+    "conclusion": "success",
+    "head_sha": "396243da5771b9d66a2662edd542b1ffac77fbf0"
+  }
+}
