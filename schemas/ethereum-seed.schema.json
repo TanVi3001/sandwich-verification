@@ -1,0 +1,133 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "block_hash": {
+      "anyOf": [
+        {
+          "pattern": "^0x[0-9a-fA-F]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Block Hash"
+    },
+    "block_number": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Block Number"
+    },
+    "candidate_source": {
+      "title": "Candidate Source",
+      "type": "string"
+    },
+    "case_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "chain_id": {
+      "const": 1,
+      "title": "Chain Id",
+      "type": "integer"
+    },
+    "hardfork": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Hardfork"
+    },
+    "intervention_spec_version": {
+      "const": "remove-suspects-v1",
+      "title": "Intervention Spec Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "ETHEREUM_SEED",
+      "title": "Kind",
+      "type": "string"
+    },
+    "note": {
+      "title": "Note",
+      "type": "string"
+    },
+    "parent_hash": {
+      "anyOf": [
+        {
+          "pattern": "^0x[0-9a-fA-F]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Hash"
+    },
+    "sampling_group": {
+      "enum": [
+        "published_seed",
+        "detector_agreement",
+        "detector_disagreement",
+        "outside_detector"
+      ],
+      "title": "Sampling Group",
+      "type": "string"
+    },
+    "scope_verified": {
+      "const": false,
+      "default": false,
+      "title": "Scope Verified",
+      "type": "boolean"
+    },
+    "source_commit": {
+      "title": "Source Commit",
+      "type": "string"
+    },
+    "suspected_attacker_txs": {
+      "items": {
+        "pattern": "^0x[0-9a-fA-F]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Suspected Attacker Txs",
+      "type": "array"
+    },
+    "victim_tx": {
+      "pattern": "^0x[0-9a-fA-F]{64}$",
+      "title": "Victim Tx",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "kind",
+    "chain_id",
+    "candidate_source",
+    "source_commit",
+    "sampling_group",
+    "intervention_spec_version",
+    "victim_tx",
+    "suspected_attacker_txs",
+    "note"
+  ],
+  "title": "SeedCase",
+  "type": "object"
+}

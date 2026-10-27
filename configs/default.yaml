@@ -1,0 +1,11 @@
+project_name: sandwich-verification
+backend: pool-model
+intervention_spec_version: remove-suspects-v1
+demo_fixtures: tests/fixtures/synthetic
+rpc:
+  url_env: ETH_RPC_URL
+  timeout_seconds: 20
+  max_transactions: 200
+sampling:
+  seed: 42
+  pilot_target: 30

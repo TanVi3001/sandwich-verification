@@ -1,0 +1,379 @@
+{
+  "$defs": {
+    "Account": {
+      "additionalProperties": false,
+      "properties": {
+        "balances": {
+          "patternProperties": {
+            "^[A-Za-z0-9_.-]+$": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Balances",
+          "type": "object"
+        },
+        "nonce": {
+          "minimum": 0,
+          "title": "Nonce",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nonce",
+        "balances"
+      ],
+      "title": "Account",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "output_raw": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Output Raw"
+        },
+        "pools_after": {
+          "patternProperties": {
+            "^[A-Za-z0-9_.-]+$": {
+              "$ref": "#/$defs/Pool"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Pools After",
+          "type": "object"
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "REVERT"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "output_raw",
+        "pools_after"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Pool": {
+      "additionalProperties": false,
+      "properties": {
+        "reserve0": {
+          "exclusiveMinimum": 0,
+          "title": "Reserve0",
+          "type": "integer"
+        },
+        "reserve1": {
+          "exclusiveMinimum": 0,
+          "title": "Reserve1",
+          "type": "integer"
+        },
+        "token0": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "title": "Token0",
+          "type": "string"
+        },
+        "token1": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "title": "Token1",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token0",
+        "token1",
+        "reserve0",
+        "reserve1"
+      ],
+      "title": "Pool",
+      "type": "object"
+    },
+    "State": {
+      "additionalProperties": false,
+      "properties": {
+        "accounts": {
+          "patternProperties": {
+            "^[A-Za-z0-9_.-]+$": {
+              "$ref": "#/$defs/Account"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Accounts",
+          "type": "object"
+        },
+        "pools": {
+          "patternProperties": {
+            "^[A-Za-z0-9_.-]+$": {
+              "$ref": "#/$defs/Pool"
+            }
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Pools",
+          "type": "object"
+        }
+      },
+      "required": [
+        "pools",
+        "accounts"
+      ],
+      "title": "State",
+      "type": "object"
+    },
+    "Transaction": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_in_raw": {
+          "exclusiveMinimum": 0,
+          "title": "Amount In Raw",
+          "type": "integer"
+        },
+        "fee_raw": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Fee Raw",
+          "type": "integer"
+        },
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "min_output_raw": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Min Output Raw",
+          "type": "integer"
+        },
+        "nonce": {
+          "minimum": 0,
+          "title": "Nonce",
+          "type": "integer"
+        },
+        "operation": {
+          "default": "swap",
+          "enum": [
+            "swap",
+            "transfer"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "pool_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pool Id"
+        },
+        "recipient": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recipient"
+        },
+        "sender": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "title": "Sender",
+          "type": "string"
+        },
+        "token_in": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "title": "Token In",
+          "type": "string"
+        },
+        "token_out": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Token Out"
+        },
+        "tx_id": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.-]+$",
+          "title": "Tx Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tx_id",
+        "index",
+        "sender",
+        "nonce",
+        "token_in",
+        "amount_in_raw"
+      ],
+      "title": "Transaction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "candidate_source": {
+      "title": "Candidate Source",
+      "type": "string"
+    },
+    "case_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "hardfork": {
+      "const": "not-applicable-pool-model-v1",
+      "title": "Hardfork",
+      "type": "string"
+    },
+    "initial_state": {
+      "$ref": "#/$defs/State"
+    },
+    "intervention_spec_version": {
+      "const": "remove-suspects-v1",
+      "title": "Intervention Spec Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "SYNTHETIC_POOL_MODEL",
+      "title": "Kind",
+      "type": "string"
+    },
+    "linkage": {
+      "enum": [
+        "same_sender",
+        "independent_by_construction",
+        "unknown"
+      ],
+      "title": "Linkage",
+      "type": "string"
+    },
+    "observation_source": {
+      "title": "Observation Source",
+      "type": "string"
+    },
+    "observed": {
+      "patternProperties": {
+        "^[A-Za-z0-9_.-]+$": {
+          "$ref": "#/$defs/Observation"
+        }
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Observed",
+      "type": "object"
+    },
+    "sampling_group": {
+      "const": "synthetic",
+      "title": "Sampling Group",
+      "type": "string"
+    },
+    "suspected_attacker_txs": {
+      "items": {
+        "minLength": 1,
+        "pattern": "^[A-Za-z0-9_.-]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Suspected Attacker Txs",
+      "type": "array"
+    },
+    "token_behaviors": {
+      "patternProperties": {
+        "^[A-Za-z0-9_.-]+$": {
+          "enum": [
+            "standard",
+            "fee-on-transfer",
+            "rebasing",
+            "unknown"
+          ],
+          "type": "string"
+        }
+      },
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Token Behaviors",
+      "type": "object"
+    },
+    "transactions": {
+      "items": {
+        "$ref": "#/$defs/Transaction"
+      },
+      "minItems": 1,
+      "title": "Transactions",
+      "type": "array"
+    },
+    "victim_tx": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "title": "Victim Tx",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "kind",
+    "candidate_source",
+    "sampling_group",
+    "intervention_spec_version",
+    "hardfork",
+    "token_behaviors",
+    "initial_state",
+    "transactions",
+    "victim_tx",
+    "suspected_attacker_txs",
+    "linkage",
+    "observation_source",
+    "observed"
+  ],
+  "title": "SyntheticCase",
+  "type": "object"
+}

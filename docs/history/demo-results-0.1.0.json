@@ -1,0 +1,162 @@
+{
+  "kind": "SYNTHETIC_POOL_MODEL",
+  "mainnet_replay": false,
+  "runs": [
+    {
+      "case_id": "S01_adjacent",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": 15091289,
+      "artifact": "artifacts/runs/20261027T110126004444Z_S01_adjacent_ce7a1a28"
+    },
+    {
+      "case_id": "S02_background_sell",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": 16451154,
+      "artifact": "artifacts/runs/20261027T110126102143Z_S02_background_sell_93b3f705"
+    },
+    {
+      "case_id": "S03_background_buy",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": 11611364,
+      "artifact": "artifacts/runs/20261027T110126189009Z_S03_background_buy_cb843df2"
+    },
+    {
+      "case_id": "S04_independent_actors",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": 15091289,
+      "artifact": "artifacts/runs/20261027T110126272937Z_S04_independent_actors_08d249ac"
+    },
+    {
+      "case_id": "S05_actual_revert",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": null,
+      "artifact": "artifacts/runs/20261027T110126356065Z_S05_actual_revert_c3c3fbe8"
+    },
+    {
+      "case_id": "S06_nonce_dependency",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "PROTOCOL_INVALID"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": false,
+      "delta_output_raw": null,
+      "artifact": "artifacts/runs/20261027T110126439201Z_S06_nonce_dependency_9ffc9e4b"
+    },
+    {
+      "case_id": "S07_funding_dependency",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": null,
+      "artifact": "artifacts/runs/20261027T110126506806Z_S07_funding_dependency_4a90751d"
+    },
+    {
+      "case_id": "S08_missing_state",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "MISSING_STATE"
+      ],
+      "original_matched": null,
+      "actual_valid": false,
+      "counterfactual_valid": null,
+      "delta_output_raw": null,
+      "artifact": "artifacts/runs/20261027T110126580677Z_S08_missing_state_37968612"
+    },
+    {
+      "case_id": "S09_unsupported_token",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "OUT_OF_SCOPE"
+      ],
+      "original_matched": null,
+      "actual_valid": null,
+      "counterfactual_valid": null,
+      "delta_output_raw": null,
+      "artifact": "artifacts/runs/20261027T110126645938Z_S09_unsupported_token_a42ad420"
+    },
+    {
+      "case_id": "S10_missing_observation",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": false,
+      "actual_valid": true,
+      "counterfactual_valid": null,
+      "delta_output_raw": null,
+      "artifact": "artifacts/runs/20261027T110126736156Z_S10_missing_observation_fae2d03c"
+    },
+    {
+      "case_id": "S11_original_mismatch",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "ORIGINAL_REPLAY_MISMATCH"
+      ],
+      "original_matched": false,
+      "actual_valid": true,
+      "counterfactual_valid": null,
+      "delta_output_raw": null,
+      "artifact": "artifacts/runs/20261027T110126818673Z_S11_original_mismatch_020554c6"
+    },
+    {
+      "case_id": "S12_branch_change",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": 7030832,
+      "artifact": "artifacts/runs/20261027T110126898738Z_S12_branch_change_98ea8b5e"
+    },
+    {
+      "case_id": "S13_independent_pool",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "original_matched": true,
+      "actual_valid": true,
+      "counterfactual_valid": true,
+      "delta_output_raw": 15091289,
+      "artifact": "artifacts/runs/20261027T110126973592Z_S13_independent_pool_02592187"
+    }
+  ]
+}

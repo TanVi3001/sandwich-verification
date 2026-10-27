@@ -1,0 +1,31 @@
+test_bad_chain_data_retains_partial_files_and_blocks (test_ingest.IngestTests.test_bad_chain_data_retains_partial_files_and_blocks) ... ok
+test_cli_missing_rpc_makes_no_calls (test_ingest.IngestTests.test_cli_missing_rpc_makes_no_calls) ... ok
+test_missing_raw_transactions_are_explicit (test_ingest.IngestTests.test_missing_raw_transactions_are_explicit) ... ok
+test_rpc_forbids_transaction_submission (test_ingest.IngestTests.test_rpc_forbids_transaction_submission) ... ok
+test_rpc_redacts_url_credentials_and_error_body (test_ingest.IngestTests.test_rpc_redacts_url_credentials_and_error_body) ... ok
+test_rpc_rejects_response_id_mismatch (test_ingest.IngestTests.test_rpc_rejects_response_id_mismatch) ... ok
+test_snapshot_is_bounded_checksummed_and_not_called_replay (test_ingest.IngestTests.test_snapshot_is_bounded_checksummed_and_not_called_replay) ... ok
+test_transaction_bound_prevents_prefix_download (test_ingest.IngestTests.test_transaction_bound_prevents_prefix_download) ... ok
+test_actual_revert_preserves_input_but_charges_fee (test_research.ResearchTests.test_actual_revert_preserves_input_but_charges_fee) ... ok
+test_artifacts_integrity_and_exclusive_write (test_research.ResearchTests.test_artifacts_integrity_and_exclusive_write) ... ok
+test_background_changes_retained_in_removal (test_research.ResearchTests.test_background_changes_retained_in_removal) ... ok
+test_bundle_path_traversal_is_rejected (test_research.ResearchTests.test_bundle_path_traversal_is_rejected) ... ok
+test_changed_branch_reexecutes_background (test_research.ResearchTests.test_changed_branch_reexecutes_background) ... ok
+test_contract_balance_failure_is_revert_not_protocol_invalid (test_research.ResearchTests.test_contract_balance_failure_is_revert_not_protocol_invalid) ... ok
+test_failure_gates_stop_before_counterfactual (test_research.ResearchTests.test_failure_gates_stop_before_counterfactual) ... ok
+test_fee_balance_invalidity_stops_execution (test_research.ResearchTests.test_fee_balance_invalidity_stops_execution) ... ok
+test_independent_actors_are_not_certified (test_research.ResearchTests.test_independent_actors_are_not_certified) ... ok
+test_independent_pool_does_not_change_victim_effect (test_research.ResearchTests.test_independent_pool_does_not_change_victim_effect) ... ok
+test_integer_math_hand_computed (test_research.ResearchTests.test_integer_math_hand_computed) ... ok
+test_math_against_rational_oracle_and_pool_invariant (test_research.ResearchTests.test_math_against_rational_oracle_and_pool_invariant) ... ok
+test_never_mutates_input_state (test_research.ResearchTests.test_never_mutates_input_state) ... ok
+test_nonce_gap_is_not_repaired (test_research.ResearchTests.test_nonce_gap_is_not_repaired) ... ok
+test_run_directories_and_snapshots_are_immutable (test_research.ResearchTests.test_run_directories_and_snapshots_are_immutable) ... ok
+test_seed_is_not_executable_model (test_research.ResearchTests.test_seed_is_not_executable_model) ... ok
+test_strict_amounts_and_references (test_research.ResearchTests.test_strict_amounts_and_references) ... ok
+test_transfer_cannot_be_misreported_as_victim_swap (test_research.ResearchTests.test_transfer_cannot_be_misreported_as_victim_swap) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.806s
+
+OK

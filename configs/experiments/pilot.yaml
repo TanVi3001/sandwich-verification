@@ -1,0 +1,6 @@
+# Planning configuration only: no historical pilot has been executed.
+sampling:
+  seed: 42
+  pilot_target: 30
+rpc:
+  max_transactions: 200

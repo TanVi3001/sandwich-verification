@@ -1,0 +1,142 @@
+{
+  "candidate_source": "Locally constructed model; S1-S5 mechanisms from the supplied Notion research note",
+  "case_id": "S05_actual_revert",
+  "hardfork": "not-applicable-pool-model-v1",
+  "initial_state": {
+    "accounts": {
+      "attacker": {
+        "balances": {
+          "NATIVE": 1000,
+          "X": 1000000000,
+          "Y": 1000000000
+        },
+        "nonce": 0
+      },
+      "background": {
+        "balances": {
+          "NATIVE": 1000,
+          "X": 1000000000,
+          "Y": 1000000000
+        },
+        "nonce": 0
+      },
+      "other": {
+        "balances": {
+          "NATIVE": 1000,
+          "X": 1000000000,
+          "Y": 1000000000
+        },
+        "nonce": 0
+      },
+      "victim": {
+        "balances": {
+          "NATIVE": 1000,
+          "X": 1000000000,
+          "Y": 1000000000
+        },
+        "nonce": 0
+      }
+    },
+    "pools": {
+      "P": {
+        "reserve0": 1000000000,
+        "reserve1": 1000000000,
+        "token0": "X",
+        "token1": "Y"
+      }
+    }
+  },
+  "intervention_spec_version": "remove-suspects-v1",
+  "kind": "SYNTHETIC_POOL_MODEL",
+  "linkage": "same_sender",
+  "observation_source": "Synthetic rational oracle in scripts/build_fixtures.py; not EVM or chain receipts",
+  "observed": {
+    "back": {
+      "output_raw": 99455066,
+      "pools_after": {
+        "P": {
+          "reserve0": 1000544934,
+          "reserve1": 1000000000,
+          "token0": "X",
+          "token1": "Y"
+        }
+      },
+      "status": "SUCCESS"
+    },
+    "front": {
+      "output_raw": 90661089,
+      "pools_after": {
+        "P": {
+          "reserve0": 1100000000,
+          "reserve1": 909338911,
+          "token0": "X",
+          "token1": "Y"
+        }
+      },
+      "status": "SUCCESS"
+    },
+    "victim": {
+      "output_raw": null,
+      "pools_after": {
+        "P": {
+          "reserve0": 1100000000,
+          "reserve1": 909338911,
+          "token0": "X",
+          "token1": "Y"
+        }
+      },
+      "status": "REVERT"
+    }
+  },
+  "sampling_group": "synthetic",
+  "suspected_attacker_txs": [
+    "front",
+    "back"
+  ],
+  "token_behaviors": {
+    "X": "standard",
+    "Y": "standard"
+  },
+  "transactions": [
+    {
+      "amount_in_raw": 100000000,
+      "fee_raw": 1,
+      "index": 0,
+      "min_output_raw": 0,
+      "nonce": 0,
+      "operation": "swap",
+      "pool_id": "P",
+      "sender": "attacker",
+      "token_in": "X",
+      "token_out": "Y",
+      "tx_id": "front"
+    },
+    {
+      "amount_in_raw": 100000000,
+      "fee_raw": 1,
+      "index": 1,
+      "min_output_raw": 80000000,
+      "nonce": 0,
+      "operation": "swap",
+      "pool_id": "P",
+      "sender": "victim",
+      "token_in": "X",
+      "token_out": "Y",
+      "tx_id": "victim"
+    },
+    {
+      "amount_in_raw": 90661089,
+      "fee_raw": 1,
+      "index": 2,
+      "min_output_raw": 0,
+      "nonce": 1,
+      "operation": "swap",
+      "pool_id": "P",
+      "sender": "attacker",
+      "token_in": "Y",
+      "token_out": "X",
+      "tx_id": "back"
+    }
+  ],
+  "victim_tx": "victim"
+}

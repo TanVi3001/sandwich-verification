@@ -1,0 +1,20 @@
+{
+  "recorded_date_local": "2026-10-27",
+  "timezone": "Asia/Saigon",
+  "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "python": "3.13.5",
+  "platform": "Windows",
+  "tests_run": 26,
+  "failures": 0,
+  "errors": 0,
+  "duration_seconds": 0.806,
+  "result": "PASS",
+  "synthetic_fixture_count": 13,
+  "historical_evm_replays": 0,
+  "github_ci_executed": false,
+  "limitations": [
+    "Pool/account model and mocked read-only ingestion only",
+    "No EVM replay backend or configured archive RPC",
+    "No validated net-profit sandwich classification or novelty result"
+  ]
+}

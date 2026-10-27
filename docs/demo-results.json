@@ -1,0 +1,294 @@
+{
+  "mainnet_replay": false,
+  "summary": {
+    "total_cases": 13,
+    "by_kind": {
+      "SYNTHETIC_POOL_MODEL": 13
+    },
+    "verdict_counts": {
+      "INCONCLUSIVE": 13
+    },
+    "reason_counts": {
+      "INSUFFICIENT_EVIDENCE": 9,
+      "PROTOCOL_INVALID": 1,
+      "MISSING_STATE": 1,
+      "OUT_OF_SCOPE": 1,
+      "ORIGINAL_REPLAY_MISMATCH": 1
+    },
+    "original_matches": 9,
+    "original_comparisons": 11,
+    "comparable_output_effects": 6,
+    "note": "Counts for the supplied cases only; not accuracy, recall, or network prevalence."
+  },
+  "runs": [
+    {
+      "case_id": "S01_adjacent",
+      "artifact": "artifacts/runs/20261027T112508370505Z_S01_adjacent_14cf7543",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": 75569800,
+        "actual_status": "SUCCESS",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1075569800
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": 90661089,
+        "counterfactual_status": "SUCCESS",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1090661089
+        },
+        "delta_output_raw": 15091289,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    },
+    {
+      "case_id": "S02_background_sell",
+      "artifact": "artifacts/runs/20261027T112508508296Z_S02_background_sell_86473447",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": 92236428,
+        "actual_status": "SUCCESS",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1092236428
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": 108687582,
+        "counterfactual_status": "SUCCESS",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1108687582
+        },
+        "delta_output_raw": 16451154,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    },
+    {
+      "case_id": "S03_background_buy",
+      "artifact": "artifacts/runs/20261027T112508640436Z_S03_background_buy_a6a84b90",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": 63958436,
+        "actual_status": "SUCCESS",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1063958436
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": 75569800,
+        "counterfactual_status": "SUCCESS",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1075569800
+        },
+        "delta_output_raw": 11611364,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    },
+    {
+      "case_id": "S04_independent_actors",
+      "artifact": "artifacts/runs/20261027T112508771496Z_S04_independent_actors_c042d240",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": 75569800,
+        "actual_status": "SUCCESS",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1075569800
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": 90661089,
+        "counterfactual_status": "SUCCESS",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1090661089
+        },
+        "delta_output_raw": 15091289,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    },
+    {
+      "case_id": "S05_actual_revert",
+      "artifact": "artifacts/runs/20261027T112508877458Z_S05_actual_revert_adfa7dd0",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": null,
+        "actual_status": "REVERT",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 1000000000,
+          "Y": 1000000000
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": 90661089,
+        "counterfactual_status": "SUCCESS",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1090661089
+        },
+        "delta_output_raw": null,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    },
+    {
+      "case_id": "S06_nonce_dependency",
+      "artifact": "artifacts/runs/20261027T112508961684Z_S06_nonce_dependency_13a36af6",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "PROTOCOL_INVALID"
+      ],
+      "effect": null
+    },
+    {
+      "case_id": "S07_funding_dependency",
+      "artifact": "artifacts/runs/20261027T112509054709Z_S07_funding_dependency_81fe03eb",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": 90661089,
+        "actual_status": "SUCCESS",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 0,
+          "Y": 1090661089
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": null,
+        "counterfactual_status": "REVERT",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 0,
+          "Y": 1000000000
+        },
+        "delta_output_raw": null,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    },
+    {
+      "case_id": "S08_missing_state",
+      "artifact": "artifacts/runs/20261027T112509145969Z_S08_missing_state_73bad0ae",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "MISSING_STATE"
+      ],
+      "effect": null
+    },
+    {
+      "case_id": "S09_unsupported_token",
+      "artifact": "artifacts/runs/20261027T112509292856Z_S09_unsupported_token_fafa2a34",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "OUT_OF_SCOPE"
+      ],
+      "effect": null
+    },
+    {
+      "case_id": "S10_missing_observation",
+      "artifact": "artifacts/runs/20261027T112509382462Z_S10_missing_observation_da26710e",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": null
+    },
+    {
+      "case_id": "S11_original_mismatch",
+      "artifact": "artifacts/runs/20261027T112509505863Z_S11_original_mismatch_0bfba22f",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "ORIGINAL_REPLAY_MISMATCH"
+      ],
+      "effect": null
+    },
+    {
+      "case_id": "S12_branch_change",
+      "artifact": "artifacts/runs/20261027T112509617646Z_S12_branch_change_50cf41ca",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": 75569800,
+        "actual_status": "SUCCESS",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1075569800
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": 82600632,
+        "counterfactual_status": "SUCCESS",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1082600632
+        },
+        "delta_output_raw": 7030832,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    },
+    {
+      "case_id": "S13_independent_pool",
+      "artifact": "artifacts/runs/20261027T112509731830Z_S13_independent_pool_292ef0f2",
+      "verdict": "INCONCLUSIVE",
+      "reason_codes": [
+        "INSUFFICIENT_EVIDENCE"
+      ],
+      "effect": {
+        "actual_output_raw": 75569800,
+        "actual_status": "SUCCESS",
+        "actual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1075569800
+        },
+        "conditional_on_intervention": true,
+        "counterfactual_output_raw": 90661089,
+        "counterfactual_status": "SUCCESS",
+        "counterfactual_victim_balances": {
+          "NATIVE": 999,
+          "X": 900000000,
+          "Y": 1090661089
+        },
+        "delta_output_raw": 15091289,
+        "token": "Y",
+        "unit": "raw token units"
+      }
+    }
+  ]
+}

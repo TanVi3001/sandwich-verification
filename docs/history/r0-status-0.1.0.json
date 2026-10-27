@@ -1,0 +1,17 @@
+{
+  "run": {
+    "case_id": "R0_TSE_standard_sandwich",
+    "verdict": "INCONCLUSIVE",
+    "reason_codes": [
+      "MISSING_STATE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "effect": null,
+    "artifacts": "E:\\BlockChain\\NCKH_BlockChain\\artifacts\\runs\\20261027T110127445397Z_R0_TSE_standard_sandwich_aa8af125"
+  },
+  "collection": {
+    "status": "BLOCKED",
+    "reason": "ETH_RPC_URL is not configured",
+    "network_calls": 0
+  }
+}

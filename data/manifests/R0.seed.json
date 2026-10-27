@@ -1,0 +1,20 @@
+{
+  "case_id": "R0_TSE_standard_sandwich",
+  "kind": "ETHEREUM_SEED",
+  "chain_id": 1,
+  "candidate_source": "https://github.com/Troublor/erebus-redgiant/blob/4544163f0c6a369b35c3237851f482d240fa7bbd/dataset/attack_test.go#L123",
+  "source_commit": "4544163f0c6a369b35c3237851f482d240fa7bbd",
+  "sampling_group": "published_seed",
+  "intervention_spec_version": "remove-suspects-v1",
+  "victim_tx": "0xcef9ef2886b6fb04c7185673123b2f2794a048e41e45018ec6026d335226769c",
+  "suspected_attacker_txs": [
+    "0x38af50c691fe2c2441f4ddddb1aa3217581343d601165178807148d9266c0546",
+    "0x65a1a18bb912aa8db5bfd460bd6a7ac91aa6d5dbb8ca161b293b19316485b219"
+  ],
+  "block_hash": null,
+  "block_number": null,
+  "parent_hash": null,
+  "hardfork": null,
+  "scope_verified": false,
+  "note": "Hashes checked against the pinned author test on 2026-10-27. Historical metadata and single-hop canonical-pool scope are not yet verified. This is a seed, not a replayed or ground-truth-labelled case."
+}

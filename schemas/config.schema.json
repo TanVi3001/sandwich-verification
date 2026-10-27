@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "RpcConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_transactions": {
+          "default": 200,
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Max Transactions",
+          "type": "integer"
+        },
+        "timeout_seconds": {
+          "default": 20,
+          "maximum": 120,
+          "minimum": 1,
+          "title": "Timeout Seconds",
+          "type": "integer"
+        },
+        "url_env": {
+          "default": "ETH_RPC_URL",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "title": "Url Env",
+          "type": "string"
+        }
+      },
+      "title": "RpcConfig",
+      "type": "object"
+    },
+    "SamplingConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "pilot_target": {
+          "default": 30,
+          "exclusiveMinimum": 0,
+          "title": "Pilot Target",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "SamplingConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "backend": {
+      "const": "pool-model",
+      "default": "pool-model",
+      "title": "Backend",
+      "type": "string"
+    },
+    "demo_fixtures": {
+      "default": "tests/fixtures/synthetic",
+      "title": "Demo Fixtures",
+      "type": "string"
+    },
+    "intervention_spec_version": {
+      "const": "remove-suspects-v1",
+      "default": "remove-suspects-v1",
+      "title": "Intervention Spec Version",
+      "type": "string"
+    },
+    "project_name": {
+      "default": "sandwich-verification",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9_.-]+$",
+      "title": "Project Name",
+      "type": "string"
+    },
+    "rpc": {
+      "$ref": "#/$defs/RpcConfig"
+    },
+    "sampling": {
+      "$ref": "#/$defs/SamplingConfig"
+    }
+  },
+  "title": "Config",
+  "type": "object"
+}

@@ -1,0 +1,45 @@
+# Intervention spec: remove-suspects-v1
+
+Trạng thái: bản nháp review được, 27/10/2026. Đặc tả nghiên cứu cho Ethereum bên dưới là mục tiêu của backend tương lai; phần đã chạy chỉ là pool model, có giới hạn riêng.
+
+## Phạm vi
+
+Ethereum L1, cùng block, victim exact-input một hop, canonical Uniswap V2, ERC-20 có chuyển token thông thường. Cần chứng cứ factory/getPair, token0/token1 và runtime bytecode; cần kiểm tra calldata/path và hành vi token. Thiếu chứng cứ -> INCONCLUSIVE/INSUFFICIENT_EVIDENCE; biết là ngoài phạm vi -> INCONCLUSIVE/OUT_OF_SCOPE. Không suy ra scope từ tên router.
+
+V3/V4, cross-block/cross-chain, multi-hop, exact-output, fee-on-transfer, rebasing và suy luận ý định ngoài phạm vi. Detector agreement không phải nhãn đúng.
+
+## Trạng thái và horizon
+
+Case Ethereum phải pin chain ID 1, block number/hash, parent hash, toàn bộ giao dịch từ index 0, client/version/config hash và hardfork tương ứng block. Khởi đầu tại state cuối parent, áp dụng đầy đủ chuyển trạng thái đầu block theo hardfork rồi chạy prefix. Nếu dùng state ngay trước front phải chứng minh nó được dựng từ đúng prefix trước đó; không dùng state cuối target block.
+
+Block context giữ nguyên các trường có nghĩa theo hardfork: number, timestamp, beneficiary/coinbase, gas limit, base fee, difficulty/prevrandao, ancestor hashes, blob fields nếu có. Phải xét system calls/withdrawals và các transition khác tại đúng vị trí. Backend chưa triển khai nên chưa xác nhận hỗ trợ các transition này.
+
+Horizon cho output victim: index 0 đến victim. Horizon khi muốn phân tích toàn sự kiện và lợi ích các chân: ít nhất đến suspect cuối cùng; có thể cần cả block theo câu hỏi đã đăng ký. Collector hiện tải đến max index của victim và các suspect, nhưng chưa thực thi. Pool model luôn thực thi toàn bộ danh sách trong fixture, không tự cắt sau victim; số dư trong báo cáo là cuối horizon.
+
+## Can thiệp
+
+Input là tập hash nghi vấn được case chỉ định với nguồn bằng chứng. Bỏ chính các giao dịch đó; không reorder, sửa nonce, input, calldata, minOut, gas, chữ ký, người gửi hoặc cấp thêm số dư. Giữ nguyên thứ tự tương đối và nội dung tất cả giao dịch còn lại, gồm giao dịch nền khác pool. Phải bắt đầu cả hai nhánh từ cùng state/context. Không tái sử dụng kết quả thực thi của giao dịch nền: nó có thể đổi nhánh dưới đối chứng.
+
+Nếu transaction bị loại tạo nonce gap hoặc không đủ số dư trả upfront protocol cost, đối chứng PROTOCOL_INVALID -> INCONCLUSIVE. Thiếu state là MISSING_STATE. Không bù tiền/nonce. EVM revert là thực thi hợp lệ theo protocol; giữ gas/nonce và rollback tác động EVM. Không đồng nhất revert với protocol-invalid. Một giao dịch không đủ ERC-20 trong lúc contract thực thi thường revert; không mặc định đó là invalid transaction.
+
+Một phép reorder hoặc state overwrite là can thiệp khác: cần spec version, kết quả và câu hỏi nghiên cứu riêng. Full replay chỉ là tham chiếu của cùng can thiệp; chưa phải ground truth nhân quả tuyệt đối.
+
+## Gate replay gốc
+
+Trước đối chứng phải so original status, receipt logs, victim output, các balance liên quan; gas khi môi trường cho phép so chính xác. Mismatch dừng suy luận. Ghi trường đã so/chưa so và lý do. Receipt/trace không thay thế archive state.
+
+Pool model hiện chỉ so status, output raw và toàn bộ pool reserves sau từng transaction với quan sát synthetic versioned. Không so EVM logs, gas hay state root. Report luôn ghi checked/unchecked fields và nguồn quan sát. Thiếu bất kỳ quan sát giao dịch nào -> INSUFFICIENT_EVIDENCE; khác quan sát -> ORIGINAL_REPLAY_MISMATCH.
+
+## Đại lượng báo cáo
+
+Victim và input giữ nguyên giữa hai nhánh theo cùng transaction object. Chỉ khi hai nhánh SUCCESS và cùng token đầu ra, tính `delta_output_raw = output_counterfactual - output_actual`. Mọi lượng token dùng số nguyên. Không quy đổi USD hoặc kết luận toàn bộ delta là tổn thất kinh tế duy nhất. Revert ở một/both nhánh -> output tương ứng và delta là null; báo status, vector số dư cuối horizon và phí riêng.
+
+Tập suspect không xác định danh tính thực. Cùng sender chỉ là liên hệ on-chain; dùng chung router không chứng minh cùng chủ. Tiêu chí cuối về sandwich cần cấu trúc front/victim/back, chứng cứ liên kết, round-trip tài sản và lợi ích ròng có định giá chi phí trước khi cấp nhãn. Tiêu chí kinh tế này chưa được preregister/implement; không cấp SATISFIES_CRITERIA hoặc DOES_NOT_SATISFY_CRITERIA ở Task 00. Mọi output hiện INCONCLUSIVE, có thể kèm SYNTHETIC_CONDITIONAL_EFFECT.
+
+## Giới hạn pool model v1
+
+Fixture không giả làm chain mainnet: kind SYNTHETIC_POOL_MODEL; hardfork not-applicable-pool-model-v1. Pool math dùng phí 997/1000, chia lấy sàn, reserves dương, exact-input cố định. Accounts có nonce, balances và fee_raw cố định bằng NATIVE; đây không phải gas đo từ EVM. Không có signature, allowance, callback, token hooks, integer overflow, max reserve uint112, block gas accounting, fee market hoặc rollback call-stack EVM. Chỉ token standard được thực thi. Missing token balance phải khai báo, không tự điền zero. Revert mô hình giữ nguyên input/reserves nhưng tăng nonce và trừ phí. Không dùng kết quả này để đánh giá độ đúng Ethereum.
+
+## Bằng chứng
+
+Input case snapshot, source/version, config/code hashes, git commit/dirty, raw manifest/checksums và report riêng mỗi run. Thời gian ghi UTC; ngày tài liệu theo Asia/Saigon. Dữ liệu gốc không ghi đè. Không lưu RPC credentials. Ghi BLOCKED/PARTIAL thay vì gán nhãn âm nếu thiếu dữ liệu.
