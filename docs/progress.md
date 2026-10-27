@@ -22,6 +22,8 @@ Collector hỗ trợ `eth_getBlockReceipts` có kiểm tra đầy đủ, fallbac
 
 64 kiểm thử local pass trong 14.068 giây; gồm EVM thực thi legacy/access-list/dynamic-fee, gas/refund, fee, nonce gap, revert, BLOCKHASH, proof sai/thiếu, RPC failover, scope gate và remove-suspects replay. Đây là bằng chứng engineering, không thay thế kết quả nghiên cứu về ownership/intent hay economics.
 
+Code được lưu tại commit `3560a7e7aa81aa7b0d588c37c904fea5a38bbe92`; GitHub Actions `research-checks` cho commit này kết thúc `success` (run [40524841633](https://github.com/TanVi3001/sandwich-verification/actions/runs/40524841633)).
+
 Lệnh:
 
 ```powershell

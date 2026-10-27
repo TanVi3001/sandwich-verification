@@ -15,7 +15,7 @@
   "synthetic_evm_prefix_transactions": 3,
   "historical_evm_replays_verified": 1,
   "historical_evm_counterfactuals_executed": 1,
-  "github_ci_executed_for_current_worktree": false,
+  "github_ci_executed_for_code_commit": "3560a7e7aa81aa7b0d588c37c904fea5a38bbe92",
   "limitations": [
     "Original EVM prefix only, Byzantium through pre-Merge",
     "Supplied header/root trust anchors, no consensus or end-block root validation",
@@ -24,8 +24,8 @@
     "Historical token/native balances at the exact prefix horizon are not independently observed",
     "No PoW/consensus or end-of-block state root validation"
   ],
-  "previous_github_ci_conclusion": "success",
-  "previous_github_ci_run_id": 40512090893,
-  "previous_github_ci_head_sha": "3e728cd4530b373fe5a6268e0a2cb54d4f76a947",
-  "previous_github_ci_url": "https://github.com/TanVi3001/sandwich-verification/actions/runs/40512090893"
+  "github_ci_conclusion": "success",
+  "github_ci_run_id": 40524841633,
+  "github_ci_head_sha": "3560a7e7aa81aa7b0d588c37c904fea5a38bbe92",
+  "github_ci_url": "https://github.com/TanVi3001/sandwich-verification/actions/runs/40524841633"
 }
