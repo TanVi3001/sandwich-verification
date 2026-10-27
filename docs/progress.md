@@ -1,5 +1,4 @@
-# Tiến độ có bằng chứng — 27/10/2026
-
+# Tiến độ có bằng chứng — 28/10/2026
 ## Phase 2 — baseline và pilot: PARTIAL
 
 Đã ghim source SandWatch ở commit `b63c9a4c41f4d5e2f7f0d4e264c9b2ed631ad1b5` và chạy riêng heuristic transfer-pattern prefilter quanh R2. Cửa sổ có 566 giao dịch từ ba block, tạo 81 cặp pattern; 3 cặp có victim ở giữa, trong đó một cặp trùng hai suspect hash đã biết trước. Đây là overlap hậu nghiệm, không phải phát hiện độc lập, nhãn chuẩn hay phép đo accuracy/recall.
@@ -10,17 +9,17 @@ Engineering check: `uv run python -m unittest discover -s tests -v` chạy trên
 
 Chưa chạy full SandWatch graph/Dual-GNN/PU; danh sách 81 cặp và receipts ba block chưa được đóng gói thành artifact tái lập. Đã kiểm tra public Drive listing: blockchain test tarball ~20 GB, mempool tarball ~43 GB, và result ZIP ~496 MB; result ZIP chứa block buckets 19M–19.9M, ngoài pre-Merge backend hiện có. OneDrive primary trả HTTP 403. Không tải archive lớn, chưa lấy được candidate dataset phù hợp để tuyển pilot. Chưa có so sánh thực nghiệm giữa các phương pháp replay dưới cùng can thiệp. Protocol và quota hiện ghi trong [`pilot-protocol.md`](pilot-protocol.md) và [`pilot.yaml`](../configs/experiments/pilot.yaml).
 
-## Case study R3 ? Forta detector triplet, 28/10/2026
+## Case study R3 — Forta detector triplet, 28/10/2026
 
-Ngu?n candidate l? test data trong README c?a [UniswapV2-Sandwich-Attack-Detector t?i commit `73c8c3aaeec623965fc762665bb19066e5299fe1`](https://github.com/j2abro/UniswapV2-Sandwich-Attack-Detector/blob/73c8c3aaeec623965fc762665bb19066e5299fe1/README.md#test-data). Triplet ???c ki?m tra l? block 14,597,944, transaction index 3/4/5: front candidate, victim, back candidate. Ngu?n detector ch? t?o candidate; kh?ng ???c d?ng l?m ground truth.
+Nguồn candidate là test data trong README của [UniswapV2-Sandwich-Attack-Detector tại commit `73c8c3aaeec623965fc762665bb19066e5299fe1`](https://github.com/j2abro/UniswapV2-Sandwich-Attack-Detector/blob/73c8c3aaeec623965fc762665bb19066e5299fe1/README.md#test-data). Triplet được kiểm tra là block 14,597,944, transaction index 3/4/5: front candidate, victim, back candidate. Nguồn detector chỉ tạo candidate; không được dùng làm ground truth.
 
-Scope ?? x?c minh t?i parent state: pool thu?c canonical Uniswap V2 factory; victim d?ng exact-input m?t hop WETH?SQUAWK; runtime/source token x?c minh h?nh vi transfer th?ng th??ng cho transfer quan s?t ???c. C?c b?ng ch?ng v? hash n?m trong [`R3_Forta_adjacent_SQUAWK.scope.json`](../data/manifests/R3_Forta_adjacent_SQUAWK.scope.json). Bundle full block c? 283 signed transactions v? receipts t?i `data/raw/20261027T162451332238Z_R3_Forta_adjacent_SQUAWK_8b9616ea`.
+Scope đã xác minh tại parent state: pool thuộc canonical Uniswap V2 factory; victim dùng exact-input một hop WETH→SQUAWK; runtime/source token xác minh hành vi transfer thông thường cho transfer quan sát được. Các bằng chứng và hash nằm trong [`R3_Forta_adjacent_SQUAWK.scope.json`](../data/manifests/R3_Forta_adjacent_SQUAWK.scope.json). Bundle full block có 283 signed transactions và receipts tại `data/raw/20261027T162451332238Z_R3_Forta_adjacent_SQUAWK_8b9616ea`.
 
-Original replay `ORIGINAL_REPLAY_MATCHED` (283/283; [`report`](../artifacts/runs/20261027T170128130430Z_evm_original_718c9b34/report.json)): transaction trie/header checks, receipt status, gasUsed, cumulativeGasUsed v? ordered logs ??u kh?p. Victim status 1, gas 102,511; Transfer log ghi 6,548,251,832.924259576383263145 SQUAWK. Proofs ???c ki?m tra v?i ??ng parent root; vi?c l?y witness ho?n t?t sau khi th?m public BlastAPI l?m fallback v? t?i s? d?ng cache.
+Original replay `ORIGINAL_REPLAY_MATCHED` (283/283; [report](../artifacts/runs/20261027T170128130430Z_evm_original_718c9b34/report.json)): transaction trie/header checks, receipt status, gasUsed, cumulativeGasUsed và ordered logs đều khớp. Victim status 1, gas 102,511; Transfer log ghi 6,548,251,832.924259576383263145 SQUAWK. Proofs được kiểm tra với đúng parent root; việc lấy witness hoàn tất sau khi thêm public BlastAPI làm fallback và tái sử dụng cache.
 
-Counterfactual `COUNTERFACTUAL_REPLAYED` ([`report`](../artifacts/runs/20261027T170240519873Z_evm_remove_suspects_f156f90f/report.json)): ch? b? suspect candidates ? index 3 v? 5, gi? 281 signed transactions c?n l?i theo th? t? g?c. T?t c? 281 giao d?ch ???c th?c thi; 273 th?nh c?ng v? 8 revert. Victim v?n status 1, gas 112,927. Transfer log ghi 6,613,378,435.950948819857985443 SQUAWK, t?ng 65,126,603.026689243474722298 SQUAWK (kho?ng 0.9946% so v?i output g?c).
+Counterfactual `COUNTERFACTUAL_REPLAYED` ([report](../artifacts/runs/20261027T170240519873Z_evm_remove_suspects_f156f90f/report.json)): chỉ bỏ suspect candidates ở index 3 và 5, giữ 281 signed transactions còn lại theo thứ tự gốc. Tất cả 281 giao dịch được thực thi; 273 thành công và 8 revert. Victim vẫn status 1, gas 112,927. Transfer log ghi 6,613,378,435.950948819857985443 SQUAWK, tăng 65,126,603.026689243474722298 SQUAWK (khoảng 0.9946% so với output gốc).
 
-??y l? output effect c? ?i?u ki?n c?a ??ng ph?p b? hai candidate hashes. Token balance ??c l?p, end-of-block state root, consensus, common ownership, intent v? attacker profit ch?a ???c x?c minh; v? v?y verdict v?n `INCONCLUSIVE`, kh?ng k?t lu?n ??y l? sandwich ?? ???c ch?ng minh hay con s? delta l? attacker profit/victim loss. R3 l? case study h?u nghi?m t? detector ?? bi?t, n?n kh?ng v?o quota ??c l?p; pilot v?n 0/30.
+Đây là output effect có điều kiện của đúng phép bỏ hai candidate hashes. Token balance độc lập, end-of-block state root, consensus, common ownership, intent và attacker profit chưa được xác minh; vì vậy verdict vẫn `INCONCLUSIVE`, không kết luận đây là sandwich đã được chứng minh hay con số delta là attacker profit/victim loss. R3 là case study hậu nghiệm từ detector đã biết, nên không vào quota độc lập; pilot vẫn 0/30.
 
 ## Case thật được chọn
 
