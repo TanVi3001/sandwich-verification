@@ -1,0 +1,20 @@
+{
+  "case_id": "R3_Forta_adjacent_SQUAWK",
+  "kind": "ETHEREUM_SEED",
+  "chain_id": 1,
+  "candidate_source": "https://github.com/j2abro/UniswapV2-Sandwich-Attack-Detector/blob/73c8c3aaeec623965fc762665bb19066e5299fe1/README.md#test-data",
+  "source_commit": "73c8c3aaeec623965fc762665bb19066e5299fe1",
+  "sampling_group": "published_seed",
+  "intervention_spec_version": "remove-suspects-v1",
+  "victim_tx": "0x751dd477da3938f1df632ffa77bd5fb0667ff0229eca42df5de5917ff323cef2",
+  "suspected_attacker_txs": [
+    "0xac944197e1d1ea44750db16d228bb323c5517282e41edae483e2cc4788378ffc",
+    "0xd547e581b6d9f20362455d828a3e119283396fcdac7773113e357a6e44d5e893"
+  ],
+  "block_hash": "0xade756dd33c84abdb0753bbfe9f555e112b20c1ac362d162cc2677ec0b287875",
+  "block_number": 14597944,
+  "parent_hash": "0xfa775f29927af0f4336f119e85b64f088b6730d63f4a1e48d4cfa6d9871bc6a7",
+  "hardfork": null,
+  "scope_verified": false,
+  "note": "Published Forta detector test vector, positions 3/4/5 in one block. The source is candidate provenance, not ground truth. On-chain scope evidence is recorded in the matching .scope.json; sender/contract overlap does not establish ownership or intent."
+}

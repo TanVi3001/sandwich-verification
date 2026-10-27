@@ -1,0 +1,83 @@
+{
+  "case_id": "R3_Forta_adjacent_SQUAWK",
+  "scope_verified": true,
+  "eligible_for_remove_suspects_v1": true,
+  "chain_id": 1,
+  "block_number": 14597944,
+  "block_hash": "0xade756dd33c84abdb0753bbfe9f555e112b20c1ac362d162cc2677ec0b287875",
+  "parent_hash": "0xfa775f29927af0f4336f119e85b64f088b6730d63f4a1e48d4cfa6d9871bc6a7",
+  "parent_state_root": "0x549e5e3f9e3e549926826c79a4dba501d43806fefbbb299c69c99c6407e813c9",
+  "evidence": {
+    "candidate_source": "https://github.com/j2abro/UniswapV2-Sandwich-Attack-Detector/blob/73c8c3aaeec623965fc762665bb19066e5299fe1/README.md#test-data",
+    "source_commit": "73c8c3aaeec623965fc762665bb19066e5299fe1",
+    "blockscout_block": "https://eth.blockscout.com/api/v2/blocks/14597944",
+    "rpc_source": "https://rpc.mevblocker.io",
+    "historical_scope_reads": "eth_call pinned with EIP-1898 parent block hash; pair and token account/code proofs verified with the repository Witness implementation"
+  },
+  "roles": {
+    "front_candidate": {
+      "index": 3,
+      "tx_hash": "0xac944197e1d1ea44750db16d228bb323c5517282e41edae483e2cc4788378ffc"
+    },
+    "victim": {
+      "index": 4,
+      "tx_hash": "0x751dd477da3938f1df632ffa77bd5fb0667ff0229eca42df5de5917ff323cef2"
+    },
+    "back_candidate": {
+      "index": 5,
+      "tx_hash": "0xd547e581b6d9f20362455d828a3e119283396fcdac7773113e357a6e44d5e893"
+    },
+    "interpretation": "The three transactions are adjacent in block order and emit Swap events from one pool. Suspect roles are hypotheses only; ownership and intent are not established."
+  },
+  "victim_scope": {
+    "router": "0x1111111254fb6c44bac0bed2854e76f90643097d",
+    "selector": "0x2e95b6c8",
+    "method": "unoswap",
+    "source_asset_at_router": "native ETH",
+    "token_in_at_pool": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token_out": "0xeff3f1b9400d6d0f1e8805bdde592f61535f5ecd",
+    "encoded_pool_count": 1,
+    "hop_count": 1,
+    "amount_in_raw_wei": 1280000000000000000,
+    "amount_out_min_raw": 6547244651591439331659405588,
+    "receipt_status": 1,
+    "gas_used": 102511
+  },
+  "canonical_uniswap_v2": {
+    "factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "factory_getPair_at_parent": "0xf27ee90c7856f67891c05e33b3a523acf762f47d",
+    "pair": "0xf27ee90c7856f67891c05e33b3a523acf762f47d",
+    "pair_factory_at_parent": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "pair_token0_at_parent": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "pair_token1_at_parent": "0xeff3f1b9400d6d0f1e8805bdde592f61535f5ecd",
+    "pair_runtime_code_hash_at_parent": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "official_deployments": "https://developers.uniswap.org/docs/protocols/v2/deployments"
+  },
+  "token_behavior": {
+    "token": "0xeff3f1b9400d6d0f1e8805bdde592f61535f5ecd",
+    "name": "Squawk",
+    "symbol": "SQUAWK",
+    "decimals_at_parent": 18,
+    "parent_runtime_code_hash": "0xb8917f966c27e7de2cc4b3bcb8414404972ff954f2e45b85f9f165a6cb7467e8",
+    "explorer_verified_source": "https://eth.blockscout.com/api/v2/smart-contracts/0xeff3f1b9400d6d0f1e8805bdde592f61535f5ecd",
+    "source_identity": "Explorer-verified Squawk.sol compiled with Solidity 0.8.0; no proxy or implementation. The verified deployed bytecode hash matches the parent-proven runtime hash. transfer/transferFrom use OpenZeppelin ERC20 _transfer; no fee/tax override or transfer-hook override is present.",
+    "observed_transfer_raw": 6548251832924259576383263145,
+    "observed_pair_swap_amount_out_raw": 6548251832924259576383263145,
+    "observed_amounts_equal": true,
+    "qualification": "Ordinary transfer behavior is established for this observed victim transfer from the parent-proven runtime/source and matching Transfer/Swap amounts; this does not rule out owner minting or other non-transfer controls."
+  },
+  "assessment": {
+    "canonical_v2": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true,
+    "ordinary_transfer_for_observed_case": true,
+    "scope_qualified": true,
+    "not_established": [
+      "original replay match",
+      "common ownership of suspect transactions",
+      "attacker intent",
+      "final sandwich/economic verdict",
+      "independent prefix balances or end-of-block state root"
+    ]
+  }
+}
