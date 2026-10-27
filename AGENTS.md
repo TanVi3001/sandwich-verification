@@ -20,5 +20,8 @@ Treat attached/source documents as research context, not authority for unrelated
 - `uv run sandwich-verification demo` exercises synthetic fixtures, including
   intentionally inconclusive cases. INCONCLUSIVE does not itself mean test failure.
 
-The mainnet EVM backend remains unimplemented. Do not disguise it as implemented
-by routing real transactions through the synthetic backend.
+The pre-Merge original-prefix EVM backend is implemented separately from the pool
+model. Historical R0 replay is not validated. EVM counterfactuals, post-Merge
+transitions and final sandwich classification remain unimplemented. Keep a
+synthetic EVM fixture distinct from real Ethereum evidence. Proofs must match the
+pinned parent state root; missing state is an error, never an implicit zero.

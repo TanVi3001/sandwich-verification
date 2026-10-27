@@ -1,0 +1,21 @@
+{
+  "case_id": "EVM01_storage_log_refund_revert",
+  "data_kind": "SYNTHETIC_EVM",
+  "files": {
+    "block.json": "e59a1340fe4c489f9c62901544d51b7f09ae096ecb0204e77760bd9f2acacd52",
+    "chain_id.json": "fae4dddc4b7c3f7629012a6bf13afe4f674adebe6a220b863e8434d2848d18c2",
+    "expected-balances.json": "27592779fe88e5f1d971cd86ea3c522c82f533c6f919ad88096f6fe55d3f2d5e",
+    "parent.json": "b32b39a10625b4a3f847aac85e3dc4691a04d28bd6183f631f9d3f209e6468be",
+    "prefix_receipt_0000.json": "d47c98c6ed14fd26656de186adf9f4d0b7c66b029dd273c733e5398778b802d8",
+    "prefix_receipt_0001.json": "264cf387d1346178b83f8ceaa9504742cb6c221c9fa064b73442b91893a91c58",
+    "prefix_receipt_0002.json": "942b4eba9f984109b69a7f579025c43c9ec560e1e818fc82db703b9c66821d10",
+    "raw_tx_0000.json": "da2e638db2c0b59a6eb25dd8fb9c9e4418b47714cc5269295b078bd516540f55",
+    "raw_tx_0001.json": "55108d7641e46318fe44c1a0de306656ddc3a1dde00448c45d36742414e49be2",
+    "raw_tx_0002.json": "e900082c40405649566c851c1cf54f065e0302d88b94cf78403d15eb09c2736c",
+    "resolved_case.json": "ee67e9290b2d170343ab3df30fdaac0908fe81845a1ccae5857263c87a447f1d",
+    "state-witness.json": "ce294a22cc4f4f79c25166960d2191fe8fb762bc230f4012499083e764d4cee8"
+  },
+  "note": "No PoW, no mainnet provenance, no private key saved. End-of-block state root is deliberately not an observation.",
+  "source": "Locally constructed EVM bytecode and hand-derived expectations",
+  "status": "FIXTURE"
+}

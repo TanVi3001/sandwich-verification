@@ -17,3 +17,9 @@ uv run python -m unittest discover -s tests -v
 
 There are no scripts that submit transactions, repair counterfactual nonces,
 train an AI model, or claim historical EVM replay.
+
+`build_evm_fixture.py` creates the SYNTHETIC_EVM bundle with signed transactions
+and parent-root proofs. Expected gas, status, logs and account observations are
+hand-derived, not taken from engine output. It never saves a signing key and
+refuses to replace the existing fixture directory. Use `evm-demo` to execute the
+versioned fixture without generating new evidence.

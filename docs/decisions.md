@@ -13,6 +13,17 @@
 
 Các câu hỏi mở: backend EVM nào hỗ trợ đúng historical block và hardfork; cách lấy state offline/witness đủ; kiểm tra scope token nào đủ thuyết phục; horizon/tiêu chí kinh tế cuối; baseline phiên bản nào dùng cùng can thiệp; liệu selective replay có lợi so full replay trong pilot.
 
-## C?p nh?t theo y?u c?u t?o GitHub private v? c?u tr?c m?i
 
-27/10/2026: chuy?n repo ch?nh sang E:/BlockChain/sandwich-verification, package sandwich_verification; gi? CLI alias nckh. D?i R0 v?o data/manifests, fixture v?o tests/fixtures/synthetic, tests v?o unit/integration. Gi? d? li?u/run c? v? b?n brief nguy?n byte. B? sung config YAML th?c d?ng, importer/sampler v? report comparison; ch?a th?m EVM ho?c nh?n sandwich cu?i. Y?u c?u hi?n t?i thay th? quy?t ??nh ban ??u ch?a publish: ng??i d?ng ?? y?u c?u t?o remote private tr?n t?i kho?n x?c th?c TanVi3001.
+## Cập nhật repo private và cấu trúc mới
+
+Theo yêu cầu người dùng, repo chính đã chuyển sang E:/BlockChain/sandwich-verification, package sandwich_verification; giữ CLI alias nckh. R0 ở data/manifests; fixture pool ở tests/fixtures/synthetic; tests tách unit/integration. Dữ liệu/run cũ và brief được giữ nguyên. Repo private TanVi3001/sandwich-verification đã tạo và push; quyết định ban đầu chưa publish ở bảng trên chỉ ghi nhận trạng thái lịch sử.
+
+## Backend EVM bước tiếp theo
+
+- Người dùng chọn public/local, chưa có archive RPC; không đăng ký hay mua dịch vụ.
+- Chọn Py-EVM 0.12.1b1, ghim dependency để replay legacy block. Upstream archived nên không tuyên bố hỗ trợ mọi fork hiện tại.
+- Chỉ hỗ trợ original prefix Byzantium đến trước Merge; chưa thực thi EVM counterfactual hoặc post-Merge/system transitions.
+- Dùng parent-root account/storage proofs và code hash; lưu witness cho offline. Missing evidence không được coi là zero.
+- So header/transaction root, status, gas và logs trước mọi kết luận. Header/root là trust anchor từ nguồn cung cấp, không tự xác minh consensus.
+- Fixture EVM có signed transaction và expected gas/state tính trước; không lấy expected từ output engine và không lưu key ký.
+- R0 explorer định vị victim nhưng RPC public trả null; giữ Phase 1 PARTIAL/BLOCKED, không thay bằng kết luận âm.

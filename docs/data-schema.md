@@ -68,3 +68,27 @@ Candidate import accepts a single complete manifest, an array, or JSONL of full
 manifests. Stratified sampling is reproducible under a seed and rejects duplicate
 case IDs or historical victim events; it does not create train/test splits or
 estimate network prevalence.
+
+## Original-prefix EVM bundle (v0.3.0)
+
+The EVM command consumes a checksum-covered directory, not a SyntheticCase or a
+seed manifest. Source manifest data_kind is explicitly SYNTHETIC_EVM or
+ETHEREUM_MAINNET_RPC; absence is rejected. A raw bundle needs chain/block/parent,
+resolved prefix horizon, complete signed fields for the block, and expected
+prefix receipts. Original fields reconstruct byte-exact signed transaction
+envelopes and must reproduce hashes, senders and the header transaction trie root.
+
+state-witness.json uses format=eip1186-cache-v1 with parent_hash,
+parent_state_root and entries of method/params/result. Witnesses are keyed to the
+pinned parent, verified against its root, and can be acquired with a bounded
+read-only RPC or loaded offline. No secret URL is stored. See evm-backend.md for
+the exact supported context and trust boundary.
+
+EVM reports add replay_status, backend/version, hardfork, header/root checks and
+execution_complete. ORIGINAL_REPLAY_MATCHED is independent of the INCONCLUSIVE
+research verdict. Optional expected-balances.json has a source, exact
+after_transaction_index and observed account balance/nonce/storage. Unobserved
+historical token quantities remain unchecked, not silently assumed correct.
+
+R0.discovery.json is explorer-derived metadata, not an executable SeedCase or
+proof of canonical-pool/token scope. It must not be imported as a labelled case.

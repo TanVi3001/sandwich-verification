@@ -19,6 +19,10 @@ class SamplingConfig(Model):
     pilot_target: Positive = 30
 
 
+class EvmConfig(Model):
+    max_witness_rpc_calls: Annotated[int, Field(strict=True, ge=0, le=5000)] = 1000
+
+
 class Config(Model):
     project_name: Name = "sandwich-verification"
     backend: Literal["pool-model"] = "pool-model"
@@ -26,6 +30,7 @@ class Config(Model):
     demo_fixtures: str = "tests/fixtures/synthetic"
     rpc: RpcConfig = Field(default_factory=RpcConfig)
     sampling: SamplingConfig = Field(default_factory=SamplingConfig)
+    evm: EvmConfig = Field(default_factory=EvmConfig)
 
 
 class UniqueKeyLoader(yaml.SafeLoader):

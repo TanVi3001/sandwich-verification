@@ -1,6 +1,6 @@
 # Intervention spec: remove-suspects-v1
 
-Trạng thái: bản nháp review được, 27/10/2026. Đặc tả nghiên cứu cho Ethereum bên dưới là mục tiêu của backend tương lai; phần đã chạy chỉ là pool model, có giới hạn riêng.
+Trạng thái: bản nháp review được, 27/10/2026. Đặc tả nghiên cứu cho Ethereum bên dưới là mục tiêu chung. Đã có pool model và backend original-prefix EVM giới hạn trước Merge; R0 mainnet chưa replay thành công.
 
 ## Phạm vi
 
@@ -12,9 +12,9 @@ V3/V4, cross-block/cross-chain, multi-hop, exact-output, fee-on-transfer, rebasi
 
 Case Ethereum phải pin chain ID 1, block number/hash, parent hash, toàn bộ giao dịch từ index 0, client/version/config hash và hardfork tương ứng block. Khởi đầu tại state cuối parent, áp dụng đầy đủ chuyển trạng thái đầu block theo hardfork rồi chạy prefix. Nếu dùng state ngay trước front phải chứng minh nó được dựng từ đúng prefix trước đó; không dùng state cuối target block.
 
-Block context giữ nguyên các trường có nghĩa theo hardfork: number, timestamp, beneficiary/coinbase, gas limit, base fee, difficulty/prevrandao, ancestor hashes, blob fields nếu có. Phải xét system calls/withdrawals và các transition khác tại đúng vị trí. Backend chưa triển khai nên chưa xác nhận hỗ trợ các transition này.
+Block context giữ nguyên các trường có nghĩa theo hardfork: number, timestamp, beneficiary/coinbase, gas limit, base fee, difficulty/prevrandao, ancestor hashes, blob fields nếu có. Phải xét system calls/withdrawals và các transition khác tại đúng vị trí. Backend EVM 0.3.0 chỉ hỗ trợ Byzantium đến trước Merge; các system calls/withdrawals và transition sau Merge bị từ chối rõ ràng.
 
-Horizon cho output victim: index 0 đến victim. Horizon khi muốn phân tích toàn sự kiện và lợi ích các chân: ít nhất đến suspect cuối cùng; có thể cần cả block theo câu hỏi đã đăng ký. Collector hiện tải đến max index của victim và các suspect, nhưng chưa thực thi. Pool model luôn thực thi toàn bộ danh sách trong fixture, không tự cắt sau victim; số dư trong báo cáo là cuối horizon.
+Horizon cho output victim: index 0 đến victim. Horizon khi muốn phân tích toàn sự kiện và lợi ích các chân: ít nhất đến suspect cuối cùng; có thể cần cả block theo câu hỏi đã đăng ký. Collector tải đến max index của victim và các suspect. Lệnh replay-actual thực thi prefix từ index 0 nếu bundle/witness đủ, với gas/context gốc; chưa có R0 mainnet replay thành công. Pool model luôn thực thi toàn bộ danh sách trong fixture, không tự cắt sau victim; số dư trong báo cáo là cuối horizon.
 
 ## Can thiệp
 
@@ -43,3 +43,9 @@ Fixture không giả làm chain mainnet: kind SYNTHETIC_POOL_MODEL; hardfork not
 ## Bằng chứng
 
 Input case snapshot, source/version, config/code hashes, git commit/dirty, raw manifest/checksums và report riêng mỗi run. Thời gian ghi UTC; ngày tài liệu theo Asia/Saigon. Dữ liệu gốc không ghi đè. Không lưu RPC credentials. Ghi BLOCKED/PARTIAL thay vì gán nhãn âm nếu thiếu dữ liệu.
+
+## Gate original-prefix EVM 0.3.0
+
+Lệnh replay-actual không áp dụng can thiệp: chỉ thực thi lịch sử gốc trước. Signed type 0/1/2 phải khớp sender/hash, toàn bộ transaction trie phải khớp header; account/storage proof và bytecode phải khớp parent root. Kiểm tra status, gasUsed, cumulativeGasUsed và thứ tự log; quan sát balance/nonce/storage chỉ so khi có nguồn và horizon rõ ràng. Mismatch dừng ngay, thiếu proof không được điền zero.
+
+Report tách replay_status khỏi verdict: ORIGINAL_REPLAY_MATCHED chỉ xác nhận các trường đã kiểm tra, không cấp nhãn sandwich. PoW/consensus, full end-of-block state root, scope canonical V2/token và token output độc lập chưa được chứng nhận. EVM counterfactual chưa triển khai. Xem docs/evm-backend.md.

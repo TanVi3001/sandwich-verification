@@ -1,0 +1,12 @@
+{
+  "case_id": "EVM01_storage_log_refund_revert",
+  "kind": "SYNTHETIC_EVM",
+  "replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "detail": "Original prefix matched checked observations. Sandwich scope and final criteria are not certified.",
+  "compared_transactions": 3,
+  "verdict": "INCONCLUSIVE",
+  "artifacts": "E:\\BlockChain\\sandwich-verification\\artifacts\\runs\\20261027T132450702834Z_evm_original_8941f02c"
+}

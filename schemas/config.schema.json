@@ -1,5 +1,19 @@
 {
   "$defs": {
+    "EvmConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_witness_rpc_calls": {
+          "default": 1000,
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Max Witness Rpc Calls",
+          "type": "integer"
+        }
+      },
+      "title": "EvmConfig",
+      "type": "object"
+    },
     "RpcConfig": {
       "additionalProperties": false,
       "properties": {
@@ -59,6 +73,9 @@
       "default": "tests/fixtures/synthetic",
       "title": "Demo Fixtures",
       "type": "string"
+    },
+    "evm": {
+      "$ref": "#/$defs/EvmConfig"
     },
     "intervention_spec_version": {
       "const": "remove-suspects-v1",

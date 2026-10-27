@@ -12,7 +12,8 @@ class RpcError(Exception):
 class RpcClient:
     METHODS = frozenset({"eth_chainId", "web3_clientVersion", "eth_getTransactionByHash",
                          "eth_getTransactionReceipt", "eth_getBlockByHash", "eth_getBalance",
-                         "eth_getCode", "eth_getRawTransactionByHash", "debug_traceTransaction"})
+                         "eth_getCode", "eth_getProof", "eth_getStorageAt",
+                         "eth_getRawTransactionByHash", "debug_traceTransaction"})
 
     def __init__(self, endpoint: str, timeout: float = 20):
         parts = urllib.parse.urlsplit(endpoint)

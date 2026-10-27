@@ -1,6 +1,6 @@
 # Fixture provenance
 
-All runnable fixtures are in `synthetic/`. They are explicitly marked
+Pool-model fixtures are in `synthetic/`. They are explicitly marked
 `SYNTHETIC_POOL_MODEL` and never stand in for Ethereum receipts or mainnet state.
 
 Expected pool observations were constructed with an independent rational
@@ -16,3 +16,7 @@ they can be included as supported real cases.
 
 Do not regenerate expected observations just to accept a mismatch. The maintainer
 generator uses exclusive writes and refuses to overwrite existing JSON files.
+
+Actual EVM bytecode fixtures are in `evm/`, explicitly SYNTHETIC_EVM. They contain
+signed transactions and proof-backed state, with hand-derived gas/log/account
+observations. They are not real mainnet history or final sandwich labels.

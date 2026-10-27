@@ -9,3 +9,5 @@ rpc:
 sampling:
   seed: 42
   pilot_target: 30
+evm:
+  max_witness_rpc_calls: 1000

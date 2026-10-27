@@ -1,4 +1,4 @@
-"""Execution boundary. Only the synthetic pool backend is implemented."""
+"""Pool execution boundary and capabilities of the separate original EVM command."""
 from typing import Protocol
 
 from ..schemas import SyntheticCase
@@ -21,4 +21,5 @@ class PoolModelBackend:
 
 
 def backend_capabilities():
-    return {"pool-model": True, "historical-evm": False}
+    return {"pool-model": True, "pre-merge-evm-original-prefix": True,
+            "evm-counterfactual": False, "mainnet-replay-validated": False}

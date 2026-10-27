@@ -20,6 +20,7 @@ from .ingest.fetch import collect
 from .ingest.manifest import check_bundle
 from .ingest.rpc import RpcClient
 from .replay.backend import backend_capabilities
+from .replay.historical import replay_bundle
 from .schemas import SeedCase, SyntheticCase, load_case
 from .verification.verdict import verify
 
@@ -40,6 +41,12 @@ def main(argv=None):
     for name in ("validate", "run"):
         commands.add_parser(name).add_argument("case", type=Path)
     commands.add_parser("demo", help="run all versioned synthetic fixtures")
+    commands.add_parser("evm-demo", help="execute a signed synthetic EVM prefix offline; compare hand-derived observations")
+    evm = commands.add_parser("replay-actual", help="replay one original pre-Merge Ethereum prefix with verified parent-state proofs")
+    evm.add_argument("bundle", type=Path)
+    evm.add_argument("--offline", action="store_true", help="forbid live archive RPC calls")
+    evm.add_argument("--witness", type=Path, help="additional previously recorded parent-state witness")
+    evm.add_argument("--max-rpc-calls", type=int, help="bounded witness acquisition budget, 0..5000")
     acquire = commands.add_parser("collect", help="download one historical seed, read-only")
     acquire.add_argument("case", type=Path)
     acquire.add_argument("--max-transactions", type=int)
@@ -62,7 +69,7 @@ def main(argv=None):
             emit(dict(version=__version__, python=platform.python_version(), platform=platform.system(),
                 git=bool(shutil.which("git")), anvil=bool(shutil.which("anvil")),
                 archive_rpc_configured=bool(os.environ.get(config.rpc.url_env)),
-                evm_backend_implemented=False, backends=backend_capabilities(), rpc_endpoint="not displayed"))
+                evm_backend_implemented=True, backends=backend_capabilities(), rpc_endpoint="not displayed"))
         elif args.command == "config":
             emit(config.model_dump())
         elif args.command == "schema":
@@ -70,6 +77,22 @@ def main(argv=None):
         elif args.command == "validate":
             case = load_case(args.case)
             emit(dict(valid=True, case_id=case.case_id, kind=case.kind))
+        elif args.command in {"evm-demo", "replay-actual"}:
+            bundle = root/"tests"/"fixtures"/"evm"/"bytecode-prefix" if args.command=="evm-demo" else args.bundle
+            endpoint = None if args.command=="evm-demo" or args.offline else os.environ.get(config.rpc.url_env)
+            rpc = RpcClient(endpoint, timeout=config.rpc.timeout_seconds) if endpoint else None
+            budget = config.evm.max_witness_rpc_calls
+            if args.command=="replay-actual" and args.max_rpc_calls is not None:
+                budget = args.max_rpc_calls
+            if not 0 <= budget <= 5000:
+                raise ValueError("EVM RPC budget must be 0..5000")
+            witness_path = args.witness if args.command=="replay-actual" else None
+            output, report = replay_bundle(bundle, root, rpc, witness_path, budget)
+            emit(dict(case_id=report["case_id"], kind=report["kind"], replay_status=report["replay_status"],
+                reason_codes=report["reason_codes"], detail=report.get("detail"),
+                compared_transactions=(report.get("original_comparison") or {}).get("compared_transactions",0),
+                verdict=report["verdict"], artifacts=str(output)))
+            return 0 if report["replay_status"]=="ORIGINAL_REPLAY_MATCHED" else 2
         elif args.command in {"run", "demo"}:
             paths = [args.case] if args.command == "run" else sorted((root / config.demo_fixtures).glob("S*.json"))
             if not paths:

@@ -1,0 +1,185 @@
+{
+  "artifact": "artifacts/runs/20261027T132450702834Z_evm_original_8941f02c",
+  "report": {
+    "actual_replay": {
+      "block_finalization_performed": false,
+      "execution_complete": true,
+      "prefix_length": 3,
+      "steps": [
+        {
+          "cumulative_gas_used": 26898,
+          "execution_error": null,
+          "gas_used": 26898,
+          "index": 0,
+          "logs": [
+            {
+              "address": "0x2222222222222222222222222222222222222222",
+              "data": "0x000000000000000000000000000000000000000000000000000000000000002a",
+              "topics": []
+            }
+          ],
+          "return_data": "0x",
+          "status": 1,
+          "tx_hash": "0xc405f8df4c563ec3f5d4045de39f933ac75b00bc0df356407168abcce9b06c3b"
+        },
+        {
+          "cumulative_gas_used": 48984,
+          "execution_error": null,
+          "gas_used": 22086,
+          "index": 1,
+          "logs": [
+            {
+              "address": "0x2222222222222222222222222222222222222222",
+              "data": "0x0000000000000000000000000000000000000000000000000000000000000000",
+              "topics": []
+            }
+          ],
+          "return_data": "0x",
+          "status": 1,
+          "tx_hash": "0x7ab39b1ad41241e134aa3475811c420e6adb83a4fc405196338545cf93f511d6"
+        },
+        {
+          "cumulative_gas_used": 69990,
+          "execution_error": "Revert",
+          "gas_used": 21006,
+          "index": 2,
+          "logs": [],
+          "return_data": "0x",
+          "status": 0,
+          "tx_hash": "0x78c1267f2bd013d9249ea578a265f08c30de93f3408d8f56f525097d6d0c99bf"
+        }
+      ],
+      "valid": true
+    },
+    "backend": "py-evm",
+    "block_hash": "0x1a6653fc41171dfa24436ccca4d48d0bbe3961e121ee8a9a1f14aa9b9c6f9f86",
+    "block_number": 13000001,
+    "case_id": "EVM01_storage_log_refund_revert",
+    "chain_id": 1,
+    "consensus_validated": false,
+    "counterfactual_execution": null,
+    "detail": "Original prefix matched checked observations. Sandwich scope and final criteria are not certified.",
+    "effect": null,
+    "evidence_level": "SYNTHETIC_EVM_ORIGINAL_REPLAY",
+    "hardfork": "london",
+    "intent_inferred": false,
+    "intervention_spec_version": "remove-suspects-v1",
+    "kind": "SYNTHETIC_EVM",
+    "original_comparison": {
+      "balance_comparisons": [
+        {
+          "address": "0xe5d3f5b56e0b131f09f4b6d8c093265237a7a0e9",
+          "balance_raw": 999999999999300100,
+          "matched": true,
+          "nonce": 3
+        },
+        {
+          "address": "0x4444444444444444444444444444444444444444",
+          "balance_raw": 629910,
+          "matched": true,
+          "nonce": 0
+        },
+        {
+          "address": "0x2222222222222222222222222222222222222222",
+          "balance_raw": 0,
+          "matched": true,
+          "nonce": 1
+        },
+        {
+          "address": "0x3333333333333333333333333333333333333333",
+          "balance_raw": 0,
+          "matched": true,
+          "nonce": 1
+        }
+      ],
+      "checked_fields": [
+        "signed transaction hashes/senders",
+        "full transaction trie root",
+        "header RLP hashes",
+        "receipt status",
+        "gasUsed",
+        "cumulativeGasUsed",
+        "ordered log address/topics/data",
+        "explicitly supplied account balance/nonce/storage observations at exact prefix horizon"
+      ],
+      "compared_transactions": 3,
+      "differences": [],
+      "matched": true,
+      "observation_source": "checksum-covered source bundle; synthetic evidence is labelled separately",
+      "unchecked_fields": [
+        "PoW/consensus",
+        "end-of-block state root",
+        "sandwich scope/linkage/economics",
+        "victim token output independent of logs",
+        "historical token/native balances"
+      ]
+    },
+    "parent_hash": "0xcb92a1497a2394957ac787bc553151414b9fba941d7dcdd5d6548485d33576d6",
+    "parent_state_root": "0x0c797aedbd3d6cc0e0036ac092c587b58f89d36e5c8cc6ca8e9d5a709940c3e3",
+    "parent_state_root_verified": true,
+    "py_evm_version": "0.12.1b1",
+    "reason_codes": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "replay_status": "ORIGINAL_REPLAY_MATCHED",
+    "scope_verified": false,
+    "transaction_trie_root_verified": true,
+    "verdict": "INCONCLUSIVE"
+  },
+  "manifest": {
+    "case_sha256": "abe7aba9b055e43fc56efcf3e0856f37d47747129e9edd115d9e4839da9cff75",
+    "config": {
+      "backend": "py-evm",
+      "chain_id": 1,
+      "hardfork": "london",
+      "max_rpc_calls": 1000,
+      "offline": true,
+      "source_sha256": {
+        "src/sandwich_verification/__init__.py": "15589356d8cdedf092903b350db4054834e2a3cf478acee1b85dce3d5472ce0a",
+        "src/sandwich_verification/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+        "src/sandwich_verification/candidates/__init__.py": "23e1cf5e1d9465aaa0b0ac75fe87113df2aa2b7259dac326bb4eb32655fed5eb",
+        "src/sandwich_verification/candidates/importers.py": "8da7ac992e6a10e3aa4908351ff42ea082a9332520b3b96510f32e907dabf2d4",
+        "src/sandwich_verification/candidates/sampling.py": "f0939e44ce6d30a5530f834cd41b062de8effa38e4c31577fac3d5bdc5b2bd42",
+        "src/sandwich_verification/cli.py": "f7e0590d9533bf96e5b48c30e467188148dfb16bcc5ca501f4955fd54147f352",
+        "src/sandwich_verification/config.py": "28ee0329d448e6455d262ff4892a8befa47eafef04888f3a2d5c0d4f3536e3b6",
+        "src/sandwich_verification/evaluation/__init__.py": "1ad30774e098b8e2fe31217a6ba8066a10a6e6ad80ada5809f736f990d67ccd7",
+        "src/sandwich_verification/evaluation/compare.py": "1c88f2385a93b446f1bde57871bcc9ebb5c0b5f63185823199cb33c8b1c060cb",
+        "src/sandwich_verification/evaluation/metrics.py": "6767db812d444f0e56e0613da00bc83418739b3555cf14100d13952e2741763f",
+        "src/sandwich_verification/evaluation/report.py": "e4deda5b884a4ce125bcf507142801b304ead210206ffdc15c35be367ce047bc",
+        "src/sandwich_verification/ingest/__init__.py": "c959d34eed681eab60dffdc6395f4fb9d3abfa8be1b19a2ec80a35e8e5872054",
+        "src/sandwich_verification/ingest/fetch.py": "05a5a42b104efbab1241e64db2569e86afcda1e79d5fa8d1d27ca6de806cf015",
+        "src/sandwich_verification/ingest/manifest.py": "fbf46b411dddc2d37c5f1a14f0a7c2bbbbbda5628c636cb82a973c5748404829",
+        "src/sandwich_verification/ingest/rpc.py": "fa7173b0636fae0aa02ad1eef07c6ad12c4d61ae77f4ea204a5ea291cc86ae53",
+        "src/sandwich_verification/replay/__init__.py": "f816bf8017ded965ad6704f1e314e3fcc1df99bc3266a8bc0b7e3b6f4046aead",
+        "src/sandwich_verification/replay/actual.py": "a916e538b7476df3ebbf13f06217cddc34a219c8700de95677ceeb393bde4a43",
+        "src/sandwich_verification/replay/backend.py": "9cb563d221251195b09af44eff5871b1ec858c6344bc0456cb94a32378094d57",
+        "src/sandwich_verification/replay/counterfactual.py": "da680cfcafa5d43a7105954f01d22acea897bb14fd1a0dff2568ed4496dc6a06",
+        "src/sandwich_verification/replay/ethereum.py": "b230c5705dd62f891dc0ecf4c1f6c95fe06635e7abd25aa132ec6798dad5b132",
+        "src/sandwich_verification/replay/historical.py": "a580c107d420b0ab672eae5c3b6bebbd4b2e8db34cec84d29241ae1f160af1fd",
+        "src/sandwich_verification/replay/pool.py": "757603ca51f3f24f2bfcab617decb7bd2a8ae7e6c7ed321cd92f2507e605003d",
+        "src/sandwich_verification/replay/validation.py": "ccd5ac1f9403642907d69b66d33a320d59072375cf831c15b7be8b0e757986f0",
+        "src/sandwich_verification/replay/witness.py": "21b5bf77e4d43e0f226fc9274a8d88bf0e5927228278d6c594947e0311fd9908",
+        "src/sandwich_verification/schemas.py": "88b97088984994ad5cce96316819164b8129dd50a90a3a287016881d242ecd5f",
+        "src/sandwich_verification/verification/__init__.py": "37e66e51b8b618fd674c2eeb04a6115a4d8f88e3847ec0df8a59d87f02180f57",
+        "src/sandwich_verification/verification/economics.py": "2efc42228936d505b6f705f50401dda67ab504a322547ef12d759abb9bcd9073",
+        "src/sandwich_verification/verification/intervention.py": "1bd0d60eeccf0a08578226a8c9ff0fed8bd96578e5f1882863b7a504e170ae2f",
+        "src/sandwich_verification/verification/scope.py": "24b1add5e007fe9fbd78b44525bbb619bf1b5ec86e37e69503c791680d7154bf",
+        "src/sandwich_verification/verification/verdict.py": "7bdc4fecab439a66f3dcc07790d30f1abd4617073b7af72afb99d6100e1a27db"
+      },
+      "uv_lock_sha256": "c3e34be96c4c4d51e36344a58bf12cdf417adc95a9e826709575c2c5a386bca0",
+      "version": "0.12.1b1"
+    },
+    "config_hash": "6f25e828e63a40a5d7a56f56a376bf16591dca48bd97d8d4e30f78dcc64ce683",
+    "created_at_utc": "2026-10-27T13:24:50.870743+00:00",
+    "elapsed_seconds": 0.14982489999965765,
+    "git": {
+      "commit": "ef52d944c310a9fb197bcf9b0efee3dadf291295",
+      "dirty": true
+    },
+    "offline_replay": true,
+    "report_sha256": "851c870ee56c2ebd862af209c0fe22dec748cb49d3fa3dfca4291deffda77fe3",
+    "source_bundle": "E:\\BlockChain\\sandwich-verification\\tests\\fixtures\\evm\\bytecode-prefix",
+    "witness_rpc_calls": 0,
+    "witness_sha256": "e8eca371b1cb202528f3b2184884ce786efa90fafe00a15b4f76454fbaeefe5c"
+  }
+}

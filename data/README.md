@@ -18,3 +18,9 @@ balance probe, receipts, or traces do not establish complete archive state.
 
 Keep RPC URLs in the environment variable named by config (default ETH_RPC_URL).
 Do not commit endpoint credentials, private keys, .env, or large raw datasets.
+
+R0.discovery.json records explorer-derived victim block/calldata metadata and
+source HTML checksum. It is not an executable candidate schema, signed transaction
+validation, archive witness or canonical/token scope certification. The original
+R0.seed.json remains unchanged. Discovery HTML and RPC attempts are preserved
+locally under raw/ with checksum manifests; only the small metadata is versioned.

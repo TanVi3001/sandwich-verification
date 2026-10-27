@@ -1,14 +1,16 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "python": "3.13.5",
   "platform": "Windows",
   "git": true,
   "anvil": false,
   "archive_rpc_configured": false,
-  "evm_backend_implemented": false,
+  "evm_backend_implemented": true,
   "backends": {
     "pool-model": true,
-    "historical-evm": false
+    "pre-merge-evm-original-prefix": true,
+    "evm-counterfactual": false,
+    "mainnet-replay-validated": false
   },
   "rpc_endpoint": "not displayed"
 }

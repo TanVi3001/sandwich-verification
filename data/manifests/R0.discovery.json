@@ -1,0 +1,24 @@
+{
+  "calldata_hex": "0x7ff36ab500000000000000000000000000000000000000000193c1af648524e473f32a3a0000000000000000000000000000000000000000000000000000000000000080000000000000000000000000f41d7209849accaca059a93460f23fbb6a12ef6c00000000000000000000000000000000000000000000000000000000617a17e20000000000000000000000000000000000000000000000000000000000000002000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc200000000000000000000000016631e53c20fd2670027c6d53efe2642929b285c",
+  "canonical_pool_verified": false,
+  "case_id": "R0_TSE_standard_sandwich",
+  "deadline": 1635391458,
+  "decoded_path": [
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "0x16631e53c20fd2670027c6d53efe2642929b285c"
+  ],
+  "evidence_type": "EXPLORER_DISCOVERY_NOT_REPLAY",
+  "html_sha256": "06a516f25e887a939d42001b15bd8d6b1507ee625fcc0b427901b4ce90a5651d",
+  "method": "swapExactETHForTokens(uint256,address[],address,uint256)",
+  "min_output_raw": "488111757459338437416135226",
+  "note": "Explorer HTML metadata and decoded calldata only; no signed transaction, factory/runtime check, or historical state proof validated.",
+  "original_evm_replay_performed": false,
+  "recipient": "0xf41d7209849accaca059a93460f23fbb6a12ef6c",
+  "retrieved_at_utc": "2026-10-27T13:18:29.111697+00:00",
+  "router": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+  "selector": "0x7ff36ab5",
+  "source_url": "https://etherscan.io/tx/0xcef9ef2886b6fb04c7185673123b2f2794a048e41e45018ec6026d335226769c",
+  "token_behavior_verified": false,
+  "victim_block_number": 13503172,
+  "victim_only": true
+}

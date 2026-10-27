@@ -1,0 +1,16 @@
+{
+  "collection_status": "BLOCKED",
+  "explorer_discovery": "data/manifests/R0.discovery.json",
+  "historical_replay_verified": false,
+  "issues": [
+    "RPC returned no result for eth_getTransactionByHash"
+  ],
+  "public_source": "https://ethereum-rpc.publicnode.com",
+  "raw_bundle": "data/raw/20261027T131829659692Z_R0_TSE_standard_sandwich_f7ab9d80",
+  "reason_codes": [
+    "MISSING_STATE"
+  ],
+  "replay_artifact": "artifacts/runs/20261027T131830487188Z_evm_original_7f1aca9e",
+  "replay_status": "INCONCLUSIVE",
+  "rpc_calls": 3
+}

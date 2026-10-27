@@ -95,12 +95,12 @@ def collect(seed: SeedCase, rpc: RpcClient, raw_root: Path, max_transactions: in
     except (KeyError, TypeError, ValueError):
         issues.append("chain-data response has missing fields or invalid field types")
         status = "BLOCKED"
-    manifest = dict(case_id=seed.case_id, status=status, created_at_utc=timestamp(),
+    manifest = dict(case_id=seed.case_id, data_kind="ETHEREUM_MAINNET_RPC", status=status, created_at_utc=timestamp(),
         source=rpc.source, rpc_calls=rpc.calls, bytes_received=rpc.bytes_received,
         historical_balance_probe_passed=archive_probe, files=files, issues=issues,
         original_replay_performed=False, scope_verified=False,
-        blockers=["EVM replay backend not implemented", "pool/factory/runtime/token-behavior scope evidence required",
-                  "complete parent state and hardfork/block-context replay configuration required"],
+        blockers=["original EVM prefix replay has not been performed", "pool/factory/runtime/token-behavior scope evidence required",
+                  "verified EIP-1186 parent-state witness and supported pre-Merge context required"],
         note="Receipts, signed transactions and one balance probe are not a standalone EVM state snapshot.")
     write_json(directory / "manifest.json", manifest)
     return directory, manifest

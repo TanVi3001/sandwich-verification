@@ -1,4 +1,63 @@
-Recorded summary of local validation on 2026-10-27
-Command: uv run python -m unittest discover -s tests -v
-Ran 34 tests in 1.727s
+test_account_claim_must_match_merkle_proof (integration.test_evm_replay.EVMReplayTests.test_account_claim_must_match_merkle_proof) ... ok
+test_balance_mismatch_is_reported_without_effect (integration.test_evm_replay.EVMReplayTests.test_balance_mismatch_is_reported_without_effect) ... ok
+test_blockhash_uses_pinned_parent_and_missing_ancestors_fail (integration.test_evm_replay.EVMReplayTests.test_blockhash_uses_pinned_parent_and_missing_ancestors_fail) ... ok
+test_bounded_live_witness_can_be_reused_fully_offline (integration.test_evm_replay.EVMReplayTests.test_bounded_live_witness_can_be_reused_fully_offline) ... ok
+test_bytecode_must_match_proven_code_hash (integration.test_evm_replay.EVMReplayTests.test_bytecode_must_match_proven_code_hash) ... ok
+test_cli_evm_demo_and_offline_missing_bundle_exit_codes (integration.test_evm_replay.EVMReplayTests.test_cli_evm_demo_and_offline_missing_bundle_exit_codes) ... ok
+test_full_transaction_trie_root_is_verified (integration.test_evm_replay.EVMReplayTests.test_full_transaction_trie_root_is_verified) ... ok
+test_missing_receipt_status_does_not_default_to_zero (integration.test_evm_replay.EVMReplayTests.test_missing_receipt_status_does_not_default_to_zero) ... ok
+test_missing_storage_proof_does_not_default_to_zero (integration.test_evm_replay.EVMReplayTests.test_missing_storage_proof_does_not_default_to_zero) ... ok
+test_nonce_invalidity_is_not_repaired (integration.test_evm_replay.EVMReplayTests.test_nonce_invalidity_is_not_repaired) ... ok
+test_original_receipt_mismatch_stops_at_first_transaction (integration.test_evm_replay.EVMReplayTests.test_original_receipt_mismatch_stops_at_first_transaction) ... ok
+test_parent_root_mismatch_in_witness_is_rejected (integration.test_evm_replay.EVMReplayTests.test_parent_root_mismatch_in_witness_is_rejected) ... ok
+test_post_merge_context_is_explicitly_unsupported (integration.test_evm_replay.EVMReplayTests.test_post_merge_context_is_explicitly_unsupported) ... ok
+test_proven_absence_differs_from_missing_evidence (integration.test_evm_replay.EVMReplayTests.test_proven_absence_differs_from_missing_evidence) ... ok
+test_proven_zero_storage_is_allowed (integration.test_evm_replay.EVMReplayTests.test_proven_zero_storage_is_allowed) ... ok
+test_raw_transaction_cannot_be_changed (integration.test_evm_replay.EVMReplayTests.test_raw_transaction_cannot_be_changed) ... ok
+test_signed_fields_can_reconstruct_exact_raw_transaction (integration.test_evm_replay.EVMReplayTests.test_signed_fields_can_reconstruct_exact_raw_transaction) ... ok
+test_signed_prefix_matches_hand_derived_gas_logs_nonce_balances (integration.test_evm_replay.EVMReplayTests.test_signed_prefix_matches_hand_derived_gas_logs_nonce_balances) ... ok
+test_source_checksum_tampering_is_rejected_before_execution (integration.test_evm_replay.EVMReplayTests.test_source_checksum_tampering_is_rejected_before_execution) ... ok
+test_storage_claim_must_match_merkle_proof (integration.test_evm_replay.EVMReplayTests.test_storage_claim_must_match_merkle_proof) ... ok
+test_typed_prefixes_execute_and_price_fees_correctly (integration.test_evm_replay.EVMReplayTests.test_typed_prefixes_execute_and_price_fees_correctly) ... ok
+test_unlabelled_provenance_is_not_assumed_to_be_mainnet (integration.test_evm_replay.EVMReplayTests.test_unlabelled_provenance_is_not_assumed_to_be_mainnet) ... ok
+test_bad_chain_data_retains_partial_files_and_blocks (integration.test_ingest.IngestTests.test_bad_chain_data_retains_partial_files_and_blocks) ... ok
+test_cli_missing_rpc_makes_no_calls (integration.test_ingest.IngestTests.test_cli_missing_rpc_makes_no_calls) ... ok
+test_missing_raw_transactions_are_explicit (integration.test_ingest.IngestTests.test_missing_raw_transactions_are_explicit) ... ok
+test_rpc_forbids_transaction_submission (integration.test_ingest.IngestTests.test_rpc_forbids_transaction_submission) ... ok
+test_rpc_redacts_url_credentials_and_error_body (integration.test_ingest.IngestTests.test_rpc_redacts_url_credentials_and_error_body) ... ok
+test_rpc_rejects_response_id_mismatch (integration.test_ingest.IngestTests.test_rpc_rejects_response_id_mismatch) ... ok
+test_snapshot_is_bounded_checksummed_and_not_called_replay (integration.test_ingest.IngestTests.test_snapshot_is_bounded_checksummed_and_not_called_replay) ... ok
+test_transaction_bound_prevents_prefix_download (integration.test_ingest.IngestTests.test_transaction_bound_prevents_prefix_download) ... ok
+test_jsonl_import_keeps_source_and_rejects_incomplete_rows (unit.test_config_and_sampling.ConfigSamplingTests.test_jsonl_import_keeps_source_and_rejects_incomplete_rows) ... ok
+test_pilot_overlay_preserves_default_nested_settings (unit.test_config_and_sampling.ConfigSamplingTests.test_pilot_overlay_preserves_default_nested_settings) ... ok
+test_pool_backend_rejects_historical_seed (unit.test_config_and_sampling.ConfigSamplingTests.test_pool_backend_rejects_historical_seed) ... ok
+test_run_comparison_requires_identical_inputs (unit.test_config_and_sampling.ConfigSamplingTests.test_run_comparison_requires_identical_inputs) ... ok
+test_sampling_rejects_same_victim_under_different_case_ids (unit.test_config_and_sampling.ConfigSamplingTests.test_sampling_rejects_same_victim_under_different_case_ids) ... ok
+test_stratified_sampling_is_order_independent (unit.test_config_and_sampling.ConfigSamplingTests.test_stratified_sampling_is_order_independent) ... ok
+test_summary_retains_denominators_and_failure_reasons (unit.test_config_and_sampling.ConfigSamplingTests.test_summary_retains_denominators_and_failure_reasons) ... ok
+test_unknown_duplicate_and_unsafe_yaml_rejected (unit.test_config_and_sampling.ConfigSamplingTests.test_unknown_duplicate_and_unsafe_yaml_rejected) ... ok
+test_hardfork_is_selected_from_pinned_block_number (unit.test_ethereum_decoding.EthereumDecodingTests.test_hardfork_is_selected_from_pinned_block_number) ... ok
+test_typed_access_list_and_dynamic_fee_signatures_round_trip (unit.test_ethereum_decoding.EthereumDecodingTests.test_typed_access_list_and_dynamic_fee_signatures_round_trip) ... ok
+test_actual_revert_preserves_input_but_charges_fee (unit.test_research.ResearchTests.test_actual_revert_preserves_input_but_charges_fee) ... ok
+test_artifacts_integrity_and_exclusive_write (unit.test_research.ResearchTests.test_artifacts_integrity_and_exclusive_write) ... ok
+test_background_changes_retained_in_removal (unit.test_research.ResearchTests.test_background_changes_retained_in_removal) ... ok
+test_bundle_path_traversal_is_rejected (unit.test_research.ResearchTests.test_bundle_path_traversal_is_rejected) ... ok
+test_changed_branch_reexecutes_background (unit.test_research.ResearchTests.test_changed_branch_reexecutes_background) ... ok
+test_contract_balance_failure_is_revert_not_protocol_invalid (unit.test_research.ResearchTests.test_contract_balance_failure_is_revert_not_protocol_invalid) ... ok
+test_failure_gates_stop_before_counterfactual (unit.test_research.ResearchTests.test_failure_gates_stop_before_counterfactual) ... ok
+test_fee_balance_invalidity_stops_execution (unit.test_research.ResearchTests.test_fee_balance_invalidity_stops_execution) ... ok
+test_independent_actors_are_not_certified (unit.test_research.ResearchTests.test_independent_actors_are_not_certified) ... ok
+test_independent_pool_does_not_change_victim_effect (unit.test_research.ResearchTests.test_independent_pool_does_not_change_victim_effect) ... ok
+test_integer_math_hand_computed (unit.test_research.ResearchTests.test_integer_math_hand_computed) ... ok
+test_math_against_rational_oracle_and_pool_invariant (unit.test_research.ResearchTests.test_math_against_rational_oracle_and_pool_invariant) ... ok
+test_never_mutates_input_state (unit.test_research.ResearchTests.test_never_mutates_input_state) ... ok
+test_nonce_gap_is_not_repaired (unit.test_research.ResearchTests.test_nonce_gap_is_not_repaired) ... ok
+test_run_directories_and_snapshots_are_immutable (unit.test_research.ResearchTests.test_run_directories_and_snapshots_are_immutable) ... ok
+test_seed_is_not_executable_model (unit.test_research.ResearchTests.test_seed_is_not_executable_model) ... ok
+test_strict_amounts_and_references (unit.test_research.ResearchTests.test_strict_amounts_and_references) ... ok
+test_transfer_cannot_be_misreported_as_victim_swap (unit.test_research.ResearchTests.test_transfer_cannot_be_misreported_as_victim_swap) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 13.782s
+
 OK

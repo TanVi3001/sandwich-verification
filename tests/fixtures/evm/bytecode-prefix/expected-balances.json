@@ -1,0 +1,32 @@
+{
+  "accounts": [
+    {
+      "address": "0xe5d3f5b56e0b131f09f4b6d8c093265237a7a0e9",
+      "balance": "0xde0b6b3a7595204",
+      "nonce": "0x3"
+    },
+    {
+      "address": "0x4444444444444444444444444444444444444444",
+      "balance": "0x99c96",
+      "nonce": "0x0"
+    },
+    {
+      "address": "0x2222222222222222222222222222222222222222",
+      "balance": "0x0",
+      "nonce": "0x1",
+      "storage": [
+        {
+          "key": "0x0",
+          "value": "0x0"
+        }
+      ]
+    },
+    {
+      "address": "0x3333333333333333333333333333333333333333",
+      "balance": "0x0",
+      "nonce": "0x1"
+    }
+  ],
+  "after_transaction_index": 2,
+  "source": "Synthetic hand-derived gas/nonce/storage observations; not mainnet"
+}

@@ -16,6 +16,13 @@
 
 Không có dữ liệu archive/state witness đầy đủ được xác minh cho R0. Các kết quả cũ và PDF chưa được chứng nhận lại trong tác vụ này. Không tải dataset lớn, không mua RPC/hạ tầng.
 
-## Sau khi t? ch?c l?i
 
-Repo ch?nh hi?n ? E:/BlockChain/sandwich-verification. To?n b? source, d? li?u v? run ?? chuy?n t? NCKH_BlockChain; ???ng d?n c? ch? c? ghi ch? chuy?n ch? v? th? m?c Git r?ng c?n l?i do Windows gi? ???ng d?n. Git Credential Manager cung c?p k?t n?i GitHub TanVi3001 ?? ???c API x?c th?c. Kh?ng in ho?c ghi token v?o repo; kh?ng c?n c?i plugin GitHub/CLI ?? g?i API t?o repo v? git push.
+## Cập nhật sau tổ chức lại và bước EVM
+
+Repo chính hiện ở E:/BlockChain/sandwich-verification; toàn bộ source, dữ liệu và run cũ được giữ. GitHub private TanVi3001/sandwich-verification đã tạo và push qua kết nối Git có sẵn; không lưu token trong repo hoặc thay config Git global.
+
+Môi trường riêng hiện có Py-EVM 0.12.1b1 cùng dependency trong uv.lock. Không cần Anvil/Forge/Docker cho backend này. 58 kiểm thử local đã pass, gồm real bytecode execution từ proof-backed state.
+
+Chưa có ETH_RPC_URL được cấu hình. Người dùng chọn public/local. PublicNode trả chain ID 1 nhưng null cho R0 transaction; một số RPC/explorer thử khác trả lỗi hoặc timeout. Etherscan victim page đọc được, HTML giữ local kèm checksum; block/calldata discovery nằm riêng ở data/manifests/R0.discovery.json và không được coi là state replay evidence.
+
+PROJECT_BRIEF và nguồn Notion vẫn giữ nguyên. Các metadata, test/run mới là bằng chứng engineering từng bước; chưa có original R0 replay thành công, canonical/token scope hoặc benchmark.

@@ -1,0 +1,11 @@
+{
+  "block_hash": "0x1a6653fc41171dfa24436ccca4d48d0bbe3961e121ee8a9a1f14aa9b9c6f9f86",
+  "block_number": 13000001,
+  "case_id": "EVM01_storage_log_refund_revert",
+  "chain_id": 1,
+  "hardfork": "london",
+  "parent_hash": "0xcb92a1497a2394957ac787bc553151414b9fba941d7dcdd5d6548485d33576d6",
+  "prefix_length": 3,
+  "scope_verified": false,
+  "victim_tx": "0xc405f8df4c563ec3f5d4045de39f933ac75b00bc0df356407168abcce9b06c3b"
+}
