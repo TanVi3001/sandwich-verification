@@ -255,3 +255,11 @@ Seed 118 sampled 5,000 blocks across 500 10-block windows, excluding 93 prior ru
 ## Seed 119 independent full-range scan
 
 Seed 119 sampled 5,000 blocks across 500 10-block windows, excluding 94 prior run manifests. Audit found zero overlap; 47 Swap logs yielded zero structural candidates. See the [screening report](docs/seed-20261119-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed119.json).
+
+## Seeds 120-122 component-safe screening
+
+Seed120 scanned 5,000 blocks and found two structural rows, but both share a pool with the previously replayed seed109 feasibility case and are excluded from new independent samples. A corrected prior-component audit now leaves zero newly eligible cases across seeds101/102/109/120. Seed121's 500-window allocation stopped before RPC; seed122's smaller retry scanned 2,500 disjoint blocks, collected 12 Swap logs, and found no candidate. The combined scans 111-120 and 122 cover 40,000 blocks with zero window overlap. No new case advanced to scope or replay. Holdout targets and the two-reviewer annotation gate remain unmet; Phase 4 remains **NO-GO**. See the [full report](docs/seed-20261120-22-screening-report.md), [corrected component audit](data/manifests/rpc-holdout-feasibility-seed101-102-109-120-prior-safe.json), and [seed122 window audit](data/manifests/rpc-candidate-window-overlap-audit-seed122.json).
+
+## Seed 123 single-block independent scan
+
+Seed123 scanned 250 independent blocks after excluding 97 prior manifests; its audit found zero overlap and zero Swap logs or candidates. Across successful seeds111-120 and122-123, independent scan coverage is 40,250 blocks and 363 Swap logs. Seed121's failed allocation contributes no data. No candidate advanced to scope or replay; the holdout and reviewer gates remain open. See the [seed123 report](docs/seed-20261123-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed123.json).

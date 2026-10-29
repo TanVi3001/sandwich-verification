@@ -1,0 +1,49 @@
+{
+  "corrected_frame": {
+    "candidate_audit": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-prior-safe-audit.jsonl",
+    "candidate_audit_sha256": "1f745855cc69ce19b5bf7ed5b13499c17958bc70eb512ee653414036f1e3658f",
+    "sha256": "c6ee0559c96e521fff9943927d182af72c9f1c5cea44d17dffd005ff5a4b1891",
+    "summary": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-prior-safe.json"
+  },
+  "corrected_result": {
+    "eligible_new_candidates": 0,
+    "mapped_candidates": 25,
+    "prior_component_member_rows": 22,
+    "prior_selected_components": 3,
+    "selected_new_cases": 0
+  },
+  "reason": "These frames re-sampled a different member from components already selected in prior feasibility work. They did not exclude prior selected components as a frame-level input; do not use their selected rows as new independent cases.",
+  "replay_authorization": "No new candidate is authorized for scope or replay by the superseded frames.",
+  "schema_version": 1,
+  "status": "SUPERSEDED_AS_INDEPENDENT_SAMPLE_FRAME",
+  "superseded_artifacts": [
+    {
+      "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed.json",
+      "sha256": "6d42e17811bf9cd413979f6edfaf64fff6295a97bdc9a1d21faa797a6770e87a"
+    },
+    {
+      "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed.jsonl",
+      "sha256": "ef60e1fb9bc098bca06401bc95b4c094600cc4c0df05bf8ad94f57a1b5ac4538"
+    },
+    {
+      "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed-audit.jsonl",
+      "sha256": "c159955c9e2c978b08902c068aa2f45c3292170315acbe6e34c54d5f668f6867"
+    },
+    {
+      "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed-v2.json",
+      "sha256": "1a7ae1b5017bcd1051d51e6e695c3170c9b15e1a77e4248082541ca619614613"
+    },
+    {
+      "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed-v2.jsonl",
+      "sha256": "ef60e1fb9bc098bca06401bc95b4c094600cc4c0df05bf8ad94f57a1b5ac4538"
+    },
+    {
+      "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed-v2-audit.jsonl",
+      "sha256": "5009baf8cf56b313810d427010100fc7b70921442dd5367fa24c2eddf4e60b5b"
+    }
+  ],
+  "superseded_selected_case_ids": [
+    "RPC13537367_798db1e3",
+    "RPC13637025_3ef07a9c"
+  ]
+}

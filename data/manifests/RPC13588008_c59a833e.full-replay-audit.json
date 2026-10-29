@@ -1,6 +1,6 @@
 {
   "artifacts_sha256": {
-    "README.md": "bd040c5511d03e9ae4ce0aa3d7fb5cb80a6971c9ca1b88d07d5e5c6412d70aac",
+    "README.md": "f7c20134edb3d18891766d9263c688431bfd964c9efcd9e1a489e2749de48364",
     "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05/case.json": "4b869ba0cedcc3f57d5f52c5bf877e6e045af1b806b3e825b86c93f469113ccd",
     "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05/manifest.json": "e2988296c83a3afbd0ef1639c7f6409b2317b8d70a7e938761a69b909184d6a5",
     "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05/report.json": "d79289ab814cc0e8c83a5ecd4c54bdb05050b42c634f19e51e5493210b315828",
@@ -117,7 +117,7 @@
     "data/raw/20261029T211925756057Z_RPC13588008_c59a833e_dfe66c3f/role_tx_0xc59a833ee2a251fa76d90000230f4b758841ba3d797a60a2e2ca6c6ef60c75a7.json": "345c35d419e4ae6362cffb58d33bc658cf9e14cf810cd296ad9555b705735e9a",
     "data/raw/20261029T211925756057Z_RPC13588008_c59a833e_dfe66c3f/role_tx_0xcc6960b6bb6797cb53886193524874ad740148b7faa844e8303514dd5c60ae42.json": "38b5c9b1869085628b814fb7f0881de90c67d84f965f84d60bd3c4d3b6975c46",
     "docs/paper-draft-feasibility.md": "5a7298f35ad9449154ba425a2b13e90dcf94dc60e3f2f044e93fa5145bb9bdd0",
-    "docs/progress.md": "bae576587e7118b4de095c73c33d59778b422c56702568508b73ece32943b107",
+    "docs/progress.md": "812eff8b0f7d12e179f9f3a530b690c62516e6bc2fd968d68d6ead44b7aae456",
     "docs/seed-20261102-09-screening-and-case-report.md": "eab208a1fda9fa6d7f1cd9e551dca97bd91b24d512f28872e74792ab7b919202",
     "scripts/compare_pool_event_baseline.py": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
     "scripts/prove_v2_parent_reserves.py": "ba9f4bd77808c69d6058e49e2050b49abbc30f40b8361e463973a2244df1add4",
@@ -142,11 +142,12 @@
     "executed_retained": 65,
     "full_block_execution_complete": true,
     "intervention": "remove-suspects-v1",
+    "manifest_sha256": "f6270417ce35dcb399ce9864cebb468d00432839e1f54c826ee720f6b181c259",
     "nonce_audit": {
-      "path": "data/manifests/RPC13588008_c59a833e.nonce-dependency-v2.json",
-      "sha256": "cf13fb6671439e41c1843225b7e92285e2421b27b5f3ac6221aa043f7026c2e0",
       "dependency": false,
-      "kind": "NOT_PROTOCOL_INVALID"
+      "kind": "NOT_PROTOCOL_INVALID",
+      "path": "data/manifests/RPC13588008_c59a833e.nonce-dependency-v2.json",
+      "sha256": "cf13fb6671439e41c1843225b7e92285e2421b27b5f3ac6221aa043f7026c2e0"
     },
     "removed_transactions": [
       {
@@ -161,8 +162,7 @@
     "report_sha256": "dbfd1702256ff523dbed3c031c896ec520e0ab67871daad3627c77bfdf9d675a",
     "retained_expected": 65,
     "run": "artifacts/runs/20261029T223156650209Z_evm_remove_suspects_1fb758a8",
-    "status": "COUNTERFACTUAL_REPLAYED",
-    "manifest_sha256": "f6270417ce35dcb399ce9864cebb468d00432839e1f54c826ee720f6b181c259"
+    "status": "COUNTERFACTUAL_REPLAYED"
   },
   "created_at_utc": "2026-10-29T22:34:28.568411+00:00",
   "economics": {
@@ -222,6 +222,7 @@
     "last_run_witness_rpc_calls": 0,
     "manifest_sha256": "e2988296c83a3afbd0ef1639c7f6409b2317b8d70a7e938761a69b909184d6a5",
     "matched": true,
+    "output_decoder_note": "The generic ERC-20 Transfer extractor found no unique token output because the victim receives native ETH. It is not counted as a checked field. The scoped Router02/WETH Withdrawal decoder separately derives the gross native output from the matched Swap, WETH Transfer, and Withdrawal trace.",
     "report_sha256": "d79289ab814cc0e8c83a5ecd4c54bdb05050b42c634f19e51e5493210b315828",
     "run": "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05",
     "status": "ORIGINAL_REPLAY_MATCHED",
@@ -234,8 +235,7 @@
       "recipient output amount unavailable to the unique ERC-20 Transfer extractor; native ETH output requires the scoped Router02/WETH Withdrawal decoder"
     ],
     "witness_entries": 563,
-    "witness_sha256": "08d825439a862ee4ccdc4d685961e0b6f07be70670df22fa0a1941d902b7768f",
-    "output_decoder_note": "The generic ERC-20 Transfer extractor found no unique token output because the victim receives native ETH. It is not counted as a checked field. The scoped Router02/WETH Withdrawal decoder separately derives the gross native output from the matched Swap, WETH Transfer, and Withdrawal trace."
+    "witness_sha256": "08d825439a862ee4ccdc4d685961e0b6f07be70670df22fa0a1941d902b7768f"
   },
   "overall_status": "MACHINE_FEASIBILITY_COMPLETE_EXPLORATORY",
   "parent_reserves": {
@@ -538,6 +538,50 @@
       "window_count": 2285
     }
   },
+  "superseded_artifacts": [
+    {
+      "path": "data/manifests/RPC13588008_c59a833e.nonce-dependency.json",
+      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts.",
+      "sha256": "10fd83c68ace6b817f3c14e6429fa32042768214cb9eafe1bbb1a7242e7143b0",
+      "superseded_by": "data/manifests/RPC13588008_c59a833e.nonce-dependency-v2.json"
+    },
+    {
+      "path": "data/manifests/pilot-victim-economics-aggregate-20261029T221904265043Z.json",
+      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts.",
+      "sha256": "6064a13509a0a81fbb41ab60d5c61c124374d096f7fe140c0c5cae97dc7f0071",
+      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl"
+    },
+    {
+      "path": "data/manifests/pilot-victim-economics-cases-20261029T221904265043Z.jsonl",
+      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts.",
+      "sha256": "a9d7dfbb24a8e74c6ff01b1306c2ddb056d36253fdbe3af8c843509d5a025d40",
+      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl"
+    },
+    {
+      "path": "data/manifests/pilot-victim-economics-summary-20261029T221904265043Z.csv",
+      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts.",
+      "sha256": "09bb9ba8a856fec212ab5beebf12a16ed441e47c93b8fa0ffc772ff44acb3ea1",
+      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl"
+    },
+    {
+      "path": "data/manifests/rpc-seed109-victim-economics-case-snapshot.jsonl",
+      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts.",
+      "sha256": "9919a99cb5bec92ea8b3edcd04845404880057af21dedbfe0000541f2d5ce209",
+      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl"
+    }
+  ],
+  "superseded_runs": [
+    {
+      "reason": "Replaced by the corrected offline replay report; generic token-output decoder wording was misleading for this native-ETH victim.",
+      "report_sha256": "f285bab922ac05645e6b7d9b1b7f4a2f855bab47f16fc82f2f481f6caa6190cb",
+      "run": "artifacts/runs/20261029T221211794422Z_evm_original_5c886ea8"
+    },
+    {
+      "reason": "Replayed offline against the corrected baseline; retained here as superseded provenance.",
+      "report_sha256": "6339fea314bfb3205b393c9ec9aaff80ca7b72b746358f912e48af0e8e637e1e",
+      "run": "artifacts/runs/20261029T221554031523Z_evm_remove_suspects_6d75a664"
+    }
+  ],
   "victim_output": {
     "actual_gross_wei": "3338429605325976410",
     "actual_min_margin_wei": "5999196219460",
@@ -548,49 +592,5 @@
     "delta_percent": "1.77809094850236678749849020647778771482354261472579943616025",
     "delta_wei": "59360314634424474",
     "removed_suspects_gross_wei": "3397789919960400884"
-  },
-  "superseded_runs": [
-    {
-      "run": "artifacts/runs/20261029T221211794422Z_evm_original_5c886ea8",
-      "report_sha256": "f285bab922ac05645e6b7d9b1b7f4a2f855bab47f16fc82f2f481f6caa6190cb",
-      "reason": "Replaced by the corrected offline replay report; generic token-output decoder wording was misleading for this native-ETH victim."
-    },
-    {
-      "run": "artifacts/runs/20261029T221554031523Z_evm_remove_suspects_6d75a664",
-      "report_sha256": "6339fea314bfb3205b393c9ec9aaff80ca7b72b746358f912e48af0e8e637e1e",
-      "reason": "Replayed offline against the corrected baseline; retained here as superseded provenance."
-    }
-  ],
-  "superseded_artifacts": [
-    {
-      "path": "data/manifests/RPC13588008_c59a833e.nonce-dependency.json",
-      "sha256": "10fd83c68ace6b817f3c14e6429fa32042768214cb9eafe1bbb1a7242e7143b0",
-      "superseded_by": "data/manifests/RPC13588008_c59a833e.nonce-dependency-v2.json",
-      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts."
-    },
-    {
-      "path": "data/manifests/pilot-victim-economics-aggregate-20261029T221904265043Z.json",
-      "sha256": "6064a13509a0a81fbb41ab60d5c61c124374d096f7fe140c0c5cae97dc7f0071",
-      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl",
-      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts."
-    },
-    {
-      "path": "data/manifests/pilot-victim-economics-cases-20261029T221904265043Z.jsonl",
-      "sha256": "a9d7dfbb24a8e74c6ff01b1306c2ddb056d36253fdbe3af8c843509d5a025d40",
-      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl",
-      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts."
-    },
-    {
-      "path": "data/manifests/pilot-victim-economics-summary-20261029T221904265043Z.csv",
-      "sha256": "09bb9ba8a856fec212ab5beebf12a16ed441e47c93b8fa0ffc772ff44acb3ea1",
-      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl",
-      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts."
-    },
-    {
-      "path": "data/manifests/rpc-seed109-victim-economics-case-snapshot.jsonl",
-      "sha256": "9919a99cb5bec92ea8b3edcd04845404880057af21dedbfe0000541f2d5ce209",
-      "superseded_by": "data/manifests/pilot-victim-economics-aggregate-20261029T223227755970Z.json / data/manifests/rpc-seed109-victim-economics-case-snapshot-v2.jsonl",
-      "reason": "Preserved historical output from the initial run; corrected offline replay and decoder audit use the v2 artifacts."
-    }
-  ]
+  }
 }

@@ -110,6 +110,8 @@ def main() -> int:
     parser.add_argument("--pilot", type=Path, default=DEFAULT_PILOT)
     parser.add_argument("--pilot-pool", type=Path, default=ROOT / "data/manifests/rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl")
     parser.add_argument("--pilot-raw", type=Path, default=DEFAULT_RAW_SOURCE)
+    parser.add_argument("--prior-selection", type=Path, action="append", default=[],
+                        help="previously selected feasibility/holdout JSONL; its matching <stem>-audit.jsonl is loaded to exclude entire sampled components")
     parser.add_argument("--seed", type=int, default=20261030)
     parser.add_argument("--output-prefix", default="rpc-holdout-feasibility-20261029")
     parser.add_argument("--rpc-url", default=os.environ.get("ETH_RPC_URL") or "https://eth-mainnet.public.blastapi.io")
@@ -129,6 +131,7 @@ def main() -> int:
         value = getattr(args, name)
         if not value.is_absolute():
             setattr(args, name, ROOT / value)
+    args.prior_selection = [path if path.is_absolute() else ROOT / path for path in args.prior_selection]
 
     pool_by_id = {}
     for path in args.pool:
@@ -150,6 +153,42 @@ def main() -> int:
     scope = {row["case_id"]: row for path in args.scope for row in read_jsonl(path)}
     token_scope_exclusions = []
     pilot, unmapped_pilot = pilot_entities(pilot_cases, pilot_pool, raw_index(args.pilot_raw))
+    prior_selection_rows = []
+    prior_component_rows = []
+    prior_audit_paths = []
+    for selection_path in args.prior_selection:
+        if not selection_path.is_file():
+            raise SystemExit(f"Prior selection file does not exist: {selection_path}")
+        selection_rows = read_jsonl(selection_path)
+        selected_components = {str(row.get("component_id")) for row in selection_rows if row.get("component_id")}
+        if not selected_components:
+            raise SystemExit(f"Prior selection has no component_id values: {selection_path}")
+        audit_path = selection_path.with_name(f"{selection_path.stem}-audit.jsonl")
+        if not audit_path.is_file():
+            raise SystemExit(f"Matching prior candidate audit does not exist: {audit_path}")
+        audit_rows = read_jsonl(audit_path)
+        component_rows = [row for row in audit_rows if str(row.get("component_id")) in selected_components]
+        if not component_rows:
+            raise SystemExit(f"Prior audit has no rows for selected components: {audit_path}")
+        prior_selection_rows.extend(selection_rows)
+        prior_component_rows.extend(component_rows)
+        prior_audit_paths.append(audit_path)
+    prior_refs: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for row in prior_component_rows:
+        case_id = str(row.get("case_id", "UNKNOWN"))
+        if row.get("block_number") is not None:
+            prior_refs[("block", str(int(row["block_number"])))].add(case_id)
+        pair = str(row.get("pair", "")).lower()
+        if pair.startswith("0x"):
+            prior_refs[("pool", pair)].add(case_id)
+        for actor in row.get("signers", []):
+            actor = str(actor).lower()
+            if actor.startswith("0x"):
+                prior_refs[("signer", actor)].add(case_id)
+        for tx_hash in row.get("role_hashes", []):
+            tx_hash = str(tx_hash).lower()
+            if tx_hash.startswith("0x"):
+                prior_refs[("transaction", tx_hash)].add(case_id)
     rpc_clients = [RpcClient(args.rpc_url, timeout=30)]
     if not os.environ.get("ETH_RPC_URL") and args.rpc_url == "https://eth-mainnet.public.blastapi.io":
         rpc_clients.append(RpcClient("https://rpc.mevblocker.io", timeout=30))
@@ -185,12 +224,22 @@ def main() -> int:
             reasons.append("pilot_signer")
         if hashes & pilot["hashes"]:
             reasons.append("pilot_transaction")
+        prior_matches: dict[str, set[str]] = defaultdict(set)
+        for key in [("block", str(int(case["block_number"]))), ("pool", pair)]:
+            prior_matches[key[0]].update(prior_refs.get(key, set()))
+        for actor in actors:
+            prior_matches["signer"].update(prior_refs.get(("signer", actor), set()))
+        for tx_hash in hashes:
+            prior_matches["transaction"].update(prior_refs.get(("transaction", tx_hash), set()))
         mapped.append({"case": case, "meta": meta, "actors": actors, "hashes": sorted(hashes),
                        "pair": pair, "pilot_overlap": reasons,
+                       "prior_selection_overlap": {key: sorted(value) for key, value in prior_matches.items() if value},
                        "scope_status": scope.get(case_id, {}).get("gate_status", "MISSING_SCOPE_RECORD")})
 
     excluded_counts = Counter(reason for item in mapped for reason in item["pilot_overlap"])
-    eligible = [item for item in mapped if not item["pilot_overlap"]]
+    prior_excluded = [item for item in mapped if item["prior_selection_overlap"]]
+    prior_exclusion_counts = Counter(key for item in prior_excluded for key in item["prior_selection_overlap"])
+    eligible = [item for item in mapped if not item["pilot_overlap"] and not item["prior_selection_overlap"]]
     dsu = DSU(len(eligible))
     first: dict[tuple[str, str], int] = {}
     for i, item in enumerate(eligible):
@@ -252,6 +301,8 @@ def main() -> int:
             frame_status = "UNMAPPED_CANDIDATE" if case_id in unmapped_ids else "MISSING_AUDIT_RECORD"
         elif item["pilot_overlap"]:
             frame_status = "EXCLUDED_PILOT_OVERLAP"
+        elif item["prior_selection_overlap"]:
+            frame_status = "EXCLUDED_PRIOR_SELECTION_COMPONENT"
         else:
             frame_status = "ELIGIBLE_COMPONENT"
         audit_records.append({
@@ -265,6 +316,7 @@ def main() -> int:
             "pilot_overlap": item["pilot_overlap"] if item else [],
             "pilot_overlap_signers": sorted(set(item["actors"]) & pilot["actors"]) if item else [],
             "pilot_overlap_transaction_hashes": sorted(set(item["hashes"]) & pilot["hashes"]) if item else [],
+            "prior_selection_overlap": item["prior_selection_overlap"] if item else {},
             "token_scope_exclusion": token_exclusion,
             "signers": item["actors"] if item else [],
             "role_hashes": item["hashes"] if item else [],
@@ -312,11 +364,16 @@ def main() -> int:
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "seed": args.seed,
         "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys (including transaction hashes) and choose one random case per component.",
-        "inputs": {str(path.relative_to(ROOT)): sha256(path) for path in [*args.pool, *args.strata, *args.scope, *args.scan_manifest, args.pilot, args.pilot_pool, args.pilot_raw]},
+        "inputs": {str(path.relative_to(ROOT)): sha256(path) for path in [*args.pool, *args.strata, *args.scope, *args.scan_manifest, *args.prior_selection, *prior_audit_paths, args.pilot, args.pilot_pool, args.pilot_raw]},
         "pilot_entities": {"cases": len(pilot_cases), "mapped_cases": len(pilot_cases) - len(unmapped_pilot), "unmapped_case_ids": unmapped_pilot,
                            "blocks": len(pilot["blocks"]), "pools": len(pilot["pools"]), "signers": len(pilot["actors"]), "role_hashes": len(pilot["hashes"])},
+        "prior_selected_components": {"selection_files": len(args.prior_selection), "selected_cases": len(prior_selection_rows),
+                                       "components": len({str(row["component_id"]) for row in prior_selection_rows if row.get("component_id")}),
+                                       "component_member_rows": len(prior_component_rows),
+                                       "excluded_candidates": len(prior_excluded),
+                                       "overlap_entities_nonexclusive": dict(prior_exclusion_counts)},
         "frame": {"scanned_candidate_rows": len(pool), "mapped_with_sender_data": len(mapped), "unmapped_candidate_case_ids": unmapped_candidate,
-                  "pilot_exclusions_nonexclusive": dict(excluded_counts), "eligible_after_pilot_exclusion": len(eligible),
+                  "pilot_exclusions_nonexclusive": dict(excluded_counts), "eligible_after_pilot_and_prior_selection_exclusion": len(eligible),
                   "excluded_by_frozen_token_scope": token_scope_exclusions,
                   "connected_components": len(ordered), "component_sizes_descending": sorted([len(group) for group in ordered], reverse=True),
                   "selected_one_per_component": len(selected), "selected_scope_status_counts": dict(Counter(item["scope_gate_status"] for item in selected))},
@@ -327,7 +384,7 @@ def main() -> int:
         "selection_sha256": sha256(output_jsonl),
         "candidate_audit_file": str(audit_path.relative_to(ROOT)),
         "candidate_audit_sha256": sha256(audit_path),
-        "limitations": ["Scope-unverified cases are not enrolled into a confirmatory denominator.", "The random-block screen is a candidate sample, not a prevalence or recall sample.", "A selected case with MISSING_SCOPE_RECORD must pass the frozen scope gate before original replay; counterfactuals require a matched original replay."],
+        "limitations": ["Scope-unverified cases are not enrolled into a confirmatory denominator.", "The random-block screen is a candidate sample, not a prevalence or recall sample.", "A selected case with MISSING_SCOPE_RECORD must pass the frozen scope gate before original replay; counterfactuals require a matched original replay.", "Prior selected components must be supplied explicitly with --prior-selection; the command excludes every candidate linked by block, pool, signer, or role transaction hash to those components."],
     }
     output_json.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"summary": str(output_json.relative_to(ROOT)), "selection": str(output_jsonl.relative_to(ROOT)),
