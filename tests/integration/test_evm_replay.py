@@ -290,6 +290,38 @@ class EVMReplayTests(unittest.TestCase):
                 self.assertEqual(report["replay_status"],"ORIGINAL_REPLAY_MATCHED",report.get("detail"))
                 self.assertTrue(all(item["matched"] for item in report["original_comparison"]["balance_comparisons"]))
 
+    def test_victim_balance_observation_reads_state_at_transaction_boundary(self):
+        block = load(self.source/"block.json")
+        sender = block["transactions"][0]["from"]
+        spec = dict(victim_tx=block["transactions"][0]["hash"], sender=sender,
+                    recipient=sender, native_balance_accounts=[sender], token_balances=[])
+        _, report = self.run_replay(balance_observation=spec, victim_horizon_only=True)
+        self.assertEqual(report["replay_status"], "VICTIM_PREFIX_REPLAYED")
+        observation = report["victim_balance_observation"]
+        self.assertEqual(observation["status"], "COMPLETE")
+        details = observation["observation"]
+        self.assertEqual(details["victim_index"], 0)
+        self.assertEqual(details["before"]["native_balance_raw"][sender.lower()], 10**18)
+        self.assertEqual(details["after"]["native_balance_raw"][sender.lower()], 10**18-26898*10)
+        self.assertTrue(report["actual_replay"]["execution_complete"])
+        self.assertFalse(report["actual_replay"]["full_block_execution_complete"])
+        self.assertEqual(report["original_comparison"]["horizon_kind"], "THROUGH_VICTIM")
+
+    def test_victim_prefix_counterfactual_ignores_only_later_suspects_for_horizon(self):
+        block = load(self.source/"block.json")
+        sender = block["transactions"][0]["from"]
+        spec = dict(victim_tx=block["transactions"][0]["hash"], sender=sender,
+                    recipient=sender, native_balance_accounts=[sender], token_balances=[])
+        later_hash = block["transactions"][2]["hash"]
+        _, report = self.run_replay(removed_transactions={later_hash},
+            balance_observation=spec, victim_horizon_only=True)
+        execution = report["counterfactual_execution"]
+        self.assertEqual(report["replay_status"], "VICTIM_PREFIX_REPLAYED")
+        self.assertEqual([step["index"] for step in execution["steps"]], [0])
+        self.assertEqual(execution["removed_transactions_after_horizon"], [{"tx_hash": later_hash, "index": 2}])
+        self.assertTrue(execution["execution_complete"])
+        self.assertFalse(execution["full_block_execution_complete"])
+
     def test_blockhash_uses_pinned_parent_and_missing_ancestors_fail(self):
         from scripts.build_evm_fixture import build
         for distance in (1,2):

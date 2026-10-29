@@ -6,6 +6,7 @@ reward/finalization are outside the transaction-prefix horizon. No RPC
 transaction submission is possible.
 """
 import hashlib
+import gc
 import importlib.metadata
 import json
 import time
@@ -16,6 +17,8 @@ from eth.consensus.context import ConsensusContext
 from eth.db.atomic import AtomicDB
 from eth.db.chain import ChainDB
 from eth_utils import ValidationError as EVMValidationError
+from eth_hash.auto import keccak
+from eth.vm.message import Message
 
 from ..evaluation.report import digest, git_state, new_directory, timestamp, write_json
 from ..ingest.manifest import check_bundle
@@ -65,8 +68,47 @@ def _token_output_from_logs(step, recipient):
         independently_checked_against_token_balance=False)
 
 
+def _balance_of_at_state(state, token: str, account: str, origin: str):
+    """Read ERC-20 balanceOf from the replay state using a read-only EVM call."""
+    token_bytes, account_bytes = unhex(token, 20), unhex(account, 20)
+    origin_bytes = unhex(origin, 20)
+    code = state.get_code(token_bytes)
+    code_hash = "0x" + keccak(code).hex()
+    if not code:
+        return dict(available=False, reason_code="NO_TOKEN_CODE", token=token.lower(),
+                    account=account.lower(), runtime_code_hash=code_hash)
+    calldata = bytes.fromhex("70a08231") + bytes(12) + account_bytes
+    message = Message(gas=1_000_000, to=token_bytes, sender=origin_bytes, value=0,
+                      data=calldata, code=code, should_transfer_value=False, is_static=True)
+    tx_context = state.get_transaction_context_class()(gas_price=0, origin=origin_bytes)
+    computation = state.computation_class.apply_message(state, message, tx_context)
+    if computation.is_error:
+        return dict(available=False, reason_code="BALANCE_OF_REVERTED", token=token.lower(),
+                    account=account.lower(), runtime_code_hash=code_hash,
+                    call_error=type(computation.error).__name__)
+    if len(computation.output) != 32:
+        return dict(available=False, reason_code="BALANCE_OF_BAD_RETURN", token=token.lower(),
+                    account=account.lower(), runtime_code_hash=code_hash,
+                    return_length=len(computation.output))
+    return dict(available=True, token=token.lower(), account=account.lower(),
+                balance_raw=int.from_bytes(computation.output, "big"),
+                runtime_code_hash=code_hash, static_call_gas_used=computation.get_gas_used())
+
+
+def _observe_replay_balances(state, spec):
+    """Capture native and token balances around one victim without changing chain state."""
+    origin = spec["sender"].lower()
+    native_accounts = sorted({address.lower() for address in spec["native_balance_accounts"]})
+    native = {address: state.get_balance(unhex(address, 20)) for address in native_accounts}
+    token_balances = []
+    for item in spec.get("token_balances", []):
+        token_balances.append(_balance_of_at_state(state, item["token"], item["account"], origin))
+    return dict(native_balance_raw=native, erc20_balances=token_balances)
+
+
 def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | None = None,
-                  max_calls: int = 1000, removed_transactions=None, intervention_gate=None):
+                  max_calls: int = 1000, removed_transactions=None, intervention_gate=None,
+                  balance_observation: dict | None = None, victim_horizon_only: bool = False):
     """Write a new run even on missing-state/mismatch; never mutate source data."""
     start = time.perf_counter()
     directory, root = directory.resolve(), root.resolve()
@@ -113,17 +155,21 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
         if (number >= 12_965_000) != ("baseFeePerGas" in block):
             raise ReplayError("OUT_OF_SCOPE", "Header fields do not match the selected hardfork")
         resolved = _load(directory, "resolved_case.json", files)
-        horizon = resolved["prefix_length"]
-        if (type(horizon) is not int or not 1 <= horizon <= 1000
+        full_horizon = resolved["prefix_length"]
+        if (type(full_horizon) is not int or not 1 <= full_horizon <= 1000
             or resolved["block_hash"].lower() != block["hash"].lower()
             or resolved["parent_hash"].lower() != parent_data["hash"].lower()
             or resolved["chain_id"] != 1 or resolved["block_number"] != number):
             raise ReplayError("INSUFFICIENT_EVIDENCE", "Resolved case context/horizon mismatch")
         transactions = verified_block_transactions(block, header, base_vm_class.get_transaction_builder())
-        if horizon > len(transactions):
+        if full_horizon > len(transactions):
             raise ReplayError("INSUFFICIENT_EVIDENCE", "Prefix exceeds source block")
         transaction_indices = {"0x"+transaction.hash.hex().lower(): index
-                               for index, transaction in enumerate(transactions[:horizon])}
+                               for index, transaction in enumerate(transactions[:full_horizon])}
+        victim_index = transaction_indices.get(resolved["victim_tx"].lower())
+        if victim_horizon_only and victim_index is None:
+            raise ReplayError("INSUFFICIENT_EVIDENCE", "Victim is outside the checked transaction prefix")
+        horizon = victim_index + 1 if victim_horizon_only else full_horizon
         if counterfactual:
             resolved_victim = resolved["victim_tx"].lower()
             if not removed_transactions or resolved_victim in removed_transactions:
@@ -152,15 +198,29 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
             block_hash=block["hash"], parent_hash=parent_data["hash"],
             parent_state_root=parent_data["stateRoot"], transaction_trie_root_verified=True)
         steps, differences = [], []
+        removed_in_horizon = removed_transactions.intersection(
+            {"0x"+transaction.hash.hex().lower() for transaction in transactions[:horizon]})
         execution = dict(valid=True, steps=steps, prefix_length=horizon,
+                         full_prefix_length=full_horizon,
+                         horizon_kind="THROUGH_VICTIM" if victim_horizon_only else "FULL_RESOLVED_PREFIX",
                          block_finalization_performed=False)
         if counterfactual:
             execution.update(intervention="remove-suspects-v1",
                 removed_transactions=[dict(tx_hash=tx_hash, index=transaction_indices[tx_hash])
                                       for tx_hash in sorted(removed_transactions)],
-                retained_transaction_count=horizon-len(removed_transactions),
+                removed_transactions_after_horizon=[dict(tx_hash=tx_hash, index=transaction_indices[tx_hash])
+                    for tx_hash in sorted(removed_transactions-removed_in_horizon)],
+                retained_transaction_count=horizon-len(removed_in_horizon),
+                full_block_retained_transaction_count=full_horizon-len(removed_transactions),
                 baseline_replay_status=(intervention_gate or {}).get("baseline_replay_status"))
         report[execution_key] = execution
+        victim_observation = None
+        if balance_observation is not None:
+            if victim_index is None or (
+                balance_observation.get("victim_tx", "").lower() != resolved["victim_tx"].lower()
+                or balance_observation.get("sender", "").lower() != block["transactions"][victim_index]["from"].lower()
+            ):
+                raise ReplayError("INSUFFICIENT_EVIDENCE", "Balance observation does not match the bundled victim transaction")
         for index, transaction in enumerate(transactions[:horizon]):
             # A signed byte string reconstructed from source fields is accepted
             # only after signature/sender/hash and full transaction-root checks.
@@ -172,6 +232,9 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
             tx_hash = "0x"+transaction.hash.hex().lower()
             if counterfactual and tx_hash in removed_transactions:
                 continue
+            if balance_observation is not None and index == victim_index:
+                victim_observation = dict(victim_tx=tx_hash, victim_index=index,
+                    before=_observe_replay_balances(engine.state, balance_observation))
             expected = None if counterfactual else _load(directory, f"prefix_receipt_{index:04d}.json", files)
             gas_before = execution_header.gas_used
             try:
@@ -185,6 +248,9 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
                 logs=normalized_logs(receipt.logs), return_data="0x"+computation.output.hex(),
                 execution_error=type(computation.error).__name__ if computation.is_error else None)
             steps.append(actual)
+            if balance_observation is not None and index == victim_index:
+                victim_observation.update(status=actual["status"], gas_used=actual["gas_used"],
+                    after=_observe_replay_balances(engine.state, balance_observation))
             if not counterfactual:
                 differences.extend(compare_receipt(actual["tx_hash"], index, block["hash"], expected, actual))
             execution_header = engine.add_receipt_to_header(execution_header, receipt)
@@ -196,7 +262,7 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
                    "receipt status", "gasUsed", "cumulativeGasUsed", "ordered log address/topics/data"]
         unchecked = ["PoW/consensus", "end-of-block state root", "sandwich scope/linkage/economics",
                      "victim token output independent of logs", "historical token/native balances"]
-        if not counterfactual and "expected-balances.json" in files and not differences:
+        if not counterfactual and not victim_horizon_only and "expected-balances.json" in files and not differences:
             expectations = _load(directory, "expected-balances.json", files)
             if expectations["after_transaction_index"] != horizon-1 or not expectations.get("source"):
                 raise ReplayError("INSUFFICIENT_EVIDENCE", "Balance observations lack source or exact horizon")
@@ -219,9 +285,22 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
         victim_tx_rpc = block["transactions"][victim_index] if victim_index is not None else None
         report["victim_token_output"] = (_token_output_from_logs(victim_step, victim_tx_rpc["from"])
             if victim_step is not None and victim_tx_rpc is not None else None)
+        if balance_observation is not None:
+            observation_status = "UNAVAILABLE"
+            if victim_observation and "after" in victim_observation:
+                token_records = [*victim_observation["before"]["erc20_balances"],
+                                 *victim_observation["after"]["erc20_balances"]]
+                observation_status = "COMPLETE" if all(item.get("available") for item in token_records) else "PARTIAL"
+            report["victim_balance_observation"] = dict(
+                status=observation_status,
+                basis="EVM state at the pinned parent root after replaying the signed transaction prefix; ERC-20 values are read by a static balanceOf call, native values by state balance lookup.",
+                static_calls_excluded_from_transaction_gas=True,
+                observation=victim_observation,
+                spec=balance_observation)
         if counterfactual:
-            complete = len(steps) == horizon-len(removed_transactions)
+            complete = len(steps) == horizon-len(removed_in_horizon)
             execution["execution_complete"] = complete
+            execution["full_block_execution_complete"] = complete and not victim_horizon_only
             execution["valid"] = True if complete else (False if execution["valid"] is False else None)
             report["counterfactual_execution"]["receipt_comparison_performed"] = False
             report["counterfactual_execution"]["receipt_comparison_note"] = (
@@ -241,24 +320,34 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
                 counterfactual_output_raw=branch_output.get("amount_raw") if comparable else None,
                 delta_output_raw=(branch_output["amount_raw"]-baseline_output["amount_raw"] if comparable else None),
                 basis="matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+                horizon_kind="THROUGH_VICTIM" if victim_horizon_only else "FULL_RESOLVED_PREFIX",
+                full_block_execution_complete=execution.get("full_block_execution_complete", complete),
                 token_balances_independently_checked=False)
             if complete:
-                report.update(replay_status="COUNTERFACTUAL_REPLAYED", reason_codes=["INSUFFICIENT_EVIDENCE"],
-                    evidence_level="HISTORICAL_EVM_REMOVE_SUSPECTS_REPLAY",
-                    detail="Removal branch executed from the verified parent state with the remaining signed transactions unchanged.")
+                report.update(replay_status="VICTIM_PREFIX_REPLAYED" if victim_horizon_only else "COUNTERFACTUAL_REPLAYED",
+                    reason_codes=["INSUFFICIENT_EVIDENCE"],
+                    evidence_level="HISTORICAL_EVM_VICTIM_PREFIX" if victim_horizon_only else "HISTORICAL_EVM_REMOVE_SUSPECTS_REPLAY",
+                    detail=("The registered victim-output horizon executed with all preceding retained signed transactions unchanged."
+                            if victim_horizon_only else
+                            "Removal branch executed from the verified parent state with the remaining signed transactions unchanged."))
         else:
             checked.append("victim output amount decoded from matched ERC-20 Transfer receipt log" if report["victim_token_output"] else
                            "victim transfer output unavailable from a unique recipient Transfer log")
             report["original_comparison"] = dict(matched=not differences and len(steps)==horizon,
                 differences=differences, checked_fields=checked, unchecked_fields=unchecked,
                 compared_transactions=len(steps), balance_comparisons=balance_comparisons,
+                horizon_kind="THROUGH_VICTIM" if victim_horizon_only else "FULL_RESOLVED_PREFIX",
                 observation_source="checksum-covered source bundle; synthetic evidence is labelled separately")
         if not counterfactual and differences:
             report.update(replay_status="ORIGINAL_REPLAY_MISMATCH", reason_codes=["ORIGINAL_REPLAY_MISMATCH"])
         elif not counterfactual:
-            report.update(replay_status="ORIGINAL_REPLAY_MATCHED", reason_codes=["INSUFFICIENT_EVIDENCE"],
-                evidence_level="SYNTHETIC_EVM_ORIGINAL_REPLAY" if report["kind"]=="SYNTHETIC_EVM" else "HISTORICAL_ORIGINAL_PREFIX_REPLAY",
-                detail="Original prefix matched checked observations. Sandwich scope and final criteria are not certified.")
+            report.update(replay_status="VICTIM_PREFIX_REPLAYED" if victim_horizon_only else "ORIGINAL_REPLAY_MATCHED",
+                reason_codes=["INSUFFICIENT_EVIDENCE"],
+                evidence_level=("HISTORICAL_EVM_VICTIM_PREFIX" if victim_horizon_only else
+                    "SYNTHETIC_EVM_ORIGINAL_REPLAY" if report["kind"]=="SYNTHETIC_EVM" else "HISTORICAL_ORIGINAL_PREFIX_REPLAY"),
+                detail=("The original receipts matched from block start through the victim transaction."
+                        if victim_horizon_only else
+                        "Original prefix matched checked observations. Sandwich scope and final criteria are not certified."))
     except ReplayError as error:
         report.update(reason_codes=[error.code], detail=str(error))
         if counterfactual and error.code == "PROTOCOL_INVALID" and report["counterfactual_execution"] is not None:
@@ -279,11 +368,27 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
         expected_steps = execution.get("retained_transaction_count", execution["prefix_length"])
         complete = len(execution["steps"]) == expected_steps
         execution["execution_complete"] = complete
+        execution["full_block_execution_complete"] = complete and not victim_horizon_only
         if execution["valid"] is not False:
             execution["valid"] = True if complete else None
     elapsed = time.perf_counter()-start
     cache = witness.export() if witness is not None else None
+    witness_calls = witness.calls if witness is not None else 0
     write_json(output/"state-witness.json", cache)
+    del cache
+    if "engine" in locals(): del engine
+    if "db" in locals(): del db
+    if "engine_class" in locals(): del engine_class
+    if "state_class" in locals(): del state_class
+    if "execution_context" in locals(): del execution_context
+    if "execution_header" in locals(): del execution_header
+    if "computation" in locals(): del computation
+    if "receipt" in locals(): del receipt
+    if "transaction" in locals(): del transaction
+    if "actual" in locals(): del actual
+    if witness is not None:
+        del witness
+    gc.collect()
     descriptor = dict(bundle_manifest_sha256=digest(directory/"manifest.json") if (directory/"manifest.json").exists() else None,
         bundle_files=source_manifest.get("files") if source_manifest else None,
         supplied_witness_sha256=digest(witness_path) if witness_path and witness_path.exists() else None,
@@ -301,13 +406,15 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
         case_sha256=digest(output/"case.json"), report_sha256=digest(output/"report.json"),
         witness_sha256=digest(output/"state-witness.json"), config=config,
         config_hash=hashlib.sha256(json.dumps(config,sort_keys=True).encode()).hexdigest(),
-        elapsed_seconds=elapsed, witness_rpc_calls=witness.calls if witness else 0,
+        elapsed_seconds=elapsed, witness_rpc_calls=witness_calls,
         offline_replay=rpc is None, source_bundle=str(directory)))
     return output, report
 
 
 def replay_counterfactual(directory: Path, root: Path, original_run: Path, rpc=None,
-                          witness_path: Path | None = None, max_calls: int = 1000):
+                          witness_path: Path | None = None, max_calls: int = 1000,
+                          balance_observation: dict | None = None,
+                          victim_horizon_only: bool = False):
     """Gate remove-suspects-v1 on an exact, checksum-matched successful original run."""
     directory, root, original_run = directory.resolve(), root.resolve(), original_run.resolve()
     if not check_bundle(directory)["valid"]:
@@ -354,4 +461,6 @@ def replay_counterfactual(directory: Path, root: Path, original_run: Path, rpc=N
         scope_evidence=dict(path=str(scope_path.relative_to(root)).replace("\\", "/"),
                             sha256=digest(scope_path)))
     return replay_bundle(directory, root, rpc, witness_path, max_calls,
-                         removed_transactions=suspects, intervention_gate=gate)
+                         removed_transactions=suspects, intervention_gate=gate,
+                         balance_observation=balance_observation,
+                         victim_horizon_only=victim_horizon_only)

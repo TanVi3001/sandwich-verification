@@ -1,0 +1,242 @@
+{
+  "aggregate": {
+    "path": "data\\manifests\\rolling-shadows-expanded-pilot-aggregate-20261028T120700493441Z.json",
+    "sha256": "33613b4f90ebb1954aaffead36d4dd8c208648819be239e02fd48d3c13081cc9"
+  },
+  "case_snapshot": {
+    "path": "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl",
+    "sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f"
+  },
+  "code_snapshots": {
+    "path": "data\\manifests\\pilot-resume-code-snapshots-20261028T120555Z.json",
+    "sha256": "0b573d54e3fd664a6afb2667f72f8b882a69b6a12b4c42b8294ddc44481fcfc7"
+  },
+  "created_at_utc": "2026-10-28T12:13:35.045781+00:00",
+  "final_criteria_certified": 0,
+  "full_bundle_checksums_valid": true,
+  "independent_balances_checked": false,
+  "local_document_links_valid": true,
+  "memory_error_stage_preserved": true,
+  "original_offline_reproductions": [
+    {
+      "case_id": "RIS_c07b0eb6160c_7bde526c",
+      "manifest_sha256": "ffb761b9f3fc6dc4fbf566af5b6c41e53b21610978c93eca8589dd9fc707ce3b",
+      "run": "artifacts\\runs\\20261028T105324733952Z_evm_original_9cbdb1e6"
+    },
+    {
+      "case_id": "RIS_90d22cdc4d4d_fa19d1d3",
+      "manifest_sha256": "62ad29a44e37d8ceb3509302d645b6ac83c6ffacbc69fb37967fb5077c47f46e",
+      "run": "artifacts\\runs\\20261028T102626973058Z_evm_original_988a7aa0"
+    },
+    {
+      "case_id": "RIS_1c489ab42c31_2a887070",
+      "manifest_sha256": "f820b32144eaa172ae4b0a632ee59dd79966e7e7dab7a1806f2c3d48c944bd35",
+      "run": "artifacts\\runs\\20261028T103039190915Z_evm_original_93104b68"
+    },
+    {
+      "case_id": "RIS_4105768aba93_2dec26f8",
+      "manifest_sha256": "b36132c66426e7578ecd047ff76c74a6c51b3853cd9f35d945b65b17a76ae822",
+      "run": "artifacts\\runs\\20261028T111400519175Z_evm_original_a0f92134"
+    },
+    {
+      "case_id": "RIS_54e54944d6ca_f11ebe5e",
+      "manifest_sha256": "e8215569e65906e001dcda10ac68162afb9ad19fcd56ce56b244f5b0ec49362c",
+      "run": "artifacts\\runs\\20261028T094951125609Z_evm_original_eca26133"
+    },
+    {
+      "case_id": "RIS_29521e7c1d5c_917b1af8",
+      "manifest_sha256": "6335f071c8b769614919d6f7ef18a9d47a2d61ec09cbf4ae874c02456e4b60ca",
+      "run": "artifacts\\runs\\20261028T112303156036Z_evm_original_27d7aa61"
+    },
+    {
+      "case_id": "RIS_8e7b233ac98a_e2493244",
+      "manifest_sha256": "1ea09626debd8f6e3e5241846d72a4875e0a75bf3428bf4f7c0155d4e1b640d7",
+      "run": "artifacts\\runs\\20261028T114022886796Z_evm_original_832a7a50"
+    },
+    {
+      "case_id": "RIS_307501ff0407_3f413eb4",
+      "manifest_sha256": "f9b7d252e43760a6804ab65fa5761ab90415f1ab7331bb5bd477b8b0777cbaa3",
+      "run": "artifacts\\runs\\20261028T110145016779Z_evm_original_a688f487"
+    },
+    {
+      "case_id": "RIS_455a705ea41b_dcfc4fbd",
+      "manifest_sha256": "68d485e1da96027f07f095cb45587502e36e57ad21e61b72df63c56fcf23f7ca",
+      "run": "artifacts\\runs\\20261028T115545762896Z_evm_original_4c301d2c"
+    },
+    {
+      "case_id": "RIS_a163cf97b493_5f8c856b",
+      "manifest_sha256": "771fa6ecb40168b625c63aff8a84cb5bb366bef713dcc09fc280f2fe57cf36b8",
+      "run": "artifacts\\runs\\20261028T120310987867Z_evm_original_10f0374a"
+    },
+    {
+      "case_id": "RIS_45bdd862990e_16c7d39c",
+      "manifest_sha256": "1033090cadef3c6bd2882ba9e1ef7bf746b5ccacfa679223c1e7748d7dcb6000",
+      "run": "artifacts\\runs\\20261028T115141517969Z_evm_original_a4b91ef1"
+    },
+    {
+      "case_id": "RIS_bbaa05eda76c_dc5ef9a8",
+      "manifest_sha256": "0eaac546ec439c86db9fcdd06ba137e664d8485124ef4fb944fb08e5732539fe",
+      "run": "artifacts\\runs\\20261028T113419876850Z_evm_original_d33e133c"
+    },
+    {
+      "case_id": "RIS_7c048ea03410_1e5938a2",
+      "manifest_sha256": "ace383d4fe9f34a04716303beba3f8334694bc3f1ab55d552e21dc07983f2a1e",
+      "run": "artifacts\\runs\\20261028T112854592074Z_evm_original_1fdfbde0"
+    },
+    {
+      "case_id": "RIS_c12d2a853ef9_a2922265",
+      "manifest_sha256": "3765c0bbbe704924348e04ad75d1b5de0ee10abbb99e7bcf2e14ff6a7548706b",
+      "run": "artifacts\\runs\\20261028T114406583510Z_evm_original_1c4278f2"
+    },
+    {
+      "case_id": "RIS_42d7d0c9a0ee_d145fba5",
+      "manifest_sha256": "2b54c901863ac7647485698bc65d4a7bc2639e7ed60864c528997ccdefc374bb",
+      "run": "artifacts\\runs\\20261028T103500721214Z_evm_original_37b77c6c"
+    },
+    {
+      "case_id": "RIS_ca57a7850440_8b3de724",
+      "manifest_sha256": "8bfc62657a184b7518f994897d7c5dc2a38d96298e41e3374584a2b40847d178",
+      "run": "artifacts\\runs\\20261028T103959055488Z_evm_original_3a09fd28"
+    },
+    {
+      "case_id": "RIS_26c47da1ba09_9e7669f7",
+      "manifest_sha256": "002f484440f193233993c454d2cd97c2f460712f657bf6b5568f2bd250f24fd6",
+      "run": "artifacts\\runs\\20261028T105204958684Z_evm_original_36e2f5eb"
+    },
+    {
+      "case_id": "RIS_f6005f9ed21e_98da9919",
+      "manifest_sha256": "31372742b96dbeec89b5b4538d1b49459bff18b35f86a9e0cfc7cc4b5dd5bdab",
+      "run": "artifacts\\runs\\20261028T104357602704Z_evm_original_a2acbeba"
+    },
+    {
+      "case_id": "RIS_d86bbe80f92c_0e3b6d07",
+      "manifest_sha256": "520b8b919d9eea083e08bed75622e63f9f5b3f0d39ff41962302a6395b1a3e95",
+      "run": "artifacts\\runs\\20261028T111405598486Z_evm_original_81449662"
+    },
+    {
+      "case_id": "RIS_6f6057216804_8e375be4",
+      "manifest_sha256": "f279ebfb2e21674aeb5bcfb1852beabf2d07ad7c2e4011735927e417350999f6",
+      "run": "artifacts\\runs\\20261028T110924389265Z_evm_original_09d18072"
+    },
+    {
+      "case_id": "RIS_84da7d624df1_5530e432",
+      "manifest_sha256": "41b29b65f22bbff13706625353b19b572937ec836fb94c07df79232f5b1c3884",
+      "run": "artifacts\\runs\\20261028T102936267516Z_evm_original_1a152c7e"
+    },
+    {
+      "case_id": "RIS_78b31b3cd3ee_4c3badd4",
+      "manifest_sha256": "807c7f749eb3b02dd6322c90ae4630afb72dcdfbf79aef34d5cd22342ef8d2e1",
+      "run": "artifacts\\runs\\20261028T104353152018Z_evm_original_ea41a246"
+    },
+    {
+      "case_id": "RIS_ff955659dadd_e0f01e5c",
+      "manifest_sha256": "ca0bffb1cba6eda12832ee095a8f3d140e099f59f05bbd94cf540a32436c5596",
+      "run": "artifacts\\runs\\20261028T105928509080Z_evm_original_9e7ed8bf"
+    },
+    {
+      "case_id": "RIS_cbc566ae5cb2_f9382bce",
+      "manifest_sha256": "9dfb1bfec9196f97fd7f601585321b15a373603307d52896614181f7511dd881",
+      "run": "artifacts\\runs\\20261028T113333923451Z_evm_original_286e8ef8"
+    },
+    {
+      "case_id": "RIS_e468e2430184_af1f0fb1",
+      "manifest_sha256": "f6d87213d528007f3f1c698bd87e8e4da316e290fda8a85651333301c9a79e36",
+      "run": "artifacts\\runs\\20261028T103857815138Z_evm_original_db3d45b5"
+    },
+    {
+      "case_id": "RIS_90080896697f_3b85ea3d",
+      "manifest_sha256": "6d9be2809d22bf5218ef1103c11044cc2eaffd6b11280c59a9d14f18c34161a8",
+      "run": "artifacts\\runs\\20261028T112820190944Z_evm_original_50d452fa"
+    },
+    {
+      "case_id": "RIS_78b0abe850b0_b3316b91",
+      "manifest_sha256": "c34f1b2d1846f7cdff7678a6bb8375e5ace19bdfcab7c8a29cff7eba023f1b0c",
+      "run": "artifacts\\runs\\20261028T112156231424Z_evm_original_8b9edb50"
+    },
+    {
+      "case_id": "RIS_44fd79b0c273_f266da23",
+      "manifest_sha256": "a0cc26af873f67bb86c10b505c3e631d47f09bea5537dc05de96569d2e99c396",
+      "run": "artifacts\\runs\\20261028T110614163722Z_evm_original_6b0fbf69"
+    },
+    {
+      "case_id": "RIS_dcca2b29404e_d49ab17b",
+      "manifest_sha256": "31f88dbe52d3cb09c3bbc61bd65a6ce6f72803c366b49508b607b3086fc4d7af",
+      "run": "artifacts\\runs\\20261028T103342804478Z_evm_original_1c9b23be"
+    },
+    {
+      "case_id": "RIS_b50acdadaa6d_009c2a33",
+      "manifest_sha256": "5b5b5a394a20c125f2229bc21998acdd5369a3263d4daec06926f1d15f146eed",
+      "run": "artifacts\\runs\\20261028T102402886689Z_evm_original_d441cd9b"
+    }
+  ],
+  "original_transactions_compared": 6376,
+  "report": {
+    "path": "docs\\pilot-batch-20261028T120700493441Z.md",
+    "sha256": "f99d92834718c2f3b268d83aaff165e9453f00a4d2ccc18f591e5f5944bba13c"
+  },
+  "request_caps_valid": true,
+  "research_verdict": "INCONCLUSIVE",
+  "status": "PASS",
+  "strata": {
+    "adjacent": {
+      "cases": 10,
+      "comparable_log_output": 9,
+      "comparable_scoped_output": 10,
+      "complete_branch_output_unavailable": 1,
+      "complete_branch_scoped_output_unavailable": 0,
+      "counterfactual_complete": 10,
+      "counterfactual_other_blocked": 0,
+      "counterfactual_protocol_invalid": 0,
+      "original_matched": 10,
+      "original_unmatched": 0
+    },
+    "background_same_pool_swap": {
+      "cases": 10,
+      "comparable_log_output": 7,
+      "comparable_scoped_output": 10,
+      "complete_branch_output_unavailable": 3,
+      "complete_branch_scoped_output_unavailable": 0,
+      "counterfactual_complete": 10,
+      "counterfactual_other_blocked": 0,
+      "counterfactual_protocol_invalid": 0,
+      "original_matched": 10,
+      "original_unmatched": 0
+    },
+    "disagreement_revert_ambiguous": {
+      "cases": 10,
+      "comparable_log_output": 5,
+      "comparable_scoped_output": 9,
+      "complete_branch_output_unavailable": 4,
+      "complete_branch_scoped_output_unavailable": 0,
+      "counterfactual_complete": 9,
+      "counterfactual_other_blocked": 0,
+      "counterfactual_protocol_invalid": 1,
+      "original_matched": 10,
+      "original_unmatched": 0
+    }
+  },
+  "summary_csv": {
+    "path": "data\\manifests\\pilot-replay-summary-20261028T120700493441Z.csv",
+    "sha256": "144129d386f75448499e99b2e74af123870c375d49c73140317429a6200fd4da"
+  },
+  "totals": {
+    "cases": 30,
+    "comparable_log_output": 21,
+    "comparable_scoped_output": 29,
+    "complete_branch_output_unavailable": 8,
+    "complete_branch_scoped_output_unavailable": 0,
+    "counterfactual_complete": 29,
+    "counterfactual_other_blocked": 0,
+    "counterfactual_protocol_invalid": 1,
+    "original_matched": 30,
+    "original_unmatched": 0
+  },
+  "tracking_csv_sha256": "0890b9152924dbd3bee332983aae747128b67c47b36747d987611164aeb014bb",
+  "transient_rpc_error_stages_preserved": 10,
+  "unique_cases": 30,
+  "unit_tests": 87,
+  "validation": {
+    "path": "docs\\validation-pilot-batch-20261028T120555Z.json",
+    "sha256": "e4e472a3cb97a6dd0bc1a4af1e0e44227b895be8ad2e6b5323b8f78171c81552"
+  }
+}

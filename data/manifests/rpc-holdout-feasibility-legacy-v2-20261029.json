@@ -1,0 +1,80 @@
+{
+  "created_at_utc": "2026-10-28T18:53:01.870927+00:00",
+  "frame": {
+    "component_sizes_descending": [
+      4,
+      1
+    ],
+    "connected_components": 2,
+    "eligible_after_pilot_exclusion": 5,
+    "mapped_with_sender_data": 5,
+    "pilot_exclusions_nonexclusive": {},
+    "scanned_candidate_rows": 5,
+    "selected_one_per_component": 2,
+    "selected_scope_status_counts": {
+      "SCOPE_UNVERIFIED": 1,
+      "SCOPE_VERIFIED": 1
+    },
+    "unmapped_candidate_case_ids": []
+  },
+  "inputs": {
+    "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+    "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data\\manifests\\rpc-candidate-pool-20261028T173623Z_fe363d1d.jsonl": "f1e3137bf76a4e7f0bbe0c7624f892ea21e4d8bb5eec8479796adc3ef8ce935a",
+    "data\\manifests\\rpc-candidate-scope-20261028T173623Z_fe363d1d.jsonl": "c5f7cd287676d240406740fac893546ad116f2da9c30cf9a045919ae70a6656e",
+    "data\\manifests\\rpc-candidate-strata-20261028T173623Z_fe363d1d.csv": "fd17dfa08ba110d31f2083b58f2df25e88d0cc02b11166b1f53fa11f66ce183e",
+    "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_1.json": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b"
+  },
+  "limitations": [
+    "Scope-unverified cases are not enrolled into a confirmatory denominator.",
+    "The random-block screen is a candidate sample, not a prevalence or recall sample.",
+    "This scan found no candidate passing the frozen ordinary-token scope gate; no original replay or counterfactual was run."
+  ],
+  "pilot_entities": {
+    "blocks": 0,
+    "cases": 30,
+    "mapped_cases": 0,
+    "pools": 0,
+    "role_hashes": 0,
+    "signers": 0,
+    "unmapped_case_ids": [
+      "RIS_c07b0eb6160c_7bde526c",
+      "RIS_90d22cdc4d4d_fa19d1d3",
+      "RIS_1c489ab42c31_2a887070",
+      "RIS_4105768aba93_2dec26f8",
+      "RIS_54e54944d6ca_f11ebe5e",
+      "RIS_29521e7c1d5c_917b1af8",
+      "RIS_8e7b233ac98a_e2493244",
+      "RIS_307501ff0407_3f413eb4",
+      "RIS_455a705ea41b_dcfc4fbd",
+      "RIS_a163cf97b493_5f8c856b",
+      "RIS_45bdd862990e_16c7d39c",
+      "RIS_bbaa05eda76c_dc5ef9a8",
+      "RIS_7c048ea03410_1e5938a2",
+      "RIS_c12d2a853ef9_a2922265",
+      "RIS_42d7d0c9a0ee_d145fba5",
+      "RIS_ca57a7850440_8b3de724",
+      "RIS_26c47da1ba09_9e7669f7",
+      "RIS_f6005f9ed21e_98da9919",
+      "RIS_d86bbe80f92c_0e3b6d07",
+      "RIS_6f6057216804_8e375be4",
+      "RIS_84da7d624df1_5530e432",
+      "RIS_78b31b3cd3ee_4c3badd4",
+      "RIS_ff955659dadd_e0f01e5c",
+      "RIS_cbc566ae5cb2_f9382bce",
+      "RIS_e468e2430184_af1f0fb1",
+      "RIS_90080896697f_3b85ea3d",
+      "RIS_78b0abe850b0_b3316b91",
+      "RIS_44fd79b0c273_f266da23",
+      "RIS_dcca2b29404e_d49ab17b",
+      "RIS_b50acdadaa6d_009c2a33"
+    ]
+  },
+  "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys and choose one random case per component.",
+  "read_only_rpc_calls": 15,
+  "rpc_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "seed": 20261029,
+  "selection_file": "data\\manifests\\rpc-holdout-feasibility-legacy-v2-20261029.jsonl",
+  "selection_sha256": "17ff170729956d873efd42befff721645d1be1c0218a90b73e91e063f133a042",
+  "status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY"
+}

@@ -1,0 +1,59 @@
+{
+  "candidate_pool_path": "data\\manifests\\holdout-external-shard2-20261029-20261028T175811Z-pool.jsonl",
+  "candidate_pool_sha256": "e85921b2d37831d2ed2d05430307c5761f769755fce0ae96c71f45469b07369e",
+  "components_with_registry_path_candidate": 2,
+  "connected_components": 23,
+  "created_at_utc": "2026-10-28T17:58:34.355875+00:00",
+  "eligible_rows_after_pilot_exclusion": 1464,
+  "limitations": [
+    "Published candidate roles are hypotheses, not independent labels.",
+    "Only one candidate per connected block/signer/pool component is sampled.",
+    "Scope gate is not original replay; no counterfactual or nonce-dependency outcome is produced.",
+    "The external arm is feasibility-only until the powered cluster and per-stratum quotas are met."
+  ],
+  "pilot_exclusion": {
+    "excluded_rows_by_nonexclusive_reason": {
+      "pilot_pool": 64,
+      "pilot_signer": 620
+    },
+    "mapped_pilot_cases": 30,
+    "pilot_blocks": 30,
+    "pilot_cases": 30,
+    "pilot_pools": 10,
+    "pilot_role_transactions": 90,
+    "pilot_signers": 44,
+    "unmapped_pilot_case_ids": []
+  },
+  "preprocessing_rejections": {
+    "duplicate_victim_event": 8,
+    "not_router02_exact_input_one_hop": 2627,
+    "not_uniswap_v2": 252
+  },
+  "raw_evidence_directory": "data\\raw\\holdout-external-shard2-20261029-20261028T175811Z",
+  "rpc_calls": 56,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_counts": {
+    "SCOPE_UNVERIFIED": 1,
+    "SCOPE_VERIFIED": 1
+  },
+  "scope_results_path": "data\\manifests\\holdout-external-shard2-20261029-20261028T175811Z-scope.jsonl",
+  "scope_results_sha256": "cfa814bb7e6139c814deb9f6a72b1405798b0afb8e4f0eaa8e523456af1e7721",
+  "screening_script_sha256": "cf099ccff2057b16563cb38e804920069f99507409897650cd0a005320b8a74a",
+  "seed": 20261029,
+  "selected_by_stratum": {
+    "adjacent": 1,
+    "disagreement_revert_ambiguous": 1
+  },
+  "selected_cases_path": "data\\manifests\\holdout-external-shard2-20261029-20261028T175811Z.jsonl",
+  "selected_cases_sha256": "14aa97e34708b69cbd72971fd01ef5651c68b42a2a055127aa8ea29ae1a9ee91",
+  "source_block_range": [
+    11565090,
+    13171760
+  ],
+  "source_commit": "79d31e0a07b702b5eabb849ac5d513863cad8bb3",
+  "source_path": "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_2.json",
+  "source_preprocessing_script_sha256": "c4de419fcc4d7afea6b9273891898459a84581247e8292349d2c4fe03b9decf9",
+  "source_rows_before_pilot_exclusion": 2113,
+  "source_sha256": "2aa4d02d2a1b6ce9019d4e6d1b0316e9f2e9a2301e6508dc765aaf75b2ca5567",
+  "status": "EXTERNAL_SHARD_FEASIBILITY_SCOPE_SCREEN"
+}

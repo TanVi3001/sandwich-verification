@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0x2cc66cd9dd20898d68881e398254df5a4a240e14ca1e5fdf1f2527f2b01463ce",
+  "case_id": "RIS_b50acdadaa6d_009c2a33",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0x4d4786384eb4e356ea2df195bbe84c89440accf0",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0xaec7e1f531bb09115103c53ba76829910ec48966",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "parent_state_root": "0x7a8443a663e82c859114e56866dd025c778fffeb3e266ed667661cc4dde4abba",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0xaec7e1f531bb09115103c53ba76829910ec48966": {
+          "expected_runtime_code_hash": "0xeca0c0d6d8ef276ce002b80ee6b348d9fde7f76c58b64c78d918385f9f24165a",
+          "source_snapshot_sha256": "b23b6f69da7d81edc72a3197f6d21d80dd4cafe8b5a544e2c79b62f1642274f7",
+          "transfer_review": "Verified _transfer performs ordinary balance movement and emits Transfer; no fee hook."
+        },
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+          "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0xaec7e1f531bb09115103c53ba76829910ec48966": "0xeca0c0d6d8ef276ce002b80ee6b348d9fde7f76c58b64c78d918385f9f24165a",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+      },
+      "token_source_references": {
+        "0xaec7e1f531bb09115103c53ba76829910ec48966": "https://etherscan.io/address/0xaec7e1f531bb09115103c53ba76829910ec48966#code",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "native_eth_via_weth_withdrawal",
+      "victim_output_raw": "3826859246687852088",
+      "victim_receipt_status": 1,
+      "weth_pair_transfer_matches_swap": true,
+      "weth_withdrawal_matches_swap": true,
+      "witness_path": "data\\raw\\rolling-expanded-screen-20261028T055740Z_token_scope\\RIS_b50acdadaa6d_009c2a33.witness.json",
+      "witness_sha256": "abccb2be4afd55ad20d6cb1008e466ab1e2517a4352b86425284230f35920b47"
+    },
+    "scope_result_path": "data\\manifests\\rolling-shadows-expanded-scope-20261028T055740Z_token_scope.jsonl",
+    "scope_result_sha256": "4a5e52d34c11222ca8a27fabe67dc9a4cc24da33a329a3ce2a46b3b3c405fc43"
+  },
+  "parent_hash": "0x457558466d8cce6df5400bc31cbaddc203c7b1d5115efcd57f69f702105f6bf6",
+  "parent_state_root": "0x7a8443a663e82c859114e56866dd025c778fffeb3e266ed667661cc4dde4abba",
+  "qualification": "Parent-root scope and source/runtime review; source suspect roles are hypotheses, not ownership/intent or ground truth.",
+  "scope_verified": true
+}

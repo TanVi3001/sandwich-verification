@@ -1,0 +1,17 @@
+{
+  "command": "uv run python -m unittest discover -s tests -q",
+  "dataset_used_as_test_suite": false,
+  "diff_check": "git diff --check: PASS",
+  "elapsed_seconds": 8.861,
+  "files": {
+    "scripts/report_pilot_resume.py": "76e6b3c3cc158972a2bb71bf81bc60003c5aaf959709fb5cc8fe4e592f86b51c",
+    "scripts/resume_pilot_batch.py": "b65054ed065524ad3622cd1cfed1057e68bd0246464a737d5bd0eb15bedd1b98",
+    "scripts/scoped_output.py": "86d24746419abed9e43e71ba48dfd95590333e321bf849a11cb2d9a86eca1fba",
+    "tests/unit/test_pilot_report.py": "0bdfb4248d62e2a487126066836dcbf22113d4e1c9d3d40491a3df4619572174",
+    "tests/unit/test_pilot_resume.py": "a919de6d9755976ef2b5d4657e4209d9309834b603cec63aa82052ab40c14180",
+    "tests/unit/test_scoped_output.py": "8f401fed1a0d574d7ca0f484373099eb8d60b4cc52c9c1fb7f46002b24d0de04"
+  },
+  "live_rpc_used_by_tests": false,
+  "result": "PASS",
+  "tests": 87
+}

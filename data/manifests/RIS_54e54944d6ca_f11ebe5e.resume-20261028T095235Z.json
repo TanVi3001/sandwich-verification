@@ -1,0 +1,151 @@
+{
+  "archive_probe": "data\\manifests\\RIS_54e54944d6ca_f11ebe5e.archive-probe-20261028T094656Z.json",
+  "archive_probe_sha256": "86abfeb498d8864f6a807cc4b337bb7dd98e6f5a10a6cc8519c8eeb7a665c63a",
+  "block_hash": "0xc1639c4b490955900d1247823bd28905a921dc4b9e41b06807dca12c9a15033d",
+  "block_number": 12969206,
+  "bundle": "data\\raw\\20261028T033153109052Z_RIS_54e54944d6ca_f11ebe5e_a9a52b4f",
+  "bundle_checksum_valid": true,
+  "bundle_manifest_sha256": "70806da9b69ae5e1aee04ebebc8f1fa33acb79d0e4dbee2f8ad4f9d656ce8c92",
+  "cache": {
+    "additional_witness_rpc_calls": 208,
+    "prior_entries": 1010,
+    "prior_entries_preserved": true,
+    "resumed_entries": 1218
+  },
+  "case_id": "RIS_54e54944d6ca_f11ebe5e",
+  "commands": {
+    "counterfactual_offline": "uv run sandwich-verification replay-counterfactual data\\raw\\20261028T033153109052Z_RIS_54e54944d6ca_f11ebe5e_a9a52b4f artifacts\\runs\\20261028T094712890881Z_evm_original_0e3ea329 --offline --witness artifacts\\runs\\20261028T094712890881Z_evm_original_0e3ea329\\state-witness.json --max-rpc-calls 0",
+    "original_offline": "uv run sandwich-verification replay-actual data\\raw\\20261028T033153109052Z_RIS_54e54944d6ca_f11ebe5e_a9a52b4f --offline --witness artifacts\\runs\\20261028T094712890881Z_evm_original_0e3ea329\\state-witness.json --max-rpc-calls 0",
+    "original_online": "uv run sandwich-verification replay-actual data\\raw\\20261028T033153109052Z_RIS_54e54944d6ca_f11ebe5e_a9a52b4f --witness artifacts\\runs\\20261028T033202620143Z_evm_original_d545755c\\state-witness.json --max-rpc-calls 5000"
+  },
+  "counterfactual_execution": {
+    "complete": true,
+    "retained_count": 168,
+    "revert_count": 1,
+    "success_count": 167,
+    "valid": true
+  },
+  "counterfactual_retained_signed_order_verified": true,
+  "created_at_utc": "2026-10-28T09:52:36.325040+00:00",
+  "interpretation": "Matched receipts and a complete remove-suspects branch establish a conditional log-derived output effect for this intervention. Independent balances, full sandwich criteria, ownership/intent, and profit/loss are not certified.",
+  "limits": [
+    "PoW/consensus",
+    "end-of-block state root",
+    "sandwich scope/linkage/economics",
+    "victim token output independent of logs",
+    "historical token/native balances"
+  ],
+  "original_comparison": {
+    "balance_comparisons": [],
+    "checked_fields": [
+      "signed transaction hashes/senders",
+      "full transaction trie root",
+      "header RLP hashes",
+      "receipt status",
+      "gasUsed",
+      "cumulativeGasUsed",
+      "ordered log address/topics/data",
+      "victim output amount decoded from matched ERC-20 Transfer receipt log"
+    ],
+    "compared_transactions": 170,
+    "differences": [],
+    "matched": true,
+    "observation_source": "checksum-covered source bundle; synthetic evidence is labelled separately",
+    "unchecked_fields": [
+      "PoW/consensus",
+      "end-of-block state root",
+      "sandwich scope/linkage/economics",
+      "victim token output independent of logs",
+      "historical token/native balances"
+    ]
+  },
+  "parent_hash": "0xeddfd7c2f00dee6bfa5d49e6d823cec9197f44be2e5d7b04cacc136ce6589fe1",
+  "parent_state_root": "0x8679dee8764bdaebcefc6fc9c6e26b663a15800e2d47eb4c450b14c23a2da872",
+  "primary_stratum": "adjacent",
+  "removed_transactions": [
+    {
+      "index": 0,
+      "tx_hash": "0xda76f32e8b5e704884e8b9d9e15a1cf21f271a020acea44b104d3d45a02fd331"
+    },
+    {
+      "index": 2,
+      "tx_hash": "0xdaa5541fca70cd7abf69f5e108e2b4904a08e93ba3eca4416239489c9fcaed74"
+    }
+  ],
+  "research_verdict": "INCONCLUSIVE",
+  "rpc_policy": {
+    "fallback": "https://eth-mainnet.public.blastapi.io",
+    "local_node_available": false,
+    "new_witness_request_cap": 5000,
+    "primary": "https://rpc.mevblocker.io",
+    "private_archive_rpc_configured": false,
+    "short_capability_probe_only": true
+  },
+  "runs": {
+    "counterfactual_offline": {
+      "elapsed_seconds": 14.785543300007703,
+      "manifest_sha256": "5239905d80b98fc6678b339b931e8f8ce87f78c6d9cc1183c465b69a7a59c56a",
+      "offline": true,
+      "path": "artifacts\\runs\\20261028T094951300107Z_evm_remove_suspects_522cd9c4",
+      "report_sha256": "e7d62c8355ff5e6a83ab83e7bd931efa89c02d8d60ff732a3d1a2f85e18707e7",
+      "witness_rpc_calls": 0,
+      "witness_sha256": "d0e5a09be305c52f3cc1fa5b2120c460e5efe80ed44ee4db87aab9ada787d835"
+    },
+    "original_offline": {
+      "elapsed_seconds": 14.83564390000538,
+      "manifest_sha256": "e8215569e65906e001dcda10ac68162afb9ad19fcd56ce56b244f5b0ec49362c",
+      "offline": true,
+      "path": "artifacts\\runs\\20261028T094951125609Z_evm_original_eca26133",
+      "report_sha256": "1c542687a07a68c3ec4e5cab66a8dcd35dd6a47f37f91a6fca35fcf830a399b8",
+      "witness_rpc_calls": 0,
+      "witness_sha256": "d0e5a09be305c52f3cc1fa5b2120c460e5efe80ed44ee4db87aab9ada787d835"
+    },
+    "original_online": {
+      "elapsed_seconds": 116.56613189997734,
+      "manifest_sha256": "1cbe28ab6197917b5bbc0c42e71baccbfb41b4d0bbf3cb8ed128314cfd476f0a",
+      "offline": false,
+      "path": "artifacts\\runs\\20261028T094712890881Z_evm_original_0e3ea329",
+      "report_sha256": "1c542687a07a68c3ec4e5cab66a8dcd35dd6a47f37f91a6fca35fcf830a399b8",
+      "witness_rpc_calls": 208,
+      "witness_sha256": "d0e5a09be305c52f3cc1fa5b2120c460e5efe80ed44ee4db87aab9ada787d835"
+    },
+    "prior_original": {
+      "elapsed_seconds": 494.9604804000119,
+      "manifest_sha256": "e29cb9a495c33e3ea921a91cded6eb6c88c95b9d9ff32090ff18c37d8801cc9c",
+      "offline": false,
+      "path": "artifacts\\runs\\20261028T033202620143Z_evm_original_d545755c",
+      "report_sha256": "3cad3f64c8c159025a3e000c648fda3a118c2d1562ae82243cd19ac4f8440da5",
+      "witness_rpc_calls": 1000,
+      "witness_sha256": "49172788751b82a0679d8aa9e7328c0a17fbf3993c4d5390a05007f84c28fdb0"
+    }
+  },
+  "scope_sidecar": "data\\manifests\\RIS_54e54944d6ca_f11ebe5e.scope.json",
+  "scope_sidecar_sha256": "c40f3707745a1faa828a1fb54cd635a710490a3962fd1f7846d613947729acf7",
+  "selection": {
+    "block_transactions": 170,
+    "prior_steps": 154,
+    "qualification": "Engineering resume priority based on cached progress; not a new random sample or attack label.",
+    "remaining_transactions": 16,
+    "rule": "Fewest remaining full-block transactions after prior cached replay, within the unchanged preselected 30-case sample."
+  },
+  "source_aggregate": "data\\manifests\\rolling-shadows-expanded-pilot-aggregate-20261028T070519Z.json",
+  "source_aggregate_sha256": "327ac97d25e51ddbf46e5b95fd46452b8c3b5b72d815ddb233dc75097f88a98e",
+  "status": "ORIGINAL_MATCHED_AND_COUNTERFACTUAL_REPLAYED_OFFLINE",
+  "victim": {
+    "counterfactual_gas_used": 102942,
+    "counterfactual_status": 1,
+    "delta_output_percent": "4.98441220068660221602872950302417263921483167124795048045299",
+    "original_gas_used": 92526,
+    "original_status": 1,
+    "output_comparison": {
+      "actual_output_raw": 12639104034209435234002190325,
+      "basis": "matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+      "comparable": true,
+      "counterfactual_output_raw": 13269089077748042865741952580,
+      "delta_output_raw": 629985043538607631739762255,
+      "token": "0xd0f57b427971ea60909a28648987141a81f8dc03",
+      "token_balances_independently_checked": false
+    },
+    "tx_hash": "0xf11ebe5e03a567867549b2e53297e13cbbdf87be8bdd3a3e647545118fee014d"
+  }
+}

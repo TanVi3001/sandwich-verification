@@ -1,0 +1,92 @@
+{
+  "candidate_count": 2234,
+  "candidate_filters": {
+    "exact_input_selectors": [
+      "0x18cbafe5",
+      "0x38ed1739",
+      "0x7ff36ab5"
+    ],
+    "exchange_name": "Uniswap V2",
+    "one_hop": true,
+    "router": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d"
+  },
+  "candidate_pool_path": "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl",
+  "candidate_pool_sha256": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+  "dataset": "Rolling in the Shadows Ethereum sandwich detector output, one JSONL shard",
+  "dataset_commit": "79d31e0a07b702b5eabb849ac5d513863cad8bb3",
+  "dataset_file": "data/mev/sandwiching/ethereum/mev_sandwich_results_1.json",
+  "dataset_file_bytes": 17466993,
+  "dataset_file_sha256": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b",
+  "dataset_file_url": "https://raw.githubusercontent.com/christoftorres/Rolling-in-the-Shadows/79d31e0a07b702b5eabb849ac5d513863cad8bb3/data/mev/sandwiching/ethereum/mev_sandwich_results_1.json",
+  "dataset_repository": "https://github.com/christoftorres/Rolling-in-the-Shadows",
+  "known_prior_seed_role_hashes_excluded": [
+    "0x38af50c691fe2c2441f4ddddb1aa3217581343d601165178807148d9266c0546",
+    "0x65a1a18bb912aa8db5bfd460bd6a7ac91aa6d5dbb8ca161b293b19316485b219",
+    "0x751dd477da3938f1df632ffa77bd5fb0667ff0229eca42df5de5917ff323cef2",
+    "0x87b5d812c93001ec0d9f95c1922efed54b78b30e91805c09f86b1048e17c66d6",
+    "0xac944197e1d1ea44750db16d228bb323c5517282e41edae483e2cc4788378ffc",
+    "0xbf6e1f11f53890455990ec10f3078549b12e05894eeb55f45c24267118038a6a",
+    "0xcef9ef2886b6fb04c7185673123b2f2794a048e41e45018ec6026d335226769c",
+    "0xd547e581b6d9f20362455d828a3e119283396fcdac7773113e357a6e44d5e893",
+    "0xded32160d46157f1315c99ac57414b634aecd72fa985a1f00d7ca700071746c8",
+    "0xea1f0d4b4e427671350db3c2c24d48bf06460eb08f901bc1b02e43221d1c7a1c",
+    "0xf493d8254568a7c89f4e2ad9e9fb5a7243374d3cd873dea3657e9b7d83be4054",
+    "0xf65a9e8cc12449b96e8552528b8dd662b4cc0d3dbd8f5d6aca56149e530589c8"
+  ],
+  "known_source_token_candidate_count": 7,
+  "known_source_token_stratum_counts": {
+    "adjacent": 1,
+    "background_same_pool_swap": 6
+  },
+  "limitations": [
+    "The dataset contains another research detector's candidates and does not supply independent ground truth.",
+    "This is one shard, not a complete reproduction of the paper's dataset or detector.",
+    "Only direct canonical Uniswap V2 Router02 one-hop exact-input victims were imported.",
+    "Source detector front/back roles remain hypotheses; ownership and intent are not inferred.",
+    "Scope was run on a deterministic stratified sample plus the small manually source-reviewed-token subset.",
+    "Original full-block replay and any counterfactual remain separate later steps."
+  ],
+  "observed_shard_range": {
+    "all_pre_merge": true,
+    "max_block": 13171666,
+    "min_block": 11565022
+  },
+  "pair_block_groups_checked": 2225,
+  "pair_swap_log_rpc_methods": 2225,
+  "pair_swap_logs_path": "data\\raw\\rolling-screen-20261028T021341Z_rolling_10a64416\\same_pool_swap_logs.jsonl",
+  "pair_swap_logs_sha256": "3eef7120680b36fc83e271a8efa807e34407a83a4e29a2b391291e05c7d60fdd",
+  "paper_ethereum_coverage": {
+    "from_block": 11565019,
+    "to_block": 18037987
+  },
+  "raw_evidence_directory": "data\\raw\\rolling-screen-20261028T021341Z_rolling_10a64416",
+  "rejected_counts": {
+    "duplicate_victim_event": 13,
+    "not_router02_exact_input_one_hop": 2525,
+    "not_uniswap_v2": 228
+  },
+  "rpc_source_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_gate_counts": {
+    "SCOPE_UNVERIFIED": 29,
+    "SCOPE_VERIFIED": 7
+  },
+  "scope_results_path": "data\\manifests\\rolling-shadows-scope-20261028T021341Z_rolling_10a64416.jsonl",
+  "scope_results_sha256": "e2bf26794f996f8c63d0f375a213cbcd0b0a9e07e5f4cc71811046bccf943da9",
+  "scope_sample_count": 36,
+  "scope_sample_token_subset": "All candidates whose one-hop path is entirely in the manually reviewed token source list were included; remaining scope sample is deterministic and stratified.",
+  "selection": {
+    "rule": "sha256(seed:case_id) ascending within each verified structural stratum",
+    "scope_gate_per_stratum": 10,
+    "seed": 42
+  },
+  "source_labels_are_ground_truth": false,
+  "source_rows_read": 5000,
+  "status": "COMPLETE_SCREENING_SCOPE_SAMPLE",
+  "strata_path": "data\\manifests\\rolling-shadows-strata-20261028T021341Z_rolling_10a64416.csv",
+  "strata_sha256": "83b1c4346e1428a68770ce7ec8995d55419dd8a089df377a42cfe3584e95dd86",
+  "stratum_counts": {
+    "adjacent": 1211,
+    "background_same_pool_swap": 206,
+    "disagreement_revert_ambiguous": 817
+  }
+}

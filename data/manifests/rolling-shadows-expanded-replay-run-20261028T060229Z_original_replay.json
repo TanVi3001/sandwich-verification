@@ -1,0 +1,42 @@
+{
+  "all_bundles_checksum_valid": true,
+  "bytes_received": null,
+  "counterfactual_counts": {
+    "NOT_RUN_ORIGINAL_NOT_MATCHED": 7
+  },
+  "counterfactual_policy": "Run only after ORIGINAL_REPLAY_MATCHED and a checksum-recorded scope sidecar was written.",
+  "created_at_utc": "2026-10-28T07:04:38.376148+00:00",
+  "finalization_note": "All seven collection/replay rows completed and were written. The runner then raised ValueError while computing a path relative to the repository because --scope-run was supplied as a relative path. This manifest was reconstructed from the completed per-case results and run manifests; aggregate bytes_received was not persisted.",
+  "full_block_requested": true,
+  "full_block_transaction_count": 1439,
+  "max_transactions": 1000,
+  "original_replay_counts": {
+    "INCONCLUSIVE": 7
+  },
+  "raw_evidence_directory": "data\\raw\\rolling-expanded-replay-20261028T060229Z_original_replay",
+  "results_path": "data\\manifests\\rolling-shadows-expanded-replay-results-20261028T060229Z_original_replay.jsonl",
+  "results_sha256": "602b466fce9eefbcb2d617f513b99c16007e2377ca2d8c2eafc50a7748fbd657",
+  "rpc_calls": 7133,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "sample_size": 30,
+  "scope_results": "data\\manifests\\rolling-shadows-expanded-scope-20261028T055740Z_token_scope.jsonl",
+  "scope_results_sha256": "4a5e52d34c11222ca8a27fabe67dc9a4cc24da33a329a3ce2a46b3b3c405fc43",
+  "scope_run": "data\\manifests\\rolling-shadows-expanded-run-20261028T055740Z_token_scope.json",
+  "scope_run_sha256": "702ed1259ffe38f3a0c1943c12bf4abdd9a1d555200e5193287fd85e2ce0bffe",
+  "scope_verified_count": 7,
+  "seed_manifest": "data\\manifests\\rolling-shadows-expanded-case-seeds-20261028T060229Z_original_replay.jsonl",
+  "seed_manifest_sha256": "464293c68d8a7bf462a14e7823540275f432d2c821ab834d39b8dd3db349215b",
+  "selected_case_ids": [
+    "RIS_bbaa05eda76c_dc5ef9a8",
+    "RIS_42d7d0c9a0ee_d145fba5",
+    "RIS_f6005f9ed21e_98da9919",
+    "RIS_78b31b3cd3ee_4c3badd4",
+    "RIS_90080896697f_3b85ea3d",
+    "RIS_78b0abe850b0_b3316b91",
+    "RIS_b50acdadaa6d_009c2a33"
+  ],
+  "source_pool": "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl",
+  "source_pool_sha256": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+  "status": "FULL_BLOCK_ORIGINAL_REPLAY_COMPLETE",
+  "witness_rpc_calls": 7000
+}

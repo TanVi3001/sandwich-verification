@@ -1,0 +1,80 @@
+{
+  "approximately_tod_counts": {
+    "True": 30
+  },
+  "attempt_status_counts": {
+    "COMPLETED": 30
+  },
+  "audit_script_sha256": "78f1d6fdcd093262a93e52c8196370899497ba92f9388a13328651293b4fbe26",
+  "audited_cases": 30,
+  "by_stratum": {
+    "adjacent": {
+      "cases": 10,
+      "completed": 10,
+      "results": {
+        "TOD": 10
+      }
+    },
+    "background_same_pool_swap": {
+      "cases": 10,
+      "completed": 10,
+      "results": {
+        "TOD": 10
+      }
+    },
+    "disagreement_revert_ambiguous": {
+      "cases": 10,
+      "completed": 10,
+      "results": {
+        "TOD": 10
+      }
+    }
+  },
+  "captured_trace_file_count": 300,
+  "case_snapshot_sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+  "code_hash_fields_with_code": 6686,
+  "compatibility_adapter_sha256": "047adf44685dfdc507ee082d110d6b11dfca5c57059cc60df51f5cc3f1f4d6d8",
+  "compatibility_adapter_totals": {
+    "canonical_balance_deltas_used_for_affordability": 56,
+    "code_hash_fields_removed": 6695,
+    "code_hash_values_verified_against_code": 6686,
+    "debug_call_vs_block_balance_delta_disagreements": 29,
+    "gas_filter_absent_balance_fields_skipped": 282,
+    "gas_filter_balance_fields_removed": 198,
+    "state_override_storage_values_padded": 84282
+  },
+  "failures": [],
+  "manifest_path": "data/manifests/lechner-tod-pilot-20261028T151700Z-fixedgas.json",
+  "manifest_sha256": "f3e8111c64be31f0bb115a826f7de922b2fd4d2c907bf57b940854d0ff49d26d",
+  "nonzero_code_hash_fields_without_code": 0,
+  "overall_tod_counts": {
+    "True": 30
+  },
+  "planned_cases": 30,
+  "property_false_counts": {
+    "attacker_gain_and_victim_loss": 29,
+    "attacker_gain_and_victim_loss_approximation": 30,
+    "erc20_approval": 30,
+    "tod_amount": 22,
+    "tod_receiver": 30,
+    "tod_transfer": 20
+  },
+  "property_true_counts": {
+    "attacker_gain_and_victim_loss": 1,
+    "tod_amount": 8,
+    "tod_transfer": 10
+  },
+  "results_jsonl_sha256": "482eff6f7a3b70b1275f1557d964e607988ced8681f7d6acb5a22f2ee10ab832",
+  "run_id": "lechner-tod-pilot-20261028T151700Z-fixedgas",
+  "schema_version": 1,
+  "status": "PASS",
+  "structural_input_sha256": "1aba4008ae32e587c156c74834bb62d3e320f3835bdbd5f3e250b76592733b6a",
+  "summary_csv_sha256": "0ed61d1b3d91a754d276955702df19ae5a4449691fb9c322508f50a4c1825068",
+  "t_race_result_counts": {
+    "TOD": 30
+  },
+  "verified_block_trace_count": 30,
+  "verified_output_file_count": 240,
+  "verified_trace_call_count": 270,
+  "zero_code_hash_fields_without_code": 9
+}

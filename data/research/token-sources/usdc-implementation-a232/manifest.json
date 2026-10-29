@@ -1,0 +1,40 @@
+{
+  "chain_id": 1,
+  "compiler": "solc",
+  "compiler_version": "0.6.12+commit.27d51765",
+  "created_at_utc": "2026-10-28T18:51:22.719297+00:00",
+  "fully_qualified_name": "FiatTokenV2_1.sol:FiatTokenV2_1",
+  "implementation_address": "0xa2327a938febf5fec13bacfb16ae10ecbc4cbdcf",
+  "implementation_code_hash": "0x10d68f9bb2ba9f5e9163cadc4a3446be0c6b2ab8b1b65079e79dcd94a6dc329c",
+  "implementation_runtime_bytes": 21483,
+  "parent_and_sourcify_runtime_byte_equal": true,
+  "parent_hash": "0x82ed54496aaec397d197c2c5c7784c0345f97868161080e869af9bdad6f041a8",
+  "parent_runtime_keccak256": "0x10d68f9bb2ba9f5e9163cadc4a3446be0c6b2ab8b1b65079e79dcd94a6dc329c",
+  "parent_state_root": "0x97e812bf09e2b9ac6346cdb75dd5b5c9e17afeba50615b9d54f77b5d3c09dc7d",
+  "parent_witness": "data/raw/20261028T172059Z_public_rpc_v2_fe363d1d/RPC13362009_8ad029ba.witness.partial.json",
+  "parent_witness_sha256": "4dde455727674ba03b78390184a9e4e3ff347a95739cc667fe3e1f5fb9d16a35",
+  "qualification_limit": "Sourcify reports an exact runtime match and the returned on-chain runtime bytes equal the code captured in the parent-state witness. The archived compiler source is therefore tied to this implementation runtime. This does not establish token state at any other block or independently recompile the source.",
+  "source_behavior_review": {
+    "scope_consequence": "This implementation has administrator-controlled pause and blacklist behavior. Under the frozen holdout protocol's ordinary-transfer requirement, USDC candidates stay OUT_OF_SCOPE; recognizing this implementation hash does not promote them.",
+    "transfer_and_transferFrom_are_exact_amount": true,
+    "transfer_and_transferFrom_have_notBlacklisted_guards": true,
+    "transfer_and_transferFrom_have_whenNotPaused_modifier": true
+  },
+  "source_snapshot_sha256": "7508164e4ec51e18f51b21ee33acdc7b0b199e5188d24736ff0734b3c84d5124",
+  "sources": [
+    {
+      "bytes_utf8": 77645,
+      "keccak256_utf8": "0xa39144f312bcc0f8b6362443fcbb13fb178153decb5b5770579d4de89a551f4a",
+      "local_path": "data/research/token-sources/usdc-implementation-a232/sources/FiatTokenV2_1.sol",
+      "sha256_utf8": "4c49fd465722f287ff1774bc90879464e38d34ca1680b13ac0e7ec5086cf8e5c",
+      "source_name": "FiatTokenV2_1.sol"
+    }
+  ],
+  "sourcify_match": "match",
+  "sourcify_match_id": "1720637",
+  "sourcify_runtime_bytes": 21483,
+  "sourcify_runtime_keccak256": "0x10d68f9bb2ba9f5e9163cadc4a3446be0c6b2ab8b1b65079e79dcd94a6dc329c",
+  "sourcify_runtime_match": "match",
+  "sourcify_url": "https://sourcify.dev/server/v2/contract/1/0xa2327a938febf5fec13bacfb16ae10ecbc4cbdcf?fields=all",
+  "sourcify_verified_at": "2024-08-08T13:43:31Z"
+}

@@ -1,0 +1,58 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0xc1639c4b490955900d1247823bd28905a921dc4b9e41b06807dca12c9a15033d",
+  "case_id": "RIS_54e54944d6ca_f11ebe5e",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0xb0f2ed6c57a45e06b6422217184f8ebe2340ddd3",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_token1": "0xd0f57b427971ea60909a28648987141a81f8dc03",
+      "parent_state_root": "0x8679dee8764bdaebcefc6fc9c6e26b663a15800e2d47eb4c450b14c23a2da872",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+          "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+        },
+        "0xd0f57b427971ea60909a28648987141a81f8dc03": {
+          "expected_runtime_code_hash": "0x6f1ff711db00d69f4fca8eacff8ca58c0a728707d036051996582b2941f19fd1",
+          "source_snapshot_sha256": "1dea4345dba50bddccbf01032007be4f821d453656162838bf5df3e929ddd7ae",
+          "transfer_review": "Verified ERC20 _transfer performs ordinary balance movement and emits Transfer; no fee hook."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+        "0xd0f57b427971ea60909a28648987141a81f8dc03": "0x6f1ff711db00d69f4fca8eacff8ca58c0a728707d036051996582b2941f19fd1"
+      },
+      "token_source_references": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code",
+        "0xd0f57b427971ea60909a28648987141a81f8dc03": "https://etherscan.io/address/0xd0f57b427971ea60909a28648987141a81f8dc03#code"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "erc20_transfer",
+      "victim_output_raw": "12639104034209435234002190325",
+      "victim_receipt_status": 1,
+      "witness_path": "data\\raw\\rolling-expanded-screen-20261028T055740Z_token_scope\\RIS_54e54944d6ca_f11ebe5e.witness.json",
+      "witness_sha256": "a7b8ba708cc753072c4f8cbabd22327778e7b6c7881c6595da148b2c5ef4201e"
+    },
+    "scope_result_path": "data\\manifests\\rolling-shadows-expanded-scope-20261028T055740Z_token_scope.jsonl",
+    "scope_result_sha256": "4a5e52d34c11222ca8a27fabe67dc9a4cc24da33a329a3ce2a46b3b3c405fc43",
+    "token_registry": "data/manifests/token-scope-registry.json",
+    "token_registry_sha256": "e7c305308ab305430008f3a98d0b3ae681a4c202789b2a24b0616660b8deea5c"
+  },
+  "parent_hash": "0xeddfd7c2f00dee6bfa5d49e6d823cec9197f44be2e5d7b04cacc136ce6589fe1",
+  "parent_state_root": "0x8679dee8764bdaebcefc6fc9c6e26b663a15800e2d47eb4c450b14c23a2da872",
+  "qualification": "Pinned source/runtime token review and parent-root proof, canonical V2 pool/router relation, and victim Transfer amount matching the pair Swap output. Suspect hashes remain source-role hypotheses; common ownership and intent are not certified.",
+  "scope_verified": true
+}

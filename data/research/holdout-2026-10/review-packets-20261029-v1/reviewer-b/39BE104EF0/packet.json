@@ -1,0 +1,67 @@
+{
+  "blind_case_id": "39BE104EF0",
+  "block_reference": {
+    "block_hash": "0x24a7f9f6552ede4c9d6b60170d0960a140b6976cd96c588b584b1dfbe9e27ecc",
+    "block_number": 11792953,
+    "chain_id": 1,
+    "parent_hash": "0xb9ab3e1136a7db320f30b4b0e5cf9d4a1ea471f879f69b3d24a6ccae33a90a1b",
+    "transaction_count": 129
+  },
+  "candidate_source": "WITHHELD",
+  "candidate_source_label": "WITHHELD",
+  "candidate_transaction_hashes_unordered": [
+    "0x668f2a34df8542f7555ace6b11097659ca0f514497667412a5d80fe30854570e",
+    "0x9e7704076894c0322297eab36eb06dda5e3cc53025494dc09189520576586105",
+    "0x2ad9b21fcdcedd1442107e451faf283be735ab99d0eb94ae610a7b153d6903ad"
+  ],
+  "known_packet_limitations": [
+    "The candidate transaction hashes are supplied as an unordered set; no role is assigned to any hash.",
+    "Public on-chain identifiers can make source recognition possible; reviewers must not search candidate-source labels or detector outputs before locking their form.",
+    "Reviewers must mark missing asset-flow, valuation, cost, or matched-branch evidence as UNKNOWN, UNVALUED, or INCONCLUSIVE under protocol v1."
+  ],
+  "nonce_dependency_result": "WITHHELD",
+  "project_prediction": "WITHHELD",
+  "project_replay_or_counterfactual_results": "WITHHELD",
+  "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+  "protocol_version": "v1",
+  "review_scope": "Independently adjudicate the seven protocol axes using only this packet and cited primary evidence.",
+  "reviewer_id": "R-B",
+  "scope_primary_evidence": {
+    "all_parent_code_proofs_verified": true,
+    "factory_get_pair": "0x004375dff511095cc5a197a54140a24efef3a416",
+    "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "pair_token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "pair_token1": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "parent_state_root": "0xab7a6a6a2a1911bbcccfe3aa564aba2b02a820ead58dad62410659935fbde67a",
+    "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token_registry_review": {
+      "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": {
+        "expected_runtime_code_hash": "0x131ff5c755b710d543ea70fede2eb38e5d15b1456df0ae932ba12e2786f7e5df",
+        "source_snapshot_sha256": null,
+        "transfer_review": "Reviewed WBTC transfer implementation; exact amount movement, no transfer fee."
+      },
+      "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
+        "expected_runtime_code_hash": "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505",
+        "source_snapshot_sha256": null,
+        "transfer_review": "FiatTokenV2 proxy; parent-state EIP-1967 slot and implementation code hash are separately verified by the scope gate."
+      }
+    },
+    "token_runtime_code_hashes": {
+      "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": "0x131ff5c755b710d543ea70fede2eb38e5d15b1456df0ae932ba12e2786f7e5df",
+      "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505"
+    },
+    "token_source_references": {
+      "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": "https://etherscan.io/address/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599#code",
+      "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "https://github.com/circlefin/stablecoin-evm/blob/master/contracts/v2/FiatTokenV2.sol"
+    },
+    "transfer_matches_swap": true,
+    "usdc_implementation": "0xb7277a6e95992041568d9391d09d0122023778a2",
+    "usdc_implementation_code_hash": "0x6585b3e681cfbce2d13afdb0454af969e56e1bcc874f5445defd939a81d578d3",
+    "usdc_implementation_storage_slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+    "victim_output_kind": "erc20_transfer",
+    "victim_output_raw": "107996518",
+    "victim_receipt_status": 1
+  }
+}

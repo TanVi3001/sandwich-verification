@@ -1,0 +1,73 @@
+{
+  "created_at_utc": "2026-10-28T18:16:10Z",
+  "status": "FEASIBILITY_ONLY_NOT_A_RATE_ESTIMATE",
+  "intervention": "remove-suspects-v1",
+  "sample_definition": "Pilot-excluded scope-qualified external candidate cases with a matched original replay; one case per block/signer/pool component.",
+  "source_independence": "Case block/signer/pool groups are distinct from the inspected pilot and from each other, but the external candidate source is Rolling-in-the-Shadows, which also contributed to the pilot. Source-level independence is not established.",
+  "stratum_results": {
+    "adjacent": {
+      "selected_scope_qualified": 1,
+      "original_replay_matched": 1,
+      "counterfactual_evaluable": 1,
+      "nonce_dependency_yes": 1,
+      "nonce_dependency_no": 0,
+      "unknown_or_unmeasured": 0,
+      "full_block_protocol_invalid": 1,
+      "victim_horizon_comparable": 1,
+      "descriptive_fraction_among_evaluable": "1/1",
+      "wilson_95_interval": [0.20654931437723745, 1.0],
+      "interpretation": "Single feasibility observation; the interval is too wide for a population claim."
+    },
+    "background_same_pool_swap": {
+      "selected_scope_qualified": 0,
+      "original_replay_matched": 0,
+      "counterfactual_evaluable": 0,
+      "nonce_dependency_yes": 0,
+      "nonce_dependency_no": 0,
+      "unknown_or_unmeasured": 0,
+      "rate": null,
+      "interpretation": "No qualified sampled case; rate not estimable."
+    },
+    "disagreement_revert_ambiguous": {
+      "selected_scope_qualified": 1,
+      "original_replay_matched": 0,
+      "counterfactual_evaluable": 0,
+      "nonce_dependency_yes": 0,
+      "nonce_dependency_no": 0,
+      "unknown_or_unmeasured": 1,
+      "rate": null,
+      "interpretation": "Original replay returned MISSING_STATE; offline witness retry also lacked required eth_getProof data. A larger-budget online retry produced no terminal report before interruption. Counterfactual was not run."
+    }
+  },
+  "totals": {
+    "scope_qualified_cases": 2,
+    "matched_original_replays": 1,
+    "counterfactuals_evaluable": 1,
+    "nonce_dependency_yes": 1,
+    "nonce_dependency_no": 0,
+    "unknown_or_unmeasured": 1,
+    "rate_estimate_available": false
+  },
+  "random_block_arm": {
+    "registered_windows": 10,
+    "swap_logs_screened": 178569,
+    "structural_candidates": 5,
+    "scope_verified_candidates": 1,
+    "pilot_independent_scope_qualified_components": 0,
+    "nonce_dependency_measured": 0
+  },
+  "evidence": {
+    "adjacent_case_id": "RIS_d1b229219c1d_72678b9b",
+    "adjacent_scope_sidecar": "data/manifests/RIS_d1b229219c1d_72678b9b.scope.json",
+    "adjacent_scope_sidecar_sha256": "e5dece7d6e6caa697bbee7dc9e95767b921d09eb8116c383839aa622748269378",
+    "adjacent_nonce_sidecar": "data/manifests/RIS_d1b229219c1d_72678b9b.nonce-dependency.json",
+    "adjacent_nonce_sidecar_sha256": "202cba004016805c8ba7643bb53d969b29213de2c7f2ac1f822cbdc3d3677435",
+    "ambiguous_case_id": "RIS_b69dd83c9927_2ad9b21f",
+    "ambiguous_offline_original_report": "artifacts/runs/20261028T181054866134Z_evm_original_5c326067/report.json",
+    "ambiguous_offline_original_report_sha256": "810439794bb114c7a06637c359e428c489a761308d3e75450d87f03d2668fbaf",
+    "external_shard2_summary": "data/manifests/holdout-external-shard2-20261029-20261028T175811Z-summary.json",
+    "external_shard2_summary_sha256": "ba995483f6e7f0c62f6968b2c7f2fecece300a706879db924d45118c5d471c0e",
+    "random_block_run": "data/manifests/rpc-candidate-run-20261028T173623Z_fe363d1d.json",
+    "random_block_run_sha256": "92bea594c2b3a663cfc06bb4f40ca546926672e13953b7b16e6584ec8f00a527"
+  }
+}

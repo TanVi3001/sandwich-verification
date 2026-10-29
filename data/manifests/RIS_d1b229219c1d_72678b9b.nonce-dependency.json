@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "bundle": "data\\raw\\20261028T174006632122Z_RIS_d1b229219c1d_72678b9b_697e1b30",
+    "counterfactual_report_sha256": "2ef645f1e138a92608da963ae376321e7d49de27f498c92efb42dd61073db556",
+    "counterfactual_run": "artifacts\\runs\\20261028T175945693300Z_evm_remove_suspects_5f1f4e1e",
+    "original_report_sha256": "40bdd2d16cc730dcb705f4d9b006c678936351acb7c6359f147def158c28c5d7",
+    "original_run": "artifacts\\runs\\20261028T175901607979Z_evm_original_a479e2f5",
+    "scope_results": "data\\manifests\\rolling-shadows-expanded-scope-20261028T173920Z_token_scope.jsonl",
+    "scope_results_sha256": "a7319672de1bc889b1663efb0b24aeb6421e87a722875a3b84c2a9f316c894a1",
+    "witness_sha256": "7a31552523d24b2a87a5af8faa4b2f3a70492d975d41c722d9738dd881898d53"
+  },
+  "case_id": "RIS_d1b229219c1d_72678b9b",
+  "counterfactual_full_block_status": "INCONCLUSIVE",
+  "limitations": [
+    "One exploratory case is not a rate estimate or powered stratum result.",
+    "A nonce gap after a successful victim invalidates the full-block branch but leaves only a prefix comparison.",
+    "The output delta is log-derived gross token output, not total economic harm or a sandwich label."
+  ],
+  "nonce_dependency": {
+    "accepted_same_sender_transactions": 4,
+    "dependency": true,
+    "executed_prefix_transactions": 7,
+    "expected_nonce": 73911,
+    "failing_original_index": 9,
+    "failing_tx_hash": "0x0ec4b6ce4fad487a56b37e360193cbc30a264308badfc2fffc630ea4f88e1bc8",
+    "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+    "missing_nonce_values": [],
+    "parent_nonce": 73907,
+    "parent_state_root": "0x5ee32f00578365da49287ec57dd222633331e029eb72535d1a8d2885aef9c52f",
+    "removed_same_sender": [
+      {
+        "index": 6,
+        "nonce": 73911,
+        "tx_hash": "0xe68c6b185f50c33ec2e9a2d7ec7a23a13f8afb994317ede832aad911c56c2443"
+      },
+      {
+        "index": 8,
+        "nonce": 73912,
+        "tx_hash": "0x270fbb58772d4da06295b02942434cf2cfa164cb5cbbaad1b900488a2cf43f44"
+      }
+    ],
+    "sender": "0xf6da21e95d74767009accb145b96897ac3630bad",
+    "signed_nonce": 73913
+  },
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "scope_status": "SCOPE_VERIFIED",
+  "source_arm": "external_candidate",
+  "stratum": "adjacent",
+  "victim_horizon": {
+    "actual_output_raw": 1020643307,
+    "asset": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 4,
+      "transfer": 2
+    },
+    "counterfactual_output_raw": 1025746280,
+    "delta_output_percent": "0.499976139068533567525760495679221653877949742926203306793448",
+    "delta_output_raw": 5102973,
+    "full_block_branch_valid": false,
+    "horizon": "victim_transaction_inclusive_prefix_only",
+    "independently_checked_balances": false,
+    "original_event_positions": {
+      "swap": 4,
+      "transfer": 2
+    },
+    "recipient": "0x3ba835d1d8723d8082e7e3f7290c16e973176a9a"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "created_at_utc": "2026-10-28T18:13:11.268207+00:00",
+  "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+  "reviewers": {
+    "R-A": [
+      {
+        "blind_case_id": "EA0007EFC3",
+        "block_hash": "0x79a27c7ba0c53ec030a27f4d202f728a36e8b4e88c2df79ff1c41af229deca1c",
+        "block_number": 12336672,
+        "source_arm": "external_candidate",
+        "source_case_id": "RIS_d1b229219c1d_72678b9b",
+        "stratum": "adjacent",
+        "unordered_candidate_transactions": [
+          "0x72678b9b1942260cd0e2d44862a025903b41f664699bb30344bd46c80d14758a",
+          "0xe68c6b185f50c33ec2e9a2d7ec7a23a13f8afb994317ede832aad911c56c2443",
+          "0x270fbb58772d4da06295b02942434cf2cfa164cb5cbbaad1b900488a2cf43f44"
+        ]
+      },
+      {
+        "blind_case_id": "C64B4DB298",
+        "block_hash": "0x24a7f9f6552ede4c9d6b60170d0960a140b6976cd96c588b584b1dfbe9e27ecc",
+        "block_number": 11792953,
+        "source_arm": "external_candidate",
+        "source_case_id": "RIS_b69dd83c9927_2ad9b21f",
+        "stratum": "disagreement_revert_ambiguous",
+        "unordered_candidate_transactions": [
+          "0x2ad9b21fcdcedd1442107e451faf283be735ab99d0eb94ae610a7b153d6903ad",
+          "0x9e7704076894c0322297eab36eb06dda5e3cc53025494dc09189520576586105",
+          "0x668f2a34df8542f7555ace6b11097659ca0f514497667412a5d80fe30854570e"
+        ]
+      }
+    ],
+    "R-B": [
+      {
+        "blind_case_id": "8E5C66307A",
+        "block_hash": "0x79a27c7ba0c53ec030a27f4d202f728a36e8b4e88c2df79ff1c41af229deca1c",
+        "block_number": 12336672,
+        "source_arm": "external_candidate",
+        "source_case_id": "RIS_d1b229219c1d_72678b9b",
+        "stratum": "adjacent",
+        "unordered_candidate_transactions": [
+          "0x72678b9b1942260cd0e2d44862a025903b41f664699bb30344bd46c80d14758a",
+          "0xe68c6b185f50c33ec2e9a2d7ec7a23a13f8afb994317ede832aad911c56c2443",
+          "0x270fbb58772d4da06295b02942434cf2cfa164cb5cbbaad1b900488a2cf43f44"
+        ]
+      },
+      {
+        "blind_case_id": "39BE104EF0",
+        "block_hash": "0x24a7f9f6552ede4c9d6b60170d0960a140b6976cd96c588b584b1dfbe9e27ecc",
+        "block_number": 11792953,
+        "source_arm": "external_candidate",
+        "source_case_id": "RIS_b69dd83c9927_2ad9b21f",
+        "stratum": "disagreement_revert_ambiguous",
+        "unordered_candidate_transactions": [
+          "0x2ad9b21fcdcedd1442107e451faf283be735ab99d0eb94ae610a7b153d6903ad",
+          "0x9e7704076894c0322297eab36eb06dda5e3cc53025494dc09189520576586105",
+          "0x668f2a34df8542f7555ace6b11097659ca0f514497667412a5d80fe30854570e"
+        ]
+      }
+    ]
+  },
+  "warning": "CUSTODIAN KEY \u2014 DO NOT SHARE WITH REVIEWERS BEFORE BOTH INITIAL FORMS ARE LOCKED."
+}

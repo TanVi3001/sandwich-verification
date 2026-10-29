@@ -1,0 +1,26 @@
+{
+  "case_id": "RIS_54e54944d6ca_f11ebe5e",
+  "configured_rpc_present": false,
+  "local_ports_open": false,
+  "parent_hash": "0xeddfd7c2f00dee6bfa5d49e6d823cec9197f44be2e5d7b04cacc136ce6589fe1",
+  "parent_state_root": "0x8679dee8764bdaebcefc6fc9c6e26b663a15800e2d47eb4c450b14c23a2da872",
+  "qualification": "Short capability probes at the exact historical parent; not a provider uptime guarantee.",
+  "results": [
+    {
+      "bytes_received": 31069,
+      "elapsed_seconds": 2.592,
+      "endpoint": "https://eth-mainnet.public.blastapi.io",
+      "proof_accounts": 2,
+      "rpc_calls": 5,
+      "status": "PINNED_PARENT_PROOF_AND_CODE_VALID"
+    },
+    {
+      "bytes_received": 31070,
+      "elapsed_seconds": 2.323,
+      "endpoint": "https://rpc.mevblocker.io",
+      "proof_accounts": 2,
+      "rpc_calls": 5,
+      "status": "PINNED_PARENT_PROOF_AND_CODE_VALID"
+    }
+  ]
+}

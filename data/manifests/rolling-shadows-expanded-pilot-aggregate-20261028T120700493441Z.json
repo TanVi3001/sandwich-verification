@@ -1,0 +1,104 @@
+{
+  "all_bundle_checksums_valid": true,
+  "batch_manifests": [
+    {
+      "path": "data\\manifests\\pilot-resume-run-20261028T120341270500Z.json",
+      "sha256": "6cb009c39a4ef905eb0712aec42ffdad3fea2fc01066c05da5083aaee9ca3bb1"
+    },
+    {
+      "path": "data\\manifests\\pilot-resume-run-20261028T120611206267Z.json",
+      "sha256": "f051ea6e33226fcd8f793ba2c98ef025e93cb0a60a4a94501e4baefcb3c8b823"
+    }
+  ],
+  "case_count": 30,
+  "case_results": "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl",
+  "case_results_sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+  "counterfactual_failure_reason_counts": {
+    "PROTOCOL_INVALID": 1
+  },
+  "counterfactual_status_counts": {
+    "COUNTERFACTUAL_REPLAYED": 29,
+    "INCONCLUSIVE": 1
+  },
+  "final_criteria_certified_case_count": 0,
+  "full_block_transaction_count": 6376,
+  "interpretation": "Offline-reproduced receipts and retained signed branches. Detector roles remain hypotheses. Independent balances, full economics, consensus/state-root finalization and final sandwich criteria are not certified.",
+  "legacy_output_comparison_limit_counts": {
+    "NATIVE_ETH_EXTRACTOR_UNSUPPORTED": 7,
+    "ROUTER_RECIPIENT_DIFFERS_FROM_SENDER": 1
+  },
+  "new_witness_requests_this_batch": 19177,
+  "original_failure_reason_counts": {},
+  "original_status_counts": {
+    "ORIGINAL_REPLAY_MATCHED": 30
+  },
+  "output_decoder_sha256": "86d24746419abed9e43e71ba48dfd95590333e321bf849a11cb2d9a86eca1fba",
+  "protocol_invalid_diagnosis_counts": {
+    "NONCE_GAP": 1
+  },
+  "report_script_sha256": "76e6b3c3cc158972a2bb71bf81bc60003c5aaf959709fb5cc8fe4e592f86b51c",
+  "router_behavior_source": "https://github.com/Uniswap/v2-periphery/blob/69617118cda519dab608898d62aaa79877a61004/contracts/UniswapV2Router02.sol",
+  "scope_run": "data\\manifests\\rolling-shadows-expanded-run-20261028T055740Z_token_scope.json",
+  "scope_run_sha256": "702ed1259ffe38f3a0c1943c12bf4abdd9a1d555200e5193287fd85e2ce0bffe",
+  "scope_status_counts": {
+    "SCOPE_VERIFIED": 30
+  },
+  "scoped_output_failure_counts": {},
+  "source_aggregate": "data\\manifests\\rolling-shadows-expanded-pilot-aggregate-20261028T095235Z.json",
+  "source_aggregate_sha256": "dfbc71a8814588ee61d7e3e217a5477d02bcc195aff37952bcb4b83e2f2dc114",
+  "status": "PILOT_BATCH_REPLAY_AUDITED",
+  "strata": {
+    "adjacent": {
+      "cases": 10,
+      "comparable_log_output": 9,
+      "comparable_scoped_output": 10,
+      "complete_branch_output_unavailable": 1,
+      "complete_branch_scoped_output_unavailable": 0,
+      "counterfactual_complete": 10,
+      "counterfactual_other_blocked": 0,
+      "counterfactual_protocol_invalid": 0,
+      "original_matched": 10,
+      "original_unmatched": 0
+    },
+    "background_same_pool_swap": {
+      "cases": 10,
+      "comparable_log_output": 7,
+      "comparable_scoped_output": 10,
+      "complete_branch_output_unavailable": 3,
+      "complete_branch_scoped_output_unavailable": 0,
+      "counterfactual_complete": 10,
+      "counterfactual_other_blocked": 0,
+      "counterfactual_protocol_invalid": 0,
+      "original_matched": 10,
+      "original_unmatched": 0
+    },
+    "disagreement_revert_ambiguous": {
+      "cases": 10,
+      "comparable_log_output": 5,
+      "comparable_scoped_output": 9,
+      "complete_branch_output_unavailable": 4,
+      "complete_branch_scoped_output_unavailable": 0,
+      "counterfactual_complete": 9,
+      "counterfactual_other_blocked": 0,
+      "counterfactual_protocol_invalid": 1,
+      "original_matched": 10,
+      "original_unmatched": 0
+    }
+  },
+  "summary_csv": "data\\manifests\\pilot-replay-summary-20261028T120700493441Z.csv",
+  "summary_csv_sha256": "144129d386f75448499e99b2e74af123870c375d49c73140317429a6200fd4da",
+  "token_registry": "data/manifests/token-scope-registry.json",
+  "token_registry_sha256": "e7c305308ab305430008f3a98d0b3ae681a4c202789b2a24b0616660b8deea5c",
+  "totals": {
+    "cases": 30,
+    "comparable_log_output": 21,
+    "comparable_scoped_output": 29,
+    "complete_branch_output_unavailable": 8,
+    "complete_branch_scoped_output_unavailable": 0,
+    "counterfactual_complete": 29,
+    "counterfactual_other_blocked": 0,
+    "counterfactual_protocol_invalid": 1,
+    "original_matched": 30,
+    "original_unmatched": 0
+  }
+}

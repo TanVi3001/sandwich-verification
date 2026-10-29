@@ -1,0 +1,42 @@
+{
+  "all_bundle_checksums_valid": true,
+  "case_count": 30,
+  "case_results": "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T095235Z.jsonl",
+  "case_results_sha256": "a6d0d58c28704b6ca28bf67166a2afc724b5aba54fe04b29a9136138977f06c2",
+  "counterfactual_status_counts": {
+    "COUNTERFACTUAL_REPLAYED": 1,
+    "NOT_RUN_ORIGINAL_NOT_MATCHED": 29
+  },
+  "created_at_utc": "2026-10-28T09:52:36.343290+00:00",
+  "final_criteria_certified_case_count": 0,
+  "full_block_bundle_count": 30,
+  "full_block_transaction_count": 6376,
+  "interpretation": "One of the existing 30 sampled cases has a full matched original replay, an offline original reproduction, and a complete offline remove-suspects replay. The other 29 original results remain inconclusive. Final sandwich classification/economics are not certified.",
+  "original_status_counts": {
+    "INCONCLUSIVE": 29,
+    "ORIGINAL_REPLAY_MATCHED": 1
+  },
+  "pilot_quota": 30,
+  "prior_aggregate": "data\\manifests\\rolling-shadows-expanded-pilot-aggregate-20261028T070519Z.json",
+  "prior_aggregate_sha256": "327ac97d25e51ddbf46e5b95fd46452b8c3b5b72d815ddb233dc75097f88a98e",
+  "remaining_original_inconclusive_detail_counts": {
+    "RPC transport or JSON error for eth_getProof": 6,
+    "Witness RPC request budget exhausted": 23
+  },
+  "replay_pipeline_completed_case_count": 1,
+  "resume_manifest": "data\\manifests\\RIS_54e54944d6ca_f11ebe5e.resume-20261028T095235Z.json",
+  "resume_manifest_sha256": "facb8e6b7c52e6ad6731e6cbf755cce76ee70683c770e42aa89314d2cdead90e",
+  "scope_run": "data\\manifests\\rolling-shadows-expanded-run-20261028T055740Z_token_scope.json",
+  "scope_run_sha256": "702ed1259ffe38f3a0c1943c12bf4abdd9a1d555200e5193287fd85e2ce0bffe",
+  "scope_status_counts": {
+    "SCOPE_VERIFIED": 30
+  },
+  "selected_counts_by_stratum": {
+    "adjacent": 10,
+    "background_same_pool_swap": 10,
+    "disagreement_revert_ambiguous": 10
+  },
+  "status": "ONE_CASE_ORIGINAL_MATCHED_AND_COUNTERFACTUAL_REPLAYED",
+  "token_registry": "data/manifests/token-scope-registry.json",
+  "token_registry_sha256": "e7c305308ab305430008f3a98d0b3ae681a4c202789b2a24b0616660b8deea5c"
+}

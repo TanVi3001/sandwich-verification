@@ -1,0 +1,177 @@
+{
+  "block_window_sampling": {
+    "lower_block": 13171667,
+    "seed": 20261029,
+    "upper_block_exclusive": 14000000,
+    "window_count": 10,
+    "window_size": 1000,
+    "windows": [
+      {
+        "from_block": 13361567,
+        "to_block": 13362566
+      },
+      {
+        "from_block": 13408213,
+        "to_block": 13409212
+      },
+      {
+        "from_block": 13468933,
+        "to_block": 13469932
+      },
+      {
+        "from_block": 13537615,
+        "to_block": 13538614
+      },
+      {
+        "from_block": 13635994,
+        "to_block": 13636993
+      },
+      {
+        "from_block": 13654208,
+        "to_block": 13655207
+      },
+      {
+        "from_block": 13731245,
+        "to_block": 13732244
+      },
+      {
+        "from_block": 13841429,
+        "to_block": 13842428
+      },
+      {
+        "from_block": 13889991,
+        "to_block": 13890990
+      },
+      {
+        "from_block": 13927650,
+        "to_block": 13928649
+      }
+    ]
+  },
+  "blocks_with_three_same_pair_swap_transactions": 3732,
+  "candidate_count": 5,
+  "candidate_pool_path": "data\\manifests\\rpc-candidate-pool-20261028T173623Z_fe363d1d.jsonl",
+  "candidate_pool_sha256": "f1e3137bf76a4e7f0bbe0c7624f892ea21e4d8bb5eec8479796adc3ef8ce935a",
+  "known_seed_role_hashes_excluded": [
+    "0x38af50c691fe2c2441f4ddddb1aa3217581343d601165178807148d9266c0546",
+    "0x65a1a18bb912aa8db5bfd460bd6a7ac91aa6d5dbb8ca161b293b19316485b219",
+    "0x751dd477da3938f1df632ffa77bd5fb0667ff0229eca42df5de5917ff323cef2",
+    "0x87b5d812c93001ec0d9f95c1922efed54b78b30e91805c09f86b1048e17c66d6",
+    "0xac944197e1d1ea44750db16d228bb323c5517282e41edae483e2cc4788378ffc",
+    "0xbf6e1f11f53890455990ec10f3078549b12e05894eeb55f45c24267118038a6a",
+    "0xcef9ef2886b6fb04c7185673123b2f2794a048e41e45018ec6026d335226769c",
+    "0xd547e581b6d9f20362455d828a3e119283396fcdac7773113e357a6e44d5e893",
+    "0xded32160d46157f1315c99ac57414b634aecd72fa985a1f00d7ca700071746c8",
+    "0xea1f0d4b4e427671350db3c2c24d48bf06460eb08f901bc1b02e43221d1c7a1c",
+    "0xf493d8254568a7c89f4e2ad9e9fb5a7243374d3cd873dea3657e9b7d83be4054",
+    "0xf65a9e8cc12449b96e8552528b8dd662b4cc0d3dbd8f5d6aca56149e530589c8"
+  ],
+  "limitations": [
+    "Swap-event/Router02 rule creates candidates, not ground truth labels.",
+    "Roles are deterministic outer-bracketing hypotheses and do not identify common ownership or intent.",
+    "Scope was checked only on a deterministic stratified subsample; no full-block original replay or counterfactual was run.",
+    "A candidate outside the deterministic scope sample remains NOT_SELECTED_FOR_SCOPE_GATE.",
+    "Public RPC responses can change availability; raw responses and parent-root proof witnesses are checksummed locally."
+  ],
+  "log_filter": {
+    "addresses": "all; candidate victim must call canonical Router02 with a one-hop route over reviewed tokens",
+    "topic0": "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822"
+  },
+  "logs_count": 178569,
+  "preprocessing_script_sha256": "fe363d1d1c3ea25eb2bbb29b7b05cb0673f3458b682d529d88d3505537c0c3ef",
+  "raw_dir": "data\\raw\\20261028T172059Z_public_rpc_v2_fe363d1d",
+  "raw_window_files": [
+    {
+      "from_block": 13361567,
+      "raw_file": "swap_logs_13361567_13362566.json",
+      "sha256": "b20ec4f55a062da15556d718592655e7dc97e70dc5891ff15276fdb6675efe32",
+      "swap_log_count": 15063,
+      "to_block": 13362566
+    },
+    {
+      "from_block": 13408213,
+      "raw_file": "swap_logs_13408213_13409212.json",
+      "sha256": "e5a22e1e84cb4c506c7fdbd18409fe8e6bd5105df9072de39cf10d77877c960a",
+      "swap_log_count": 14826,
+      "to_block": 13409212
+    },
+    {
+      "from_block": 13468933,
+      "raw_file": "swap_logs_13468933_13469932.json",
+      "sha256": "b02e73302e9387f22df36736420ad4aa015aa70492800ad8fe4d70f0f25aa9f4",
+      "swap_log_count": 20488,
+      "to_block": 13469932
+    },
+    {
+      "from_block": 13537615,
+      "raw_file": "swap_logs_13537615_13538614.json",
+      "sha256": "4e57c22c06f07354072d0f76f6cc5ed1b1076f29349ff3d7b84ff69de12a1411",
+      "swap_log_count": 25504,
+      "to_block": 13538614
+    },
+    {
+      "from_block": 13635994,
+      "raw_file": "swap_logs_13635994_13636993.json",
+      "sha256": "8ae50bbf94d1f507bbbbccaf32b94afbf10f7616b3a91f617a72ac0d575512f0",
+      "swap_log_count": 22088,
+      "to_block": 13636993
+    },
+    {
+      "from_block": 13654208,
+      "raw_file": "swap_logs_13654208_13655207.json",
+      "sha256": "96e3547f8c35de9fa4378e376234339cff87897f44f43e72f368e93451d867c6",
+      "swap_log_count": 22010,
+      "to_block": 13655207
+    },
+    {
+      "from_block": 13731245,
+      "raw_file": "swap_logs_13731245_13732244.json",
+      "sha256": "fe5cf44af542b982442c72fa1428c3add2b3e803bed26b22458233fdbbc437be",
+      "swap_log_count": 13005,
+      "to_block": 13732244
+    },
+    {
+      "from_block": 13841429,
+      "raw_file": "swap_logs_13841429_13842428.json",
+      "sha256": "0faea419cc5b6175e2a164cec901b48673540304798ea2e67385debd31ffea5a",
+      "swap_log_count": 15309,
+      "to_block": 13842428
+    },
+    {
+      "from_block": 13889991,
+      "raw_file": "swap_logs_13889991_13890990.json",
+      "sha256": "8abacc55ad6cf7405dcce90937d21f5d486c01710df3aae501a9216a9234e888",
+      "swap_log_count": 17818,
+      "to_block": 13890990
+    },
+    {
+      "from_block": 13927650,
+      "raw_file": "swap_logs_13927650_13928649.json",
+      "sha256": "8a602ef7ca253c0d6095f78a6a06c6346d9259cbb06a6397e04c1deb2b7fbd19",
+      "swap_log_count": 12458,
+      "to_block": 13928649
+    }
+  ],
+  "rpc_calls": 3845,
+  "run_id": "20261028T172059Z_public_rpc_v2_fe363d1d",
+  "scanner_sha256": "fe363d1d1c3ea25eb2bbb29b7b05cb0673f3458b682d529d88d3505537c0c3ef",
+  "scope_gate_counts": {
+    "SCOPE_UNVERIFIED": 4,
+    "SCOPE_VERIFIED": 1
+  },
+  "scope_gate_executed": true,
+  "scope_results_path": "data\\manifests\\rpc-candidate-scope-20261028T173623Z_fe363d1d.jsonl",
+  "scope_results_sha256": "c5f7cd287676d240406740fac893546ad116f2da9c30cf9a045919ae70a6656e",
+  "scope_sample_limit_per_stratum": 10,
+  "scope_sample_seed": 20261029,
+  "source": "Ethereum mainnet public execution-layer JSON-RPC eth_getLogs, eth_getBlockByNumber, eth_getTransactionReceipt",
+  "source_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "source_labels_used": false,
+  "strata": {
+    "adjacent": 1,
+    "background_same_pool_swap": 2,
+    "disagreement_revert_ambiguous": 2
+  },
+  "strata_path": "data\\manifests\\rpc-candidate-strata-20261028T173623Z_fe363d1d.csv",
+  "strata_sha256": "fd17dfa08ba110d31f2083b58f2df25e88d0cc02b11166b1f53fa11f66ce183e"
+}

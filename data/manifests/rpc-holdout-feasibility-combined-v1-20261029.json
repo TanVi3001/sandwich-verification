@@ -1,0 +1,55 @@
+{
+  "created_at_utc": "2026-10-28T19:05:40.903201+00:00",
+  "frame": {
+    "component_sizes_descending": [
+      18
+    ],
+    "connected_components": 1,
+    "eligible_after_pilot_exclusion": 18,
+    "mapped_with_sender_data": 19,
+    "pilot_exclusions_nonexclusive": {
+      "pilot_pool": 1
+    },
+    "scanned_candidate_rows": 19,
+    "selected_one_per_component": 1,
+    "selected_scope_status_counts": {
+      "SCOPE_UNVERIFIED": 1
+    },
+    "unmapped_candidate_case_ids": []
+  },
+  "inputs": {
+    "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+    "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data\\manifests\\rpc-candidate-pool-20261028T173623Z_fe363d1d.jsonl": "f1e3137bf76a4e7f0bbe0c7624f892ea21e4d8bb5eec8479796adc3ef8ce935a",
+    "data\\manifests\\rpc-candidate-pool-20261028T184603Z_fe363d1d.jsonl": "bb33ee6f08d09544dfe05bd7d54bea7f952826171991dcbf48c082d43eff000a",
+    "data\\manifests\\rpc-candidate-pool-20261028T190433Z_a869051f.jsonl": "4c26ace64fdc0ac8469db8df8b3dc9e5da36dd3b7e8d668b7fcab85e5a51e46e",
+    "data\\manifests\\rpc-candidate-scope-20261028T173623Z_fe363d1d.jsonl": "c5f7cd287676d240406740fac893546ad116f2da9c30cf9a045919ae70a6656e",
+    "data\\manifests\\rpc-candidate-scope-20261028T184857Z_fe363d1d.jsonl": "15973b1ffc37407bacd2201352304444d620991e5e00cf53a94f0a5921e787f3",
+    "data\\manifests\\rpc-candidate-scope-20261028T190433Z_a869051f.jsonl": "7ee782d94e42228df94d05f2c805b3029dd5e95b89f42309aa7410bcc9e7a6e7",
+    "data\\manifests\\rpc-candidate-strata-20261028T173623Z_fe363d1d.csv": "fd17dfa08ba110d31f2083b58f2df25e88d0cc02b11166b1f53fa11f66ce183e",
+    "data\\manifests\\rpc-candidate-strata-20261028T184857Z_fe363d1d.csv": "05a985648cc1c936ef8da868e5f09fa4134ba0942a1a7cef56b449c64025c2be",
+    "data\\manifests\\rpc-candidate-strata-20261028T190433Z_a869051f.csv": "466b32175636703fb83254110a8881f71cc528a0add4da69d78d9f41cbd4583f",
+    "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_1.json": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b"
+  },
+  "limitations": [
+    "Scope-unverified cases are not enrolled into a confirmatory denominator.",
+    "The random-block screen is a candidate sample, not a prevalence or recall sample.",
+    "This scan found no candidate passing the frozen ordinary-token scope gate; no original replay or counterfactual was run."
+  ],
+  "pilot_entities": {
+    "blocks": 30,
+    "cases": 30,
+    "mapped_cases": 30,
+    "pools": 10,
+    "role_hashes": 90,
+    "signers": 44,
+    "unmapped_case_ids": []
+  },
+  "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys and choose one random case per component.",
+  "read_only_rpc_calls": 57,
+  "rpc_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "seed": 20261031,
+  "selection_file": "data\\manifests\\rpc-holdout-feasibility-combined-v1-20261029.jsonl",
+  "selection_sha256": "30f0734dae324d895932ca9cc2b4c48a84ab06a84b567b5db3fafef1c5cdc387",
+  "status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY"
+}

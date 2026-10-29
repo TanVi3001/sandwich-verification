@@ -1,0 +1,18 @@
+{
+  "candidate_count": 17,
+  "created_at_utc": "2026-10-28T18:54:33.555648+00:00",
+  "disposition_counts": {
+    "OUT_OF_SCOPE": 17
+  },
+  "disposition_file": "data/manifests/rpc-holdout-scope-disposition-20261029.jsonl",
+  "disposition_sha256": "62bd89264799cb554d86c149d7c097f76a5b8cd2bfdab673cadf479ddc3fcdf7",
+  "inputs": {
+    "data/manifests/rpc-candidate-scope-20261028T173623Z_fe363d1d.jsonl": "c5f7cd287676d240406740fac893546ad116f2da9c30cf9a045919ae70a6656e",
+    "data/manifests/rpc-candidate-scope-20261028T184857Z_fe363d1d.jsonl": "15973b1ffc37407bacd2201352304444d620991e5e00cf53a94f0a5921e787f3",
+    "data/research/token-sources/usdc-implementation-a232/manifest.json": "1cf4aeac730a4af74063e0ba520fe79ac2e823f4c6269d9f8bc7f26d80d5e870"
+  },
+  "interpretation": "Candidates remain in the discovery flow ledger but are not eligible for original replay, counterfactual, holdout denominator, or sandwich classification under the frozen ordinary-transfer scope rule.",
+  "reason_code": "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS",
+  "source_runtime_exactly_matches_parent_witness": true,
+  "status": "SCOPE_DISPOSITION_ONLY_NO_REPLAY"
+}

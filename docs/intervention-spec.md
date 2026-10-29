@@ -24,6 +24,8 @@ Nếu transaction bị loại tạo nonce gap hoặc không đủ số dư trả
 
 Một phép reorder hoặc state overwrite là can thiệp khác: cần spec version, kết quả và câu hỏi nghiên cứu riêng. Full replay chỉ là tham chiếu của cùng can thiệp; chưa phải ground truth nhân quả tuyệt đối.
 
+Phạm vi so sánh đã khóa trong [`comparison-question-2026-10.md`](comparison-question-2026-10.md). Thí nghiệm đảo thứ tự, nếu chạy, được đặc tả riêng trong [`reorder-v1-protocol.md`](reorder-v1-protocol.md); nó không thuộc kết quả `remove-suspects-v1`.
+
 ## Gate replay gốc
 
 Trước đối chứng phải so original status, receipt logs, victim output, các balance liên quan; gas khi môi trường cho phép so chính xác. Mismatch dừng suy luận. Ghi trường đã so/chưa so và lý do. Receipt/trace không thay thế archive state.
@@ -55,3 +57,7 @@ Report tách replay_status khỏi verdict: ORIGINAL_REPLAY_MATCHED chỉ xác nh
 `replay-counterfactual <bundle> <original-run>` chỉ chạy khi original run khớp đầy đủ các receipt được kiểm tra, đúng checksum bundle, và có scope sidecar đã xác nhận. Nhánh dùng lại parent-state witness, bỏ đúng suspect hashes, rồi áp dụng nguyên chữ ký, nonce, calldata, gas limit và thứ tự tương đối của mọi giao dịch còn lại. Không so receipt nhánh với receipt canonical vì can thiệp làm chúng thay đổi. Nonce gap hoặc thiếu upfront balance dừng với PROTOCOL_INVALID; không tự sửa.
 
 Victim output được đọc từ ERC-20 Transfer log của victim và so với output log của original run khi cùng token, cả hai SUCCESS. Delta là hiệu ứng có điều kiện của tập giao dịch bị bỏ, không phải nhãn sandwich hay tổn thất/profit. Historical token/native balances tại prefix horizon vẫn chưa được đối chiếu độc lập nếu thiếu nguồn state chính xác tại horizon.
+
+### Trạng thái balance quan sát tại victim horizon — 2026-10-28
+
+Pilot 30 case đã bổ sung balance quan sát ngay trước và sau victim bằng `balanceOf` trong state của proof-backed EVM replay cùng native ETH balance từ state. Tất cả original và remove-suspects victim prefixes đều có observations; input/output delta, scoped log, transaction value và victim gas reconciled trong 30/30. Đây là quan sát độc lập với log arithmetic nhưng cùng execution client/state witness; chưa phải đối chiếu với client thứ hai. Một remove-suspects full block vẫn protocol-invalid do nonce gap sau victim, nên full-block counterfactual hợp lệ là 29/30. Xem [báo cáo balance/economics](pilot-victim-economics-20261028T132550546202Z.md). Các tiêu chí actor linkage, asset round trip và valued net benefit vẫn chưa được thỏa mãn hoặc preregistered; verdict vẫn `INCONCLUSIVE`.

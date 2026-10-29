@@ -1,0 +1,66 @@
+{
+  "case_count": 30,
+  "case_results": "data\\manifests\\pilot-victim-economics-cases-20261028T131401349652Z.jsonl",
+  "case_results_sha256": "c1a94700ba803ca1dbc87382171dcbdd506522d656ac6c6f1c4929ff8d759572",
+  "case_snapshot": "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl",
+  "case_snapshot_sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+  "checkpoint": "data\\raw\\victim-economics-20261028T125854509403Z",
+  "checkpoint_plan_sha256": "03c796c962fab4af387403b60993927a8a3c72446f47a6d9ff01a2cdb940a43d",
+  "counterfactual_balance_observations_complete": 30,
+  "created_at_utc": "2026-10-28T13:14:01.355844+00:00",
+  "economics_scope": "Exact input/output token flows, victim gas fees, minimum-output margins and state-derived balances at the victim boundary; no cross-asset or USD valuation.",
+  "full_protocol_valid_branches": 29,
+  "limitations": [
+    "State-derived balanceOf/static reads use the same proof-backed EVM replay state, not a second independent client.",
+    "A protocol-invalid full branch can still have a valid prefix through the victim; it remains excluded from the full-branch count.",
+    "No USD prices, LP inventory valuation, attacker ownership, aggregate attacker profit, loss, intent, or final sandwich classification is established."
+  ],
+  "original_balance_observations_complete": 30,
+  "schema_version": 1,
+  "strata": {
+    "adjacent": {
+      "cases": 10,
+      "counterfactual_balance_observations_complete": 10,
+      "full_branches_valid": 10,
+      "gas_balance_matches_counterfactual": 10,
+      "gas_balance_matches_original": 10,
+      "input_balance_matches_signed_amount_counterfactual": 10,
+      "input_balance_matches_signed_amount_original": 10,
+      "original_balance_observations_complete": 10,
+      "output_above_minimum_counterfactual": 10,
+      "output_above_minimum_original": 10,
+      "output_balance_matches_log_counterfactual": 10,
+      "output_balance_matches_log_original": 10
+    },
+    "background_same_pool_swap": {
+      "cases": 10,
+      "counterfactual_balance_observations_complete": 10,
+      "full_branches_valid": 10,
+      "gas_balance_matches_counterfactual": 10,
+      "gas_balance_matches_original": 10,
+      "input_balance_matches_signed_amount_counterfactual": 10,
+      "input_balance_matches_signed_amount_original": 10,
+      "original_balance_observations_complete": 10,
+      "output_above_minimum_counterfactual": 10,
+      "output_above_minimum_original": 10,
+      "output_balance_matches_log_counterfactual": 10,
+      "output_balance_matches_log_original": 10
+    },
+    "disagreement_revert_ambiguous": {
+      "cases": 10,
+      "counterfactual_balance_observations_complete": 10,
+      "full_branches_valid": 9,
+      "gas_balance_matches_counterfactual": 10,
+      "gas_balance_matches_original": 10,
+      "input_balance_matches_signed_amount_counterfactual": 10,
+      "input_balance_matches_signed_amount_original": 10,
+      "original_balance_observations_complete": 10,
+      "output_above_minimum_counterfactual": 10,
+      "output_above_minimum_original": 10,
+      "output_balance_matches_log_counterfactual": 10,
+      "output_balance_matches_log_original": 10
+    }
+  },
+  "summary_csv": "data\\manifests\\pilot-victim-economics-summary-20261028T131401349652Z.csv",
+  "summary_csv_sha256": "40ac9747634c0db29ab1aecb9139606b5a4591ecdc5b93daf3ef9df8f9d43874"
+}

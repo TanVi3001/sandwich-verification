@@ -1,0 +1,41 @@
+{
+  "case_count": 30,
+  "full_block_counterfactuals_protocol_valid": 29,
+  "input_sha256": {
+    "nonce_gap_prefix_sidecar": "ed9ad7aa417ca223597b0a5e9effdf8b2dc737ee19c5bed978d79a1b7572fb23",
+    "source_case_snapshot": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "source_full_branch_csv": "144129d386f75448499e99b2e74af123870c375d49c73140317429a6200fd4da"
+  },
+  "interpretation": "Victim-output horizon is parent state through the victim transaction. This is distinct from full-block counterfactual validity.",
+  "limitations": [
+    "The one prefix-only row is not a protocol-valid full-block branch and is excluded from the 29-branch aggregate.",
+    "Outputs are scoped replay logs, not independently checked balances.",
+    "No intent, ownership, profit, loss, or sandwich classification is inferred."
+  ],
+  "prefix_only_protocol_invalid_full_branches": 1,
+  "recorded_at_utc": "2026-10-28T12:29:32.035838+00:00",
+  "schema_version": 1,
+  "scoped_victim_outputs_comparable_through_victim": 30,
+  "strata": {
+    "adjacent": {
+      "cases": 10,
+      "full_branch_valid": 10,
+      "protocol_invalid_after_victim": 0,
+      "victim_output_comparable_through_victim": 10
+    },
+    "background_same_pool_swap": {
+      "cases": 10,
+      "full_branch_valid": 10,
+      "protocol_invalid_after_victim": 0,
+      "victim_output_comparable_through_victim": 10
+    },
+    "disagreement_revert_ambiguous": {
+      "cases": 10,
+      "full_branch_valid": 9,
+      "protocol_invalid_after_victim": 1,
+      "victim_output_comparable_through_victim": 10
+    }
+  },
+  "victim_output_csv": "data/manifests/pilot-victim-output-prefix-summary-20261028.csv",
+  "victim_output_csv_sha256": "14df5347a1af4cd7838b80eef4f85aede4c6448f7b639d4d3ddeb1ba06900570"
+}

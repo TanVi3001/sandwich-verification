@@ -1,0 +1,20 @@
+{
+  "block_hash": "0x24a7f9f6552ede4c9d6b60170d0960a140b6976cd96c588b584b1dfbe9e27ecc",
+  "block_number": 11792953,
+  "candidate_source": "Rolling in the Shadows Ethereum sandwich dataset; source detector output",
+  "case_id": "RIS_b69dd83c9927_2ad9b21f",
+  "chain_id": 1,
+  "hardfork": "pre-Merge PoW (pinned shard range)",
+  "intervention_spec_version": "remove-suspects-v1",
+  "kind": "ETHEREUM_SEED",
+  "note": "Published detector candidate. Front/back roles are source hypotheses only; not ground truth, common ownership, intent, or proof of victim harm. Structural stratum after same-pair Swap-log check: disagreement_revert_ambiguous (nonadjacent_without_extra_pair_swap).",
+  "parent_hash": "0xb9ab3e1136a7db320f30b4b0e5cf9d4a1ea471f879f69b3d24a6ccae33a90a1b",
+  "sampling_group": "published_seed",
+  "scope_verified": false,
+  "source_commit": "79d31e0a07b702b5eabb849ac5d513863cad8bb3",
+  "suspected_attacker_txs": [
+    "0x9e7704076894c0322297eab36eb06dda5e3cc53025494dc09189520576586105",
+    "0x668f2a34df8542f7555ace6b11097659ca0f514497667412a5d80fe30854570e"
+  ],
+  "victim_tx": "0x2ad9b21fcdcedd1442107e451faf283be735ab99d0eb94ae610a7b153d6903ad"
+}

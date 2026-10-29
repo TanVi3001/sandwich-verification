@@ -1,0 +1,130 @@
+{
+  "created_at_utc": "2026-10-28T14:32:22Z",
+  "status": "BLOCKED_TRACE_RPC_UNAVAILABLE",
+  "result_produced": false,
+  "result_interpretation": "No TOD/not-TOD conclusion was produced; this is a blocked reproduction, not a negative baseline result.",
+  "method": {
+    "paper": "Othmar Lechner, Using state changes to detect and simulate transaction order dependency, TU Wien diploma thesis, 2024",
+    "paper_url": "https://repositum.tuwien.at/handle/20.500.12708/202784",
+    "implementation": "https://github.com/TOD-theses/t_race",
+    "implementation_commit": "0bab1e907c0c70a01473c0201fd460851cfeeea9",
+    "implementation_commit_date": "2024-08-21T07:22:00+02:00",
+    "checker": "https://github.com/TOD-theses/tod_checker",
+    "checker_commit": "94b9b4ebb37ad110a3befcf9776dc3abcc82a618",
+    "method": "T-RACE check --tod-method overall",
+    "required_rpc": [
+      "debug_traceBlockByNumber with prestateTracer and diffMode=true",
+      "debug_traceCall with historical block overrides and prestateTracer diffMode",
+      "debug_traceCall with historical block overrides for the selected replay/check"
+    ],
+    "implementation_notes": [
+      "The checker reconstructs the pre-state for each transaction from transaction-level block state diffs.",
+      "The reverse scenario applies tx_a state changes before tx_b and then executes tx_a after tx_b using state overrides.",
+      "The overall verdict compares combined state deltas; sender/miner balance changes are removed to account for replay gas inaccuracies."
+    ],
+    "pinned_dependency_commits": {
+      "tod_attack_miner": "7f24f98107bb419e6decf9eb3a8aaa92513a0e76",
+      "tod_checker": "94b9b4ebb37ad110a3befcf9776dc3abcc82a618",
+      "t_race_stats": "7cbbc3375d52de347933a155e11de679fbeabbe4"
+    },
+    "checked_out_source_paths": {
+      "t_race": "data/raw/lechners_t_race",
+      "tod_checker": "data/raw/lechners_tod_checker"
+    }
+  },
+  "case": {
+    "case_id": "RIS_c07b0eb6160c_7bde526c",
+    "chain_id": 1,
+    "block_number": 12943900,
+    "block_hash": "0xf088f0110c4eda0083dd9b343188f8f19a209738eff1895aba65fd4666f36776",
+    "parent_hash": "0x0028daf6e6de7b6a60bf5959e0ff94f15bdcb4d8ea45012a77eef0e762aeef19",
+    "pair": {
+      "tx_a_role": "registered front suspect",
+      "tx_a_index": 0,
+      "tx_a_hash": "0x5af7637224937c08b935f3ad38a91c71127837a56b9c56ead97fc6d934c6bccf",
+      "tx_b_role": "registered victim",
+      "tx_b_index": 1,
+      "tx_b_hash": "0x7bde526c63392ab817c987d7888b1de9716cc7347ccab78b8057839defebc577",
+      "pair_is_adjacent": true
+    },
+    "pair_csv": "data/manifests/lechner-tod-pilot-pair-20261028.csv",
+    "snapshot": "data/manifests/rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl",
+    "snapshot_sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "bundle": "data/raw/20261028T025423558395Z_RIS_c07b0eb6160c_7bde526c_d7bcad78",
+    "bundle_manifest_sha256": "df8afb6af72ab9ec5db877431a6b4b78e2651394faee4fcb5e6caf7f26c9ce93",
+    "original_run": "artifacts/runs/20261028T104531290443Z_evm_original_67dffe06",
+    "original_report_sha256": "e9fc66330273caa03323dde89490f2c450671b79b3362024f721e08c7a290ad1",
+    "original_manifest_sha256": "32e52123be82fe697c5ddc05516676c2c79ac3203eb3a963d2c0d4b3ac23fa2f",
+    "original_witness_sha256": "0c3af4bb85b978fd07b3639e13cb86009121d31804fbe5cc5fee445caf6c00eb",
+    "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+    "original_transactions_compared": 142,
+    "original_observation_match": true,
+    "pair_csv_sha256": "7dc444f7ceb11ef07c2e3b5109fadf743d5fe4aaf83536565b2c1d75dddc1ffe"
+  },
+  "rpc_probes": [
+    {
+      "endpoint": "https://rpc.mevblocker.io",
+      "method": "debug_traceBlockByNumber",
+      "observed": "HTTP 406 Not Acceptable",
+      "interpretation": "Trace call unavailable on this endpoint from this environment."
+    },
+    {
+      "endpoint": "https://ethereum-rpc.publicnode.com",
+      "method": "debug_traceBlockByNumber",
+      "observed": "JSON-RPC -32601 method not available",
+      "interpretation": "Required trace method is not exposed."
+    },
+    {
+      "endpoint": "https://eth-mainnet.public.blastapi.io",
+      "method": "debug_traceBlockByNumber",
+      "observed": "HTTP 401 Unauthorized",
+      "interpretation": "The public endpoint request was rejected; no trace data returned."
+    },
+    {
+      "endpoint": "https://eth-pokt.nodies.app",
+      "method": "debug_traceBlockByNumber",
+      "observed": "Provider response says the method is not available on this plan",
+      "interpretation": "No usable trace response was returned."
+    },
+    {
+      "endpoint": "https://eth-mainnet.g.alchemy.com/v2/docs-demo",
+      "method": "debug_traceBlockByNumber",
+      "observed": "HTTP 403 Forbidden",
+      "interpretation": "Demo endpoint does not provide a usable trace response."
+    },
+    {
+      "endpoint": "https://rpcfree.com/ethereum-rpc/",
+      "method": "debug_traceBlockByNumber",
+      "observed": "HTTP 405 Method Not Allowed on 2026-10-28T14:31:03Z",
+      "interpretation": "JSON-RPC POST was not accepted; no method capability conclusion can be drawn."
+    },
+    {
+      "endpoint": "https://ethereum-rpc.blockreq.com/v1/rpc/public",
+      "method": "debug_traceBlockByNumber",
+      "observed": "HTTP 403 with Cloudflare error code 1010 on 2026-10-28",
+      "interpretation": "Request was blocked before a JSON-RPC response; method capability is undetermined."
+    }
+  ],
+  "local_backend": {
+    "configured_eth_rpc_url": false,
+    "geth_available": false,
+    "erigon_available": false,
+    "reth_available": false,
+    "nethermind_available": false
+  },
+  "conclusion": {
+    "baseline_status": "NOT_REPRODUCED",
+    "reason": "The pinned T-RACE implementation requires transaction-level prestate diffs and debug_traceCall state-override execution. The saved Py-EVM parent-state witness and receipt-matched original run do not contain those transaction-level trace results, and no accessible public/local endpoint returned them.",
+    "does_not_mean": [
+      "The pair is not TOD",
+      "The official baseline failed",
+      "The remove-suspects or reorder-v1 results are equivalent to this method"
+    ],
+    "next_requirement": "Run the pinned T-RACE command against a local archive node or a public endpoint that successfully serves the required historical debug methods, then preserve its raw result files and checksums."
+  },
+  "artifacts": {
+    "pair_csv_sha256": "7dc444f7ceb11ef07c2e3b5109fadf743d5fe4aaf83536565b2c1d75dddc1ffe",
+    "report_path": "docs/lechner-tod-pilot-20261028.md",
+    "report_sha256": "a7dc29813e9d24401f6e97d92087dd5604372653948f0382debb49ff47e2ba46"
+  }
+}

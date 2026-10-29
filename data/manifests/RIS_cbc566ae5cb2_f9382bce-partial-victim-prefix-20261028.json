@@ -1,0 +1,82 @@
+{
+  "case_id": "RIS_cbc566ae5cb2_f9382bce",
+  "execution": {
+    "branch_failure": "Signed transaction validation failed at index 107",
+    "branch_first_invalid_original_index": 107,
+    "branch_full_execution_complete": false,
+    "branch_protocol_valid": false,
+    "branch_reason_codes": [
+      "PROTOCOL_INVALID"
+    ],
+    "original_status": "ORIGINAL_REPLAY_MATCHED",
+    "original_transaction_count": 238,
+    "original_victim_status": 1,
+    "prefix_note": "All retained original-index transactions through index 106 were replayed in original order; the victim at index 99 succeeded. The first nonce-gap transaction is index 107, after the victim.",
+    "prefix_signed_order_matches_original_with_only_designated_removals": true,
+    "prefix_transactions_executed_in_removed_suspects_branch": 105,
+    "removed_transactions": [
+      {
+        "index": 11,
+        "tx_hash": "0x27250bb4507da595c625e2b059a5c494fc8490f41d6b7459fee378e1f0aa2516"
+      },
+      {
+        "index": 100,
+        "tx_hash": "0xfabbc7cb327d680943f834e63289834e71cc338acfb8da05308761c0cb180756"
+      }
+    ],
+    "victim_executed_before_failure": true
+  },
+  "inputs_sha256": {
+    "block_bundle": "bf95713bbf9a519dfd77fa072f0205726da13c44acabd96cb655af6caa2bc683",
+    "case_snapshot": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "counterfactual_manifest": "82e8bdd25a82df1878cb2f371a5439459c6945b86ee8306c465abd6cf17b7af0",
+    "counterfactual_report": "4f9fe1ae443b22b1d3ce3d87014792722c05372074979f54c44a11e0cb564b38",
+    "counterfactual_witness": "f557d63f1c63e77a18000ac4c9fa7281a4af100d929d50397dcca9c53208a05e",
+    "original_manifest": "50594c8ffd2c57743486479005c47abf953f640fa84a32940ec668ca82c8f75b",
+    "original_report": "e30a7e57d3b9ef3fb3baa604586aaaa05575c1f30fdec6fde463717641c6f735",
+    "original_witness": "f9f357753fc93a5bd7b0c1783f82bedecb3df7c87ecdfd4fa6dcf7036cac8a41",
+    "router_calldata_decoder": "fe363d1d1c3ea25eb2bbb29b7b05cb0673f3458b682d529d88d3505537c0c3ef",
+    "scope_sidecar": "07790033990420a912d8ec6efd8b41a0c4194fbfed27c110b64690d0032e872b",
+    "scoped_output_decoder": "86d24746419abed9e43e71ba48dfd95590333e321bf849a11cb2d9a86eca1fba"
+  },
+  "recorded_at_utc": "2026-10-28T12:27:18.175414+00:00",
+  "reproduction": {
+    "decoder": "scripts/scoped_output.py:extract plus scripts/screen_public_rpc_candidates.py:decode_router_swap",
+    "no_new_rpc_requests": true,
+    "no_nonce_or_transaction_mutation": true
+  },
+  "result_type": "VICTIM_PREFIX_ONLY",
+  "schema_version": 1,
+  "scope": {
+    "block_hash": "0x75af245904e0520ef55226f21bca58b7f238c065c400a056a37f5ad4cb3790bf",
+    "pair": "0x8867f20c1c63baccec7617626254a060eeb0e61e",
+    "parent_state_root": "0x2a3b3c49a2989a80bc3a06d656cd5241a8dc642ed6488bdcc0582c91efc016ba",
+    "path": [
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "0x6c5ba91642f10282b576d91922ae6448c9d52f4e"
+    ],
+    "recipient": "0x2c7145dcd85f409edbc4bb3256a3c78986fae802",
+    "victim_method": "swapExactETHForTokens",
+    "victim_original_block_index": 99,
+    "victim_tx": "0xf9382bce9be9325f48c14cc186cb980246a1c10d55ce6b20756954a8d13d7812"
+  },
+  "victim_output": {
+    "amount_unit": "raw token units",
+    "asset_kind": "ERC20",
+    "delta_percent": "-0.0340476273894509641552203426075468100691877827214050072975818",
+    "delta_raw": "-15925496876207460721",
+    "independently_checked_balance": false,
+    "interpretation": "Output observed at the victim transaction in the replayed prefix only. It is not a complete or protocol-valid full-block counterfactual, and is not included in the 29 completed-branch aggregate.",
+    "original_amount_raw": "46774175169520579356824",
+    "original_log_positions": {
+      "swap": 4,
+      "transfer": 2
+    },
+    "prefix_log_positions": {
+      "swap": 4,
+      "transfer": 2
+    },
+    "removed_suspects_prefix_amount_raw": "46758249672644371896103",
+    "token": "0x6c5ba91642f10282b576d91922ae6448c9d52f4e"
+  }
+}

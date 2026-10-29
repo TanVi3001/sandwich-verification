@@ -1,0 +1,31 @@
+{
+  "case_results": "data\\manifests\\remeasuring-structural-pilot-20261028T140317778696Z.jsonl",
+  "case_results_sha256": "1aba4008ae32e587c156c74834bb62d3e320f3835bdbd5f3e250b76592733b6a",
+  "case_snapshot": "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl",
+  "case_snapshot_sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+  "cases": 30,
+  "code_sha256": "357f861142e2327001ad82882289129229270844c3a826d25331846788f445e4",
+  "created_at_utc": "2026-10-28T14:03:17.784500+00:00",
+  "full_block_scanned": false,
+  "implementation_scope": "Selected Uniswap V2 front/victim/back triple in each of 30 pilot cases; not a full detector reproduction.",
+  "limitations": [
+    "Candidate triples were selected by the existing pilot; structural matches are not detector precision/recall.",
+    "The profitability stage was not reproduced because transaction-level execution traces and full token exchange-path inputs are absent.",
+    "Algorithm 4 classifies sandwich patterns; it does not use the project's remove-suspects intervention, so output deltas are not a same-intervention baseline comparison.",
+    "Shared transaction recipient can be a router and does not prove common ownership."
+  ],
+  "method": "Remeasuring et al. Algorithm 4 structural predicates only",
+  "method_source": "https://arxiv.org/abs/2405.17944v2",
+  "profitability_reproduced": 0,
+  "same_recipient_pairs": 30,
+  "same_sender_pairs": 29,
+  "schema_version": 1,
+  "structural_matches": 30,
+  "structural_predicate_pass_counts": {
+    "chronological_victim_middle": 30,
+    "front_victim_same_direction_back_opposite": 30,
+    "shared_sender_or_recipient": 30
+  },
+  "summary_csv": "data\\manifests\\remeasuring-structural-pilot-20261028T140317778696Z.csv",
+  "summary_csv_sha256": "e4f0af82aceb418573fc62e12838d508f9cbc10e34d8a6ce5f3ac70a72a21b61"
+}

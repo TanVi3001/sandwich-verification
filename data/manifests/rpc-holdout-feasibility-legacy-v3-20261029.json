@@ -1,0 +1,49 @@
+{
+  "created_at_utc": "2026-10-28T18:53:30.902425+00:00",
+  "frame": {
+    "component_sizes_descending": [
+      4
+    ],
+    "connected_components": 1,
+    "eligible_after_pilot_exclusion": 4,
+    "mapped_with_sender_data": 5,
+    "pilot_exclusions_nonexclusive": {
+      "pilot_pool": 1
+    },
+    "scanned_candidate_rows": 5,
+    "selected_one_per_component": 1,
+    "selected_scope_status_counts": {
+      "SCOPE_UNVERIFIED": 1
+    },
+    "unmapped_candidate_case_ids": []
+  },
+  "inputs": {
+    "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+    "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data\\manifests\\rpc-candidate-pool-20261028T173623Z_fe363d1d.jsonl": "f1e3137bf76a4e7f0bbe0c7624f892ea21e4d8bb5eec8479796adc3ef8ce935a",
+    "data\\manifests\\rpc-candidate-scope-20261028T173623Z_fe363d1d.jsonl": "c5f7cd287676d240406740fac893546ad116f2da9c30cf9a045919ae70a6656e",
+    "data\\manifests\\rpc-candidate-strata-20261028T173623Z_fe363d1d.csv": "fd17dfa08ba110d31f2083b58f2df25e88d0cc02b11166b1f53fa11f66ce183e",
+    "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_1.json": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b"
+  },
+  "limitations": [
+    "Scope-unverified cases are not enrolled into a confirmatory denominator.",
+    "The random-block screen is a candidate sample, not a prevalence or recall sample.",
+    "This scan found no candidate passing the frozen ordinary-token scope gate; no original replay or counterfactual was run."
+  ],
+  "pilot_entities": {
+    "blocks": 30,
+    "cases": 30,
+    "mapped_cases": 30,
+    "pools": 10,
+    "role_hashes": 90,
+    "signers": 44,
+    "unmapped_case_ids": []
+  },
+  "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys and choose one random case per component.",
+  "read_only_rpc_calls": 15,
+  "rpc_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "seed": 20261029,
+  "selection_file": "data\\manifests\\rpc-holdout-feasibility-legacy-v3-20261029.jsonl",
+  "selection_sha256": "b54aeb4f1365bd4bd61bb11b2edcf4d19b1fae163ae6616e9d723694fc223b2c",
+  "status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY"
+}

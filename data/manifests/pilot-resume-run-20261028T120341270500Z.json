@@ -1,0 +1,30 @@
+{
+  "case_count": 29,
+  "checkpoint_directory": "data\\raw\\pilot-resume-20261028T102036978724Z",
+  "max_new_witness_requests_per_case": 5000,
+  "outcome_counts": {
+    "COUNTERFACTUAL_BLOCKED": 1,
+    "COUNTERFACTUAL_PROTOCOL_INVALID": 1,
+    "REPLAY_PIPELINE_COMPLETE": 27
+  },
+  "plan_sha256": "312cf8a5d841ed8f7b0e0d5ec33696d5c14729733eaec286f2dc6af390e75459",
+  "results_path": "data\\manifests\\pilot-resume-results-20261028T120341270500Z.jsonl",
+  "results_sha256": "160e99b654b2d0019658faad765a6df4e4f496a40dc8f009a6648d520a705b22",
+  "script_sha256": "54388451251e90b15f44880670348142ef365cca54dc0a1a755a88d11c0a7833",
+  "source_aggregate": "data\\manifests\\rolling-shadows-expanded-pilot-aggregate-20261028T095235Z.json",
+  "source_aggregate_sha256": "dfbc71a8814588ee61d7e3e217a5477d02bcc195aff37952bcb4b83e2f2dc114",
+  "status": "BATCH_ATTEMPTS_RECORDED",
+  "strata": {
+    "adjacent": {
+      "REPLAY_PIPELINE_COMPLETE": 9
+    },
+    "background_same_pool_swap": {
+      "COUNTERFACTUAL_BLOCKED": 1,
+      "REPLAY_PIPELINE_COMPLETE": 9
+    },
+    "disagreement_revert_ambiguous": {
+      "COUNTERFACTUAL_PROTOCOL_INVALID": 1,
+      "REPLAY_PIPELINE_COMPLETE": 9
+    }
+  }
+}

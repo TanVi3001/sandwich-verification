@@ -1,6 +1,6 @@
 # Protocol pilot — baseline ứng viên và kiểm chứng replay
 
-Trạng thái: `PARTIAL` — đã chạy một phép sàng lọc hậu nghiệm quanh R2; chưa hình thành pilot 30 case.
+Trạng thái: `PARTIAL` về tiêu chí nghiên cứu; `DONE` cho lượt replay mẫu 30 case: 30 original khớp và tái lập offline, 29 đối chứng hoàn tất offline, một đối chứng protocol-invalid do nonce gap. Xem [báo cáo batch](pilot-batch-20261028T120700493441Z.md). Số dư độc lập, economics và tiêu chí sandwich chưa được chứng nhận. Các mục ghi nhận ban đầu bên dưới được giữ lại như lịch sử nghiên cứu.
 
 ## Mục tiêu và đơn vị
 
@@ -43,8 +43,6 @@ Chỉ báo số đếm với mẫu số rõ ràng: số seed đã rà soát, s�
 
 ## Trạng thái tuyển mẫu và điều kiện tiếp tục
 
-Bốn seed cục bộ đã rà soát được ghi trong [`data/manifests/pilot-screening.csv`](../data/manifests/pilot-screening.csv): R0 ngoài scope strict, R1 chưa xác minh scope, R2 đủ scope/replay nhưng là case study đã biết trước và không thuộc quota độc lập. R2 và R3 là case study hậu nghiệm; hiện có 0/30 case được chấp nhận vào pilot độc lập.
+Các nhận định 0/30 và scope sample 7/36 trong những đoạn lịch sử phía trên đã được thay thế bởi lượt sàng lọc/replay mở rộng ngày 28/10/2026. Candidate pool pre-Merge có 2,234 ứng viên; pilot cố định 30 case đã qua scope, cả 30 original replay khớp và tái lập offline. Remove-suspects full-block replay hoàn tất hợp lệ ở 29/30; case còn lại dừng do nonce gap, không được sửa. Tất cả 30 victim horizons có balance/economics observations. Xem [candidate-pool report](candidate-pool-2026-10.md), [pilot batch report](pilot-batch-20261028T120700493441Z.md), [nonce-gap follow-up](pilot-case-nonce-gap-followup.md), và [victim economics](pilot-victim-economics-20261028T132550546202Z.md).
 
-Đã kiểm tra [danh sách Drive công khai](https://drive.google.com/drive/folders/1uj2pM5KwT7Fqls_xPDB73apkvnMR7J-W) bằng folder listing và ZIP central directory qua HTTP range; link OneDrive primary trả HTTP 403 trong lần truy cập này. Không tải archive lớn. Drive ghi `SandwichAttackOnBlockchainTest.tar.gz` khoảng 20 GB, `SandwichAttackInMempoolTest.tar.gz` khoảng 43 GB, `Eigenphi.tar.gz` khoảng 732 MB; gói `SandWatch.zip` khoảng 496 MB. ZIP này có các thư mục `Blockchain/` và `Mempool/` với file block buckets từ `19000000.json` tới `19900000.json`, không chứa block R2 11,876,661. Đây là dữ liệu post-Merge, còn backend hiện tại chưa hỗ trợ chuyển tiếp post-Merge; không phù hợp cho replay trong phạm vi engine hiện tại. Không tải các archive nhiều chục GB hoặc thêm raw data vào repo.
-
-Một public RPC lấy được block đã biết nhưng không cung cấp chỉ mục toàn mạng để tạo mẫu detector-disagreement có mẫu số. Tiếp tục Phase 2 khi có candidate list/dataset phù hợp với hardfork được hỗ trợ và có thể lưu checksum; sau đó chạy scope gate trước khi chọn theo seed `42`. Không dùng R2 hoặc R3 để lấp quota.
+Phép so sánh đã khóa trong [comparison question](comparison-question-2026-10.md). Không tìm thấy trong nguồn đã rà một published method dùng đúng remove-suspects intervention và cùng victim-horizon outcome; đây là kết luận của phạm vi rà soát hiện tại, không phải khẳng định exhaustive absence. Protocol `reorder-v1` được ghi riêng trong [tài liệu reorder](reorder-v1-protocol.md) và chưa được implement/run. Phase 2 hiện `DONE` cho pilot và baseline liên quan đã tái lập; kết quả Lechner/T-RACE dùng đảo thứ tự một cặp nên là câu hỏi riêng, không phải baseline trực tiếp của remove-suspects. Phase 3 vẫn `NO-GO` cho novelty claim.

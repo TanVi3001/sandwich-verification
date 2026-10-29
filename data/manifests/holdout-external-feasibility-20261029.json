@@ -1,0 +1,63 @@
+{
+  "created_at_utc": "2026-10-28T17:28:01.080687+00:00",
+  "frame_counts": {
+    "component_sizes_descending": [
+      1500,
+      19,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "connected_components": 14,
+    "eligible_candidate_rows_after_pilot_exclusion": 1534,
+    "excluded_candidate_rows_by_reason_nonexclusive": {
+      "pilot_block": 33,
+      "pilot_pool": 64,
+      "pilot_signer": 684,
+      "pilot_transaction": 30
+    },
+    "selected_by_stratum": {
+      "adjacent": 7,
+      "background_same_pool_swap": 1,
+      "disagreement_revert_ambiguous": 6
+    },
+    "selected_one_per_component": 14,
+    "source_candidates": 2234,
+    "unmapped_candidate_case_ids": []
+  },
+  "inputs": {
+    "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+    "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data\\manifests\\rolling-shadows-strata-20261028T021341Z_rolling_10a64416.csv": "83b1c4346e1428a68770ce7ec8995d55419dd8a089df377a42cfe3584e95dd86",
+    "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_1.json": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b"
+  },
+  "limitations": [
+    "The source candidate detector is a discovery source, not ground truth.",
+    "Only a small number of independent components remain after conservative pilot leakage exclusion; this is feasibility data, not the powered holdout.",
+    "Scope, original replay, two-person blinded labels, and nonce-dependency are not established by this frame audit.",
+    "The candidate-level inclusion probability is conditional on its connected component; weighted evaluation must respect the frame design."
+  ],
+  "pilot_exclusion_counts": {
+    "mapped_pilot_cases": 30,
+    "pilot_cases": 30,
+    "unique_pilot_blocks": 30,
+    "unique_pilot_pools": 10,
+    "unique_pilot_role_hashes": 90,
+    "unique_pilot_signers": 44,
+    "unmapped_pilot_case_ids": []
+  },
+  "seed": 20261029,
+  "selection_file": "data\\manifests\\holdout-external-feasibility-20261029.jsonl",
+  "selection_rule": "Exclude all pilot-overlapping block, signer, pool, and role-hash entities; build connected components on the same keys; include every available component once and draw one case uniformly within each component.",
+  "selection_sha256": "b68b1bd9dc6c6831a5f7b13d4632a97949732db81713a0ca4b2771243872a641",
+  "status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY"
+}
