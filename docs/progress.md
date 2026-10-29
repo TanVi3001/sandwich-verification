@@ -475,3 +475,8 @@ Seed 116 completed 500 x 10-block windows (5,000 blocks), 50 Swap logs, and 906 
 ## Seed 117 independent full-range scan - 2026-10-30
 
 Seed 117 completed 500 x 10-block windows (5,000 blocks), 37 Swap logs, and 802 RPC calls over the full pre-Merge interval. It excluded 92 prior run manifests; the audit checked 12,989 prior windows in-range and found zero overlap. There were zero structural candidates, so scope/replay did not run and no case or human label was added. See the [seed117 report](seed-20261117-screening-report.md) and [window audit](../data/manifests/rpc-candidate-window-overlap-audit-seed117.json).
+
+
+## Seed 118 independent full-range scan - 2026-10-30
+
+Seed 118 completed 500 x 10-block windows (5,000 blocks), 45 Swap logs, and 818 RPC calls over the full pre-Merge interval. It excluded 93 prior run manifests; the audit checked 13,489 prior windows in-range and found zero overlap. There were zero structural candidates, so scope/replay did not run and no case or human label was added. See the [seed118 report](seed-20261118-screening-report.md) and [window audit](../data/manifests/rpc-candidate-window-overlap-audit-seed118.json).
