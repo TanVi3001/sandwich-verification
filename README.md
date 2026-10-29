@@ -225,3 +225,8 @@ Seed 112 sampled 2,500 blocks across 100 windows after excluding 87 prior run ma
 ## Seed 113 independent block scan
 
 Seed 113 sampled another 2,500 blocks in 250 10-block windows after excluding 88 prior run manifests. Audit found zero overlap; 17 Swap logs yielded zero structural candidates. No scope or replay was run. See the [screening report](docs/seed-20261113-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed113.json).
+
+
+## Seed 114 full-range independent scan
+
+Seed 114 covered 3,750 blocks in 150 windows across the pre-Merge interval, excluding 89 previous scan manifests. The audit found zero overlap; 51 Swap logs yielded zero structural candidates. See the [screening report](docs/seed-20261114-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed114.json).
