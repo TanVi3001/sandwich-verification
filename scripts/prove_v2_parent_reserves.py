@@ -36,6 +36,8 @@ def main() -> int:
     parser.add_argument("--scope", required=True, type=Path)
     parser.add_argument("--rpc-url", default=os.environ.get("ETH_RPC_URL") or "https://eth-mainnet.public.blastapi.io",
                         help="read-only archive RPC; credentials are omitted from artifacts")
+    parser.add_argument("--witness", type=Path,
+                        help="reuse a checksum-recorded parent-state witness, such as the matched original replay witness")
     parser.add_argument("--out-dir", type=Path,
                         help="new output directory; defaults to a timestamped data/raw directory")
     args = parser.parse_args()
@@ -58,7 +60,8 @@ def main() -> int:
         rpc = RpcClient(args.rpc_url, timeout=25)
         if quantity(rpc.call("eth_chainId", [])) != 1:
             raise ValueError("RPC endpoint is not Ethereum mainnet.")
-        witness = Witness(parent_hash, state_root, rpc=rpc, max_calls=4)
+        cached_witness = read_json(args.witness) if args.witness else None
+        witness = Witness(parent_hash, state_root, cache=cached_witness, rpc=rpc, max_calls=4)
         address = unhex(pair, 20)
         account, _ = witness.proof(address, [8])
         if "0x" + account.code_hash.hex() != expected_code_hash:
@@ -118,7 +121,10 @@ def main() -> int:
             "witness_sha256": sha256(witness_path),
             "rpc_source": rpc.source,
             "rpc_calls": rpc.calls,
-            "inputs_sha256": {"case": sha256(args.case), "scope": sha256(args.scope)},
+            "inputs_sha256": {
+                "case": sha256(args.case), "scope": sha256(args.scope),
+                "witness": sha256(args.witness) if args.witness else None,
+            },
         }
         sidecar_path = out_dir / "parent-reserves.json"
         sidecar_path.write_text(json.dumps(sidecar, indent=2, sort_keys=True) + "\n", encoding="utf-8")

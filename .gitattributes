@@ -2,3 +2,4 @@
 # Preserve the supplied brief byte for byte, including Markdown hard breaks.
 PROJECT_BRIEF.md -text whitespace=-blank-at-eol
 data/** -text whitespace=-blank-at-eol
+artifacts/runs/** -text -eol whitespace=-blank-at-eol

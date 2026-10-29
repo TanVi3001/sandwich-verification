@@ -1,0 +1,16 @@
+{
+  "block_hash": "0xe0b2aa64e9b5a9753483619891ec0cd7b01df3b057c04af86e1310f43f387558",
+  "block_number": 13588008,
+  "case_id": "RPC13588008_c59a833e",
+  "chain_id": 1,
+  "full_block_requested": true,
+  "hardfork": "London pre-Merge (block below 15,537,394)",
+  "parent_hash": "0x8b81f047aa9ea21928594167cf8ee4d3d6fd97a9d208ff742468bae336054b7e",
+  "prefix_length": 67,
+  "scope_verified": false,
+  "suspected_attacker_txs": [
+    "0xcc6960b6bb6797cb53886193524874ad740148b7faa844e8303514dd5c60ae42",
+    "0x0716b4ff3fc69d4625de37834f83f8784045af189e41522a75ec6307c3af3505"
+  ],
+  "victim_tx": "0xc59a833ee2a251fa76d90000230f4b758841ba3d797a60a2e2ca6c6ef60c75a7"
+}

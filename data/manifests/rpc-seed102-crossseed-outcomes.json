@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "SCREENING_COMPLETE_NO_NEW_INDEPENDENT_CASES",
+  "seed": 20261102,
+  "sampling_design": "Post-hoc feasibility screening; not confirmatory.",
+  "scan": {
+    "run_manifest": "data/manifests/rpc-candidate-run-20261029T204211Z_ccf4ccbe.json",
+    "run_manifest_sha256": "ccae3b4d394b3fb861fc9dac5e7b770db164ce9558f67d663efefb23f8474da5",
+    "candidate_pool": "data/manifests/rpc-candidate-pool-20261029T204211Z_ccf4ccbe.jsonl",
+    "strata": "data/manifests/rpc-candidate-strata-20261029T204211Z_ccf4ccbe.csv",
+    "raw_directory": "data\\raw\\20261029T203023Z_public_rpc_v2_ccf4ccbe",
+    "sampled_windows": 500,
+    "sampled_blocks": 50000,
+    "swap_logs": 1245,
+    "structural_candidates": 10,
+    "rpc_calls": 1863,
+    "checksum_overlap_audit": "data/manifests/rpc-candidate-window-overlap-audit-seed102.json",
+    "audit_sha256": "4446efa1f589f80b07d4a6dc40ebe8dc7552438bc77bd02a30edeea5503dd9af",
+    "audit_passed": true,
+    "prior_scan_manifests_checked": 74,
+    "prior_windows_checked": 6554,
+    "cross_scan_overlap_count": 0
+  },
+  "leakage_component_audit": {
+    "summary": "data/manifests/rpc-holdout-feasibility-seed101-102-crossseed.json",
+    "summary_sha256": "348f03322820c7553522c5c84b01d328e170c7b9d825e7b5b4d64a956e34359e",
+    "candidate_audit": "data/manifests/rpc-holdout-feasibility-seed101-102-crossseed-audit.jsonl",
+    "candidate_audit_sha256": "67bd3b5a7c3de3158fa12e6baf660e18c9398474c52ede547627e9cb5273007f",
+    "selection": "data/manifests/rpc-holdout-feasibility-seed101-102-crossseed.jsonl",
+    "scan_window_overlaps": [],
+    "candidate_rows_combined": 21,
+    "eligible_after_pilot_exclusion": 20,
+    "component_sizes": [
+      18,
+      2
+    ],
+    "seed102_candidate_outcomes": "data/manifests/rpc-seed102-crossseed-outcomes.jsonl",
+    "seed102_candidate_outcome_counts": {
+      "EXCLUDED_CROSSSEED_COMPONENT": 10
+    },
+    "supersedes": "The seed-only frame data/manifests/rpc-holdout-feasibility-seed20261102.json omitted seed101 candidate components and is not used for independent-case selection."
+  },
+  "new_independent_components": 0,
+  "scope_gate_cases": 0,
+  "full_block_bundles_collected": 0,
+  "original_replays": 0,
+  "counterfactual_replays": 0,
+  "pool_exclusions_for_future_scans": "data/manifests/rpc-pilot-primary-external-seed101-pool-exclusions-20261030-v6.json",
+  "pool_exclusions_sha256": "0e9d511d081579cb9cbeeb48ca46f32e589c17ee8f3f9b7ea0713b00c80c30da",
+  "human_labels_added": 0,
+  "confirmatory_cases_added": 0,
+  "limitations": [
+    "All ten new candidates connect to a component already represented by seed101 candidate data; no candidate advanced to scope or replay.",
+    "This scan is not a probability sample for prevalence or detector recall.",
+    "No attack intent, common ownership, victim harm, or attacker profit is inferred."
+  ],
+  "next_gate": "Use exclusion manifest v6 for the next seeded scan; continue block/signer/pool/transaction cross-seed component audit before scope gating."
+}

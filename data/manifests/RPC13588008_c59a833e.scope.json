@@ -1,0 +1,72 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0xe0b2aa64e9b5a9753483619891ec0cd7b01df3b057c04af86e1310f43f387558",
+  "case_id": "RPC13588008_c59a833e",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0x8878df9e1a7c87dcbf6d3999d997f262c05d8c70",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "parent_state_root": "0x7ea852af66d7473e133412655298ba5d1e5dab9bf4195fdebcffbeaa902f19e1",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd": {
+          "expected_runtime_code_hash": "0xa923edf1972a1586fea1e8dddeda8499ba562865ad24eab8ec8b5afab364939c",
+          "source_snapshot_sha256": "95a0e3821bd0431e3527d0f957721e6beba1ceb0f8076e110682781c578b15ba",
+          "transfer_review": "LRC_v2 transfer and transferFrom move the exact amount and emit Transfer for nonzero recipients. Transfer to address(0) intentionally burns, but the screened Router02 pair path has nonzero token addresses."
+        },
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+          "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd": "0xa923edf1972a1586fea1e8dddeda8499ba562865ad24eab8ec8b5afab364939c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+      },
+      "token_source_references": {
+        "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd": "https://sourcify.dev/server/v2/contract/1/0xbbbbca6a901c926f240b89eacb641d8aec7aeafd?fields=all",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "native_eth_via_weth_withdrawal",
+      "victim_output_raw": "3338429605325976410",
+      "victim_receipt_status": 1,
+      "weth_pair_transfer_matches_swap": true,
+      "weth_withdrawal_matches_swap": true,
+      "witness_path": "data\\raw\\20261029T210350Z_public_rpc_v2_ccf4ccbe\\RPC13588008_c59a833e.witness.json",
+      "witness_sha256": "a49abecbb9f1cba5dfa610bb8dfc8344824225169b4804605909dc1f035b3a1f"
+    },
+    "independent_selection": {
+      "candidate_pool_path": "data/manifests/rpc-candidate-pool-20261029T211742Z_ccf4ccbe.jsonl",
+      "candidate_pool_sha256": "b1adbe9afb710fa8bd21824cc600d79f955e3f774c26770e4b63fc37e210cf6d",
+      "candidate_run_path": "data/manifests/rpc-candidate-run-20261029T211742Z_ccf4ccbe.json",
+      "candidate_run_sha256": "b41c00cf6c4e4a6a38ab42535d569dc543a8ba8682e060bd1d662bbc31409523",
+      "case_inclusion_probability_within_component": 0.5,
+      "component_inclusion_probability": 1.0,
+      "crossseed_audit_path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-crossseed-audit.jsonl",
+      "crossseed_audit_sha256": "c075355fe83ad77866a15018a0e0909e25753888c772ccfa9294b0c2d99a4645",
+      "crossseed_frame_path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-crossseed.json",
+      "crossseed_frame_sha256": "6e06b36c156ec40123d5363d10d936e21d90ef503b6606d15eff626d4f2cbfbe",
+      "selection_path": "data/manifests/rpc-seed109-independent-scope-selection.json",
+      "selection_sha256": "5bbad8304c6cee1078742ec6e8a3b56689dd1d9e99c42abb79ed0c78e2e3eb58"
+    },
+    "scope_result_path": "data/manifests/rpc-candidate-scope-20261029T211742Z_ccf4ccbe.jsonl",
+    "scope_result_sha256": "489b45a9765416fcd57b82618f6da527c1c4631d28c5bc0e9e6147524b65d725"
+  },
+  "parent_hash": "0x8b81f047aa9ea21928594167cf8ee4d3d6fd97a9d208ff742468bae336054b7e",
+  "parent_state_root": "0x7ea852af66d7473e133412655298ba5d1e5dab9bf4195fdebcffbeaa902f19e1",
+  "qualification": "Canonical V2 one-hop exact-input scope and ordinary token runtime are verified from parent-state code proofs and observed victim transfers. Candidate roles remain unverified hypotheses, not attacker identity or intent.",
+  "scope_verified": true
+}

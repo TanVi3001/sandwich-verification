@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "REQUEST_REDUCED_BEFORE_RPC",
+  "created_at_utc": "2026-10-29T20:47:05.205031+00:00",
+  "seed": 20261103,
+  "block_range": [
+    12965000,
+    15537393
+  ],
+  "requested_windows": 500,
+  "window_size": 100,
+  "candidate_rows": 0,
+  "rpc_calls": 0,
+  "failed_before_rpc_client_initialization": true,
+  "error_type": "ValueError",
+  "error": "Could not draw non-overlapping windows",
+  "prior_scan_manifest_count": 75,
+  "prior_scan_manifest_source": "seed102 run manifest excluded_scan_manifests plus the seed102 run itself",
+  "seed102_run_manifest_sha256": "ccae3b4d394b3fb861fc9dac5e7b770db164ce9558f67d663efefb23f8474da5",
+  "pool_exclusion_manifest": "data/manifests/rpc-pilot-primary-external-seed101-pool-exclusions-20261030-v6.json",
+  "pool_exclusion_sha256": "0e9d511d081579cb9cbeeb48ca46f32e589c17ee8f3f9b7ea0713b00c80c30da",
+  "raw_directory_created": false,
+  "run_manifest_created": false,
+  "recovery": "Recomputed deterministic allocation offline with the same seed and bounds; 100 windows of 100 blocks are feasible and will be used for this seed."
+}

@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "bundle": "data\\raw\\20261029T211925756057Z_RPC13588008_c59a833e_dfe66c3f",
+    "counterfactual_report_sha256": "dbfd1702256ff523dbed3c031c896ec520e0ab67871daad3627c77bfdf9d675a",
+    "counterfactual_run": "artifacts\\runs\\20261029T223156650209Z_evm_remove_suspects_1fb758a8",
+    "original_report_sha256": "d79289ab814cc0e8c83a5ecd4c54bdb05050b42c634f19e51e5493210b315828",
+    "original_run": "artifacts\\runs\\20261029T223142509215Z_evm_original_f8fa9c05",
+    "scope_results": "data\\manifests\\rpc-candidate-scope-20261029T211742Z_ccf4ccbe.jsonl",
+    "scope_results_sha256": "489b45a9765416fcd57b82618f6da527c1c4631d28c5bc0e9e6147524b65d725",
+    "witness_sha256": "08d825439a862ee4ccdc4d685961e0b6f07be70670df22fa0a1941d902b7768f"
+  },
+  "case_id": "RPC13588008_c59a833e",
+  "counterfactual_full_block_status": "COUNTERFACTUAL_REPLAYED",
+  "limitations": [
+    "One exploratory case is not a rate estimate or powered stratum result.",
+    "A nonce gap after a successful victim invalidates the full-block branch but leaves only a prefix comparison.",
+    "The output delta is log-derived gross routed asset output (native ETH is inferred from Router02 WETH Withdrawal), not total economic harm or a sandwich label."
+  ],
+  "nonce_dependency": {
+    "dependency": false,
+    "kind": "NOT_PROTOCOL_INVALID"
+  },
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "scope_status": "SCOPE_VERIFIED",
+  "source_arm": "primary_random_block",
+  "stratum": "adjacent",
+  "victim_horizon": {
+    "actual_output_raw": 3338429605325976410,
+    "asset": "ETH",
+    "asset_kind": "NATIVE_ETH",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "counterfactual_output_raw": 3397789919960400884,
+    "delta_output_percent": "1.77809094850236678749849020647778771482354261472579943616025",
+    "delta_output_raw": 59360314634424474,
+    "full_block_branch_valid": true,
+    "horizon": "victim_transaction_inclusive_prefix_only",
+    "independently_checked_balances": false,
+    "original_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "recipient": "0x51b58094fcceb49174a4f7d5eefb012ba6461c51"
+  }
+}

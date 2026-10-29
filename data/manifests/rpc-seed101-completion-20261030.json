@@ -15,17 +15,6 @@
       1
     ]
   },
-  "window_audit": {
-    "path": "data/manifests/rpc-candidate-window-overlap-audit-seed101-scoped.json",
-    "sha256": "df7453e21d5c9a4ff81806ab42029b0098fa13283491a7055c0945215e79ed4c",
-    "sampled_blocks": 50000,
-    "windows": 500,
-    "swap_logs": 1192,
-    "structural_candidates": 11,
-    "prior_scan_manifests": 129,
-    "cross_scan_window_overlap": 0,
-    "audit_passed": true
-  },
   "cases": [
     {
       "case_id": "RPC12993417_0be89a58",
@@ -308,5 +297,17 @@
     "State-derived balances were read within the proof-backed replay state, not cross-checked by an independent EVM client.",
     "No proof was obtained for actor ownership or intent; no cross-asset common-numeraire valuation was established.",
     "All selected cases are post-hoc feasibility observations and are excluded from confirmatory estimates."
-  ]
+  ],
+  "window_audit": {
+    "path": "data/manifests/rpc-candidate-window-overlap-audit-seed101-scoped.json",
+    "sha256": "df7453e21d5c9a4ff81806ab42029b0098fa13283491a7055c0945215e79ed4c",
+    "sampled_blocks": 50000,
+    "windows": 500,
+    "swap_logs": 1192,
+    "structural_candidates": 11,
+    "prior_scan_manifests_checked": 73,
+    "prior_windows_checked": 129,
+    "cross_scan_window_overlap": 0,
+    "audit_passed": true
+  }
 }

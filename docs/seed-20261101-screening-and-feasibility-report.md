@@ -4,7 +4,7 @@
 
 This is a post-hoc feasibility continuation, not a confirmatory holdout. It fills an uncovered interval in the post-London, pre-Merge search range: blocks 12,965,000 through 13,171,666. The seeded scanner sampled 500 disjoint windows of 100 blocks each (50,000 sampled blocks) and collected 1,192 canonical-pair Swap logs. It emitted 11 structural candidates.
 
-The window audit passed all checksum, within-run disjointness, cross-scan overlap, exclusion-list, registry, strata, and source-snapshot checks. It compared the sample with 129 prior scan manifests and found zero overlapping windows. The scanner audit and candidate-pool audit are linked below.
+The window audit passed all checksum, within-run disjointness, cross-scan overlap, exclusion-list, registry, strata, and source-snapshot checks. It verified 73 prior scan manifests covering 129 earlier windows intersecting this search interval and found zero overlapping windows. The scanner audit and candidate-pool audit are linked below.
 
 The intermediate [`172251Z` reprocessing manifest](../data/manifests/rpc-candidate-run-20261029T172251Z_b70e4cd6.json) has incorrect restored sampling metadata and is retained only as a superseded attempt. The authoritative scoped run is [`172544Z`](../data/manifests/rpc-candidate-run-20261029T172544Z_ccf4ccbe.json); it restores the original seed, sampled range, and prior-manifest exclusions from the saved scan checkpoint and passes the overlap audit.
 

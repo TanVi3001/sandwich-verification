@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+REPO = Path(__file__).resolve().parents[1]
 SYNC_TOPIC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
 SWAP_TOPIC = "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822"
 
@@ -269,10 +270,14 @@ def main() -> int:
                 raise BaselineUnsupported("Raw parent proof artifact is missing or its SHA-256 does not match.")
             reserve0, reserve1 = int(proof["reserve0"]), int(proof["reserve1"])
             reserve_source = str(proof.get("source", "parent-storage-proof"))
+            try:
+                portable_proof_artifact = proof_artifact_path.resolve().relative_to(REPO).as_posix()
+            except ValueError:
+                portable_proof_artifact = str(proof_artifact_path.resolve())
             proof_metadata = {
                 "proof_sha256": proof_digest,
                 "proof_verifier": verifier,
-                "proof_artifact": str(proof_artifact_path),
+                "proof_artifact": portable_proof_artifact,
                 "storage_slot": "0x8",
             }
         else:

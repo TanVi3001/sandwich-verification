@@ -333,8 +333,13 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
                             if victim_horizon_only else
                             "Removal branch executed from the verified parent state with the remaining signed transactions unchanged."))
         else:
-            checked.append("victim output amount decoded from matched ERC-20 Transfer receipt log" if report["victim_token_output"] else
-                           "victim transfer output unavailable from a unique recipient Transfer log")
+            token_output = report.get("victim_token_output") or {}
+            if token_output.get("unique_token") is not None and token_output.get("amount_raw") is not None:
+                checked.append("victim output amount decoded from matched ERC-20 Transfer receipt log")
+            else:
+                unchecked.append(
+                    "recipient output amount unavailable to the unique ERC-20 Transfer extractor; "
+                    "native ETH output requires the scoped Router02/WETH Withdrawal decoder")
             report["original_comparison"] = dict(matched=not differences and len(steps)==horizon,
                 differences=differences, checked_fields=checked, unchecked_fields=unchecked,
                 compared_transactions=len(steps), balance_comparisons=balance_comparisons,

@@ -1,0 +1,8 @@
+{
+  "address": "0x51b58094fcceb49174a4f7d5eefb012ba6461c51",
+  "balance": "0x27e93d5a1772fbbc",
+  "block": {
+    "blockHash": "0x8b81f047aa9ea21928594167cf8ee4d3d6fd97a9d208ff742468bae336054b7e",
+    "requireCanonical": true
+  }
+}

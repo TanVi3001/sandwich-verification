@@ -1,0 +1,37 @@
+{
+  "block_hash": "0xe0b2aa64e9b5a9753483619891ec0cd7b01df3b057c04af86e1310f43f387558",
+  "case_id": "RPC13588008_c59a833e",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "run": "artifacts/runs/20261029T223156650209Z_evm_remove_suspects_1fb758a8",
+    "status": "COUNTERFACTUAL_REPLAYED",
+    "valid": true,
+    "victim_output_comparable": true
+  },
+  "nonce_audit": "data/manifests/RPC13588008_c59a833e.nonce-dependency-v2.json",
+  "original": {
+    "run": "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05",
+    "status": "ORIGINAL_REPLAY_MATCHED"
+  },
+  "parent_hash": "0x8b81f047aa9ea21928594167cf8ee4d3d6fd97a9d208ff742468bae336054b7e",
+  "parent_state_root": "0x7ea852af66d7473e133412655298ba5d1e5dab9bf4195fdebcffbeaa902f19e1",
+  "pool": "0x8878df9e1a7c87dcbf6d3999d997f262c05d8c70",
+  "sampling": {
+    "arm": "primary_random_block",
+    "case_inclusion_probability_within_component": 0.5,
+    "confirmatory_eligible": false,
+    "crossseed_component_size": 2,
+    "exclusion_reason": "Outcomes inspected in feasibility work; no confirmatory labels.",
+    "stratum": "adjacent"
+  },
+  "scope": {
+    "sidecar": "data/manifests/RPC13588008_c59a833e.scope.json",
+    "status": "SCOPE_VERIFIED"
+  },
+  "suspect_role_hashes_unlabeled": [
+    "0xcc6960b6bb6797cb53886193524874ad740148b7faa844e8303514dd5c60ae42",
+    "0xc59a833ee2a251fa76d90000230f4b758841ba3d797a60a2e2ca6c6ef60c75a7",
+    "0x0716b4ff3fc69d4625de37834f83f8784045af189e41522a75ec6307c3af3505"
+  ],
+  "victim_tx": "0xc59a833ee2a251fa76d90000230f4b758841ba3d797a60a2e2ca6c6ef60c75a7"
+}
