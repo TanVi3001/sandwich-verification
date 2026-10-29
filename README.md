@@ -210,3 +210,8 @@ Seeds 102-109 screened 123,500 disjoint sampled blocks and yielded one new scope
 ## Seed 110 screening disposition
 
 Seed 110 completed 25,000 sampled blocks with zero structural candidates, but 998/1,000 windows overlapped prior scans because prior scan manifests were not excluded before sampling. This run is excluded from independent sample counts. See the [screening report](docs/seed-20261110-screening-report.md) and [post-hoc overlap audit](data/manifests/rpc-candidate-seed110-posthoc-crossscan-audit.json).
+
+
+## Seed 111 independent block scan
+
+Seed 111 scanned 2,500 blocks across 100 windows after excluding 86 prior run manifests. The window audit found zero overlap; 12 Swap logs yielded zero structural candidates and no case advanced to scope or replay. See the [screening report](docs/seed-20261111-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed111.json). This adds no holdout case or human label.

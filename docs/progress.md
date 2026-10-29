@@ -440,3 +440,8 @@ See the [seed 102-109 report](seed-20261102-09-screening-and-case-report.md), [c
 ## Seed 110 post-hoc overlap finding - 2026-10-30
 
 The scan completed 1,000 x 25-block windows (25,000 blocks), 201 Swap logs, 3,391 RPC calls, and zero candidates. Its run manifest excluded no prior scan manifests; post-hoc comparison against 85 earlier manifests found 998/1,000 windows overlapped (1,050 intersecting window pairs; 24,368 shared blocks). The run is exploratory only and is excluded from independent sample totals. No candidate advanced to cross-seed grouping or scope. The next scan must pass all previous run manifests to `--exclude-scan-manifest`; 100 x 25-block windows are feasible in the remaining interval. See the [seed 110 report](seed-20261110-screening-report.md) and [post-hoc overlap audit](../data/manifests/rpc-candidate-seed110-posthoc-crossscan-audit.json).
+
+
+## Seed 111 independent block scan - 2026-10-30
+
+Seed 111 completed 100 x 25-block windows (2,500 blocks), 12 Swap logs, and 610 RPC calls. It excluded all 86 prior candidate-run manifests; the overlap audit checked 5,537 prior windows in the selected range and found zero overlap. There were zero structural candidates, so scope and replay were not run. This adds no case or human label toward the holdout targets. See the [seed111 report](seed-20261111-screening-report.md) and [window audit](../data/manifests/rpc-candidate-window-overlap-audit-seed111.json).
