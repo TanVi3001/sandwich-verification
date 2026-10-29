@@ -821,6 +821,7 @@ def main():
                                        raw_file=name, sha256=digest(path)))
             logs.extend(segment)
             write_raw_checkpoint(window_records)
+    write_raw_checkpoint(window_records, status="RAW_SCAN_COMPLETE")
     rows, blocks, _, pair_catalog = make_candidate_rows(
         rpc, logs, scan_source_hash, known, reviewed_catalog, excluded_pools)
     rows.sort(key=lambda row: (row["metadata"]["primary_stratum"], row["case"]["block_number"], row["case"]["case_id"]))

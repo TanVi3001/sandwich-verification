@@ -205,3 +205,8 @@ Fifteen new token source/runtime snapshots were reviewed. The strict token regis
 ## Seed 109 feasibility case
 
 Seeds 102-109 screened 123,500 disjoint sampled blocks and yielded one new scope-passed, replay-complete feasibility case. The corrected offline original replay matched 67/67 transactions with 0 new witness RPC calls; the generic ERC-20 output extractor did not decode this native-ETH output. The separate Router02/WETH decoder derived the output from matched Swap, Transfer, and Withdrawal events. The remove-suspects branch executed 65/65 retained transactions. Victim-boundary balances and gas reconcile. A parent slot-8 proof verifies, and pool-event v1 matches full EVM exactly (0 bps). This case is exploratory and excluded from confirmation. See the [screening/case report](docs/seed-20261102-09-screening-and-case-report.md) and [checksum-linked audit](data/manifests/RPC13588008_c59a833e.full-replay-audit.json). The independent holdout and two-reviewer label gates remain open; Phase 4 remains **NO-GO**.
+
+
+## Seed 110 screening disposition
+
+Seed 110 completed 25,000 sampled blocks with zero structural candidates, but 998/1,000 windows overlapped prior scans because prior scan manifests were not excluded before sampling. This run is excluded from independent sample counts. See the [screening report](docs/seed-20261110-screening-report.md) and [post-hoc overlap audit](data/manifests/rpc-candidate-seed110-posthoc-crossscan-audit.json).
