@@ -228,3 +228,10 @@ After the earlier seed95 screening, 15 additional source/runtime snapshots were 
 This remains post-hoc feasibility screening. The 385-primary, 291-external, and 169-effective-comparator targets remain unmet. No independent human reviewer labels exist, so Phase 4 remains **NO-GO**.
 
 Seed 20261097 continued the expanded-registry search with 70 non-overlapping 250-block windows (17,500 blocks), 343 Swap logs, and zero candidates. The audit checked 69 prior manifests and 1,987 prior windows with zero overlap; registry and scanner-source checksums passed. Across seeds 96-97, the expansion adds 42,500 blocks and 773 logs, with no case or label added. See the [combined report](seed-20261096-screening-report.md), [seed97 run manifest](../data/manifests/rpc-candidate-run-20261029T162803Z_b70e4cd6.json), [seed97 audit](../data/manifests/rpc-candidate-window-overlap-audit-seed97.json), and [scanner snapshot](../data/research/scanner-source-snapshots/screen_public_rpc_candidates_20261029T162803Z_b70e4cd6.py).
+
+
+## Seeds 20261098?20261100 continuation ? 2026-10-30
+
+The expanded-registry search continued with unchanged token registry `2026-10-29.5` and v5 pool exclusions. Seeds 98, 99, and 100 sampled 650 ? 100, 500 ? 50, and 500 ? 25 block windows respectively: 102,500 additional blocks and 1,809 Swap logs. Each emitted zero candidates. The audits checked 70/2,057, 71/2,707, and 72/3,207 prior manifest/window pairs and passed checksums and no-overlap checks. Exact run manifests and scanner snapshots are linked in the [batch report](seed-20261098-100-screening-report.md).
+
+Across seeds 96?100, this registry expansion screened 145,000 blocks in 1,820 windows and collected 2,582 Swap logs with zero candidates. This remains post-hoc feasibility coverage, not a prevalence estimate. No case entered scope review or replay, and the batch adds no confirmatory or labeled observation. The 385-primary, 291-external, and 169-effective-comparator targets remain unmet; no independent reviewer labels are available; Phase 4 remains **NO-GO**.

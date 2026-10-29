@@ -1,4 +1,4 @@
-# Project completion status — 2026-10-29
+# Project completion status — 2026-10-30
 
 ## Decision
 
@@ -11,7 +11,7 @@ The software and feasibility workflow are substantially implemented. The researc
 - The bounded major-venue and adjacent-work review is recorded in the [Phase 3 report](phase3-major-venues-review-20261029.md). Existing work is close enough that the project cannot claim general novelty for replaying/removing transactions.
 - Machine feasibility runs include original and remove-suspects replays, parent-state reserve proofs, victim-boundary balance/gas reconciliation, and exploratory pool-event comparisons. Case55's complete artifact chain is summarized in the [case evidence](seed-20261055-case-evidence.md) and [full audit](../data/manifests/RPC15413917_cfac8b23.full-replay-audit.json). External shard case5 now also has a verified parent reserve proof and proof-backed exploratory comparator; details and its completion audit are linked in the [case evidence](seed-20261029-external-case5-evidence.md).
 - Seven proof-backed pool-event comparisons are summarized in the [exploratory aggregate](../data/manifests/pool-event-v1-feasibility-aggregate-20261029.json): six exact matches, one 46.46 bps difference, one effect-direction disagreement, no material-threshold crossings, and zero confirmatory effective cases. This is feasibility evidence, not a statistical sample.
-- Public-RPC scan windows are checkpointed and checksum-audited. After a source-reviewed token expansion, seeds 20261096-20261097 added 42,500 blocks and found no candidates. Both audits passed checksums with zero overlap against their prior windows. The prior scan history is summarized in the [seed80-95 report](seed-20261080-95-screening-report.md), and the expanded-registry scans are in the [seed96-97 report](seed-20261096-screening-report.md), with the reusable [audit script](../scripts/audit_rpc_candidate_windows.py). These scans add no case.
+- Public-RPC scan windows are checkpointed and checksum-audited. The expanded-registry series now covers seeds 20261096-20261100: 145,000 additional blocks, 2,582 Swap logs, and zero emitted candidates. Audits for seeds 96-100 report no internal or cross-scan window overlap. See the [seed96-97 report](seed-20261096-screening-report.md) and [seeds98-100 report](seed-20261098-100-screening-report.md), plus the reusable [audit script](../scripts/audit_rpc_candidate_windows.py). These post-hoc scans add no case and do not satisfy holdout targets.
 - Blinded packet structure and frozen annotation protocol exist. The prepared forms are blank; they are not reviewer results.
 - A linked [working feasibility manuscript](paper-draft-feasibility.md) consolidates the evidence and is explicit that confirmatory claims are not supported.
 
