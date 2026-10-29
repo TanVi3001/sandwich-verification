@@ -1,5 +1,7 @@
 # Related work — sổ đối chiếu, chưa phải xác nhận novelty
 
+Supplemental major-venue review, dated 2026-10-29: [Phase 3 major-venue literature check](phase3-major-venues-review-20261029.md). It expands the bounded review across S&P, USENIX Security, CCS, FC, NDSS, ACM TWEB, Springer, and recent preprints. The result remains NO-GO for a novelty claim.
+
 Nguồn nội bộ: [trang nghiên cứu](https://app.notion.com/p/40496678cf8c818a8e2be85860566571) và brief v0.1. Các mô tả từ Notion là đầu mối cần kiểm tra, không mặc định là kết quả do repo tái lập.
 
 ## Đã kiểm tra và tái lập một phần — 2026-10-28

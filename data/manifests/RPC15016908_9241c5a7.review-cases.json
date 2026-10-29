@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "arm": "external_candidate",
+      "bundle": "E:\\BlockChain\\sandwich-verification\\data\\raw\\20261029T091403265729Z_RPC15016908_9241c5a7_dd23009b",
+      "case_id": "RPC15016908_9241c5a7",
+      "scope": "E:\\BlockChain\\sandwich-verification\\data\\manifests\\RPC15016908_9241c5a7.scope.json",
+      "stratum": "disagreement_revert_ambiguous",
+      "witness": "E:\\BlockChain\\sandwich-verification\\data\\raw\\20261029T090054Z_public_rpc_v2_b4d493b1\\RPC15016908_9241c5a7.witness.json"
+    }
+  ]
+}

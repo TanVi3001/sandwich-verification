@@ -1,0 +1,58 @@
+{
+    "case_id":  "RPC14856486_ab75600d",
+    "scope_verified":  true,
+    "block_hash":  "0x9f0aeb1805762880d1924a92dc90cd75590a0b238728bb70adc24764a9f2f57a",
+    "parent_hash":  "0x3519ff8da6ac0f42c2e88c97b498653e3474d98544131253cabffa43128af6cc",
+    "parent_state_root":  "0xfcabae22b27735a7dd6012b0c0e7b087cabc9361fc9bfdeaff832b1064d2e24e",
+    "eligible_for_remove_suspects_v1":  true,
+    "assessment":  {
+                       "canonical_v2":  true,
+                       "victim_exact_input":  true,
+                       "victim_one_hop":  true,
+                       "ordinary_transfer_for_observed_case":  true
+                   },
+    "evidence":  {
+                     "scope_result_path":  "data/manifests/rpc-candidate-scope-20261029T114323Z_b4d493b1.jsonl",
+                     "scope_result_sha256":  "7ddd6a18586637c86d953f196dfb742da0fbbe81c6ad49e83e34d950f17b6c00",
+                     "details":  {
+                                     "all_parent_code_proofs_verified":  true,
+                                     "factory_get_pair":  "0x3da1313ae46132a397d90d95b1424a9a7e3e0fce",
+                                     "pair_code_hash":  "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+                                     "pair_factory":  "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+                                     "pair_token0":  "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                                     "pair_token1":  "0xd533a949740bb3306d119cc777fa900ba034cd52",
+                                     "parent_state_root":  "0xfcabae22b27735a7dd6012b0c0e7b087cabc9361fc9bfdeaff832b1064d2e24e",
+                                     "router_factory":  "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+                                     "router_weth":  "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+                                     "token_registry_review":  {
+                                                                   "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2":  {
+                                                                                                                      "expected_runtime_code_hash":  "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+                                                                                                                      "source_snapshot_sha256":  null,
+                                                                                                                      "transfer_review":  "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+                                                                                                                  },
+                                                                   "0xd533a949740bb3306d119cc777fa900ba034cd52":  {
+                                                                                                                      "expected_runtime_code_hash":  "0xb76a9f27b7c56b437bd85288ec0b47df9b0dcbc0e8893940e7e1cb7fef862eef",
+                                                                                                                      "source_snapshot_sha256":  "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+                                                                                                                      "transfer_review":  "CRV Vyper transfer subtracts _value from sender, adds the same value to recipient, emits Transfer, and returns true. Inflation/mint methods are separate from ordinary transfers."
+                                                                                                                  }
+                                                               },
+                                     "token_runtime_code_hashes":  {
+                                                                       "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2":  "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+                                                                       "0xd533a949740bb3306d119cc777fa900ba034cd52":  "0xb76a9f27b7c56b437bd85288ec0b47df9b0dcbc0e8893940e7e1cb7fef862eef"
+                                                                   },
+                                     "token_source_references":  {
+                                                                     "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2":  "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code",
+                                                                     "0xd533a949740bb3306d119cc777fa900ba034cd52":  "https://sourcify.dev/server/v2/contract/1/0xd533a949740bb3306d119cc777fa900ba034cd52?fields=all"
+                                                                 },
+                                     "transfer_matches_swap":  true,
+                                     "victim_output_kind":  "native_eth_via_weth_withdrawal",
+                                     "victim_output_raw":  "2372669959104276332",
+                                     "victim_receipt_status":  1,
+                                     "weth_pair_transfer_matches_swap":  true,
+                                     "weth_withdrawal_matches_swap":  true,
+                                     "witness_path":  "data\\raw\\20261029T113125Z_public_rpc_v2_b4d493b1\\RPC14856486_ab75600d.witness.json",
+                                     "witness_sha256":  "d0547a509cf67b3d9b28300c50a418d4fe33617f37090f84237f01f8ad580d1c"
+                                 }
+                 },
+    "qualification":  "Source/runtime transfer review plus matching parent-root code proof and observed victim output; hypotheses are removable candidates, not asserted attacker identities."
+}

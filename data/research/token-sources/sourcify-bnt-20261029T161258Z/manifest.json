@@ -1,0 +1,29 @@
+{
+  "address": "0x1f573d6fb3f13d689ff844b4ce37794d79a7ff1c",
+  "compiler": "0.4.11+commit.68ef5810",
+  "contract": "SmartToken.sol:SmartToken",
+  "metadata_path": "data/research/token-sources/sourcify-bnt-20261029T161258Z/metadata.json",
+  "metadata_sha256": "c5a5fa01207afe024fb1c7468c9c6c9285469bfbc03cebabe6eda19791cfc807",
+  "name": "Bancor Network Token (BNT)",
+  "runtime_code_hash": "0xf1495e99bb63cf244df1a4e88c356e556d15497028e15842edccb032e3463bb4",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-bnt-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "a663e8539093f5f90010a1cdcd9cdebcee47cacd3f65b292359e396f387e64ce",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 4294,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 13813,
+      "original_name": "SmartToken.sol",
+      "path": "data/research/token-sources/sourcify-bnt-20261029T161258Z/sources/SmartToken.sol",
+      "sha256": "9c4a19c45cab05f7777d1a448207a3aa29029c5abce7d8f676c47f488247409e"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x1f573d6fb3f13d689ff844b4ce37794d79a7ff1c?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-09-03T12:07:21Z"
+}

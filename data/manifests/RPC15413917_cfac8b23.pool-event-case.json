@@ -1,0 +1,29 @@
+{
+  "block_hash": "0x56034c50b42d502f12326cd1da323ec478fdb70ec1f47d3690fe8c3e25eca784",
+  "bundle": "data/raw/20261029T145240980278Z_RPC15413917_cfac8b23_879d10f8",
+  "case_id": "RPC15413917_cfac8b23",
+  "confirmatory_status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "run": "artifacts/runs/20261029T150750355985Z_evm_remove_suspects_3b869e7c",
+    "victim_horizon": "full_valid_block_victim_step",
+    "victim_output_comparable": true
+  },
+  "original_run": "artifacts/runs/20261029T145251980598Z_evm_original_0c78f2ee",
+  "parent_hash": "0xc6226a7bbe68a8a02d8a62fa06e878f8909b59db860e2b2f497a09cb13da5df7",
+  "parent_state_root": "0xa2e08109b0c3aaca8f86b15c690a8f4802d947710bb4d278099036164a442a1b",
+  "pool": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+  "primary_stratum": "disagreement_revert_ambiguous",
+  "schema_version": 1,
+  "scope": {
+    "sidecar": "data/manifests/RPC15413917_cfac8b23.scope.json",
+    "status": "SCOPE_VERIFIED"
+  },
+  "source_arm": "primary_random_block",
+  "suspect_role_hashes_unlabeled": [
+    "0xcfac8b237d836812d2e76adf8844461e5b22447d3db59a6f7bf87596453bb63a",
+    "0xb332fc42f90e0baf8955233750156ee272e91ad1a149f89cb33cbd9568641baf",
+    "0x8042fa252a9c61c2ec975593759414d904e3e2d4ac585b599d167fc95f39e06c"
+  ],
+  "victim_tx": "0xcfac8b237d836812d2e76adf8844461e5b22447d3db59a6f7bf87596453bb63a"
+}

@@ -1,0 +1,9 @@
+{
+    "case_id":  "RPC13056927_bd6e3a7c",
+    "comparison":  {
+                       "comparable":  true,
+                       "asset":  "ETH",
+                       "actual_output_raw":  "4009993538846749504",
+                       "counterfactual_output_raw":  "4221045265540569989"
+                   }
+}

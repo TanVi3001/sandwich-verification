@@ -1,0 +1,22 @@
+{
+  "case_id": "RPC15016908_9241c5a7",
+  "comparison": {
+    "actual_output_raw": null,
+    "comparable": false,
+    "counterfactual_output_raw": null,
+    "delta_output_raw": null,
+    "detail": "Reverted victim output has no comparable delta",
+    "independently_checked_balances": false,
+    "reason_codes": [
+      "VICTIM_NOT_SUCCESSFUL"
+    ]
+  },
+  "inputs_sha256": {
+    "bundle_block": "8728d46779cc723e1521a66f9fba3dd2a041bf4c0cba865a95fd12b45d3a73e2",
+    "counterfactual_report": "a911d4670a88028b2624f356d4bad7ab4e637ca9b691a72f64b3e1f21dae0eda",
+    "original_report": "72b5dc3b6a3bbcf3bf3d035e34258c11259d0d6957a37ffb5f5d75e614d17516",
+    "original_witness": "13489e0324ed775a549ccb1a84f92e919007f1e10103bd415a9324588cd64920",
+    "scope": "8b176ed888767aad9e0746e3c1a60c741aa9ee2700edbeb30925a916360f31fb"
+  },
+  "schema_version": 1
+}

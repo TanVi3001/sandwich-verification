@@ -1,0 +1,42 @@
+{
+  "blocks_with_three_same_pair_swap_transactions": 2,
+  "candidate_count": 0,
+  "candidate_pool": "data\\manifests\\rpc-candidate-pool-20261029T135722Z_0c4f1eea.jsonl",
+  "candidate_pool_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "candidate_strata": {},
+  "cross_scan_window_overlap_count": 0,
+  "limitations": [
+    "A zero-candidate sample is not evidence that no target cases exist outside these windows or under other candidate rules.",
+    "Candidate-generation logs and same-pair bracket filters are not ground-truth labels.",
+    "No original EVM replay or counterfactual was warranted because no candidate passed the scanner rule."
+  ],
+  "log_filter_chunk_sizes_blocks": [
+    10,
+    100
+  ],
+  "pool_exclusion_addresses": 18,
+  "pool_exclusion_manifest": "data\\manifests\\rpc-pilot-and-prior-pool-exclusions-20261029-v3.json",
+  "pool_exclusion_sha256": "f06bbefe859d5ca46f4e1a2ab9502f36c23541037555c6d49f27b1678f111aa1",
+  "prior_manifest_checksums_valid": true,
+  "prior_scan_manifests_checked": 30,
+  "raw_checksums_and_counts_valid": true,
+  "raw_manifest": "data\\raw\\20261029T134255Z_public_rpc_v2_b4d493b1\\manifest.json",
+  "raw_manifest_sha256": "0433279463f6656a5dff961447bf8589ab91a15888fec652d0c9caadb50ded69",
+  "raw_window_files_checked": 100,
+  "rpc_calls": 1686,
+  "rpc_retries": 2,
+  "run_manifest": "data\\manifests\\rpc-candidate-run-20261029T135722Z_0c4f1eea.json",
+  "run_manifest_sha256": "c9be09b25d6078ee896a9cfcffe42c45c650f6bd7040d1c04817b0e04ad196ef",
+  "sampled_blocks": 100000,
+  "sampled_windows": 100,
+  "scanner_sha256": "0c4f1eead5b69bf750a96abf08da1d9a22f26866d39d52190cce7cac39148d3d",
+  "schema_version": 1,
+  "scope_cases_evaluated": 0,
+  "scope_gate_executed": true,
+  "scope_gate_note": "No candidate rows were emitted, so no record reached the parent-state scope evaluator.",
+  "scope_results": "data\\manifests\\rpc-candidate-scope-20261029T135722Z_0c4f1eea.jsonl",
+  "scope_results_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "seed": 20261049,
+  "status": "COMPLETE_NO_CANDIDATES",
+  "swap_log_count": 305
+}

@@ -1,0 +1,8 @@
+{
+    "case_id":  "RPC13026211_18474157",
+    "pool":  "0xcffdded873554f362ac02f8fb1f02e5ada10516f",
+    "block_number":  13026211,
+    "block_hash":  "0x459e1f2d34ec8f86e3502271e60d83fffbb89f77b690b20f9199a3e26e8dc246",
+    "parent_hash":  "0x87b330b769cafc27c92c38aa69417275f5b72383e0546990ea011c391b2c63c3",
+    "parent_state_root":  "0x0ef003b636d37d9cf23963032589b54db38267f11baeeefdf45b189e285efe45"
+}

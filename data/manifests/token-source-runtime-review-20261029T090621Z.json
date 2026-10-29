@@ -1,0 +1,131 @@
+{
+  "chain_id": 1,
+  "created_at_utc": "2026-10-29T09:06:30.708145+00:00",
+  "review_limitation": "Source semantics were manually reviewed; each research candidate still needs parent-state code proof and protocol scope review.",
+  "runtime_rpc": "https://eth-mainnet.public.blastapi.io",
+  "source": "Sourcify API v2 full contract response",
+  "tokens": [
+    {
+      "address": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+      "compiler": "0.5.16+commit.9c3226ce",
+      "contract": "Comp.sol:Comp",
+      "manifest_path": "data/research/token-sources/sourcify-comp-20261029T090621Z/manifest.json",
+      "manifest_sha256": "da8037d467125756aacec92a1fd04862ea2d5986d0d61756ebf040aa57d7766a",
+      "metadata_path": "data/research/token-sources/sourcify-comp-20261029T090621Z/metadata.json",
+      "metadata_sha256": "d883baf36e2e8825bfbc90caa9b43b7352e6764ce339d3677084994142f76fd8",
+      "name": "Compound (COMP)",
+      "runtime_code_hash": "0x9398f9b1f117941e8e25a4aff4d11754f48933cc3c08101975e3306e98d88c2a",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-comp-20261029T090621Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "320113be8adbf8d68679c92032b78b77df47250d1c4255438fe9f696f1c31911",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6729,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 12596,
+          "original_name": "Comp.sol",
+          "path": "data/research/token-sources/sourcify-comp-20261029T090621Z/sources/Comp.sol",
+          "sha256": "874013f6c87f2b0bf0a5d81a57fdd298ec191686cb6eed4c8498f402ef3597e6"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xc00e94cb662c3520282e6f5717214004a7f26888?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T13:50:24Z"
+    },
+    {
+      "address": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "compiler": "0.2.4+commit.7949850",
+      "contract": "Vyper_contract.vy:Vyper_contract",
+      "manifest_path": "data/research/token-sources/sourcify-crv-20261029T090621Z/manifest.json",
+      "manifest_sha256": "f9c61711882f5473930b9ff7a235d6151e6603a7755c434fc88eacb70e56bf6c",
+      "metadata_path": "data/research/token-sources/sourcify-crv-20261029T090621Z/metadata.json",
+      "metadata_sha256": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+      "name": "Curve DAO Token (CRV)",
+      "runtime_code_hash": "0xb76a9f27b7c56b437bd85288ec0b47df9b0dcbc0e8893940e7e1cb7fef862eef",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-crv-20261029T090621Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "52371ae7d88406aae8f5b5b53e5468846ddde18576134ab77b850ea8c7a59318",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "source_files": [
+        {
+          "bytes": 11511,
+          "original_name": "Vyper_contract.vy",
+          "path": "data/research/token-sources/sourcify-crv-20261029T090621Z/sources/Vyper_contract.vy",
+          "sha256": "e839dda455f472f547aeb23da3db6b87c86dd8a72b301ee4ef98daac2e5188ed"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xd533a949740bb3306d119cc777fa900ba034cd52?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2025-01-08T11:12:10Z"
+    },
+    {
+      "address": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+      "compiler": "0.4.11+commit.68ef5810",
+      "contract": "ZRXToken.sol:ZRXToken",
+      "manifest_path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/manifest.json",
+      "manifest_sha256": "9ba18e24938341624a89dcf4314e5541bff8eb7c02843d929b6817beaf284184",
+      "metadata_path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/metadata.json",
+      "metadata_sha256": "bd6f982067240ef4f3218b7890170a7d13aa9996a64fd6c9d5e9ed833b4a0b80",
+      "name": "0x Protocol Token (ZRX)",
+      "runtime_code_hash": "0x44d31e602fd21d6ca2e92923b0a6626c47c1986a92e1abc87bea9ae71e553229",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "5e481ea2e1babdd6c2fd08c37c138e518d1a990a4bc0d823c7ef290dc656651a",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 2903,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 5364,
+          "original_name": "ZRXToken.sol",
+          "path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/sources/ZRXToken.sol",
+          "sha256": "1d3ff7bfabb1823a6ae89c0f928fd4579a4d3321fd89ebfdab2b6c30cc85269c"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xe41d2489571d322189246dafa5ebde1f4699f498?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2025-09-03T12:08:16Z"
+    },
+    {
+      "address": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+      "compiler": "0.4.10+commit.f0d539ae",
+      "contract": "BAToken.sol:BAToken",
+      "manifest_path": "data/research/token-sources/sourcify-bat-20261029T090621Z/manifest.json",
+      "manifest_sha256": "4dfcee438a77c7fe1f09ac3738ae42e8c91471bdde59ac3391ccc471df99cf6c",
+      "metadata_path": "data/research/token-sources/sourcify-bat-20261029T090621Z/metadata.json",
+      "metadata_sha256": "c0df4dccc201be5e7f42d3f91e25dbf65c45a6dfa16d6eb2ffcecba3ea9bcc72",
+      "name": "Basic Attention Token (BAT)",
+      "runtime_code_hash": "0xd85707ff81f83e028799db12d6a9bd6c975e383dce9dd40db3b57a53e9cd94be",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-bat-20261029T090621Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "3354b2e34f319b4ab27cccd4c24d15271636cc715b35677d6ccc2a7385ac7731",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3241,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 6902,
+          "original_name": "BAToken.sol",
+          "path": "data/research/token-sources/sourcify-bat-20261029T090621Z/sources/BAToken.sol",
+          "sha256": "de0a7bf40bbb55ba3059c1218afdf9415644ec1247f54660a619edf014725d37"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x0d8775f648430679a709e98d2b0cb6250d2887ef?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2026-03-24T15:29:27Z"
+    }
+  ]
+}

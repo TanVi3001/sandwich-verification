@@ -1,0 +1,48 @@
+{
+  "block_range": [
+    13171667,
+    15500000
+  ],
+  "blocks_with_three_same_pair_swap_transactions": 67,
+  "candidate_count": 1,
+  "candidate_pool": "data/manifests/rpc-candidate-pool-20261029T145033Z_761c4c22.jsonl",
+  "candidate_pool_sha256": "1f9d1b0f59b579694099c94c82be232fd1b23ca0a609735b7a7b1057d64da649",
+  "candidate_strata": {
+    "disagreement_revert_ambiguous": 1
+  },
+  "checks": {
+    "candidate_pool_checksum_matches": true,
+    "cross_scan_window_overlap_count": 0,
+    "pool_exclusion_checksum_matches": true,
+    "prior_scan_manifest_checksums_valid": true,
+    "raw_window_checksums_and_counts_valid": true,
+    "sampled_logs_match": true,
+    "scope_result_checksum_matches": true,
+    "window_count_matches": true
+  },
+  "limitations": [
+    "The corrected-registry scan followed inspection of earlier feasibility outcomes and is not confirmatory.",
+    "Candidate roles remain structural hypotheses; one scope-verified component is not a prevalence estimate or an independent human label."
+  ],
+  "overlap_examples": [],
+  "pool_exclusion_manifest": "data/manifests/rpc-pilot-primary-external-pool-exclusions-20261029-v4.json",
+  "pool_exclusion_sha256": "e9968e3d7475ca075426417c2e60bd94ef699a53c1056ec60d565ac4d728eccb",
+  "prior_scan_manifests_checked": 34,
+  "raw_manifest": "data/raw/20261029T144757Z_public_rpc_v2_761c4c22/manifest.json",
+  "raw_manifest_sha256": "bc52cc4dec7a7e894b62643a3e48e0cb48d6ec0eeecdcac724414984d0484b73",
+  "run_manifest": "data/manifests/rpc-candidate-run-20261029T145033Z_761c4c22.json",
+  "run_manifest_sha256": "7077ef3dfa6fa9e786db379d259a991e654fb16e24d2344a3d97a9d47612ce15",
+  "sampled_blocks": 50000,
+  "sampled_windows": 100,
+  "schema_version": 1,
+  "scope_cases_evaluated": 1,
+  "scope_gate_counts": {
+    "SCOPE_VERIFIED": 1
+  },
+  "scope_results": "data/manifests/rpc-candidate-scope-20261029T145033Z_761c4c22.jsonl",
+  "scope_results_sha256": "4b3b03d4b5bd0a4a7d0c2131ad757735ef58926b79b3032cd5e1f2f80141836d",
+  "seed": 20261055,
+  "status": "COMPLETE_CANDIDATE_FOUND",
+  "swap_log_count": 4322,
+  "window_size": 500
+}

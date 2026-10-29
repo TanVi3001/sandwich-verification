@@ -1,0 +1,29 @@
+{
+  "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+  "compiler": "0.4.16+commit.d7661dd9",
+  "contract": "LinkToken.sol:LinkToken",
+  "metadata_path": "data/research/token-sources/sourcify-link-20261029T085955Z/metadata.json",
+  "metadata_sha256": "10e5c795ad273055b32b38c4ebd1c7b889d25d42201fa090e00e4b73184ae4d2",
+  "name": "Chainlink Token (LINK)",
+  "runtime_code_hash": "0x77c633ba07c8cb94cd4864092fd8b31e31cf9d065f6fb6acf617298bc0008785",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-link-20261029T085955Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "b8b655615d240932dc0e74e181a645ceec850e5942f6282dc8cbf832cebf74cc",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 3110,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 9102,
+      "original_name": "LinkToken.sol",
+      "path": "data/research/token-sources/sourcify-link-20261029T085955Z/sources/LinkToken.sol",
+      "sha256": "18d961958d71cf5c7f70d2892d80bf6011f5920a498bf269a3707cf4acde2b0e"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x514910771af9ca656af840dff83e8264ecf986ca?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T12:22:34Z"
+}

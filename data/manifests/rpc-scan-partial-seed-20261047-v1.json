@@ -1,0 +1,623 @@
+{
+    "status":  "PARTIAL_SEED_SCAN_CHECKPOINT",
+    "seed":  20261047,
+    "planned_window_count":  100,
+    "completed_window_count":  12,
+    "block_window_sampling":  {
+                                  "seed":  20261047,
+                                  "lower_block":  12965000,
+                                  "upper_block_exclusive":  15537394,
+                                  "window_count":  100,
+                                  "window_size":  1000,
+                                  "windows":  [
+                                                  {
+                                                      "from_block":  12969176,
+                                                      "to_block":  12970175
+                                                  },
+                                                  {
+                                                      "from_block":  13066576,
+                                                      "to_block":  13067575
+                                                  },
+                                                  {
+                                                      "from_block":  13096219,
+                                                      "to_block":  13097218
+                                                  },
+                                                  {
+                                                      "from_block":  13112660,
+                                                      "to_block":  13113659
+                                                  },
+                                                  {
+                                                      "from_block":  13119287,
+                                                      "to_block":  13120286
+                                                  },
+                                                  {
+                                                      "from_block":  13148473,
+                                                      "to_block":  13149472
+                                                  },
+                                                  {
+                                                      "from_block":  13170341,
+                                                      "to_block":  13171340
+                                                  },
+                                                  {
+                                                      "from_block":  13178168,
+                                                      "to_block":  13179167
+                                                  },
+                                                  {
+                                                      "from_block":  13370978,
+                                                      "to_block":  13371977
+                                                  },
+                                                  {
+                                                      "from_block":  13571882,
+                                                      "to_block":  13572881
+                                                  },
+                                                  {
+                                                      "from_block":  13628100,
+                                                      "to_block":  13629099
+                                                  },
+                                                  {
+                                                      "from_block":  13640979,
+                                                      "to_block":  13641978
+                                                  },
+                                                  {
+                                                      "from_block":  13667830,
+                                                      "to_block":  13668829
+                                                  },
+                                                  {
+                                                      "from_block":  13693551,
+                                                      "to_block":  13694550
+                                                  },
+                                                  {
+                                                      "from_block":  13788129,
+                                                      "to_block":  13789128
+                                                  },
+                                                  {
+                                                      "from_block":  13938346,
+                                                      "to_block":  13939345
+                                                  },
+                                                  {
+                                                      "from_block":  13966631,
+                                                      "to_block":  13967630
+                                                  },
+                                                  {
+                                                      "from_block":  13975290,
+                                                      "to_block":  13976289
+                                                  },
+                                                  {
+                                                      "from_block":  14036148,
+                                                      "to_block":  14037147
+                                                  },
+                                                  {
+                                                      "from_block":  14042971,
+                                                      "to_block":  14043970
+                                                  },
+                                                  {
+                                                      "from_block":  14071274,
+                                                      "to_block":  14072273
+                                                  },
+                                                  {
+                                                      "from_block":  14077834,
+                                                      "to_block":  14078833
+                                                  },
+                                                  {
+                                                      "from_block":  14080557,
+                                                      "to_block":  14081556
+                                                  },
+                                                  {
+                                                      "from_block":  14149432,
+                                                      "to_block":  14150431
+                                                  },
+                                                  {
+                                                      "from_block":  14203368,
+                                                      "to_block":  14204367
+                                                  },
+                                                  {
+                                                      "from_block":  14245506,
+                                                      "to_block":  14246505
+                                                  },
+                                                  {
+                                                      "from_block":  14246636,
+                                                      "to_block":  14247635
+                                                  },
+                                                  {
+                                                      "from_block":  14258396,
+                                                      "to_block":  14259395
+                                                  },
+                                                  {
+                                                      "from_block":  14263874,
+                                                      "to_block":  14264873
+                                                  },
+                                                  {
+                                                      "from_block":  14266601,
+                                                      "to_block":  14267600
+                                                  },
+                                                  {
+                                                      "from_block":  14289484,
+                                                      "to_block":  14290483
+                                                  },
+                                                  {
+                                                      "from_block":  14348410,
+                                                      "to_block":  14349409
+                                                  },
+                                                  {
+                                                      "from_block":  14349645,
+                                                      "to_block":  14350644
+                                                  },
+                                                  {
+                                                      "from_block":  14395854,
+                                                      "to_block":  14396853
+                                                  },
+                                                  {
+                                                      "from_block":  14405661,
+                                                      "to_block":  14406660
+                                                  },
+                                                  {
+                                                      "from_block":  14473120,
+                                                      "to_block":  14474119
+                                                  },
+                                                  {
+                                                      "from_block":  14476840,
+                                                      "to_block":  14477839
+                                                  },
+                                                  {
+                                                      "from_block":  14489695,
+                                                      "to_block":  14490694
+                                                  },
+                                                  {
+                                                      "from_block":  14493050,
+                                                      "to_block":  14494049
+                                                  },
+                                                  {
+                                                      "from_block":  14494328,
+                                                      "to_block":  14495327
+                                                  },
+                                                  {
+                                                      "from_block":  14566143,
+                                                      "to_block":  14567142
+                                                  },
+                                                  {
+                                                      "from_block":  14597446,
+                                                      "to_block":  14598445
+                                                  },
+                                                  {
+                                                      "from_block":  14642840,
+                                                      "to_block":  14643839
+                                                  },
+                                                  {
+                                                      "from_block":  14690636,
+                                                      "to_block":  14691635
+                                                  },
+                                                  {
+                                                      "from_block":  14694304,
+                                                      "to_block":  14695303
+                                                  },
+                                                  {
+                                                      "from_block":  14718256,
+                                                      "to_block":  14719255
+                                                  },
+                                                  {
+                                                      "from_block":  14730200,
+                                                      "to_block":  14731199
+                                                  },
+                                                  {
+                                                      "from_block":  14744591,
+                                                      "to_block":  14745590
+                                                  },
+                                                  {
+                                                      "from_block":  14748746,
+                                                      "to_block":  14749745
+                                                  },
+                                                  {
+                                                      "from_block":  14749758,
+                                                      "to_block":  14750757
+                                                  },
+                                                  {
+                                                      "from_block":  14753420,
+                                                      "to_block":  14754419
+                                                  },
+                                                  {
+                                                      "from_block":  14760362,
+                                                      "to_block":  14761361
+                                                  },
+                                                  {
+                                                      "from_block":  14776127,
+                                                      "to_block":  14777126
+                                                  },
+                                                  {
+                                                      "from_block":  14787043,
+                                                      "to_block":  14788042
+                                                  },
+                                                  {
+                                                      "from_block":  14800719,
+                                                      "to_block":  14801718
+                                                  },
+                                                  {
+                                                      "from_block":  14832914,
+                                                      "to_block":  14833913
+                                                  },
+                                                  {
+                                                      "from_block":  14837679,
+                                                      "to_block":  14838678
+                                                  },
+                                                  {
+                                                      "from_block":  14849636,
+                                                      "to_block":  14850635
+                                                  },
+                                                  {
+                                                      "from_block":  14866499,
+                                                      "to_block":  14867498
+                                                  },
+                                                  {
+                                                      "from_block":  14899938,
+                                                      "to_block":  14900937
+                                                  },
+                                                  {
+                                                      "from_block":  14905376,
+                                                      "to_block":  14906375
+                                                  },
+                                                  {
+                                                      "from_block":  14914482,
+                                                      "to_block":  14915481
+                                                  },
+                                                  {
+                                                      "from_block":  14927769,
+                                                      "to_block":  14928768
+                                                  },
+                                                  {
+                                                      "from_block":  14954532,
+                                                      "to_block":  14955531
+                                                  },
+                                                  {
+                                                      "from_block":  14959223,
+                                                      "to_block":  14960222
+                                                  },
+                                                  {
+                                                      "from_block":  14984402,
+                                                      "to_block":  14985401
+                                                  },
+                                                  {
+                                                      "from_block":  14989999,
+                                                      "to_block":  14990998
+                                                  },
+                                                  {
+                                                      "from_block":  15010661,
+                                                      "to_block":  15011660
+                                                  },
+                                                  {
+                                                      "from_block":  15020386,
+                                                      "to_block":  15021385
+                                                  },
+                                                  {
+                                                      "from_block":  15030461,
+                                                      "to_block":  15031460
+                                                  },
+                                                  {
+                                                      "from_block":  15040827,
+                                                      "to_block":  15041826
+                                                  },
+                                                  {
+                                                      "from_block":  15062916,
+                                                      "to_block":  15063915
+                                                  },
+                                                  {
+                                                      "from_block":  15087683,
+                                                      "to_block":  15088682
+                                                  },
+                                                  {
+                                                      "from_block":  15095147,
+                                                      "to_block":  15096146
+                                                  },
+                                                  {
+                                                      "from_block":  15096679,
+                                                      "to_block":  15097678
+                                                  },
+                                                  {
+                                                      "from_block":  15101383,
+                                                      "to_block":  15102382
+                                                  },
+                                                  {
+                                                      "from_block":  15114270,
+                                                      "to_block":  15115269
+                                                  },
+                                                  {
+                                                      "from_block":  15117999,
+                                                      "to_block":  15118998
+                                                  },
+                                                  {
+                                                      "from_block":  15139657,
+                                                      "to_block":  15140656
+                                                  },
+                                                  {
+                                                      "from_block":  15144695,
+                                                      "to_block":  15145694
+                                                  },
+                                                  {
+                                                      "from_block":  15178008,
+                                                      "to_block":  15179007
+                                                  },
+                                                  {
+                                                      "from_block":  15203315,
+                                                      "to_block":  15204314
+                                                  },
+                                                  {
+                                                      "from_block":  15226624,
+                                                      "to_block":  15227623
+                                                  },
+                                                  {
+                                                      "from_block":  15241923,
+                                                      "to_block":  15242922
+                                                  },
+                                                  {
+                                                      "from_block":  15249740,
+                                                      "to_block":  15250739
+                                                  },
+                                                  {
+                                                      "from_block":  15288974,
+                                                      "to_block":  15289973
+                                                  },
+                                                  {
+                                                      "from_block":  15299215,
+                                                      "to_block":  15300214
+                                                  },
+                                                  {
+                                                      "from_block":  15305837,
+                                                      "to_block":  15306836
+                                                  },
+                                                  {
+                                                      "from_block":  15377007,
+                                                      "to_block":  15378006
+                                                  },
+                                                  {
+                                                      "from_block":  15380238,
+                                                      "to_block":  15381237
+                                                  },
+                                                  {
+                                                      "from_block":  15410849,
+                                                      "to_block":  15411848
+                                                  },
+                                                  {
+                                                      "from_block":  15420313,
+                                                      "to_block":  15421312
+                                                  },
+                                                  {
+                                                      "from_block":  15429154,
+                                                      "to_block":  15430153
+                                                  },
+                                                  {
+                                                      "from_block":  15435079,
+                                                      "to_block":  15436078
+                                                  },
+                                                  {
+                                                      "from_block":  15437981,
+                                                      "to_block":  15438980
+                                                  },
+                                                  {
+                                                      "from_block":  15452212,
+                                                      "to_block":  15453211
+                                                  },
+                                                  {
+                                                      "from_block":  15465782,
+                                                      "to_block":  15466781
+                                                  },
+                                                  {
+                                                      "from_block":  15476445,
+                                                      "to_block":  15477444
+                                                  },
+                                                  {
+                                                      "from_block":  15479069,
+                                                      "to_block":  15480068
+                                                  },
+                                                  {
+                                                      "from_block":  15496203,
+                                                      "to_block":  15497202
+                                                  }
+                                              ]
+                              },
+    "raw_checkpoint_path":  "data/raw/20261029T121906Z_public_rpc_v2_b4d493b1/checkpoint.json",
+    "raw_checkpoint_sha256":  "23980ed1573f925c3468107943ef2139650e97a6f22bcb227d2b6db734de00cb",
+    "raw_window_files":  [
+                             {
+                                 "file":  "swap_logs_12969176_12970175.json",
+                                 "sha256":  "44744fcb349bb334a589350fe581246bd93a2209477270736327cd3ea7e37717",
+                                 "swap_log_count":  137
+                             },
+                             {
+                                 "file":  "swap_logs_13066576_13067575.json",
+                                 "sha256":  "790edd060d6f9db5a8c09bafbb128a2a9d263366bb5324018b390894d550114b",
+                                 "swap_log_count":  143
+                             },
+                             {
+                                 "file":  "swap_logs_13096219_13097218.json",
+                                 "sha256":  "ee7a259bf84034289877a44dbb993d1c89dadb743b13f83fbf361408c20518f4",
+                                 "swap_log_count":  100
+                             },
+                             {
+                                 "file":  "swap_logs_13112660_13113659.json",
+                                 "sha256":  "f60b3e79c4ddd42b22128fc544dff189c9b656ed1e4c2c440a001e14d0f51dfa",
+                                 "swap_log_count":  75
+                             },
+                             {
+                                 "file":  "swap_logs_13119287_13120286.json",
+                                 "sha256":  "cb12f489eba61d59f53063b6b44706adde6f47d2ff0181634c4ac86bf7809c35",
+                                 "swap_log_count":  103
+                             },
+                             {
+                                 "file":  "swap_logs_13148473_13149472.json",
+                                 "sha256":  "6c53308405956c939b390a2a4cd8f0caf525c86f577c29fab35dc86be2f965a0",
+                                 "swap_log_count":  81
+                             },
+                             {
+                                 "file":  "swap_logs_13170341_13171340.json",
+                                 "sha256":  "230a3869e6326cf0d0c3e8c8770aa6cc657d351d41530ea4267352475112bae0",
+                                 "swap_log_count":  147
+                             },
+                             {
+                                 "file":  "swap_logs_13178168_13179167.json",
+                                 "sha256":  "bd8e80eccac6a34ed74e89b6532cc712c96e83107939bba9490b399a3efac515",
+                                 "swap_log_count":  128
+                             },
+                             {
+                                 "file":  "swap_logs_13370978_13371977.json",
+                                 "sha256":  "cb36f2990d09c0b79ee4352b287f550cbac300bf90058efa01be1062f0a01a44",
+                                 "swap_log_count":  63
+                             },
+                             {
+                                 "file":  "swap_logs_13571882_13572881.json",
+                                 "sha256":  "f1f50de4309e327e931e9eb410bbdecfad1efe4b665e589f80201c2c377cb6c2",
+                                 "swap_log_count":  102
+                             },
+                             {
+                                 "file":  "swap_logs_13628100_13629099.json",
+                                 "sha256":  "6ef0747cc5493bdf6c514cebc8582ed30fe4fefc958077d459f09f204aac2310",
+                                 "swap_log_count":  80
+                             },
+                             {
+                                 "file":  "swap_logs_13640979_13641978.json",
+                                 "sha256":  "3b2d8f6c042ea071c1d019ebf1bf682b228c2972f1163858e9a4f22f082ce447",
+                                 "swap_log_count":  60
+                             }
+                         ],
+    "prior_scan_exclusions":  [
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261028T173623Z_fe363d1d.json",
+                                      "sha256":  "92bea594c2b3a663cfc06bb4f40ca546926672e13953b7b16e6584ec8f00a527",
+                                      "window_count":  10
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261028T184603Z_fe363d1d.json",
+                                      "sha256":  "3b38b2bef5d3a187556f1a8c5edd3de1a097f1e90b503d8202e2c4c3e646bf99",
+                                      "window_count":  5
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261028T184857Z_fe363d1d.json",
+                                      "sha256":  "d58bee020e918da88851d01005febd297ea12d02512a0b5b15a712fa3acfd148",
+                                      "window_count":  5
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261028T190200Z_a869051f.json",
+                                      "sha256":  "8bfeca325af3a5d8f73c55da27ee3bf15a60b75aec8fd95796cc4f68d48f5039",
+                                      "window_count":  5
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261028T190433Z_a869051f.json",
+                                      "sha256":  "6ca336a20727e28b56ae3bcd836369df17b51e79d8564340388fceaaab0a749a",
+                                      "window_count":  5
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261028T191110Z_d0b672ff.json",
+                                      "sha256":  "3bf669ab1805c0be2694ee6de4e76a5666ff415ab893e1b1a943ee06140d2230",
+                                      "window_count":  5
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T051153Z_e743bf89.json",
+                                      "sha256":  "b6a5828a282a7bb21158748a9086ab3219724c28c5ff757552d7d035a65b5d02",
+                                      "window_count":  25
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T051916Z_911cb894.json",
+                                      "sha256":  "4715557086d21927028ef020191dd9e6723184df6ec124b8e3109efa0c239df9",
+                                      "window_count":  50
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T053326Z_6899cb31.json",
+                                      "sha256":  "7181a3d0670be38b1b1a3f011c519b986e6505a96cb9dfe930782488eb1816ef",
+                                      "window_count":  100
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T054201Z_3570d155.json",
+                                      "sha256":  "56281ba21f255142f4add2333f05c89fe68b0aafed94a59da89babc83942800f",
+                                      "window_count":  200
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T054423Z_3570d155.json",
+                                      "sha256":  "99119425ee8ca4844307a13ebf1ce7d15e7a8af535be2b8015d5531404961bb5",
+                                      "window_count":  300
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T054852Z_3570d155.json",
+                                      "sha256":  "b83f7e2ad9d6f4f659e24cc602d4e38112364dcf85a9a079b548f736749bd94a",
+                                      "window_count":  500
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T054957Z_3570d155.json",
+                                      "sha256":  "5dd7cf231d9b0884e797c11bf08ee07890029324ccbe7bb952b2b2a4c17bf05e",
+                                      "window_count":  500
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T062519Z_aa35ba46.json",
+                                      "sha256":  "10637d0a8fc18550a3ba72c671f683039718e3fed0dd0e72037becfa000d3341",
+                                      "window_count":  100
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T063334Z_3706cb1a.json",
+                                      "sha256":  "43f9a6548e7c0a072543afca994c42d500fe404b35d8e3087bd95255601eadab",
+                                      "window_count":  100
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T073614Z_3706cb1a.json",
+                                      "sha256":  "c76886f9dc427930a28db654aa0d1331606fc7e203fe4a15e1968ace65269e24",
+                                      "window_count":  100
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T080508Z_3706cb1a.json",
+                                      "sha256":  "c63ac51e4e2d523a809b1ef06707060381e644e332f6d5f2a7bd7c372f4c9e4b",
+                                      "window_count":  15
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T080636Z_3706cb1a.json",
+                                      "sha256":  "801c5012ebd1ff7091ef5cbd9026dc6f9281151f828bfa15c71b06a1b43f8530",
+                                      "window_count":  12
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T080717Z_3706cb1a.json",
+                                      "sha256":  "d487cc023756bd444ba88f03c26108c4afb6bb1719b513b74bb8f07f5ea8b6ab",
+                                      "window_count":  12
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T080756Z_3706cb1a.json",
+                                      "sha256":  "ae26490a3ee27072ba99841b14858ffd727e217f14fc64928a5de08fd869c796",
+                                      "window_count":  12
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T081707Z_3706cb1a.json",
+                                      "sha256":  "aae40d079ad03dfde8ae68194986e6d7e9fb0a7893e7f7ee53f000d00742e4ac",
+                                      "window_count":  12
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T081745Z_3706cb1a.json",
+                                      "sha256":  "8a45a1846b1175fb9dd833fe29f2006a1cbd854c529b33de671094489d01e6d0",
+                                      "window_count":  12
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T081830Z_3706cb1a.json",
+                                      "sha256":  "60cf3184340a6847577c68443090e386d57d6849f8b6577326fd22a5bc247fb3",
+                                      "window_count":  12
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T081939Z_3706cb1a.json",
+                                      "sha256":  "f9b3c72732b6eb683e25b1037c81a176534ec661b1c9144d6b356008d306bb43",
+                                      "window_count":  12
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T091231Z_b4d493b1.json",
+                                      "sha256":  "61139bd8b8cd04b5b56bfedb3faf959ac72e391d343929522a85070a369456ae",
+                                      "window_count":  100
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T100234Z_b4d493b1.json",
+                                      "sha256":  "6b633652c69991c4d48669ca20e400b9cae411253aefb556a5a5c6b5c0bf064e",
+                                      "window_count":  100
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T103725Z_b4d493b1.json",
+                                      "sha256":  "e5f816a1afd97800bab46e0570d1cc3f1ed5496a98745cf9ac686d9a9a4f49f5",
+                                      "window_count":  100
+                                  },
+                                  {
+                                      "path":  "data\\manifests\\rpc-candidate-run-20261029T114323Z_b4d493b1.json",
+                                      "sha256":  "e2a302a44b9e73ef70931a7adbe1ac6601bbce1b4bd0962142bc1b03dae09a48",
+                                      "window_count":  100
+                                  }
+                              ],
+    "pool_exclusion_file":  "data/manifests/rpc-pilot-and-prior-pool-exclusions-20261029-v1.json",
+    "pool_exclusion_sha256":  "ccddc68a4355e0c771869605dcf5ab005c2137cc28a09cc787576b1b11909248"
+}

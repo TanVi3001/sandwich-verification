@@ -1,0 +1,51 @@
+{
+    "schema_version":  1,
+    "case_id":  "RPC13056927_bd6e3a7c",
+    "status":  "FULL_VALID_NATIVE_OUTPUT_LOGS_MATCHED_BALANCE_GAS_RECONCILED",
+    "confirmatory_eligible":  false,
+    "output_asset":  "ETH",
+    "output_event":  "canonical WETH Withdrawal",
+    "topic0":  "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65",
+    "horizon_kind":  "FULL_VALID_BRANCH_VICTIM_STEP",
+    "actual_output_raw":  "4009993538846749504",
+    "counterfactual_output_raw":  "4221045265540569989",
+    "output_delta_raw":  "211051726693820485",
+    "actual_output_basis":  "Scope-sidecar victim output, verified against exactly one canonical WETH Withdrawal from original replay victim step; original full-block replay matched observed receipt.",
+    "counterfactual_output_basis":  "Exactly one canonical WETH Withdrawal from successful victim step in the full valid remove-suspects EVM replay.",
+    "original_comparison_matched":  true,
+    "counterfactual_full_block_valid":  true,
+    "original_victim_status":  1,
+    "counterfactual_victim_status":  1,
+    "balance_and_gas":  {
+                            "original_status":  "BALANCES_AND_GAS_RECONCILED",
+                            "counterfactual_status":  "BALANCES_AND_GAS_RECONCILED",
+                            "original_balance_matches_event":  true,
+                            "counterfactual_balance_matches_event":  true,
+                            "original_native_balance_matches_transaction":  true,
+                            "counterfactual_native_balance_matches_transaction":  true,
+                            "gas_fee_delta_wei":  "470434161395780",
+                            "net_same_account_balance_delta_difference_wei":  "210581292532424705"
+                        },
+    "valuation":  "No USD/common-numeraire valuation; no attacker profit, ownership, intent, or sandwich classification.",
+    "exploratory_exclusion":  "Candidate selected from post-hoc feasibility screening; not confirmatory.",
+    "inputs_sha256":  {
+                          "bundle_manifest.json":  "37b8324d2f701846e44229ff0774aee0912def78e295d8a0b7792e74053a3bec",
+                          "counterfactual_report":  "27070c692c6b0116f3c4737530726e6f727767a4b238e75000f93b4b09003045",
+                          "scope":  "657a71b465fc09d5da1f350aa20c0b1ede79aac0a85a4a3721b26164d8f93aef",
+                          "victim_economics":  "31dc361aa2e935390f6afb38adf4ff0283de61b3c1ac4419dfabfe620316c5df",
+                          "original_report":  "dcd29ba6176f93d652eb4749074f5bcca922e13debf1665df51eac47208f2943"
+                      },
+    "automatic_comparison_limitation":  "The generic victim_output_comparison field did not recognize native ETH output through WETH Withdrawal; it reports comparable=false when no ERC-20 Transfer is available.",
+    "initial_economics_attempt":  {
+                                      "artifact":  "data/manifests/pilot-victim-economics-cases-20261029T123833782098Z.jsonl",
+                                      "status":  "PARTIAL_OR_MISMATCH",
+                                      "reason":  "Counterfactual output reference was null because automatic comparison did not support native WETH Withdrawal."
+                                  },
+    "corrected_economics":  {
+                                "artifact":  "data/manifests/pilot-victim-economics-cases-20261029T124231435728Z.jsonl",
+                                "summary":  "data/manifests/pilot-victim-economics-aggregate-20261029T124231435728Z.json",
+                                "status":  "BALANCES_AND_GAS_RECONCILED",
+                                "counterfactual_balance_matches_withdrawal":  true,
+                                "counterfactual_native_balance_matches_transaction":  true
+                            }
+}

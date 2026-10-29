@@ -1,0 +1,11 @@
+{
+  "case_id": "RPC14249223_d78e18b9",
+  "observation_status": "COMPLETE",
+  "offline_replay": true,
+  "report_sha256": "1ed17970087bf00119343c0668897856125bbdc514a32b5fd438b2c1a1f2cf6c",
+  "run_path": "artifacts\\runs\\20261029T131028530461Z_evm_remove_suspects_5e4222f8",
+  "scope_sha256": "d763975b86160de0c8ad8ab1092dfeec6fd178710726532125b794215a5dd300",
+  "source_report_sha256": "94b234be01585b307de06f342165937db400df3a536443638058582585590c97",
+  "witness_rpc_calls": 0,
+  "witness_sha256": "8fc4d8bf684d48432202c9e2c9475251189af027c5500aa29276f72319685c77"
+}

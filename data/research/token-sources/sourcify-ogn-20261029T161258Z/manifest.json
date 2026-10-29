@@ -1,0 +1,29 @@
+{
+  "address": "0x8207c1ffc5b6804f6024322ccf34f29c3541ae26",
+  "compiler": "0.4.24+commit.e67f0147",
+  "contract": "OriginToken.sol:OriginToken",
+  "metadata_path": "data/research/token-sources/sourcify-ogn-20261029T161258Z/metadata.json",
+  "metadata_sha256": "bc9ac53e7ac54ca563fffca237e786e5f24834f3ffa655adbaaaea33e5b782aa",
+  "name": "OriginToken (OGN)",
+  "runtime_code_hash": "0xa4e21f18e393a96076ce39eb1d649c106ae646bdee572f6ea65b46171d167677",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-ogn-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "e0db1c266fa2ab745f9371e4638b717c99c8932bc9ca9cb85cb5b6f5e6acbc18",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 6659,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 18877,
+      "original_name": "OriginToken.sol",
+      "path": "data/research/token-sources/sourcify-ogn-20261029T161258Z/sources/OriginToken.sol",
+      "sha256": "015032f2d9d6aa50252ec851cb3affba6f8de7af37e7813e018469a793885295"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x8207c1ffc5b6804f6024322ccf34f29c3541ae26?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T15:32:14Z"
+}

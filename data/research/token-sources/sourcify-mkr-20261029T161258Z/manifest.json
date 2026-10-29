@@ -1,0 +1,29 @@
+{
+  "address": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+  "compiler": "0.4.18+commit.9cf6e910",
+  "contract": "DSToken.sol:DSToken",
+  "metadata_path": "data/research/token-sources/sourcify-mkr-20261029T161258Z/metadata.json",
+  "metadata_sha256": "b3a783d1aa14c68927455f20c0fe2785434a9f923e60c752eb1ad433fbc3d881",
+  "name": "Maker (MKR)",
+  "runtime_code_hash": "0x8f1fbeb4a337d5526b982caa415e71dc55dc8fa2585ab5e4b6df45bdb263bc7f",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-mkr-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "c336b81ad3c5120f25cc85616d4731cf9923460802d7ee030a1104959918def6",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 3336,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 15513,
+      "original_name": "DSToken.sol",
+      "path": "data/research/token-sources/sourcify-mkr-20261029T161258Z/sources/DSToken.sol",
+      "sha256": "331bf0ca47cd41202e11483581e0081fa918322ea842a1f96ad184729a904ac3"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T15:43:16Z"
+}

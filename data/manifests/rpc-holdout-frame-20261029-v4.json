@@ -1,0 +1,400 @@
+{
+  "created_at_utc": "2026-10-29T05:19:45.041153+00:00",
+  "frame": {
+    "component_sizes_descending": [],
+    "connected_components": 0,
+    "eligible_after_pilot_exclusion": 0,
+    "excluded_by_frozen_token_scope": [
+      {
+        "case_id": "RPC13362009_8ad029ba",
+        "excluded_tokens": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        ],
+        "reason_codes": [
+          "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+        ]
+      },
+      {
+        "case_id": "RPC13890630_4ad6ff4d",
+        "excluded_tokens": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        ],
+        "reason_codes": [
+          "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+        ]
+      },
+      {
+        "case_id": "RPC13538499_5e5ab269",
+        "excluded_tokens": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        ],
+        "reason_codes": [
+          "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+        ]
+      },
+      {
+        "case_id": "RPC13890305_cec3f855",
+        "excluded_tokens": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        ],
+        "reason_codes": [
+          "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+        ]
+      },
+      {
+        "case_id": "RPC14127507_3178c91d",
+        "excluded_tokens": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        ],
+        "reason_codes": [
+          "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+        ]
+      }
+    ],
+    "mapped_with_sender_data": 12,
+    "pilot_exclusions_nonexclusive": {
+      "pilot_pool": 12,
+      "pilot_signer": 2
+    },
+    "scanned_candidate_rows": 17,
+    "selected_one_per_component": 0,
+    "selected_scope_status_counts": {},
+    "unmapped_candidate_case_ids": []
+  },
+  "inputs": {
+    "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+    "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data\\manifests\\rpc-candidate-pool-20261028T173623Z_fe363d1d.jsonl": "f1e3137bf76a4e7f0bbe0c7624f892ea21e4d8bb5eec8479796adc3ef8ce935a",
+    "data\\manifests\\rpc-candidate-pool-20261028T190433Z_a869051f.jsonl": "4c26ace64fdc0ac8469db8df8b3dc9e5da36dd3b7e8d668b7fcab85e5a51e46e",
+    "data\\manifests\\rpc-candidate-pool-20261029T051916Z_911cb894.jsonl": "5b4e927f5c2da5248769d96a5aa3b98918635be8c8c8094ea4d423fc20659bbb",
+    "data\\manifests\\rpc-candidate-run-20261028T173623Z_fe363d1d.json": "92bea594c2b3a663cfc06bb4f40ca546926672e13953b7b16e6584ec8f00a527",
+    "data\\manifests\\rpc-candidate-run-20261028T190433Z_a869051f.json": "6ca336a20727e28b56ae3bcd836369df17b51e79d8564340388fceaaab0a749a",
+    "data\\manifests\\rpc-candidate-run-20261029T051916Z_911cb894.json": "4715557086d21927028ef020191dd9e6723184df6ec124b8e3109efa0c239df9",
+    "data\\manifests\\rpc-candidate-scope-20261028T173623Z_fe363d1d.jsonl": "c5f7cd287676d240406740fac893546ad116f2da9c30cf9a045919ae70a6656e",
+    "data\\manifests\\rpc-candidate-scope-20261028T190433Z_a869051f.jsonl": "7ee782d94e42228df94d05f2c805b3029dd5e95b89f42309aa7410bcc9e7a6e7",
+    "data\\manifests\\rpc-candidate-strata-20261028T173623Z_fe363d1d.csv": "fd17dfa08ba110d31f2083b58f2df25e88d0cc02b11166b1f53fa11f66ce183e",
+    "data\\manifests\\rpc-candidate-strata-20261028T190433Z_a869051f.csv": "466b32175636703fb83254110a8881f71cc528a0add4da69d78d9f41cbd4583f",
+    "data\\manifests\\rpc-candidate-strata-20261029T051916Z_911cb894.csv": "fc0e505775fdf5d3f6c01b9a823b9e45b4a7d03ed30e28ca67862af20600740d",
+    "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_1.json": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b"
+  },
+  "limitations": [
+    "Scope-unverified cases are not enrolled into a confirmatory denominator.",
+    "The random-block screen is a candidate sample, not a prevalence or recall sample.",
+    "A selected case with MISSING_SCOPE_RECORD must pass the frozen scope gate before original replay; counterfactuals require a matched original replay."
+  ],
+  "pilot_entities": {
+    "blocks": 30,
+    "cases": 30,
+    "mapped_cases": 30,
+    "pools": 10,
+    "role_hashes": 90,
+    "signers": 44,
+    "unmapped_case_ids": []
+  },
+  "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys (including transaction hashes) and choose one random case per component.",
+  "read_only_rpc_calls": 36,
+  "rpc_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scan_window_independence_audit": {
+    "candidate_case_ids_in_overlaps": [],
+    "overlaps": [
+      {
+        "from_block": 13469658,
+        "overlapping_block_count": 275,
+        "source_a": "rpc-candidate-pool-20261028T173623Z_fe363d1d.jsonl",
+        "source_b": "rpc-candidate-pool-20261029T051916Z_911cb894.jsonl",
+        "to_block": 13469932
+      },
+      {
+        "from_block": 13890523,
+        "overlapping_block_count": 468,
+        "source_a": "rpc-candidate-pool-20261028T173623Z_fe363d1d.jsonl",
+        "source_b": "rpc-candidate-pool-20261029T051916Z_911cb894.jsonl",
+        "to_block": 13890990
+      }
+    ],
+    "sources": [
+      {
+        "manifest": "data\\manifests\\rpc-candidate-run-20261028T173623Z_fe363d1d.json",
+        "sha256": "92bea594c2b3a663cfc06bb4f40ca546926672e13953b7b16e6584ec8f00a527",
+        "windows": [
+          {
+            "from_block": 13361567,
+            "to_block": 13362566
+          },
+          {
+            "from_block": 13408213,
+            "to_block": 13409212
+          },
+          {
+            "from_block": 13468933,
+            "to_block": 13469932
+          },
+          {
+            "from_block": 13537615,
+            "to_block": 13538614
+          },
+          {
+            "from_block": 13635994,
+            "to_block": 13636993
+          },
+          {
+            "from_block": 13654208,
+            "to_block": 13655207
+          },
+          {
+            "from_block": 13731245,
+            "to_block": 13732244
+          },
+          {
+            "from_block": 13841429,
+            "to_block": 13842428
+          },
+          {
+            "from_block": 13889991,
+            "to_block": 13890990
+          },
+          {
+            "from_block": 13927650,
+            "to_block": 13928649
+          }
+        ]
+      },
+      {
+        "manifest": "data\\manifests\\rpc-candidate-run-20261028T190433Z_a869051f.json",
+        "sha256": "6ca336a20727e28b56ae3bcd836369df17b51e79d8564340388fceaaab0a749a",
+        "windows": [
+          {
+            "from_block": 14126846,
+            "to_block": 14127845
+          },
+          {
+            "from_block": 14160307,
+            "to_block": 14161306
+          },
+          {
+            "from_block": 14196949,
+            "to_block": 14197948
+          },
+          {
+            "from_block": 14384739,
+            "to_block": 14385738
+          },
+          {
+            "from_block": 14400454,
+            "to_block": 14401453
+          }
+        ]
+      },
+      {
+        "manifest": "data\\manifests\\rpc-candidate-run-20261029T051916Z_911cb894.json",
+        "sha256": "4715557086d21927028ef020191dd9e6723184df6ec124b8e3109efa0c239df9",
+        "windows": [
+          {
+            "from_block": 13176820,
+            "to_block": 13177819
+          },
+          {
+            "from_block": 13197923,
+            "to_block": 13198922
+          },
+          {
+            "from_block": 13210863,
+            "to_block": 13211862
+          },
+          {
+            "from_block": 13229290,
+            "to_block": 13230289
+          },
+          {
+            "from_block": 13249360,
+            "to_block": 13250359
+          },
+          {
+            "from_block": 13258679,
+            "to_block": 13259678
+          },
+          {
+            "from_block": 13267423,
+            "to_block": 13268422
+          },
+          {
+            "from_block": 13301106,
+            "to_block": 13302105
+          },
+          {
+            "from_block": 13320391,
+            "to_block": 13321390
+          },
+          {
+            "from_block": 13326950,
+            "to_block": 13327949
+          },
+          {
+            "from_block": 13333327,
+            "to_block": 13334326
+          },
+          {
+            "from_block": 13339855,
+            "to_block": 13340854
+          },
+          {
+            "from_block": 13364955,
+            "to_block": 13365954
+          },
+          {
+            "from_block": 13368162,
+            "to_block": 13369161
+          },
+          {
+            "from_block": 13402094,
+            "to_block": 13403093
+          },
+          {
+            "from_block": 13423975,
+            "to_block": 13424974
+          },
+          {
+            "from_block": 13446344,
+            "to_block": 13447343
+          },
+          {
+            "from_block": 13454827,
+            "to_block": 13455826
+          },
+          {
+            "from_block": 13469658,
+            "to_block": 13470657
+          },
+          {
+            "from_block": 13474728,
+            "to_block": 13475727
+          },
+          {
+            "from_block": 13490082,
+            "to_block": 13491081
+          },
+          {
+            "from_block": 13511466,
+            "to_block": 13512465
+          },
+          {
+            "from_block": 13521641,
+            "to_block": 13522640
+          },
+          {
+            "from_block": 13525368,
+            "to_block": 13526367
+          },
+          {
+            "from_block": 13527444,
+            "to_block": 13528443
+          },
+          {
+            "from_block": 13539059,
+            "to_block": 13540058
+          },
+          {
+            "from_block": 13566375,
+            "to_block": 13567374
+          },
+          {
+            "from_block": 13583824,
+            "to_block": 13584823
+          },
+          {
+            "from_block": 13603500,
+            "to_block": 13604499
+          },
+          {
+            "from_block": 13608308,
+            "to_block": 13609307
+          },
+          {
+            "from_block": 13634314,
+            "to_block": 13635313
+          },
+          {
+            "from_block": 13651310,
+            "to_block": 13652309
+          },
+          {
+            "from_block": 13679358,
+            "to_block": 13680357
+          },
+          {
+            "from_block": 13690354,
+            "to_block": 13691353
+          },
+          {
+            "from_block": 13713695,
+            "to_block": 13714694
+          },
+          {
+            "from_block": 13737560,
+            "to_block": 13738559
+          },
+          {
+            "from_block": 13743478,
+            "to_block": 13744477
+          },
+          {
+            "from_block": 13754041,
+            "to_block": 13755040
+          },
+          {
+            "from_block": 13759121,
+            "to_block": 13760120
+          },
+          {
+            "from_block": 13791530,
+            "to_block": 13792529
+          },
+          {
+            "from_block": 13807997,
+            "to_block": 13808996
+          },
+          {
+            "from_block": 13814779,
+            "to_block": 13815778
+          },
+          {
+            "from_block": 13837083,
+            "to_block": 13838082
+          },
+          {
+            "from_block": 13854357,
+            "to_block": 13855356
+          },
+          {
+            "from_block": 13861867,
+            "to_block": 13862866
+          },
+          {
+            "from_block": 13877698,
+            "to_block": 13878697
+          },
+          {
+            "from_block": 13890523,
+            "to_block": 13891522
+          },
+          {
+            "from_block": 13941162,
+            "to_block": 13942161
+          },
+          {
+            "from_block": 13949251,
+            "to_block": 13950250
+          },
+          {
+            "from_block": 13984207,
+            "to_block": 13985206
+          }
+        ]
+      }
+    ]
+  },
+  "seed": 20261030,
+  "selection_file": "data\\manifests\\rpc-holdout-frame-20261029-v4.jsonl",
+  "selection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY"
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "RPC15413917_cfac8b23",
+  "comparison": {
+    "actual_output_raw": "165780158938377705681",
+    "asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "comparable": true,
+    "counterfactual_output_raw": "165787307021057933064",
+    "full_block_execution_complete": true,
+    "horizon_kind": "FULL_VALID_BRANCH"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-10-29",
+  "block_range": [13171667, 15500000],
+  "status": "PARTIAL_ATTEMPTS_BLOCKED_BEFORE_RPC",
+  "method": "Seeded non-overlapping pre-Merge block windows; window allocation occurs before RPC initialization.",
+  "attempts": [
+    {
+      "seed": 20261070,
+      "requested_windows": 10,
+      "window_size": 500,
+      "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+      "error": "Could not draw non-overlapping windows",
+      "rpc_calls": 0,
+      "raw_directory_created": false,
+      "run_manifest_created": false
+    },
+    {
+      "seed": 20261072,
+      "requested_windows": 5,
+      "window_size": 500,
+      "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+      "error": "Could not draw non-overlapping windows",
+      "rpc_calls": 0,
+      "raw_directory_created": false,
+      "run_manifest_created": false
+    },
+    {
+      "seed": 20261075,
+      "requested_windows": 1,
+      "window_size": 500,
+      "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+      "error": "Could not draw non-overlapping windows",
+      "rpc_calls": 0,
+      "raw_directory_created": false,
+      "run_manifest_created": false
+    }
+  ],
+  "later_attempts": [
+    {
+      "seed": 20261087,
+      "requested_windows": 40,
+      "window_size": 500,
+      "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+      "error": "Could not draw non-overlapping windows",
+      "rpc_calls": 0,
+      "raw_directory_created": false,
+      "run_manifest_created": false,
+      "note": "The original rejection sampler was stopped before RPC after prolonged window allocation. A direct valid-start allocator then confirmed that 40 windows of this size were unavailable."
+    },
+    {
+      "seed": 20261088,
+      "requested_windows": 10,
+      "window_size": 500,
+      "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+      "error": "Could not draw non-overlapping windows",
+      "rpc_calls": 0,
+      "raw_directory_created": false,
+      "run_manifest_created": false
+    }
+  ],
+  "limitations": [
+    "These failed allocations produced no observations and are not included in sampled-block totals.",
+    "The requested sizes were reduced in later seeds; the retry scans are recorded in their own manifests."
+  ]
+}

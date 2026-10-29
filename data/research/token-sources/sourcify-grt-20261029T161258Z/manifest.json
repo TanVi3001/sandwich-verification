@@ -1,0 +1,29 @@
+{
+  "address": "0xc944e90c64b2c07662a292be6244bdf05cda44a7",
+  "compiler": "0.7.4+commit.3f05b770",
+  "contract": "GraphToken.sol:GraphToken",
+  "metadata_path": "data/research/token-sources/sourcify-grt-20261029T161258Z/metadata.json",
+  "metadata_sha256": "a40ecc9234d83d1e723428d50cf8e43e292a74304d713a8aabc61b518004a0d1",
+  "name": "The Graph (GRT)",
+  "runtime_code_hash": "0xb964f76194a04272e7582382a4d6bd6271bbb90deb5c1fd3ae3913504ea3a830",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-grt-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "e4ea222afdf3ca6fc307748ba2d2baf46747d79be87e62df0fe9a604e32e05c8",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 6029,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 33336,
+      "original_name": "GraphToken.sol",
+      "path": "data/research/token-sources/sourcify-grt-20261029T161258Z/sources/GraphToken.sol",
+      "sha256": "81d76b86b7aa1540eba4449fecd14a3d28529e7aab148319a7719754c5bcf479"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xc944e90c64b2c07662a292be6244bdf05cda44a7?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-09-19T09:53:06Z"
+}

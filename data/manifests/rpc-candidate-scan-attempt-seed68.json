@@ -1,0 +1,20 @@
+{
+  "block_range": [
+    13171667,
+    15500000
+  ],
+  "candidate_rows": 0,
+  "created_at_utc": "2026-10-29T15:30:39.469490+00:00",
+  "error": "Could not draw non-overlapping windows",
+  "error_type": "ValueError",
+  "failed_before_rpc_client_initialization": true,
+  "raw_directory_created": false,
+  "recovery": "Reduced the next request to 10 windows; seed 20261069 completed.",
+  "requested_windows": 20,
+  "rpc_calls": 0,
+  "run_manifest_created": false,
+  "schema_version": 1,
+  "seed": 20261068,
+  "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+  "window_size": 500
+}

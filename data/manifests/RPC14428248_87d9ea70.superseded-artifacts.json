@@ -1,0 +1,36 @@
+{
+  "authoritative_artifacts": {
+    "nonce": "data/manifests/RPC14428248_87d9ea70.nonce-dependency-v2.json",
+    "pool_event": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory-v3.json",
+    "scoped_output": "data/manifests/RPC14428248_87d9ea70.scoped-output-v2.json"
+  },
+  "case_id": "RPC14428248_87d9ea70",
+  "schema_version": 1,
+  "status": "SUPERSEDED_INTERMEDIATE_ARTIFACTS",
+  "superseded": [
+    {
+      "path": "data/manifests/RPC14428248_87d9ea70.nonce-dependency.json",
+      "reason": "Superseded by nonce-dependency-v2.json. The first run assigned the random-block scan to the external-candidate arm; the correct classification is primary_random_block.",
+      "sha256": "652fa7c6d7f6652f6af1aef7950cbee0c0c7866e11f7b8548fa434be5801d89b",
+      "status": "SUPERSEDED_DO_NOT_USE"
+    },
+    {
+      "path": "data/manifests/RPC14428248_87d9ea70.scoped-output.json",
+      "reason": "Superseded by scoped-output-v2.json, which is bound to the corrected primary-random-block nonce audit.",
+      "sha256": "4719c35f41029a5df6a74eacff4753111e83cf9d4d8d2e8a1fdf3b7cfe926e56",
+      "status": "SUPERSEDED_DO_NOT_USE"
+    },
+    {
+      "path": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory.json",
+      "reason": "Invalid input: the first CLI invocation used the wrong amountOutMin argument. Do not use.",
+      "sha256": "173c18a9191fa44de66c1e5d86c7060230c2e670137a46394fc40de25c5e852d",
+      "status": "SUPERSEDED_DO_NOT_USE"
+    },
+    {
+      "path": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory-v2.json",
+      "reason": "Superseded by pool-event-v1-proof-backed-exploratory-v3.json, which binds the corrected primary-random-block nonce audit and registered feasibility exclusion reason.",
+      "sha256": "cdf7dd84ce394cd3951682720821982cba932642e693adcd5e71b3389da30a58",
+      "status": "SUPERSEDED_DO_NOT_USE"
+    }
+  ]
+}

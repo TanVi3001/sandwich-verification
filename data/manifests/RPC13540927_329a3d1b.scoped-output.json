@@ -1,0 +1,48 @@
+{
+  "case_id": "RPC13540927_329a3d1b",
+  "comparison": {
+    "actual_output_raw": 95968655299301416732,
+    "asset": "ETH",
+    "asset_kind": "NATIVE_ETH",
+    "basis": "Gross native ETH output inferred from canonical Router02: pair Swap output equals pair-to-Router WETH Transfer and subsequent Router WETH Withdrawal; recipient comes from unchanged signed calldata.",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "counterfactual_output_raw": 96448478853865990818,
+    "delta_output_percent": "0.499979449611051139505151839237562317648633208599481504484483",
+    "delta_output_raw": 479823554564574086,
+    "independently_checked_balances": false,
+    "original_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "reason_codes": [],
+    "recipient": "0x4f35db83f5026251502c1e01a2720f1957a5874a",
+    "router_runtime_code_hash": "0xa324bc7db3d091b6f1a2d526e48a9c7039e03b3cc35f7d44b15ac7a1544c11d2"
+  },
+  "inputs_sha256": {
+    "bundle_manifest": "e947853707311cdfa6dd2fd95c19ce80472a8fca76ae6fc7531e7aa162038ddc",
+    "counterfactual_report": "2d5197bdd0b1558a9d0a32c53d364bd6753f5188a3d67776a674526f9fae9252",
+    "counterfactual_witness": "b3018eda05de6b017e2389cb6d2dd3b00e6edd748e3f6fc2fb1e2e074a6eb149",
+    "decoder": "86d24746419abed9e43e71ba48dfd95590333e321bf849a11cb2d9a86eca1fba",
+    "original_report": "bd33a814a977c12361885ad2eaf44525705b8894779f7c1a03496b81f89bcce1",
+    "original_witness": "b3018eda05de6b017e2389cb6d2dd3b00e6edd748e3f6fc2fb1e2e074a6eb149",
+    "router_and_candidate_decoder": "aa35ba462f6a7cc6cb5f4d996e502c292fa7464d7b89a96c047821bc8cf9dff8",
+    "scope": "4198c42723a6df553820cc4be6f3e9152f32dc14032273c447b03672b6ff5f4f"
+  },
+  "limitations": [
+    "Gross routed ETH output inferred from replayed Swap, Transfer, and Withdrawal logs; wallet balances were not yet independently measured.",
+    "No common-numeraire valuation, ownership attribution, attacker profit, intent, or sandwich label."
+  ],
+  "path": [
+    "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+  ],
+  "schema_version": 1,
+  "status": "SCOPED_LOG_OUTPUT_COMPARABLE",
+  "victim_method": "swapExactTokensForETH"
+}

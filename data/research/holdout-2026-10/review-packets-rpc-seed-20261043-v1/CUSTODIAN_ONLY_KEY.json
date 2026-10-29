@@ -1,0 +1,37 @@
+{
+  "created_at_utc": "2026-10-29T09:44:55.311788+00:00",
+  "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+  "reviewers": {
+    "R-A": [
+      {
+        "blind_case_id": "23FEDB5561",
+        "block_hash": "0x99b83ee17ec0d39c6a4729dbe4de4398c71d1fe9e66a6584f6115a4786e9ebeb",
+        "block_number": 15016908,
+        "source_arm": "external_candidate",
+        "source_case_id": "RPC15016908_9241c5a7",
+        "stratum": "disagreement_revert_ambiguous",
+        "unordered_candidate_transactions": [
+          "0x9241c5a7bae0ddc55e609524719d98c0457bc06e824249b3f5902c4b4605150d",
+          "0x323d522659f8299b247db9d91498d78e6efa394c3e8b98591ea352e74639d4c9",
+          "0x2aa5b3889bc79732b5dab95f2b93ae92e519f51c7457dc38080a06af0a51c5a8"
+        ]
+      }
+    ],
+    "R-B": [
+      {
+        "blind_case_id": "F48CB1E8B8",
+        "block_hash": "0x99b83ee17ec0d39c6a4729dbe4de4398c71d1fe9e66a6584f6115a4786e9ebeb",
+        "block_number": 15016908,
+        "source_arm": "external_candidate",
+        "source_case_id": "RPC15016908_9241c5a7",
+        "stratum": "disagreement_revert_ambiguous",
+        "unordered_candidate_transactions": [
+          "0x9241c5a7bae0ddc55e609524719d98c0457bc06e824249b3f5902c4b4605150d",
+          "0x323d522659f8299b247db9d91498d78e6efa394c3e8b98591ea352e74639d4c9",
+          "0x2aa5b3889bc79732b5dab95f2b93ae92e519f51c7457dc38080a06af0a51c5a8"
+        ]
+      }
+    ]
+  },
+  "warning": "CUSTODIAN KEY \u2014 DO NOT SHARE WITH REVIEWERS BEFORE BOTH INITIAL FORMS ARE LOCKED."
+}

@@ -1,0 +1,21 @@
+{
+    "case_id":  "RPC13026211_18474157",
+    "pool":  "0xcffdded873554f362ac02f8fb1f02e5ada10516f",
+    "block_number":  13026211,
+    "block_hash":  "0x459e1f2d34ec8f86e3502271e60d83fffbb89f77b690b20f9199a3e26e8dc246",
+    "parent_hash":  "0x87b330b769cafc27c92c38aa69417275f5b72383e0546990ea011c391b2c63c3",
+    "parent_state_root":  "0x0ef003b636d37d9cf23963032589b54db38267f11baeeefdf45b189e285efe45",
+    "suspect_role_hashes_unlabeled":  [
+                                          "0x5ea60ab8f4505a71b2044b7a156fd7b4d5caf863e296d999fe2a9007c97bcb93",
+                                          "0x3d6da20eab2582ea5a7a64b0a48a67414c4d13acba0a8f049a6c693e14a6cad1",
+                                          "0x1847415721b7210d15df4c7e2a5379b62379555461cf9919300c67d548ed0b65"
+                                      ],
+    "scope":  {
+                  "status":  "SCOPE_VERIFIED"
+              },
+    "counterfactual":  {
+                           "victim_output_comparable":  true,
+                           "run":  "artifacts/runs/20261029T121003683554Z_evm_remove_suspects_a80d79d3",
+                           "full_block_execution_complete":  true
+                       }
+}

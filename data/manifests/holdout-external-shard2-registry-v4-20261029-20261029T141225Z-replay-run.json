@@ -1,0 +1,6 @@
+{
+  "sample_path": "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z-replay-frame.csv",
+  "scope_results_path": "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z-scope.jsonl",
+  "source_pool": "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z-pool.jsonl",
+  "source_status": "POST_HOC_FEASIBILITY_ONLY_DAI_REGISTRY_CORRECTION"
+}

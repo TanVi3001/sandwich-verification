@@ -2,9 +2,13 @@
 
 Missing evidence is an exception, never an implicit empty account or zero slot.
 The supplied block header/state root is the trust anchor; consensus is not checked.
+Long replays can atomically checkpoint verified RPC responses for resumption.
 """
 import json
+import os
 from pathlib import Path
+import time
+import uuid
 
 import rlp
 from eth.constants import BLANK_ROOT_HASH, EMPTY_SHA3
@@ -42,13 +46,18 @@ def quantity(value: str) -> int:
 
 class Witness:
     def __init__(self, parent_hash: str, state_root: str, cache: dict | None = None,
-                 rpc: RpcClient | None = None, max_calls: int = 1000):
+                 rpc: RpcClient | None = None, max_calls: int = 1000,
+                 checkpoint_path: Path | None = None, checkpoint_interval: int = 100):
         unhex(parent_hash, 32)
         unhex(state_root, 32)
         if type(max_calls) is not int or not 0 <= max_calls <= 5000:
             raise ValueError("Witness request budget must be 0..5000")
+        if type(checkpoint_interval) is not int or checkpoint_interval < 1:
+            raise ValueError("Witness checkpoint interval must be a positive integer")
         self.parent_hash, self.state_root = parent_hash.lower(), unhex(state_root, 32)
         self.rpc, self.max_calls, self.calls = rpc, max_calls, 0
+        self.checkpoint_path = checkpoint_path
+        self.checkpoint_interval = checkpoint_interval
         self.entries = {}
         self.accounts, self.slots, self.codes = set(), set(), set()
         if cache is not None:
@@ -85,12 +94,33 @@ class Witness:
             except RpcError as error:
                 raise ReplayError("MISSING_STATE", str(error)) from None
             self.entries[key] = {"method": method, "params": params, "result": result}
+            if self.calls % self.checkpoint_interval == 0:
+                self.save_checkpoint()
         return self.entries[key]["result"]
 
     def export(self):
         return dict(format="eip1186-cache-v1", parent_hash=self.parent_hash,
                     parent_state_root="0x"+self.state_root.hex(),
                     entries=[self.entries[key] for key in sorted(self.entries)])
+
+    def save_checkpoint(self):
+        if self.checkpoint_path is None:
+            return
+        self.checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = self.checkpoint_path.with_name(
+            f"{self.checkpoint_path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
+        temporary.write_text(json.dumps(self.export(), sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        try:
+            for attempt in range(6):
+                try:
+                    temporary.replace(self.checkpoint_path)
+                    break
+                except PermissionError:
+                    if attempt == 5:
+                        raise
+                    time.sleep(0.05 * (attempt + 1))
+        finally:
+            temporary.unlink(missing_ok=True)
 
     def proof(self, address: bytes, slots: list[int]):
         response = self.request("eth_getProof", ["0x"+address.hex(), [hex(slot) for slot in slots], self.tag])

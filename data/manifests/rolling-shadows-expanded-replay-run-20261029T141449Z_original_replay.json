@@ -1,0 +1,29 @@
+{
+  "bytes_received": 5702453,
+  "counterfactual_counts": {
+    "NOT_RUN_ORIGINAL_NOT_MATCHED": 1
+  },
+  "counterfactual_policy": "Run only after ORIGINAL_REPLAY_MATCHED and a checksum-recorded scope sidecar was written.",
+  "created_at_utc": "2026-10-29T14:19:27.919456+00:00",
+  "full_block_requested": true,
+  "max_transactions": 1000,
+  "original_replay_counts": {
+    "INCONCLUSIVE": 1
+  },
+  "raw_evidence_directory": "data\\raw\\rolling-expanded-replay-20261029T141449Z_original_replay",
+  "results_path": "data\\manifests\\rolling-shadows-expanded-replay-results-20261029T141449Z_original_replay.jsonl",
+  "results_sha256": "84bcf836c45a32380c40c89db3e4f145bf07f7229069d9f0e359988b4e406ae0",
+  "rpc_calls": 549,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "sample_size": 1,
+  "scope_results": "data\\manifests\\holdout-external-shard2-registry-v4-20261029-20261029T141225Z-scope.jsonl",
+  "scope_results_sha256": "813f63949a099c8cd8a36cf848a3eb4c0ad34e5a36e4286da7427b7f3ec090f0",
+  "scope_run": "data\\manifests\\holdout-external-shard2-registry-v4-20261029-20261029T141225Z-replay-run.json",
+  "scope_run_sha256": "4d8062e63e7a77119eaa9f22b3360b456d0a03f0196a4a5231652f02dc9fbb1e",
+  "scope_verified_count": 1,
+  "seed_manifest": "data\\manifests\\rolling-shadows-expanded-case-seeds-20261029T141449Z_original_replay.jsonl",
+  "seed_manifest_sha256": "afad09f5ebd587ce6c2d5df46a8a31a0530b97c5e071fba35c62de854478ec95",
+  "source_pool": "data\\manifests\\holdout-external-shard2-registry-v4-20261029-20261029T141225Z-pool.jsonl",
+  "source_pool_sha256": "5bf889003da96b4162ada38de409fe9904ae2c33047fd395493fcf75ae71f574",
+  "status": "FULL_BLOCK_ORIGINAL_REPLAY_COMPLETE"
+}

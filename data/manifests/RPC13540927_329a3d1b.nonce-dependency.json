@@ -1,0 +1,49 @@
+{
+  "artifacts": {
+    "bundle": "data\\raw\\20261029T055113282214Z_RPC13540927_329a3d1b_a2df6947",
+    "counterfactual_report_sha256": "2d5197bdd0b1558a9d0a32c53d364bd6753f5188a3d67776a674526f9fae9252",
+    "counterfactual_run": "artifacts\\runs\\20261029T061325804763Z_evm_remove_suspects_b7aeb187",
+    "original_report_sha256": "bd33a814a977c12361885ad2eaf44525705b8894779f7c1a03496b81f89bcce1",
+    "original_run": "artifacts\\runs\\20261029T060020468583Z_evm_original_16ed683b",
+    "scope_results": "data\\manifests\\rpc-candidate-scope-20261029T054957Z_3570d155.jsonl",
+    "scope_results_sha256": "f186f20cf0b857d9a93eaf487cf28b55777ae7067aabd1c10c93b24f5d2dfe66",
+    "witness_sha256": "b3018eda05de6b017e2389cb6d2dd3b00e6edd748e3f6fc2fb1e2e074a6eb149"
+  },
+  "case_id": "RPC13540927_329a3d1b",
+  "counterfactual_full_block_status": "COUNTERFACTUAL_REPLAYED",
+  "limitations": [
+    "One exploratory case is not a rate estimate or powered stratum result.",
+    "A nonce gap after a successful victim invalidates the full-block branch but leaves only a prefix comparison.",
+    "The output delta is log-derived gross token output, not total economic harm or a sandwich label."
+  ],
+  "nonce_dependency": {
+    "dependency": false,
+    "kind": "NOT_PROTOCOL_INVALID"
+  },
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "scope_status": "SCOPE_VERIFIED",
+  "source_arm": "external_candidate",
+  "stratum": "adjacent",
+  "victim_horizon": {
+    "actual_output_raw": 95968655299301416732,
+    "asset": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "counterfactual_output_raw": 96448478853865990818,
+    "delta_output_percent": "0.499979449611051139505151839237562317648633208599481504484483",
+    "delta_output_raw": 479823554564574086,
+    "full_block_branch_valid": true,
+    "horizon": "victim_transaction_inclusive_prefix_only",
+    "independently_checked_balances": false,
+    "original_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "recipient": "0x4f35db83f5026251502c1e01a2720f1957a5874a"
+  }
+}

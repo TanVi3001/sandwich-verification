@@ -1,0 +1,191 @@
+{
+  "address_source": "https://etherscan.io/token/0x6b175474e89094c44da98b954eedeac495271d0f",
+  "affected_pre_correction_scans": [
+    {
+      "candidate_count": 5,
+      "path": "data/manifests/rpc-candidate-run-20261029T051153Z_e743bf89.json",
+      "sampled_windows": 25,
+      "sha256": "b6a5828a282a7bb21158748a9086ab3219724c28c5ff757552d7d035a65b5d02"
+    },
+    {
+      "candidate_count": 11,
+      "path": "data/manifests/rpc-candidate-run-20261029T051916Z_911cb894.json",
+      "sampled_windows": 50,
+      "sha256": "4715557086d21927028ef020191dd9e6723184df6ec124b8e3109efa0c239df9"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T053326Z_6899cb31.json",
+      "sampled_windows": 100,
+      "sha256": "7181a3d0670be38b1b1a3f011c519b986e6505a96cb9dfe930782488eb1816ef"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T054201Z_3570d155.json",
+      "sampled_windows": 200,
+      "sha256": "56281ba21f255142f4add2333f05c89fe68b0aafed94a59da89babc83942800f"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T054423Z_3570d155.json",
+      "sampled_windows": 300,
+      "sha256": "99119425ee8ca4844307a13ebf1ce7d15e7a8af535be2b8015d5531404961bb5"
+    },
+    {
+      "candidate_count": 1,
+      "path": "data/manifests/rpc-candidate-run-20261029T054852Z_3570d155.json",
+      "sampled_windows": 500,
+      "sha256": "b83f7e2ad9d6f4f659e24cc602d4e38112364dcf85a9a079b548f736749bd94a"
+    },
+    {
+      "candidate_count": 1,
+      "path": "data/manifests/rpc-candidate-run-20261029T054957Z_3570d155.json",
+      "sampled_windows": 500,
+      "sha256": "5dd7cf231d9b0884e797c11bf08ee07890029324ccbe7bb952b2b2a4c17bf05e"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T062519Z_aa35ba46.json",
+      "sampled_windows": 100,
+      "sha256": "10637d0a8fc18550a3ba72c671f683039718e3fed0dd0e72037becfa000d3341"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T063334Z_3706cb1a.json",
+      "sampled_windows": 100,
+      "sha256": "43f9a6548e7c0a072543afca994c42d500fe404b35d8e3087bd95255601eadab"
+    },
+    {
+      "candidate_count": 1,
+      "path": "data/manifests/rpc-candidate-run-20261029T073614Z_3706cb1a.json",
+      "sampled_windows": 100,
+      "sha256": "c76886f9dc427930a28db654aa0d1331606fc7e203fe4a15e1968ace65269e24"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T080508Z_3706cb1a.json",
+      "sampled_windows": 15,
+      "sha256": "c63ac51e4e2d523a809b1ef06707060381e644e332f6d5f2a7bd7c372f4c9e4b"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T080636Z_3706cb1a.json",
+      "sampled_windows": 12,
+      "sha256": "801c5012ebd1ff7091ef5cbd9026dc6f9281151f828bfa15c71b06a1b43f8530"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T080717Z_3706cb1a.json",
+      "sampled_windows": 12,
+      "sha256": "d487cc023756bd444ba88f03c26108c4afb6bb1719b513b74bb8f07f5ea8b6ab"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T080756Z_3706cb1a.json",
+      "sampled_windows": 12,
+      "sha256": "ae26490a3ee27072ba99841b14858ffd727e217f14fc64928a5de08fd869c796"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T081707Z_3706cb1a.json",
+      "sampled_windows": 12,
+      "sha256": "aae40d079ad03dfde8ae68194986e6d7e9fb0a7893e7f7ee53f000d00742e4ac"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T081745Z_3706cb1a.json",
+      "sampled_windows": 12,
+      "sha256": "8a45a1846b1175fb9dd833fe29f2006a1cbd854c529b33de671094489d01e6d0"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T081830Z_3706cb1a.json",
+      "sampled_windows": 12,
+      "sha256": "60cf3184340a6847577c68443090e386d57d6849f8b6577326fd22a5bc247fb3"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T081939Z_3706cb1a.json",
+      "sampled_windows": 12,
+      "sha256": "f9b3c72732b6eb683e25b1037c81a176534ec661b1c9144d6b356008d306bb43"
+    },
+    {
+      "candidate_count": 2,
+      "path": "data/manifests/rpc-candidate-run-20261029T091231Z_b4d493b1.json",
+      "sampled_windows": 100,
+      "sha256": "61139bd8b8cd04b5b56bfedb3faf959ac72e391d343929522a85070a369456ae"
+    },
+    {
+      "candidate_count": 1,
+      "path": "data/manifests/rpc-candidate-run-20261029T100234Z_b4d493b1.json",
+      "sampled_windows": 100,
+      "sha256": "6b633652c69991c4d48669ca20e400b9cae411253aefb556a5a5c6b5c0bf064e"
+    },
+    {
+      "candidate_count": 2,
+      "path": "data/manifests/rpc-candidate-run-20261029T103725Z_b4d493b1.json",
+      "sampled_windows": 100,
+      "sha256": "e5f816a1afd97800bab46e0570d1cc3f1ed5496a98745cf9ac686d9a9a4f49f5"
+    },
+    {
+      "candidate_count": 4,
+      "path": "data/manifests/rpc-candidate-run-20261029T114323Z_b4d493b1.json",
+      "sampled_windows": 100,
+      "sha256": "e2a302a44b9e73ef70931a7adbe1ac6601bbce1b4bd0962142bc1b03dae09a48"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T122959Z_b4d493b1.json",
+      "sampled_windows": 12,
+      "sha256": "a148cce6615c1499cf5c543ff885e4141cf1cc313fecf0a199c007354f6e5f3e"
+    },
+    {
+      "candidate_count": 5,
+      "path": "data/manifests/rpc-candidate-run-20261029T124731Z_b4d493b1.json",
+      "sampled_windows": 100,
+      "sha256": "6e4e2d26f60fb0698eb5e2b05d0e5ba2e78422b8bba847131f644f707bee413d"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T135722Z_0c4f1eea.json",
+      "sampled_windows": 100,
+      "sha256": "c9be09b25d6078ee896a9cfcffe42c45c650f6bd7040d1c04817b0e04ad196ef"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T140114Z_0c4f1eea.json",
+      "sampled_windows": 200,
+      "sha256": "950ea932a702b2e2ed3123c103201b3ae6fecea81ea297fa11d9a5c50abb7ff6"
+    },
+    {
+      "candidate_count": 0,
+      "path": "data/manifests/rpc-candidate-run-20261029T140440Z_761c4c22.json",
+      "sampled_windows": 80,
+      "sha256": "e1354074b3d3d56c54f82271a7fb4e8255013790ca43bec93bf73ee7d002b4eb"
+    }
+  ],
+  "canonical_address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+  "confirmatory_effect": "This correction does not retroactively make earlier scans confirmatory and does not supply human labels.",
+  "corrected_registry_sha256": "645d09ace7f374754e18e197488fbb43d07974e0d633a667c613037cc15e29b0",
+  "created_at_utc": "2026-10-29T14:10:01Z",
+  "historical_runtime_check": {
+    "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "block_number": 13171667,
+    "method": "eth_getCode",
+    "registry_typo_address_returned_no_code": true,
+    "rpc": "https://eth-mainnet.public.blastapi.io",
+    "runtime_code_hash": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7"
+  },
+  "interpretation": "Every listed scan used the mistyped address in its reviewed token list and therefore did not include the canonical DAI address in the factory pair catalog. Prior scan outputs remain reproducible for their recorded registry snapshot, but cannot be treated as coverage of canonical DAI pools. Re-sample only fresh non-overlapping block windows with registry v4 for holdout evidence.",
+  "previous_registry_address": "0x6b1754740e89094c44da98b954eedeac495271d0f",
+  "previous_registry_sha256": "6375e117a669009db8b07511fce6840aa7d015586995b24ac0b098b002ee9528",
+  "previous_registry_snapshot": "data/manifests/token-scope-registry-snapshot-20261029T090054Z.json",
+  "registry_version": "2026-10-29.4",
+  "runtime_code_hash": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7",
+  "schema_version": 1,
+  "source_runtime_manifest_sha256": "bc2d25e77c38fd441154594b30da41f164cf6c893a98451b5e4ffc1c39999cd3",
+  "sourcify_source_runtime_manifest": "data/research/token-sources/sourcify-dai-20261029T141000Z/manifest.json",
+  "status": "CORRECTED_CANONICAL_TOKEN_ADDRESS_AND_SOURCE_RUNTIME_EVIDENCE",
+  "token": "DAI",
+  "transfer_semantics_review": "Sourcify-verified Dai transfer calls transferFrom; it checks balance/allowance, subtracts the exact wad from src, adds the same wad to dst, emits Transfer(src,dst,wad), and returns true. No transfer fee, pause, or blacklist branch. Authorized mint and allowance-governed burn are separate operations."
+}

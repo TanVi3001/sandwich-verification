@@ -1,0 +1,29 @@
+{
+  "address": "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd",
+  "compiler": "0.5.7+commit.6da8b019",
+  "contract": "LRC_v2.sol:LRC_v2",
+  "metadata_path": "data/research/token-sources/sourcify-lrc-20261029T161258Z/metadata.json",
+  "metadata_sha256": "f65724c8823649ee22f60f4b94dcee1af4cbe011261f383f55941dba74394d47",
+  "name": "Loopring (LRC)",
+  "runtime_code_hash": "0xa923edf1972a1586fea1e8dddeda8499ba562865ad24eab8ec8b5afab364939c",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-lrc-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "54995f248f2c20b208013941a6aeaa702b67d458a1c34243f24fde830255c9bf",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 3553,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 10347,
+      "original_name": "LRC_v2.sol",
+      "path": "data/research/token-sources/sourcify-lrc-20261029T161258Z/sources/LRC_v2.sol",
+      "sha256": "cb29b024c985d96161ad26fb610ef966f6d657c9c95ed1811d26c007e0f4cf34"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xbbbbca6a901c926f240b89eacb641d8aec7aeafd?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T13:27:13Z"
+}

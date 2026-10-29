@@ -1,0 +1,223 @@
+{
+  "candidate_audit_file": "data\\manifests\\rpc-holdout-seed-20261057-v1-audit.jsonl",
+  "candidate_audit_sha256": "933de17687debbc09b913c01ab40a136db7126125710ec1519f150e26b0e3cb8",
+  "created_at_utc": "2026-10-29T15:16:01.568315+00:00",
+  "frame": {
+    "component_sizes_descending": [
+      1
+    ],
+    "connected_components": 1,
+    "eligible_after_pilot_exclusion": 1,
+    "excluded_by_frozen_token_scope": [],
+    "mapped_with_sender_data": 1,
+    "pilot_exclusions_nonexclusive": {},
+    "scanned_candidate_rows": 1,
+    "selected_one_per_component": 1,
+    "selected_scope_status_counts": {
+      "SCOPE_VERIFIED": 1
+    },
+    "unmapped_candidate_case_ids": []
+  },
+  "inputs": {
+    "data\\manifests\\rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+    "data\\manifests\\rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data\\manifests\\rpc-candidate-pool-20261029T151500Z_761c4c22.jsonl": "2dae1bce6f2b5760ef6efce57070f227d9339b1445e0c070ab0655cdcc7b9016",
+    "data\\manifests\\rpc-candidate-run-20261029T151500Z_761c4c22.json": "93e9b3b8cfc24bb0b949c7cb5b22a6fb10994a5c69bf8dc192e5c69bf6f387f8",
+    "data\\manifests\\rpc-candidate-scope-20261029T151500Z_761c4c22.jsonl": "201e6100ed795a62564033d9cd2919cc1d3d36a75132099662b3eb097e4f72ce",
+    "data\\manifests\\rpc-candidate-strata-20261029T151500Z_761c4c22.csv": "5c218f813463bbf564c0c56072ece1e49211f2e33b5c84fb63ee959aac7e2b88",
+    "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_1.json": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b"
+  },
+  "limitations": [
+    "Scope-unverified cases are not enrolled into a confirmatory denominator.",
+    "The random-block screen is a candidate sample, not a prevalence or recall sample.",
+    "A selected case with MISSING_SCOPE_RECORD must pass the frozen scope gate before original replay; counterfactuals require a matched original replay."
+  ],
+  "pilot_entities": {
+    "blocks": 30,
+    "cases": 30,
+    "mapped_cases": 30,
+    "pools": 10,
+    "role_hashes": 90,
+    "signers": 44,
+    "unmapped_case_ids": []
+  },
+  "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys (including transaction hashes) and choose one random case per component.",
+  "read_only_rpc_calls": 3,
+  "rpc_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scan_window_independence_audit": {
+    "candidate_case_ids_in_overlaps": [],
+    "overlaps": [],
+    "sources": [
+      {
+        "manifest": "data\\manifests\\rpc-candidate-run-20261029T151500Z_761c4c22.json",
+        "sha256": "93e9b3b8cfc24bb0b949c7cb5b22a6fb10994a5c69bf8dc192e5c69bf6f387f8",
+        "windows": [
+          {
+            "from_block": 13244086,
+            "to_block": 13244585
+          },
+          {
+            "from_block": 13345039,
+            "to_block": 13345538
+          },
+          {
+            "from_block": 13358377,
+            "to_block": 13358876
+          },
+          {
+            "from_block": 13403143,
+            "to_block": 13403642
+          },
+          {
+            "from_block": 13420121,
+            "to_block": 13420620
+          },
+          {
+            "from_block": 13505969,
+            "to_block": 13506468
+          },
+          {
+            "from_block": 13586410,
+            "to_block": 13586909
+          },
+          {
+            "from_block": 13598991,
+            "to_block": 13599490
+          },
+          {
+            "from_block": 13669175,
+            "to_block": 13669674
+          },
+          {
+            "from_block": 13716118,
+            "to_block": 13716617
+          },
+          {
+            "from_block": 13724118,
+            "to_block": 13724617
+          },
+          {
+            "from_block": 13864888,
+            "to_block": 13865387
+          },
+          {
+            "from_block": 13986986,
+            "to_block": 13987485
+          },
+          {
+            "from_block": 13988744,
+            "to_block": 13989243
+          },
+          {
+            "from_block": 14030160,
+            "to_block": 14030659
+          },
+          {
+            "from_block": 14143596,
+            "to_block": 14144095
+          },
+          {
+            "from_block": 14215691,
+            "to_block": 14216190
+          },
+          {
+            "from_block": 14336532,
+            "to_block": 14337031
+          },
+          {
+            "from_block": 14356515,
+            "to_block": 14357014
+          },
+          {
+            "from_block": 14443913,
+            "to_block": 14444412
+          },
+          {
+            "from_block": 14490636,
+            "to_block": 14491135
+          },
+          {
+            "from_block": 14535712,
+            "to_block": 14536211
+          },
+          {
+            "from_block": 14547155,
+            "to_block": 14547654
+          },
+          {
+            "from_block": 14588606,
+            "to_block": 14589105
+          },
+          {
+            "from_block": 14590520,
+            "to_block": 14591019
+          },
+          {
+            "from_block": 14713012,
+            "to_block": 14713511
+          },
+          {
+            "from_block": 14832993,
+            "to_block": 14833492
+          },
+          {
+            "from_block": 14875467,
+            "to_block": 14875966
+          },
+          {
+            "from_block": 15016008,
+            "to_block": 15016507
+          },
+          {
+            "from_block": 15030423,
+            "to_block": 15030922
+          },
+          {
+            "from_block": 15115705,
+            "to_block": 15116204
+          },
+          {
+            "from_block": 15123329,
+            "to_block": 15123828
+          },
+          {
+            "from_block": 15125077,
+            "to_block": 15125576
+          },
+          {
+            "from_block": 15160183,
+            "to_block": 15160682
+          },
+          {
+            "from_block": 15171606,
+            "to_block": 15172105
+          },
+          {
+            "from_block": 15265947,
+            "to_block": 15266446
+          },
+          {
+            "from_block": 15271618,
+            "to_block": 15272117
+          },
+          {
+            "from_block": 15277803,
+            "to_block": 15278302
+          },
+          {
+            "from_block": 15309322,
+            "to_block": 15309821
+          },
+          {
+            "from_block": 15338744,
+            "to_block": 15339243
+          }
+        ]
+      }
+    ]
+  },
+  "seed": 20261057,
+  "selection_file": "data\\manifests\\rpc-holdout-seed-20261057-v1.jsonl",
+  "selection_sha256": "7c2e0b489f892c7d15e8e484bee9e871be10dbc14464f6e1f9f9b57e6cce60c7",
+  "status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY"
+}

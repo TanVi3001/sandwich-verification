@@ -1,0 +1,9 @@
+{
+    "case_id":  "RPC13026211_18474157",
+    "comparison":  {
+                       "comparable":  true,
+                       "asset":  "0xc00e94cb662c3520282e6f5717214004a7f26888",
+                       "actual_output_raw":  31094439374631062769,
+                       "counterfactual_output_raw":  31249911571469813947
+                   }
+}

@@ -1,0 +1,29 @@
+{
+  "address": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+  "compiler": "0.4.15+commit.bbb8e64f",
+  "contract": "ENJToken.sol:ENJToken",
+  "metadata_path": "data/research/token-sources/sourcify-enj-20261029T161258Z/metadata.json",
+  "metadata_sha256": "c4ea720a0c8d3023ca7bc578f015c881835c871b8c98192da3c2f8b84c5d400f",
+  "name": "Enjin Coin (ENJ)",
+  "runtime_code_hash": "0x208b5ad6bb318589feac3bfc961c0362bbaa0733e13164f19cb346ef0604919e",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-enj-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "f776388acb2ef3f610b3af5ba376ae5daffe6d5b25101561b9400319c585ea65",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 9199,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 18285,
+      "original_name": "ENJToken.sol",
+      "path": "data/research/token-sources/sourcify-enj-20261029T161258Z/sources/ENJToken.sol",
+      "sha256": "6a2f28418297cf47a6261c33e088229396d3b7f87585dd958a4fc30616c4fe23"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-11-09T10:38:23Z"
+}

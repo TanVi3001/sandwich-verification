@@ -1,0 +1,89 @@
+{
+  "address": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f",
+  "compiler": "0.7.6+commit.7338295f",
+  "contract": "/contracts/contract/token/RocketTokenRPL.sol:RocketTokenRPL",
+  "metadata_path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/metadata.json",
+  "metadata_sha256": "b73b233aa639b42b6841ba27fc9a758e473d3feff56d508199d392687074037e",
+  "name": "Rocket Pool Protocol (RPL)",
+  "runtime_code_hash": "0xa3c3e92284a218a1ba6cd7bac933958415544aa62e5ff948adc6275eb8635cae",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "3eccbe6919fc4ff06a3065a66b7bb06da9655a7d3af0f0ad4b73d47cf413b7eb",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 7677,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 8203,
+      "original_name": "/contracts/contract/RocketBase.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/contract/RocketBase.sol",
+      "sha256": "a09ec704d3c98bf9cb8165cf1c67c534086e4ec1b3eba11a23e05e627859326a"
+    },
+    {
+      "bytes": 11000,
+      "original_name": "/contracts/contract/token/RocketTokenRPL.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/contract/token/RocketTokenRPL.sol",
+      "sha256": "525a55ef0c683fb4378c2d8c00aea43279e51bd6079904d3583e41c91dbabd8a"
+    },
+    {
+      "bytes": 3167,
+      "original_name": "/contracts/interface/RocketStorageInterface.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/RocketStorageInterface.sol",
+      "sha256": "5f7083a8d994f48917794de2257314e36e9c4d458b9845e9531000d2c64c5f06"
+    },
+    {
+      "bytes": 1883,
+      "original_name": "/contracts/interface/RocketVaultInterface.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/RocketVaultInterface.sol",
+      "sha256": "8d1a6fa00a28ff56a70132841d05fbfe8157e27ce7716939297899775be2f267"
+    },
+    {
+      "bytes": 1219,
+      "original_name": "/contracts/interface/dao/protocol/settings/RocketDAOProtocolSettingsInflationInterface.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/dao/protocol/settings/RocketDAOProtocolSettingsInflationInterface.sol",
+      "sha256": "175fd79b28b51604b1f5178d2bab2808eddaeaa24f30e30445291ec27e9268eb"
+    },
+    {
+      "bytes": 1743,
+      "original_name": "/contracts/interface/token/RocketTokenRPLInterface.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/token/RocketTokenRPLInterface.sol",
+      "sha256": "f403c6237f923667f9302a48d84560de1f6e45e2c0feb826aefced33005c3717"
+    },
+    {
+      "bytes": 7225,
+      "original_name": "@openzeppelin/contracts/math/SafeMath.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/math/SafeMath.sol",
+      "sha256": "4a04d0a20a19e3ef1dcabae9cad9ba006430a4e7eec4d9b519db87999722c98a"
+    },
+    {
+      "bytes": 10796,
+      "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "sha256": "eff65ebfa1cad6260b4916ce5293ed6c7231a34d2899c04227578c172990a1f8"
+    },
+    {
+      "bytes": 1212,
+      "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+      "sha256": "4eb365f96d91303d60ed4af72310093106ce8f650498f0dc39c5e33df2f00eac"
+    },
+    {
+      "bytes": 2704,
+      "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "sha256": "0573c2961569aa4906845d0cd428b5b7394956170054ceeaa8f8af96cd44875c"
+    },
+    {
+      "bytes": 941,
+      "original_name": "@openzeppelin/contracts/utils/Context.sol",
+      "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/utils/Context.sol",
+      "sha256": "9a3d1e5be0f0ace13e2d9aa1d0a1c3a6574983983ad5de94fc412f878bf7fe89"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xd33526068d116ce69f19a9ee46f0bd304f21a51f?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T13:32:55Z"
+}

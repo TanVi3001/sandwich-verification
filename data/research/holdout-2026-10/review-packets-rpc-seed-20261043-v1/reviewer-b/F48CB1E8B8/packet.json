@@ -1,0 +1,64 @@
+{
+  "blind_case_id": "F48CB1E8B8",
+  "block_reference": {
+    "block_hash": "0x99b83ee17ec0d39c6a4729dbe4de4398c71d1fe9e66a6584f6115a4786e9ebeb",
+    "block_number": 15016908,
+    "chain_id": 1,
+    "parent_hash": "0xf5bbd647f828bfd2ae5a6d1d952bf80f4da4af48197d9bbb19ef2c55504f117e",
+    "transaction_count": 342
+  },
+  "candidate_source": "WITHHELD",
+  "candidate_source_label": "WITHHELD",
+  "candidate_transaction_hashes_unordered": [
+    "0x2aa5b3889bc79732b5dab95f2b93ae92e519f51c7457dc38080a06af0a51c5a8",
+    "0x9241c5a7bae0ddc55e609524719d98c0457bc06e824249b3f5902c4b4605150d",
+    "0x323d522659f8299b247db9d91498d78e6efa394c3e8b98591ea352e74639d4c9"
+  ],
+  "known_packet_limitations": [
+    "The candidate transaction hashes are supplied as an unordered set; no role is assigned to any hash.",
+    "Public on-chain identifiers can make source recognition possible; reviewers must not search candidate-source labels or detector outputs before locking their form.",
+    "Reviewers must mark missing asset-flow, valuation, cost, or matched-branch evidence as UNKNOWN, UNVALUED, or INCONCLUSIVE under protocol v1."
+  ],
+  "nonce_dependency_result": "WITHHELD",
+  "project_prediction": "WITHHELD",
+  "project_replay_or_counterfactual_results": "WITHHELD",
+  "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+  "protocol_version": "v1",
+  "review_scope": "Independently adjudicate the seven protocol axes using only this packet and cited primary evidence.",
+  "reviewer_id": "R-B",
+  "scope_primary_evidence": {
+    "all_parent_code_proofs_verified": true,
+    "factory_get_pair": "0x2fdbadf3c4d5a8666bc06645b8358ab803996e28",
+    "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "pair_token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+    "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "parent_state_root": "0x6c95fe2f7da08c84ca22b4947ce89879245195180095da4c0ac5391e247e1889",
+    "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token_registry_review": {
+      "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e": {
+        "expected_runtime_code_hash": "0x042014159da09b02fb69cd3e5d771a9255e3a8c35c06db788ebc0d03f33dde26",
+        "source_snapshot_sha256": "9122dba24138cba0d3064263d36e50c5720fe84abee7c1e2d2af2cff0bfbd919",
+        "transfer_review": "YFI transfer reaches _transfer, subtracts the exact amount, adds the exact amount, and emits Transfer. No transfer fee, pause, blacklist, or transfer hook found in verified source."
+      },
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+        "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+        "source_snapshot_sha256": null,
+        "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+      }
+    },
+    "token_runtime_code_hashes": {
+      "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e": "0x042014159da09b02fb69cd3e5d771a9255e3a8c35c06db788ebc0d03f33dde26",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+    },
+    "token_source_references": {
+      "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e": "https://sourcify.dev/server/v2/contract/1/0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e?fields=all",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+    },
+    "transfer_matches_swap": true,
+    "victim_output_kind": "erc20_transfer",
+    "victim_output_raw": "283445719950523821",
+    "victim_receipt_status": 1
+  }
+}

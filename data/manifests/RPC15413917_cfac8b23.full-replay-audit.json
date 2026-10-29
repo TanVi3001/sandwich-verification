@@ -1,0 +1,276 @@
+{
+  "artifacts_sha256": {
+    "artifacts/runs/20261029T145251980598Z_evm_original_0c78f2ee/report.json": "9476edfc97183c8956dd09972ec23ec138e7a6204c0b1991738a233051d0b7f7",
+    "artifacts/runs/20261029T145251980598Z_evm_original_0c78f2ee/state-witness.json": "b22da3fdcec887aec13dfd66e0bd6fb4bee8e2a2f0dfadbd928418558beb12db",
+    "artifacts/runs/20261029T150750355985Z_evm_remove_suspects_3b869e7c/report.json": "ca9830b2c81c618fc9d1e3a90119e4c94a0fac8fa433c85a5c9b3081f18381d5",
+    "artifacts/runs/20261029T150750355985Z_evm_remove_suspects_3b869e7c/state-witness.json": "b22da3fdcec887aec13dfd66e0bd6fb4bee8e2a2f0dfadbd928418558beb12db",
+    "data/manifests/RPC15413917_cfac8b23.cross-arm-overlap-audit.json": "c5e1e54151908eda5136c6c48c1144edf508da230e54482179e6eec9553b5483",
+    "data/manifests/RPC15413917_cfac8b23.nonce-dependency.json": "c64088fe3aedd5b2cfb0b6e738d7b9ac95b7ec27c609ec51d4b8d7635ed2ad84",
+    "data/manifests/RPC15413917_cfac8b23.pool-event-v1-proof-backed-exploratory.json": "79c356bd219943f143cbcc4dc7ce1a58ce2cd862dbcefc3fbcfed6add860d47c",
+    "data/manifests/RPC15413917_cfac8b23.scope.json": "7be98066092f40a3bda219ed67349703b6c7c9e6ca827bc445ff1532d38d5d7f",
+    "data/manifests/pilot-victim-economics-cases-20261029T150933185077Z.jsonl": "bb65d372807f8f5f29bbe5ec2347b596c2848f368b4a38b525c026d1cbc7d8dd",
+    "data/manifests/rolling-shadows-expanded-replay-results-20261029T145220Z_original_replay.jsonl": "23226c4ef86e85dcaa4b38ed6abaec8aab96891e7d1a3662cd21e6490edb06fe",
+    "data/manifests/rolling-shadows-expanded-replay-run-20261029T145220Z_original_replay.json": "64cf4d4ed5734d020dffb46ea55e6fff0ad7eeae718a12628d69b3a48fcc46e0",
+    "data/manifests/rpc-candidate-run-20261029T145033Z_761c4c22.json": "7077ef3dfa6fa9e786db379d259a991e654fb16e24d2344a3d97a9d47612ce15",
+    "data/manifests/rpc-candidate-window-overlap-audit-seed55.json": "9732ad2c98c753b37c0dca77f6743fd7aa39108f5b0551ab8f04ec4f983b2188",
+    "data/manifests/rpc-holdout-seed-20261055-v1.json": "fa1c405d2b3eb304f6e41d5c232000d76fed1338fc012eb2ac4cc69298978e4d",
+    "data/raw/20261029T145240980278Z_RPC15413917_cfac8b23_879d10f8/block.json": "0f370bdaf6be648b6b4b7b136ceada146146b54940134b2071d98e3d355d8884",
+    "data/raw/20261029T145240980278Z_RPC15413917_cfac8b23_879d10f8/manifest.json": "507fd3fd7f43c34d30352c3685fb4b0e09e56189fcee913103f58fc6a730ff77",
+    "data/raw/20261029T145240980278Z_RPC15413917_cfac8b23_879d10f8/parent.json": "4169a3902f22138b0fd6904e69a78b540db0561e49b190521c2ea840c4f49283",
+    "data/raw/20261029T151000Z_RPC15413917_cfac8b23_parent_reserves/eth_getProof.json": "1f0c936292a5cb40c619c3dee00693f7ecb5812b26974c877526f12a6095f84c",
+    "data/raw/20261029T151000Z_RPC15413917_cfac8b23_parent_reserves/parent-reserves.json": "2d6e6f39b8bbc58223b9fc30076e64f99bb9a932a025d88c578d51d6ea91524b",
+    "data/raw/20261029T151000Z_RPC15413917_cfac8b23_parent_reserves/witness.json": "73f63afdaf37465027e2125b95f2890e62b2501d7bd65891e6f4a1cc8dad4000",
+    "data/research/holdout-2026-10/review-packets-rpc-seed-20261055-RPC15413917-v1/packet-checksums.json": "f49757aa688d2c825872038095bd706878e3b719d95a3bc39b417a7e91e2b1b3"
+  },
+  "blinded_review": {
+    "all_labels_blank": true,
+    "annotation_form_count": 14,
+    "custodian_key_is_separate": true,
+    "packet_count": 2,
+    "packet_directory": "data/research/holdout-2026-10/review-packets-rpc-seed-20261055-RPC15413917-v1",
+    "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+    "returned_human_labels": 0,
+    "reviewer_identities_known": false
+  },
+  "case_id": "RPC15413917_cfac8b23",
+  "confirmatory_eligible": false,
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "intervention": "remove-suspects-v1",
+    "reason_codes": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "removed_transactions": [
+      {
+        "index": 148,
+        "tx_hash": "0x8042fa252a9c61c2ec975593759414d904e3e2d4ac585b599d167fc95f39e06c"
+      },
+      {
+        "index": 109,
+        "tx_hash": "0xb332fc42f90e0baf8955233750156ee272e91ad1a149f89cb33cbd9568641baf"
+      }
+    ],
+    "report_sha256": "ca9830b2c81c618fc9d1e3a90119e4c94a0fac8fa433c85a5c9b3081f18381d5",
+    "retained_transaction_count": 194,
+    "status": "COUNTERFACTUAL_REPLAYED",
+    "valid": true,
+    "verdict": "INCONCLUSIVE",
+    "victim_output_comparison": {
+      "actual_output_raw": 165780158938377705681,
+      "basis": "matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+      "comparable": true,
+      "counterfactual_output_raw": 165787307021057933064,
+      "delta_output_raw": 7148082680227383,
+      "full_block_execution_complete": true,
+      "horizon_kind": "FULL_RESOLVED_PREFIX",
+      "token": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "token_balances_independently_checked": false
+    }
+  },
+  "created_at_utc": "2026-10-29T15:12:41.648833+00:00",
+  "full_block_bundle": {
+    "block_hash": "0x56034c50b42d502f12326cd1da323ec478fdb70ec1f47d3690fe8c3e25eca784",
+    "bundle_sha256": "507fd3fd7f43c34d30352c3685fb4b0e09e56189fcee913103f58fc6a730ff77",
+    "checksum_validation": {
+      "checked_files": 208,
+      "failures": [],
+      "valid": true
+    },
+    "collection_issues": [],
+    "collection_status": "PARTIAL",
+    "collection_status_note": "Collector labels a complete checked block/receipt bundle PARTIAL because raw transaction bytes were not separately fetched; the block transaction list, receipts, trie root, and replay checks below cover all 196 listed transactions.",
+    "path": "data/raw/20261029T145240980278Z_RPC15413917_cfac8b23_879d10f8",
+    "transaction_count": 196
+  },
+  "independence_audit": {
+    "limitations": [
+      "Audit compares this selected case to the listed 30 pilot cases, 14 mapped primary seed cases, and previously selected external feasibility rows; it does not establish independence from every unselected frame row or unpublished dataset.",
+      "Seed 20261055 was run after a registry correction prompted by prior outcome inspection, so the candidate remains feasibility-only and is not confirmatory.",
+      "Published swap-bracket roles are hypotheses, not independent attack labels, common ownership, intent, or proof of victim harm."
+    ],
+    "listed_overlap_comparisons": {
+      "pilot": {
+        "block_overlap": false,
+        "cases": 30,
+        "pool_overlap": false,
+        "signer_overlap": [],
+        "transaction_overlap": []
+      },
+      "primary_seeds_20261043_48": {
+        "block_overlap": false,
+        "pool_overlap": false,
+        "rows": 14,
+        "signer_overlap": [],
+        "transaction_overlap": []
+      },
+      "prior_external_selected_rows": {
+        "block_overlap": false,
+        "cases": 17,
+        "pool_overlap": false,
+        "signer_overlap": [],
+        "transaction_overlap": []
+      }
+    },
+    "status": "NO_OVERLAP_IN_LISTED_PILOT_PRIMARY_EXTERNAL_SELECTIONS"
+  },
+  "limitations": [
+    "This is one post-hoc feasibility case and contributes zero confirmatory labeled cases.",
+    "The overlap audit covers listed pilot/primary/external selections, not every unselected frame row or unpublished data source.",
+    "The matched replay does not validate PoW/consensus or the block end-state root.",
+    "Victim balanceOf reads are from the same proof-backed EVM replay state, not a separate independent client.",
+    "The pool-event model holds observed target-pool swap inputs fixed and omits router, token, nonce, funding, gas, and whole-block execution.",
+    "No common-numeraire damages, intent, actor linkage, attacker profit, or sandwich label is established.",
+    "Reviewer identities and human annotations are unavailable; registered sample targets remain unmet."
+  ],
+  "nonce_dependency": {
+    "dependency": false,
+    "kind": "NOT_PROTOCOL_INVALID",
+    "population_rate_estimated": false,
+    "victim_horizon": {
+      "actual_output_raw": 165780158938377705681,
+      "asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "asset_kind": "ERC20",
+      "comparable": true,
+      "counterfactual_event_positions": {
+        "swap": 3,
+        "transfer": 1
+      },
+      "counterfactual_output_raw": 165787307021057933064,
+      "delta_output_percent": "0.00431178418816958870381706458003694442279830797553477378220882",
+      "delta_output_raw": 7148082680227383,
+      "full_block_branch_valid": true,
+      "horizon": "victim_transaction_inclusive_prefix_only",
+      "independently_checked_balances": false,
+      "original_event_positions": {
+        "swap": 3,
+        "transfer": 1
+      },
+      "recipient": "0x7a83e700f385233c644c30a4ecb029183ac53c47"
+    }
+  },
+  "original_replay": {
+    "checked_fields": [
+      "signed transaction hashes/senders",
+      "full transaction trie root",
+      "header RLP hashes",
+      "receipt status",
+      "gasUsed",
+      "cumulativeGasUsed",
+      "ordered log address/topics/data",
+      "victim output amount decoded from matched ERC-20 Transfer receipt log"
+    ],
+    "compared_transactions": 196,
+    "differences": [],
+    "matched": true,
+    "reason_codes": [
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "report_sha256": "9476edfc97183c8956dd09972ec23ec138e7a6204c0b1991738a233051d0b7f7",
+    "status": "ORIGINAL_REPLAY_MATCHED",
+    "unchecked_fields": [
+      "PoW/consensus",
+      "end-of-block state root",
+      "sandwich scope/linkage/economics",
+      "victim token output independent of logs",
+      "historical token/native balances"
+    ],
+    "verdict": "INCONCLUSIVE"
+  },
+  "overall_status": "FEASIBILITY_ONLY_NOT_CONFIRMATORY",
+  "parent_state_reserve_proof": {
+    "parent_state_root": "0xa2e08109b0c3aaca8f86b15c690a8f4802d947710bb4d278099036164a442a1b",
+    "proof_sha256": "1f0c936292a5cb40c619c3dee00693f7ecb5812b26974c877526f12a6095f84c",
+    "proof_verified": true,
+    "raw_proof_path": "data/raw/20261029T151000Z_RPC15413917_cfac8b23_parent_reserves/eth_getProof.json",
+    "reserve0_raw": "7701698564615117800134143",
+    "reserve1_raw": "4631493397742974178595",
+    "rpc_calls": 4,
+    "rpc_source": "https://eth-mainnet.public.blastapi.io",
+    "storage_slot": "0x8",
+    "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+  },
+  "pool_event_baseline": {
+    "confirmatory_eligible": false,
+    "full_evm_remove_output_raw": "165787307021057933064",
+    "limitations": [
+      "Pool-only baseline holds observed pair inputs for retained pre-victim swaps fixed.",
+      "No router, callback, token, nonce, funding, gas, or whole-block execution is modeled.",
+      "Do not interpret output disagreement as victim economic loss or sandwich proof."
+    ],
+    "material_disagreement": false,
+    "method_difference_bps": 0.0,
+    "pool_event_remove_output_raw": "165787307021057933064",
+    "reproduced_original_swaps": true,
+    "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+    "target_pair_swaps_through_victim": 2
+  },
+  "sampling": {
+    "arm": "primary_random_block",
+    "candidate_component_size": 1,
+    "candidate_count": 1,
+    "case_inclusion_probability_within_component": 1.0,
+    "component_inclusion_probability": 1.0,
+    "frame_status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY",
+    "posthoc_exclusion_reason": "Seed 20261055 continued after prior feasibility outcomes had been inspected; this is a feasibility case, not confirmatory sampling.",
+    "sampled_blocks": 50000,
+    "scope_verified_count": 1,
+    "seed": 20261055,
+    "swap_logs": 4322,
+    "window_count": 100,
+    "window_overlap_audit": "data/manifests/rpc-candidate-window-overlap-audit-seed55.json",
+    "window_size_blocks": 500
+  },
+  "schema_version": 1,
+  "scope": {
+    "assessment": {
+      "canonical_v2": true,
+      "ordinary_transfer_for_observed_case": true,
+      "victim_exact_input": true,
+      "victim_one_hop": true
+    },
+    "ordinary_transfer_review": {
+      "0x6b175474e89094c44da98b954eedeac495271d0f": {
+        "expected_runtime_code_hash": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7",
+        "source_snapshot_sha256": "8cc21db50eabda67f1469db0f40102fb559fa83247890dfe2436d70e0c5c69b0",
+        "transfer_review": "Sourcify-verified Dai transfer calls transferFrom; it checks balance/allowance, subtracts the exact wad from src, adds the same wad to dst, emits Transfer(src,dst,wad), and returns true. No transfer fee, pause, or blacklist branch. Authorized mint and allowance-governed burn are separate operations."
+      },
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+        "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+        "source_snapshot_sha256": null,
+        "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+      }
+    },
+    "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "parent_hash": "0xc6226a7bbe68a8a02d8a62fa06e878f8909b59db860e2b2f497a09cb13da5df7",
+    "parent_state_root": "0xa2e08109b0c3aaca8f86b15c690a8f4802d947710bb4d278099036164a442a1b",
+    "pool": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+    "scope_verified": true,
+    "token0": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token_runtime_code_hashes": {
+      "0x6b175474e89094c44da98b954eedeac495271d0f": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+    },
+    "victim_output_raw_from_log": "165780158938377705681",
+    "witness_sha256": "743fb744ed7a305492f563ba46fff5ba90c1db8b63aab6c5fc1215b36d07f430"
+  },
+  "victim_boundary_economics": {
+    "amount_out_min_raw": "165456394232592747568",
+    "balances_log_input_gas_minout_all_reconcile": true,
+    "counterfactual_gas_fee_wei": "1660273307613682",
+    "counterfactual_gas_used": 115729,
+    "counterfactual_output_raw": "165787307021057933064",
+    "delta_output_human": "0.007148080680227383 DAI",
+    "delta_output_raw": "7148082680227383",
+    "input_amount_raw": "100000000000000000",
+    "input_asset": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "original_gas_fee_wei": "1510843114903954",
+    "original_gas_used": 105313,
+    "original_output_raw": "165780158938377705681",
+    "output_asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "record": "data/manifests/pilot-victim-economics-cases-20261029T150933185077Z.jsonl",
+    "status": "BALANCES_AND_GAS_RECONCILED_BOTH_BRANCHES",
+    "valuation": "No common-numeraire valuation; no actor ownership/profit, realized victim loss, intent, or sandwich conclusion."
+  }
+}

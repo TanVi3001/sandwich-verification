@@ -1,0 +1,28 @@
+{
+  "amount_out_min_raw": 6616736613085189068701,
+  "block_hash": "0x4d1eba94b833af949ae2ef0a0b86642bfa968f562c8d1509952d9c49dd74940c",
+  "bundle": "data\\raw\\20261029T100330998385Z_RPC14428248_87d9ea70_ac038f92",
+  "case_id": "RPC14428248_87d9ea70",
+  "confirmatory_status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY",
+  "counterfactual": {
+    "full_block_execution_complete": false,
+    "run": "artifacts/runs/20261029T101500749995Z_evm_remove_suspects_74a9f59a",
+    "victim_horizon": "victim_transaction_inclusive_prefix_only",
+    "victim_output_comparable": true
+  },
+  "parent_state_root": "0x08e6bf8823fb5cc19196e4206582f06410150e46a25beb4a6c0388ca729dd5fd",
+  "pool": "0xb6909b960dbbe7392d405429eb2b3649752b4838",
+  "primary_stratum": "background_same_pool_swap",
+  "scope": {
+    "sidecar": "data/manifests/RPC14428248_87d9ea70.scope.json",
+    "status": "SCOPE_VERIFIED"
+  },
+  "scope_results": "data/manifests/rpc-candidate-scope-20261029T100234Z_b4d493b1.jsonl",
+  "source_arm": "primary_random_block",
+  "suspect_role_hashes_unlabeled": [
+    "0x87d9ea703e659c0a72aedffefa984697283330aed030d92e6eb2ee70577a9e71",
+    "0xc9d7ad17b66e64d6d20df5fb9a555d66603577793f968d016e4bafc6b6b3f562",
+    "0x363a88c61838df6af0d9fa317e879d82f7490fdd13025eabfa15e67e8a444e9a"
+  ],
+  "victim_original_index": 2
+}

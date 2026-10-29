@@ -1,0 +1,530 @@
+{
+  "compiler": {
+    "version": "0.4.11+commit.68ef5810"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "name",
+        "outputs": [
+          {
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_spender",
+            "type": "address"
+          },
+          {
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "approve",
+        "outputs": [
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_disable",
+            "type": "bool"
+          }
+        ],
+        "name": "disableTransfers",
+        "outputs": [],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "totalSupply",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_from",
+            "type": "address"
+          },
+          {
+            "name": "_to",
+            "type": "address"
+          },
+          {
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "transferFrom",
+        "outputs": [
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "decimals",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint8"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "version",
+        "outputs": [
+          {
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "standard",
+        "outputs": [
+          {
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_token",
+            "type": "address"
+          },
+          {
+            "name": "_to",
+            "type": "address"
+          },
+          {
+            "name": "_amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "withdrawTokens",
+        "outputs": [],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [
+          {
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "balanceOf",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [],
+        "name": "acceptOwnership",
+        "outputs": [],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_to",
+            "type": "address"
+          },
+          {
+            "name": "_amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "issue",
+        "outputs": [],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "owner",
+        "outputs": [
+          {
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "symbol",
+        "outputs": [
+          {
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_from",
+            "type": "address"
+          },
+          {
+            "name": "_amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "destroy",
+        "outputs": [],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_to",
+            "type": "address"
+          },
+          {
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "transfer",
+        "outputs": [
+          {
+            "name": "success",
+            "type": "bool"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "transfersEnabled",
+        "outputs": [
+          {
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "newOwner",
+        "outputs": [
+          {
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [
+          {
+            "name": "",
+            "type": "address"
+          },
+          {
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "allowance",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "transferOwnership",
+        "outputs": [],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "name": "_name",
+            "type": "string"
+          },
+          {
+            "name": "_symbol",
+            "type": "string"
+          },
+          {
+            "name": "_decimals",
+            "type": "uint8"
+          }
+        ],
+        "payable": false,
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "name": "_token",
+            "type": "address"
+          }
+        ],
+        "name": "NewSmartToken",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "name": "_amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "Issuance",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "name": "_amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "Destruction",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "name": "_prevOwner",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "_newOwner",
+            "type": "address"
+          }
+        ],
+        "name": "OwnerUpdate",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "name": "_from",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "name": "_to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Transfer",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "name": "_owner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "name": "_spender",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Approval",
+        "type": "event"
+      }
+    ],
+    "devdoc": {
+      "methods": {
+        "acceptOwnership()": {
+          "details": "used by a new owner to accept an ownership transfer\r"
+        },
+        "approve(address,uint256)": {
+          "details": "allow another account/contract to spend some tokens on your behalf\r throws on any error rather then return a false flag to minimize user errors\r also, to minimize the risk of the approve/transferFrom attack vector\r (see https://docs.google.com/document/d/1YLPtQxZu1UAvO9cZ1O2RPXBbT0mooh4DYKjA_jp-RLM/), approve has to be called twice\r in 2 separate transactions - once to change the allowance to 0 and secondly to change it to the new allowance value\r",
+          "params": {
+            "_spender": "approved address\r",
+            "_value": "allowance amount\r"
+          },
+          "return": "true if the approval was successful, false if it wasn't\r"
+        },
+        "destroy(address,uint256)": {
+          "details": "removes tokens from an account and decreases the token supply\r can only be called by the contract owner\r",
+          "params": {
+            "_amount": "amount to decrease the supply by\r",
+            "_from": "account to remove the amount from\r"
+          }
+        },
+        "disableTransfers(bool)": {
+          "details": "disables/enables transfers\r can only be called by the contract owner\r",
+          "params": {
+            "_disable": "true to disable transfers, false to enable them\r"
+          }
+        },
+        "issue(address,uint256)": {
+          "details": "increases the token supply and sends the new tokens to an account\r can only be called by the contract owner\r",
+          "params": {
+            "_amount": "amount to increase the supply by\r",
+            "_to": "account to receive the new amount\r"
+          }
+        },
+        "transfer(address,uint256)": {
+          "details": "send coins\r throws on any error rather then return a false flag to minimize user errors\r note that when transferring to the smart token's address, the coins are actually destroyed\r",
+          "params": {
+            "_to": "target address\r",
+            "_value": "transfer amount\r"
+          },
+          "return": "true if the transfer was successful, false if it wasn't\r"
+        },
+        "transferFrom(address,address,uint256)": {
+          "details": "an account/contract attempts to get the coins\r throws on any error rather then return a false flag to minimize user errors\r note that when transferring to the smart token's address, the coins are actually destroyed\r",
+          "params": {
+            "_from": "source address\r",
+            "_to": "target address\r",
+            "_value": "transfer amount\r"
+          },
+          "return": "true if the transfer was successful, false if it wasn't\r"
+        },
+        "transferOwnership(address)": {
+          "details": "allows transferring the contract ownership\r the new owner still need to accept the transfer\r can only be called by the contract owner\r",
+          "params": {
+            "_newOwner": "new contract owner\r"
+          }
+        },
+        "withdrawTokens(address,address,uint256)": {
+          "details": "withdraws tokens held by the contract and sends them to an account\r can only be called by the owner\r",
+          "params": {
+            "_amount": "amount to withdraw\r",
+            "_to": "account to receive the new amount\r",
+            "_token": "ERC20 token contract address\r"
+          }
+        }
+      }
+    },
+    "userdoc": {
+      "methods": {}
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "SmartToken.sol": "SmartToken"
+    },
+    "libraries": {},
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "remappings": []
+  },
+  "sources": {
+    "SmartToken.sol": {
+      "keccak256": "0x6bf8f940a5d1e33d9ee17697ad16c86a9c75d5875132897764d693af7ce31866",
+      "urls": [
+        "bzzr://09a0e5b25d610bd6d8f338b41eafa6ec9c98717425b34b599140fcd0b8cea328"
+      ]
+    }
+  },
+  "version": 1
+}

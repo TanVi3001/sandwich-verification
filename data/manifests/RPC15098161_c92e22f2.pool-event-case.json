@@ -1,0 +1,21 @@
+{
+    "schema_version":  1,
+    "case_id":  "RPC15098161_c92e22f2",
+    "block_hash":  "0x90b7ebf5939f0821c25b8c06d7c03704ccd456b126404d8a83992d84328f57ca",
+    "parent_state_root":  "0xe75f8866d1aff08898e7f66033e23794c1d24895bdd10d7daca6919aae2984fc",
+    "pool":  "0xa2107fa5b38d9bbd2c461d6edf11b11a50f6b974",
+    "victim_tx":  "0xc92e22f22b221831242a70367d8d9f74efca660b472a1ffe925a2d9dd4eb29cd",
+    "suspect_role_hashes_unlabeled":  [
+                                          "0xc92e22f22b221831242a70367d8d9f74efca660b472a1ffe925a2d9dd4eb29cd",
+                                          "0x6d9a74051c10586b92cbbffdb3ea94ceb7b86bfeb7ef3d4d0852f2886ab923c9",
+                                          "0x84bdc47b7afbc1c40ce5df8961e09b9143992afca4731e680b4e4af2961b3364"
+                                      ],
+    "scope":  {
+                  "status":  "SCOPE_VERIFIED"
+              },
+    "counterfactual":  {
+                           "run":  "artifacts/runs/20261029T105938811347Z_evm_remove_suspects_4193d13f",
+                           "victim_output_comparable":  true,
+                           "full_block_execution_complete":  false
+                       }
+}

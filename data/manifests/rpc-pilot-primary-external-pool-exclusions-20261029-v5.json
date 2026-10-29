@@ -1,0 +1,35 @@
+{
+  "pool_addresses": [
+    "0x004375dff511095cc5a197a54140a24efef3a416",
+    "0x0379da7a5895d13037b6937b109fa8607a659adf",
+    "0x2fdbadf3c4d5a8666bc06645b8358ab803996e28",
+    "0x3071e2aad52f0ce5b1cade7046df356608881268",
+    "0x3da1313ae46132a397d90d95b1424a9a7e3e0fce",
+    "0x4cd36d6f32586177e36179a810595a33163a20bf",
+    "0x4d4786384eb4e356ea2df195bbe84c89440accf0",
+    "0x7dd3f5705504002dc946aeafe6629b9481b72272",
+    "0x8867f20c1c63baccec7617626254a060eeb0e61e",
+    "0x9dc696f1067a6b9929986283f6d316be9c9198fd",
+    "0xa150643d92e06317fb499eaef4f6d89b7107452d",
+    "0xa2107fa5b38d9bbd2c461d6edf11b11a50f6b974",
+    "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+    "0xaf944f825508ac2e382728d3044b811713ff876c",
+    "0xb0f2ed6c57a45e06b6422217184f8ebe2340ddd3",
+    "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+    "0xb6909b960dbbe7392d405429eb2b3649752b4838",
+    "0xbb2b8038a1640196fbe3e38816f3e67cba72d940",
+    "0xce84867c3c02b05dc570d0135103d3fb9cc19433",
+    "0xcffdded873554f362ac02f8fb1f02e5ada10516f",
+    "0xd3d2e2692501a5c9ca623199d38826e513033a17",
+    "0xd707feeeceb16b33a80c20f399a1dcd2b0ef2bd8"
+  ],
+  "purpose": "Exclude the prior pilot/primary/external pools and the DAI/WETH pool selected in seed 20261055; seed 20261057 is connected to that case by pool and is not an independent replay unit. Block/signer/transaction leakage remains separately audited.",
+  "schema_version": 1,
+  "source_files_sha256": {
+    "data/manifests/RPC14336626_bb130565.cross-arm-overlap-audit.json": "930cef0bb09a195dddfee26dc8832fd368b8444ce2a37315617e13d528e6715c",
+    "data/manifests/RPC15413917_cfac8b23.cross-arm-overlap-audit.json": "c5e1e54151908eda5136c6c48c1144edf508da230e54482179e6eec9553b5483",
+    "data/manifests/rpc-holdout-seed-20261055-v1.jsonl": "a6986b3a2854c3068de93cce3a2eef6aa7a2924ff148648d1286cf91cece6a61",
+    "data/manifests/rpc-holdout-seed-20261057-v1.jsonl": "7c2e0b489f892c7d15e8e484bee9e871be10dbc14464f6e1f9f9b57e6cce60c7",
+    "data/manifests/rpc-pilot-primary-external-pool-exclusions-20261029-v4.json": "e9968e3d7475ca075426417c2e60bd94ef699a53c1056ec60d565ac4d728eccb"
+  }
+}

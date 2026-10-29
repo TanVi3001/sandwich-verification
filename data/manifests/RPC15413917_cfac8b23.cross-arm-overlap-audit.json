@@ -1,0 +1,67 @@
+{
+  "candidate": {
+    "blind_id": "RPC0001",
+    "block_hash": "0x56034c50b42d502f12326cd1da323ec478fdb70ec1f47d3690fe8c3e25eca784",
+    "block_number": 15413917,
+    "case_id": "RPC15413917_cfac8b23",
+    "case_inclusion_probability_within_component": 1.0,
+    "component_id": "f98d51ea49f55236",
+    "component_inclusion_probability": 1.0,
+    "component_size": 1,
+    "pair": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+    "pilot_overlap": [],
+    "primary_stratum": "disagreement_revert_ambiguous",
+    "role_hashes": [
+      "0x8042fa252a9c61c2ec975593759414d904e3e2d4ac585b599d167fc95f39e06c",
+      "0xb332fc42f90e0baf8955233750156ee272e91ad1a149f89cb33cbd9568641baf",
+      "0xcfac8b237d836812d2e76adf8844461e5b22447d3db59a6f7bf87596453bb63a"
+    ],
+    "scope_gate_status": "SCOPE_VERIFIED",
+    "signers": [
+      "0x449475a8555b535aba72f17878c4ff58823f8ab8",
+      "0x7a83e700f385233c644c30a4ecb029183ac53c47"
+    ]
+  },
+  "case_id": "RPC15413917_cfac8b23",
+  "comparisons": {
+    "pilot": {
+      "block_overlap": false,
+      "cases": 30,
+      "pool_overlap": false,
+      "signer_overlap": [],
+      "transaction_overlap": []
+    },
+    "primary_seeds_20261043_48": {
+      "block_overlap": false,
+      "pool_overlap": false,
+      "rows": 14,
+      "signer_overlap": [],
+      "transaction_overlap": []
+    },
+    "prior_external_selected_rows": {
+      "block_overlap": false,
+      "cases": 17,
+      "pool_overlap": false,
+      "signer_overlap": [],
+      "transaction_overlap": []
+    }
+  },
+  "input_sha256": {
+    "data/manifests/holdout-external-feasibility-20261029.jsonl": "b68b1bd9dc6c6831a5f7b13d4632a97949732db81713a0ca4b2771243872a641",
+    "data/manifests/holdout-external-shard2-20261029-20261028T175811Z.jsonl": "14aa97e34708b69cbd72971fd01ef5651c68b42a2a055127aa8ea29ae1a9ee91",
+    "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z.jsonl": "4a6d2ca663fd8b425ab4d512e5e73dd438f55328c1393ddf186eaffa62766535",
+    "data/manifests/rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data/manifests/rpc-candidate-pool-20261029T145033Z_761c4c22.jsonl": "1f9d1b0f59b579694099c94c82be232fd1b23ca0a609735b7a7b1057d64da649",
+    "data/manifests/rpc-candidate-run-20261029T145033Z_761c4c22.json": "7077ef3dfa6fa9e786db379d259a991e654fb16e24d2344a3d97a9d47612ce15",
+    "data/manifests/rpc-candidate-scope-20261029T145033Z_761c4c22.jsonl": "4b3b03d4b5bd0a4a7d0c2131ad757735ef58926b79b3032cd5e1f2f80141836d",
+    "data/manifests/rpc-holdout-combined-seeds-20261043-48-v2-audit.jsonl": "fe19fc2d17d1d919b13bc4bee35292d06f39ac76f51849f58130d071e720b490",
+    "data/manifests/rpc-holdout-seed-20261055-v1.jsonl": "a6986b3a2854c3068de93cce3a2eef6aa7a2924ff148648d1286cf91cece6a61"
+  },
+  "limitations": [
+    "Audit compares this selected case to the listed 30 pilot cases, 14 mapped primary seed cases, and previously selected external feasibility rows; it does not establish independence from every unselected frame row or unpublished dataset.",
+    "Seed 20261055 was run after a registry correction prompted by prior outcome inspection, so the candidate remains feasibility-only and is not confirmatory.",
+    "Published swap-bracket roles are hypotheses, not independent attack labels, common ownership, intent, or proof of victim harm."
+  ],
+  "schema_version": 1,
+  "status": "NO_OVERLAP_IN_LISTED_PILOT_PRIMARY_EXTERNAL_SELECTIONS"
+}

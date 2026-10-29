@@ -87,6 +87,9 @@ def main() -> int:
     parser.add_argument("--counterfactual", type=Path, required=True)
     parser.add_argument("--scope-results", type=Path, required=True)
     parser.add_argument("--case-id", required=True)
+    parser.add_argument("--source-arm", choices=("primary_random_block", "external_candidate"),
+                        default="external_candidate",
+                        help="sampling arm for this case; defaults to external_candidate for legacy calls")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     args.bundle, args.original, args.counterfactual, args.scope_results = [
@@ -127,7 +130,9 @@ def main() -> int:
                 percent = str(Decimal(counterfactual-actual) * 100 / Decimal(actual))
             prefix = {"comparable": True, "horizon": "victim_transaction_inclusive_prefix_only",
                       "full_block_branch_valid": branch.get("replay_status") == "COUNTERFACTUAL_REPLAYED",
-                      "asset": decoded["path"][-1].lower(), "recipient": decoded["recipient"].lower(),
+                      "asset_kind": "NATIVE_ETH" if decoded["method"] == "swapExactTokensForETH" else "ERC20",
+                      "asset": "ETH" if decoded["method"] == "swapExactTokensForETH" else decoded["path"][-1].lower(),
+                      "recipient": decoded["recipient"].lower(),
                       "actual_output_raw": actual, "counterfactual_output_raw": counterfactual,
                       "delta_output_raw": counterfactual-actual, "delta_output_percent": percent,
                       "original_event_positions": actual_positions, "counterfactual_event_positions": cf_positions,
@@ -139,7 +144,7 @@ def main() -> int:
     output = output.resolve()
     value = {
         "case_id": args.case_id,
-        "source_arm": "external_candidate",
+        "source_arm": args.source_arm,
         "stratum": scope.get("primary_stratum"),
         "scope_status": scope.get("gate_status"),
         "original_replay_status": original.get("replay_status"),
@@ -158,7 +163,7 @@ def main() -> int:
         },
         "limitations": ["One exploratory case is not a rate estimate or powered stratum result.",
             "A nonce gap after a successful victim invalidates the full-block branch but leaves only a prefix comparison.",
-            "The output delta is log-derived gross token output, not total economic harm or a sandwich label."],
+            "The output delta is log-derived gross routed asset output (native ETH is inferred from Router02 WETH Withdrawal), not total economic harm or a sandwich label."],
     }
     write_json(output, value)
     print(json.dumps({"output": str(output.relative_to(REPO)), "nonce_dependency": dependency,

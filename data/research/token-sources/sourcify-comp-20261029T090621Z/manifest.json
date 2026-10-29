@@ -1,0 +1,29 @@
+{
+  "address": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+  "compiler": "0.5.16+commit.9c3226ce",
+  "contract": "Comp.sol:Comp",
+  "metadata_path": "data/research/token-sources/sourcify-comp-20261029T090621Z/metadata.json",
+  "metadata_sha256": "d883baf36e2e8825bfbc90caa9b43b7352e6764ce339d3677084994142f76fd8",
+  "name": "Compound (COMP)",
+  "runtime_code_hash": "0x9398f9b1f117941e8e25a4aff4d11754f48933cc3c08101975e3306e98d88c2a",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-comp-20261029T090621Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "320113be8adbf8d68679c92032b78b77df47250d1c4255438fe9f696f1c31911",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 6729,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 12596,
+      "original_name": "Comp.sol",
+      "path": "data/research/token-sources/sourcify-comp-20261029T090621Z/sources/Comp.sol",
+      "sha256": "874013f6c87f2b0bf0a5d81a57fdd298ec191686cb6eed4c8498f402ef3597e6"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xc00e94cb662c3520282e6f5717214004a7f26888?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T13:50:24Z"
+}

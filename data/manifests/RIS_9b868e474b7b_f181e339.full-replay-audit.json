@@ -1,0 +1,185 @@
+{
+  "bundle": {
+    "collection_issues": [],
+    "manifest_sha256": "f4280cd02cb2b8d58c74a079dd7febb8e25e24d0d225ddbe8489fbc277d0556f",
+    "path": "data/raw/20261029T141450042018Z_RIS_9b868e474b7b_f181e339_6f1d1d89",
+    "transaction_count": 181
+  },
+  "case_id": "RIS_9b868e474b7b_f181e339",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "manifest_sha256": "26aaad85fb1a8b65fdd65d10ea397672d87c30e5cc89d7c1a2a1a1508b3e409a",
+    "new_witness_rpc_calls": 3,
+    "removed_transactions": [
+      {
+        "index": 35,
+        "tx_hash": "0x0b07e2aadd8ee05d2cafdb031c06e3486d8f714a10e328e7a5bf783d60ffc292"
+      },
+      {
+        "index": 32,
+        "tx_hash": "0xe97c7f684e73827546d4aa6db1414afd996adccf00a471e1216c437abeb03b5f"
+      }
+    ],
+    "report_sha256": "a55bd0bc6d51594e2b8102194cbb3a68a4066d0dcb7025ed4e1cb98447000ea6",
+    "retained_transactions": 179,
+    "run": "artifacts/runs/20261029T143815010888Z_evm_remove_suspects_784c8b38",
+    "state_witness_sha256": "52512c0d233ea477ff0ef31f9938f22955c6bf8d69197a62f19dfbae09422c01",
+    "status": "COUNTERFACTUAL_REPLAYED",
+    "steps": 179,
+    "victim_output_comparison": {
+      "actual_output_raw": 34286737001509303788924,
+      "basis": "matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+      "comparable": true,
+      "counterfactual_output_raw": 34264854828883201943484,
+      "delta_output_raw": -21882172626101845440,
+      "full_block_execution_complete": true,
+      "horizon_kind": "FULL_RESOLVED_PREFIX",
+      "token": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "token_balances_independently_checked": false
+    },
+    "victim_status": 1
+  },
+  "limitations": [
+    "Registry-corrected rescreen followed prior pilot inspection and is feasibility-only, not confirmatory.",
+    "Published detector roles are hypotheses, not independent labels, proof of common ownership, or intent.",
+    "The 21.882172626101845440 DAI token-output delta under remove-suspects is not by itself a realized victim-loss estimate; no common-numeraire valuation, ownership linkage, attacker costs, or attacker profit is established.",
+    "Original replay checks the signed transaction trie, header encoding, receipt status, gas, and ordered logs; PoW/consensus and end-of-block state root are unchecked.",
+    "One case contributes at most one component-level feasibility unit; no human labels have been returned."
+  ],
+  "original_replay": {
+    "checked_fields": [
+      "signed transaction hashes/senders",
+      "full transaction trie root",
+      "header RLP hashes",
+      "receipt status",
+      "gasUsed",
+      "cumulativeGasUsed",
+      "ordered log address/topics/data",
+      "victim output amount decoded from matched ERC-20 Transfer receipt log"
+    ],
+    "compared_transactions": 181,
+    "difference_count": 0,
+    "elapsed_seconds": 580.2893461999993,
+    "hardfork": "muir-glacier",
+    "manifest_sha256": "46b0efccc22833c549f4a5c1f2c727f310c89a7c7889d78b8e9ded21ed3d5df5",
+    "matched": true,
+    "new_witness_rpc_calls": 1092,
+    "parent_state_root_verified": true,
+    "report_sha256": "f332828e2615404a62bb5e99b911dd4c1f9474a682ca13501e8f7ac426c12cc6",
+    "run": "artifacts/runs/20261029T142755289167Z_evm_original_f91974df",
+    "state_witness_sha256": "ce49e7beab6e661fd557556334bd7fb040aeb1a94d5f6107f4f06fbda87ca187",
+    "status": "ORIGINAL_REPLAY_MATCHED",
+    "unchecked_fields": [
+      "PoW/consensus",
+      "end-of-block state root",
+      "sandwich scope/linkage/economics",
+      "victim token output independent of logs",
+      "historical token/native balances"
+    ],
+    "witness_entries": 2102
+  },
+  "overlap_audit": {
+    "comparisons": {
+      "pilot": {
+        "block_overlap": false,
+        "pool_overlap": false,
+        "reference_cases": 30,
+        "signer_overlap": [],
+        "transaction_overlap": []
+      },
+      "previous_external_shard2_selection": {
+        "block_overlap": false,
+        "pool_overlap": false,
+        "reference_cases": 2,
+        "signer_overlap": [],
+        "transaction_overlap": []
+      },
+      "primary_seed_20261043_48": {
+        "block_overlap": false,
+        "pool_overlap": false,
+        "reference_rows": 14,
+        "signer_overlap": [],
+        "transaction_overlap": []
+      }
+    },
+    "path": "data/manifests/RIS_9b868e474b7b_f181e339.cross-arm-overlap-audit.json",
+    "sha256": "c78c7f40d22ebdca762d33522fe00138aff36c5dd9e72e44684e108481ecb04b",
+    "status": "NO_OVERLAP_IN_LISTED_SELECTED_CASES"
+  },
+  "review_packets": {
+    "blank_packet_count": 2,
+    "packet_checksums_path": "data/research/holdout-2026-10/review-packets-RIS_9b868e474b7b_f181e339-v1/packet-checksums.json",
+    "packet_checksums_sha256": "70cdc2396630531ef48533a805d1868fbff7570a73e1ba32e6fececb076de185",
+    "path": "data/research/holdout-2026-10/review-packets-RIS_9b868e474b7b_f181e339-v1",
+    "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+    "returned_human_labels": 0,
+    "reviewer_identities": "UNKNOWN"
+  },
+  "schema_version": 1,
+  "scope": {
+    "gate_status": "SCOPE_VERIFIED",
+    "pair_address": "0x0379da7a5895d13037b6937b109fa8607a659adf",
+    "parent_state_root": "0x2c38be9d2f3d3e56ba41d25fcfb4c682f3b25117e692497f21c66c407c7f032c",
+    "reason_codes": [],
+    "sidecar": "data/manifests/RIS_9b868e474b7b_f181e339.scope.json",
+    "sidecar_sha256": "4617c74b0896b8cb7c994c363de98b0eb63b0599b7fbb4188eb462e85b0ed5b3",
+    "token_runtime_code_hashes": {
+      "0x6b175474e89094c44da98b954eedeac495271d0f": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7",
+      "0xa7ed29b253d8b4e3109ce07c80fc570f81b63696": "0x80f8ddaaf73108edd75629600a339c4241f79ad42422114290d317886605a78a"
+    },
+    "witness_path": "data\\raw\\holdout-external-shard2-registry-v4-20261029-20261029T141225Z\\RIS_9b868e474b7b_f181e339.witness.json",
+    "witness_sha256": "e0a6fe5c0a4dc0c6c7646693f49614268b8aa4c206496cdbacd0039fd7d26f47"
+  },
+  "source": {
+    "candidate": {
+      "blind_id": "EXT2-001",
+      "block_number": 11577854,
+      "case_inclusion_probability": 0.03333333333333333,
+      "component_id": "adaf17c2fe2bbd68",
+      "component_inclusion_probability": 1.0,
+      "component_size": 1433,
+      "eligible_candidates_in_component": 30,
+      "path": "0xa7ed29b253d8b4e3109ce07c80fc570f81b63696->0x6b175474e89094c44da98b954eedeac495271d0f",
+      "pool_address": "0x0379da7a5895d13037b6937b109fa8607a659adf",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "role_transaction_hashes": [
+        "0x0b07e2aadd8ee05d2cafdb031c06e3486d8f714a10e328e7a5bf783d60ffc292",
+        "0xe97c7f684e73827546d4aa6db1414afd996adccf00a471e1216c437abeb03b5f",
+        "0xf181e339f9122bf84f9d855e3c53a0bebe6259ca40d2279efa2b9917ffdfc6db"
+      ],
+      "signer_addresses": [
+        "0xc2a6643fdec1ca4b6f8a6b1cfdc8eb1841279d31",
+        "0xfeec05a103f3ee7c4c42ee1d799b39a5b4c62dbf"
+      ]
+    },
+    "dataset": "Rolling in the Shadows, shard 2",
+    "rescreen_summary": "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z-summary.json",
+    "rescreen_summary_sha256": "c640fbc30e7a3a34e3a3d573c1014dec38e8cbd4a83a3c98c342319869f09a78",
+    "scope_results": "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z-scope.jsonl",
+    "scope_results_sha256": "813f63949a099c8cd8a36cf848a3eb4c0ad34e5a36e4286da7427b7f3ec090f0",
+    "selection_manifest": "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z.jsonl",
+    "selection_sha256": "4a6d2ca663fd8b425ab4d512e5e73dd438f55328c1393ddf186eaffa62766535",
+    "source_commit": "79d31e0a07b702b5eabb849ac5d513863cad8bb3",
+    "source_path": "data\\raw\\rolling-shadows-79d31e0a\\mev_sandwich_results_2.json",
+    "source_rows": 2112,
+    "source_sha256": "2aa4d02d2a1b6ce9019d4e6d1b0316e9f2e9a2301e6508dc765aaf75b2ca5567"
+  },
+  "status": "FULL_BLOCK_REPLAY_AND_REMOVE_SUSPECTS_COMPLETE_FEASIBILITY_ONLY",
+  "victim_economics": {
+    "both_outputs_above_amount_out_min": true,
+    "common_numeraire_value": null,
+    "counterfactual_status": "BALANCES_AND_GAS_RECONCILED",
+    "gas_balance_reconciles_both_branches": true,
+    "gas_fee_eth": "0.01187232",
+    "input_amount_raw": "100000000000000000000",
+    "input_balance_spend_matches_signed_amount_both_branches": true,
+    "original_and_counterfactual_balance_outputs_match_transfer_logs": true,
+    "original_status": "BALANCES_AND_GAS_RECONCILED",
+    "output_amount_counterfactual_raw": "34264854828883201943484",
+    "output_amount_original_raw": "34286737001509303788924",
+    "output_delta_dai": "-21.882172626101845440",
+    "output_delta_raw": "-21882172626101845440",
+    "result_path": "data/manifests/pilot-victim-economics-cases-20261029T144003881509Z.jsonl",
+    "result_sha256": "98588990cdd16c94fe85e7e79a3e9099f58f1b52969f2c6c4f6cd082b8cd8f0b"
+  }
+}

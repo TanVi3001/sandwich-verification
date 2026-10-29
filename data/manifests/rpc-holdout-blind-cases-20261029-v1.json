@@ -1,0 +1,17 @@
+{
+  "candidate_audit_file": "data/manifests/rpc-holdout-frame-20261029-v7-audit.jsonl",
+  "cases": [
+    {
+      "arm": "primary_random_block",
+      "bundle": "data/raw/20261029T055113282214Z_RPC13540927_329a3d1b_a2df6947",
+      "case_id": "RPC13540927_329a3d1b",
+      "scope": "data/manifests/rpc-candidate-scope-20261029T054957Z_3570d155.jsonl",
+      "stratum": "adjacent",
+      "witness": "data/raw/20261028T183751Z_public_rpc_v2_fe363d1d/RPC13540927_329a3d1b.witness.json"
+    }
+  ],
+  "research_role": "primary_random_block_feasibility",
+  "scan_run": "data/manifests/rpc-candidate-run-20261029T054852Z_3570d155.json",
+  "scope_run": "data/manifests/rpc-candidate-run-20261029T054957Z_3570d155.json",
+  "selection_file": "data/manifests/rpc-holdout-frame-20261029-v7.jsonl"
+}

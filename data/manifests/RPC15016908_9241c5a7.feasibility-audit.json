@@ -1,0 +1,128 @@
+{
+  "artifacts": {
+    "bundle_manifest": {
+      "path": "data/raw/20261029T091403265729Z_RPC15016908_9241c5a7_dd23009b/manifest.json",
+      "sha256": "429f91b0827337ed6693058d62fe7daa4a886f3d2380d1d3f9ce20103b19865a"
+    },
+    "counterfactual_report": {
+      "path": "artifacts/runs/20261029T094106352305Z_evm_remove_suspects_1a38e892/report.json",
+      "sha256": "a911d4670a88028b2624f356d4bad7ab4e637ca9b691a72f64b3e1f21dae0eda"
+    },
+    "economics": {
+      "path": "data/manifests/pilot-victim-economics-cases-20261029T094522634155Z.jsonl",
+      "sha256": "1d9b964d6aaf3cb3d912ba3f66d4132afc1cb48b610fe2cb0a37afd838986d57"
+    },
+    "frame": {
+      "path": "data/manifests/rpc-holdout-seed-20261043-v1.json",
+      "sha256": "c79ac0e57950aa2e54feee732082734c1e8585e5fdcc027d24761f83aa85bbd1"
+    },
+    "nonce_dependency": {
+      "path": "data/manifests/RPC15016908_9241c5a7.nonce-dependency.json",
+      "sha256": "e5253c8badbbedf9d569d5e16f27728a6afdad8d093d80e0b0bf94e130299d74"
+    },
+    "original_report": {
+      "path": "artifacts/runs/20261029T091417939980Z_evm_original_4772681c/report.json",
+      "sha256": "72b5dc3b6a3bbcf3bf3d035e34258c11259d0d6957a37ffb5f5d75e614d17516"
+    },
+    "parent_reserves": {
+      "path": "data/manifests/RPC15016908_9241c5a7.parent-reserves.json",
+      "sha256": "8f41182567a3996bf7db5b0414cc8c67b379b3dc94a58df622d802263bc6520d"
+    },
+    "pool_event_feasibility": {
+      "path": "data/manifests/RPC15016908_9241c5a7.pool-event-v1-feasibility.json",
+      "sha256": "ab3b4924a1b5a1db2a4fe9b0debd6d8cf9c9ba07d9cfa28c7a8df0f694d4c68b"
+    },
+    "review_packet_checksums": {
+      "path": "data/research/holdout-2026-10/review-packets-rpc-seed-20261043-v1/packet-checksums.json",
+      "sha256": "804c84c2b23a00a49cf7022372b12349a09f7508a6442bdac3473d2100b23822"
+    },
+    "scanner_run": {
+      "path": "data/manifests/rpc-candidate-run-20261029T091231Z_b4d493b1.json",
+      "sha256": "61139bd8b8cd04b5b56bfedb3faf959ac72e391d343929522a85070a369456ae"
+    },
+    "scope": {
+      "path": "data/manifests/RPC15016908_9241c5a7.scope.json",
+      "sha256": "8b176ed888767aad9e0746e3c1a60c741aa9ee2700edbeb30925a916360f31fb"
+    },
+    "scoped_output": {
+      "path": "data/manifests/RPC15016908_9241c5a7.scoped-output.json",
+      "sha256": "abbb05b78db409562142af644855ed99508e5a84a84bc82a36fd1c080dbf071f"
+    }
+  },
+  "case_id": "RPC15016908_9241c5a7",
+  "economics": {
+    "amount_out_min_margin_raw": "861263341531925 YFI",
+    "amount_out_min_raw": "282584456608991896 YFI",
+    "common_numeraire_valuation": null,
+    "counterfactual_balance_observation": "COMPLETE",
+    "counterfactual_gas_fee_wei": "959443831368160",
+    "counterfactual_input_spend_raw": "0 (reverted)",
+    "counterfactual_output_change_raw": "0 (reverted)",
+    "counterfactual_status": "PARTIAL_OR_MISMATCH",
+    "original_balance_observation": "COMPLETE",
+    "original_gas_fee_wei": "2672485196866430",
+    "original_input_spend_raw": "1330856605336127707 WETH",
+    "original_output_change_raw": "283445719950523821 YFI",
+    "original_status": "BALANCES_AND_GAS_RECONCILED",
+    "paired_output_delta_raw": null
+  },
+  "final_interpretation": "No sandwich classification, ownership attribution, common-numeraire victim loss, or attacker profit is established. This feasibility case is not part of powered or confirmatory holdout results.",
+  "human_review": {
+    "labels_received": 0,
+    "packet_count": 2,
+    "packet_directory": "data/research/holdout-2026-10/review-packets-rpc-seed-20261043-v1/",
+    "status": "PENDING_TWO_DISTINCT_REVIEWERS"
+  },
+  "nonce_dependency": {
+    "dependency": false,
+    "kind": "NOT_PROTOCOL_INVALID"
+  },
+  "original_replay": {
+    "differences": 0,
+    "status": "ORIGINAL_REPLAY_MATCHED",
+    "transactions_compared": 342
+  },
+  "parent_reserves": {
+    "parent_state_root": "0x6c95fe2f7da08c84ca22b4947ce89879245195180095da4c0ac5391e247e1889",
+    "proof_verified": true,
+    "reserve0_yfi_raw": "28146103171774084302",
+    "reserve1_weth_wei": "133708900826488431280",
+    "rpc": "https://rpc.mevblocker.io",
+    "storage_slot": "0x8"
+  },
+  "pool_event_v1": {
+    "interpretation": "Pool-only quote and EVM revert agree on failure threshold, but a numeric method comparison is undefined because EVM victim failed.",
+    "original_recurrence_reproduced": true,
+    "paired_comparator": "NOT_RUN_NONCOMPARABLE_VICTIM",
+    "pool_only_quote_raw": "276564153776810759 YFI",
+    "predicted_meets_amount_out_min": false
+  },
+  "remove_suspects": {
+    "full_block_execution_complete": true,
+    "retained_transactions": 340,
+    "revert_reason": "UniswapV2Router: INSUFFICIENT_OUTPUT_AMOUNT",
+    "status": "COUNTERFACTUAL_REPLAYED",
+    "victim_gas_used": 31648,
+    "victim_index": 57,
+    "victim_output_comparable": false,
+    "victim_status": 0
+  },
+  "sampling": {
+    "confirmatory_eligible": false,
+    "pilot_overlap": "none on block, signer, pool, or suspect/victim hash",
+    "sampled_blocks": 100000,
+    "sampled_windows": 100,
+    "sampling_arm": "external_candidate",
+    "scan_seed": 20261043,
+    "unique_sampled_blocks_across_recorded_scans": 1019000
+  },
+  "schema_version": 1,
+  "scope": {
+    "assessment": "canonical Uniswap V2; one-hop exact-input; ordinary YFI transfer",
+    "block_number": 15016908,
+    "pair": "0x2fdbadf3c4d5a8666bc06645b8358ab803996e28",
+    "status": "SCOPE_VERIFIED",
+    "token": "YFI"
+  },
+  "status": "MACHINE_FEASIBILITY_COMPLETE_HUMAN_LABELS_PENDING"
+}

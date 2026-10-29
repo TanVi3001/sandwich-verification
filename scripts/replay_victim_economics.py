@@ -157,7 +157,9 @@ def victim_economics(row, transaction, block, decoded, spec, report, output_refe
         output_balance_change_raw=None,
         output_balance_matches_log=None,
         input_balance_matches_signed_amount=None,
+        input_balance_rolled_back=None,
         native_balance_matches_transaction=None,
+        output_rolled_back=None,
         output_above_amount_out_min=None,
         amount_out_min_margin_raw=None,
         common_numeraire_value=None,
@@ -175,7 +177,10 @@ def victim_economics(row, transaction, block, decoded, spec, report, output_refe
             expected = spec["expected_token_runtime_code_hashes"].get(spec["input_asset"])
             economics["input_balance_code_hash_matches_scope"] = bool(expected and
                 before_record["runtime_code_hash"].lower() == expected and after_record["runtime_code_hash"].lower() == expected)
-            economics["input_balance_matches_signed_amount"] = status == 1 and spend == spec["input_amount_raw"]
+            economics["input_balance_matches_signed_amount"] = (
+                spend == spec["input_amount_raw"] if status == 1 else None
+            )
+            economics["input_balance_rolled_back"] = status == 0 and spend == 0
     else:
         sender_native = native_balance_pair(observation, spec["sender"])
         if sender_native:
@@ -185,6 +190,8 @@ def victim_economics(row, transaction, block, decoded, spec, report, output_refe
             economics["input_balance_spend_raw"] = str(net_native_spend)
             if status == 1:
                 economics["input_balance_matches_signed_amount"] = net_native_spend == spec["input_amount_raw"]
+            else:
+                economics["input_balance_rolled_back"] = net_native_spend == 0
 
     if spec["output_asset"] != "ETH":
         pair = token_balance_pair(observation, spec["output_asset"], spec["recipient"])
@@ -199,6 +206,8 @@ def victim_economics(row, transaction, block, decoded, spec, report, output_refe
                 economics["output_balance_matches_log"] = output_reference_raw is not None and change == int(output_reference_raw)
                 economics["output_above_amount_out_min"] = change >= spec["amount_out_min_raw"]
                 economics["amount_out_min_margin_raw"] = str(change - spec["amount_out_min_raw"])
+            else:
+                economics["output_rolled_back"] = change == 0
     else:
         recipient_native = native_balance_pair(observation, spec["recipient"])
         if recipient_native:
@@ -210,12 +219,14 @@ def victim_economics(row, transaction, block, decoded, spec, report, output_refe
                 economics["output_balance_matches_log"] = output_reference_raw is not None and gross_output == int(output_reference_raw)
                 economics["output_above_amount_out_min"] = gross_output >= spec["amount_out_min_raw"]
                 economics["amount_out_min_margin_raw"] = str(gross_output - spec["amount_out_min_raw"])
+            else:
+                economics["output_rolled_back"] = gross_output == 0
 
     sender_native = native_balance_pair(observation, spec["sender"])
     if sender_native:
         actual_sender_delta = sender_native[1] - sender_native[0]
         value_sent = as_int(transaction.get("value", "0x0"))
-        expected_sender_delta = -value_sent - gas_fee
+        expected_sender_delta = -gas_fee if status == 0 else -value_sent - gas_fee
         if spec["native_output"] and spec["sender"] == spec["recipient"] and output_reference_raw is not None:
             expected_sender_delta += int(output_reference_raw)
         economics["sender_native_balance_delta_wei"] = str(actual_sender_delta)
@@ -223,11 +234,21 @@ def victim_economics(row, transaction, block, decoded, spec, report, output_refe
         economics["native_balance_matches_transaction"] = actual_sender_delta == expected_sender_delta
 
     economics["input_output_asset_match"] = spec["input_asset"] == spec["output_asset"]
-    economics["economics_status"] = (
-        "BALANCES_AND_GAS_RECONCILED" if status == 1
+    successful_trade_reconciled = (
+        status == 1
         and economics.get("output_balance_matches_log") is True
         and economics.get("input_balance_matches_signed_amount") is True
         and economics.get("native_balance_matches_transaction") is True
+    )
+    reverted_trade_reconciled = (
+        status == 0
+        and economics.get("input_balance_rolled_back") is True
+        and economics.get("output_rolled_back") is True
+        and economics.get("native_balance_matches_transaction") is True
+    )
+    economics["economics_status"] = (
+        "BALANCES_AND_GAS_RECONCILED" if successful_trade_reconciled
+        else "REVERTED_GAS_ONLY_RECONCILED" if reverted_trade_reconciled
         else "PARTIAL_OR_MISMATCH"
     )
     economics["valuation_note"] = "No USD/common-numeraire valuation: token prices, pool inventory valuation, and actor ownership are not established by this replay."
@@ -323,6 +344,9 @@ def process_case(row, checkpoint):
     full_branch_valid = row.get("counterfactual_status") == "COUNTERFACTUAL_REPLAYED"
     if full_branch_valid:
         branch_output_ref = (row.get("scoped_output_comparison") or {}).get("counterfactual_output_raw")
+    elif ((row.get("scoped_output_comparison") or {}).get("comparable") is True
+          and (row.get("scoped_output_comparison") or {}).get("horizon_kind") == "VICTIM_TRANSACTION_INCLUSIVE_PREFIX_ONLY"):
+        branch_output_ref = (row.get("scoped_output_comparison") or {}).get("counterfactual_output_raw")
     elif case_id == INVALID_CASE and INVALID_PREFIX.exists():
         branch_output_ref = load(INVALID_PREFIX)["victim_output"]["removed_suspects_prefix_amount_raw"]
     else:
@@ -341,6 +365,11 @@ def process_case(row, checkpoint):
         counterfactual_economics=branch_economics,
         output_delta_raw=(str(int(branch_output_ref) - int(original_output_ref))
                           if branch_output_ref is not None and original_output_ref is not None else None),
+        output_delta_horizon=("VICTIM_TRANSACTION_INCLUSIVE_PREFIX_ONLY"
+                              if branch_output_ref is not None and original_output_ref is not None
+                              and (row.get("scoped_output_comparison") or {}).get("horizon_kind") == "VICTIM_TRANSACTION_INCLUSIVE_PREFIX_ONLY"
+                              else "FULL_VALID_BRANCH" if branch_output_ref is not None
+                              and original_output_ref is not None and full_branch_valid else None),
         input_asset=spec["input_asset"], input_amount_raw=str(spec["input_amount_raw"]),
         output_asset=spec["output_asset"], amount_out_min_raw=str(spec["amount_out_min_raw"]),
         parent_state_root=spec["parent_state_root"], block_hash=spec["block_hash"],

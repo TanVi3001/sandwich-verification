@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "arm": "primary_random_block",
+      "bundle": "data/raw/20261029T145240980278Z_RPC15413917_cfac8b23_879d10f8",
+      "case_id": "RPC15413917_cfac8b23",
+      "scope": "data/manifests/RPC15413917_cfac8b23.scope.json",
+      "stratum": "disagreement_revert_ambiguous",
+      "witness": "artifacts/runs/20261029T145251980598Z_evm_original_0c78f2ee/state-witness.json"
+    }
+  ]
+}

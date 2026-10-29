@@ -1,0 +1,9 @@
+{
+    "schema_version":  1,
+    "corrects":  "data/manifests/rpc-pilot-and-prior-pool-exclusions-20261029-v1.json",
+    "status":  "FILTER_SCOPE_CORRECTION",
+    "finding":  "The v1 builder read a nonexistent CSV property named pool; the strata files use pair. v1 therefore contained the ten pilot pool addresses only. Seed 20261048 used v1 and must rely on a post-scan pilot/pool/signer/block/transaction leakage audit.",
+    "corrected_file":  "data/manifests/rpc-pilot-and-prior-pool-exclusions-20261029-v2.json",
+    "corrected_pool_count":  18,
+    "corrected_file_sha256":  "0cbdd58404c050447a5fc1e50badb744ea0363f5b25aecd7f4c628c7ea5df30a"
+}

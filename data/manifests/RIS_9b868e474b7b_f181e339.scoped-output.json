@@ -1,0 +1,34 @@
+{
+  "case_id": "RIS_9b868e474b7b_f181e339",
+  "comparison": {
+    "actual_output_raw": 34286737001509303788924,
+    "asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "asset_kind": "ERC20",
+    "basis": "Scoped pair Swap output equals the exact ERC-20 Transfer from that pair to the Router calldata recipient in each replay.",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 4,
+      "transfer": 2
+    },
+    "counterfactual_output_raw": 34264854828883201943484,
+    "delta_output_percent": "-0.0638210997597659735401268610064689153456425367626727825453555",
+    "delta_output_raw": -21882172626101845440,
+    "independently_checked_balances": false,
+    "original_event_positions": {
+      "swap": 4,
+      "transfer": 2
+    },
+    "reason_codes": [],
+    "recipient": "0xfeec05a103f3ee7c4c42ee1d799b39a5b4c62dbf",
+    "router_runtime_code_hash": "0xa324bc7db3d091b6f1a2d526e48a9c7039e03b3cc35f7d44b15ac7a1544c11d2"
+  },
+  "inputs_sha256": {
+    "bundle_manifest": "f4280cd02cb2b8d58c74a079dd7febb8e25e24d0d225ddbe8489fbc277d0556f",
+    "case": "cf5bb7a01481c0b14cd69c36fbf8d0c21292a4397d2e89b6c32c1cd2c04726ec",
+    "counterfactual_report": "a55bd0bc6d51594e2b8102194cbb3a68a4066d0dcb7025ed4e1cb98447000ea6",
+    "original_report": "f332828e2615404a62bb5e99b911dd4c1f9474a682ca13501e8f7ac426c12cc6",
+    "original_witness": "ce49e7beab6e661fd557556334bd7fb040aeb1a94d5f6107f4f06fbda87ca187",
+    "scope": "4617c74b0896b8cb7c994c363de98b0eb63b0599b7fbb4188eb462e85b0ed5b3"
+  },
+  "schema_version": 1
+}

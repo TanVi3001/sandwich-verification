@@ -1,0 +1,688 @@
+{
+  "chain_id": 1,
+  "excluded_slugs": [
+    "aave",
+    "audio",
+    "bnt",
+    "enj",
+    "mana",
+    "mkr",
+    "nmr",
+    "ogn",
+    "rlc",
+    "rsr",
+    "sand"
+  ],
+  "included_slugs": [
+    "gno",
+    "grt",
+    "lrc",
+    "rpl"
+  ],
+  "limitations": [
+    "Current runtime identity is pinned for candidate generation only. Historical parent-state code proof and candidate scope gate remain mandatory.",
+    "Source semantics were manually reviewed as stated; this record does not certify behavior for unreviewed proxy implementations or time-varying state."
+  ],
+  "registry_version": "2026-10-29.5",
+  "reviewed_at_utc": "2026-10-29T16:24:20.948665+00:00",
+  "schema_version": 1,
+  "source": "Sourcify API v2 full response; runtime compared to eth_getCode from public BlastAPI Ethereum RPC",
+  "tokens": [
+    {
+      "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+      "contract": "contracts/open-zeppelin/InitializableAdminUpgradeabilityProxy.sol:InitializableAdminUpgradeabilityProxy",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "6583fb29968119f64d52f922beee3998fe6b7ea4e9b90a8420ef0c783ed9f6f7",
+      "name": "Aave Token (AAVE)",
+      "runtime_code_hash": "0x98a3150c9759d754a4b31f6fb3f4828371c60c2c07fb0754cfa2b230cb601001",
+      "runtime_snapshot_sha256": "d0b8cba7d75e30a19c51e1099695e13e3416c1d9b02cddbca47b72f2c539a146",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "slug": "aave",
+      "snapshot_manifest": "data/research/token-sources/sourcify-aave-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "fe258c9a009d7daeb00e1832597de13cc195beefc172fd7350e739dfd186487e",
+      "source_file_count": 19,
+      "source_files": [
+        {
+          "bytes": 2699,
+          "original_name": "contracts/interfaces/IERC20.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/interfaces/IERC20.sol",
+          "sha256": "cd38bcc43410aee096e8496a7756173c59e78b7bebf604c183ad28750e405228"
+        },
+        {
+          "bytes": 311,
+          "original_name": "contracts/interfaces/IERC20Detailed.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/interfaces/IERC20Detailed.sol",
+          "sha256": "6145455d7ff8773613b2583646dc27560c74a5337f38a499737937ebce8b638b"
+        },
+        {
+          "bytes": 165,
+          "original_name": "contracts/interfaces/ITransferHook.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/interfaces/ITransferHook.sol",
+          "sha256": "3595d3f9474da09a52b602481a357b8677e4045023d2720ac7afd8e28e62c67a"
+        },
+        {
+          "bytes": 2605,
+          "original_name": "contracts/open-zeppelin/Address.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/Address.sol",
+          "sha256": "e429663741b13d2c7fbca9b22b3bc1fd6ea507233303df8ed8358f9c94033342"
+        },
+        {
+          "bytes": 3732,
+          "original_name": "contracts/open-zeppelin/BaseAdminUpgradeabilityProxy.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/BaseAdminUpgradeabilityProxy.sol",
+          "sha256": "b92538330b22afea475149fdc7ef0161b80141d210093c90323a517356961bbf"
+        },
+        {
+          "bytes": 1822,
+          "original_name": "contracts/open-zeppelin/BaseUpgradeabilityProxy.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/BaseUpgradeabilityProxy.sol",
+          "sha256": "0d3c45ec26d0fe56e113249ab4a1b469caccbb84eb920e84a8df04544079021a"
+        },
+        {
+          "bytes": 932,
+          "original_name": "contracts/open-zeppelin/Context.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/Context.sol",
+          "sha256": "b830150076b8b0f78bb3e4ac11f3c05a9215be7be576d704b9db0157147867a6"
+        },
+        {
+          "bytes": 10778,
+          "original_name": "contracts/open-zeppelin/ERC20.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/ERC20.sol",
+          "sha256": "bf7b119174f83c7c723a7ac6933c4f0e0b5acdab93f78c87cae3d53d68076ead"
+        },
+        {
+          "bytes": 1591,
+          "original_name": "contracts/open-zeppelin/InitializableAdminUpgradeabilityProxy.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/InitializableAdminUpgradeabilityProxy.sol",
+          "sha256": "274820737a726289da187d475bc13ad982ae36888a2b1de09a2bf676d9b6ddcf"
+        },
+        {
+          "bytes": 1266,
+          "original_name": "contracts/open-zeppelin/InitializableUpgradeabilityProxy.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/InitializableUpgradeabilityProxy.sol",
+          "sha256": "4005e2876b606b87e77018de9efb14547ed2226a6c32fa225c6934904503b98f"
+        },
+        {
+          "bytes": 2081,
+          "original_name": "contracts/open-zeppelin/Proxy.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/Proxy.sol",
+          "sha256": "dc4d2f30c0da0219ae56507de357dee7ce73182fdf2fbf1b8a3570f879ca7ee9"
+        },
+        {
+          "bytes": 5177,
+          "original_name": "contracts/open-zeppelin/SafeMath.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/SafeMath.sol",
+          "sha256": "a1a4f2f0f0cecc6860a71d9076301bc506c11ff9f339b1f3dd986c579119ab78"
+        },
+        {
+          "bytes": 1108,
+          "original_name": "contracts/open-zeppelin/UpgradeabilityProxy.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/UpgradeabilityProxy.sol",
+          "sha256": "e827afd417f3ecb89f708a62dda56418e6db35fa2457348afff0429b8c095f2e"
+        },
+        {
+          "bytes": 6702,
+          "original_name": "contracts/token/AaveToken.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/token/AaveToken.sol",
+          "sha256": "136f572a630342dff529362d951a97d0aac22e7a402e3a1049d14609e044935b"
+        },
+        {
+          "bytes": 2310,
+          "original_name": "contracts/token/LendToAaveMigrator.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/token/LendToAaveMigrator.sol",
+          "sha256": "cbd1ea83af38696d8af4385a319b35daad3a78d3f96133ec85c7097f3454dd78"
+        },
+        {
+          "bytes": 392,
+          "original_name": "contracts/utils/DoubleTransferHelper.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/DoubleTransferHelper.sol",
+          "sha256": "654145d1a80a9808f2e8ff87064890009d8a52ebfa3bb612c912fce0224bcc00"
+        },
+        {
+          "bytes": 632,
+          "original_name": "contracts/utils/MintableErc20.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/MintableErc20.sol",
+          "sha256": "f91eb2b2ada7696e07da735d9d778fb2c7c84dedf37bc79064d56c6405afa908"
+        },
+        {
+          "bytes": 322,
+          "original_name": "contracts/utils/MockTransferHook.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/MockTransferHook.sol",
+          "sha256": "de38be427d6f56f2e4f4b6d1dd854dbad09b642d0badb22fa6966d1f34534f22"
+        },
+        {
+          "bytes": 1557,
+          "original_name": "contracts/utils/VersionedInitializable.sol",
+          "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/VersionedInitializable.sol",
+          "sha256": "516173135e61ae7ce961e8e37ca5a419730632abb9268ae4cb3ceb40c57ebd0c"
+        }
+      ],
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "transfer_path_review": "Proxy implementation not resolved and its implementation-specific transfer path is not source/runtime pinned."
+    },
+    {
+      "address": "0x18aaa7115705e8be94bffebde57af9bfc265b998",
+      "contract": "AudiusAdminUpgradeabilityProxy.sol:AudiusAdminUpgradeabilityProxy",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "176afc2fe8a495f39a3b01d2a9851be361a69b30233f41b9729cd7f903a68fc0",
+      "name": "Audius (AUDIO)",
+      "runtime_code_hash": "0xbf7376680c902fcf38ed91530e17d92afd22321b53acf6bc78a8f128eeefe95d",
+      "runtime_snapshot_sha256": "ed59715cfa97c8c48aa9715072c1edc3ce3ed13c18c31212e2b9c00a748ad3a2",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 1017,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "audio",
+      "snapshot_manifest": "data/research/token-sources/sourcify-audio-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "aaf30de34c172dbfc4d3eac2b8ae6152c80d9df816d352a6b0222a1060490119",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 9714,
+          "original_name": "AudiusAdminUpgradeabilityProxy.sol",
+          "path": "data/research/token-sources/sourcify-audio-20261029T161258Z/sources/AudiusAdminUpgradeabilityProxy.sol",
+          "sha256": "36e1f7378013ef74aa64b001a86d680c09f2a32d8cedf2388356fde791100541"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Proxy implementation not resolved and its implementation-specific transfer path is not source/runtime pinned."
+    },
+    {
+      "address": "0x1f573d6fb3f13d689ff844b4ce37794d79a7ff1c",
+      "contract": "SmartToken.sol:SmartToken",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "c5a5fa01207afe024fb1c7468c9c6c9285469bfbc03cebabe6eda19791cfc807",
+      "name": "Bancor Network Token (BNT)",
+      "runtime_code_hash": "0xf1495e99bb63cf244df1a4e88c356e556d15497028e15842edccb032e3463bb4",
+      "runtime_snapshot_sha256": "a663e8539093f5f90010a1cdcd9cdebcee47cacd3f65b292359e396f387e64ce",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4294,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "bnt",
+      "snapshot_manifest": "data/research/token-sources/sourcify-bnt-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "d86c1e0ee30c51c2d1c3f90ab0a164bd058d910c56ddef36fa6f76a33e841f23",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 13813,
+          "original_name": "SmartToken.sol",
+          "path": "data/research/token-sources/sourcify-bnt-20261029T161258Z/sources/SmartToken.sol",
+          "sha256": "9c4a19c45cab05f7777d1a448207a3aa29029c5abce7d8f676c47f488247409e"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Owner can disable transfers; transfer to the token contract destroys supply."
+    },
+    {
+      "address": "0xf629cbd94d3791c9250152bd8dfbdf380e2a3b9c",
+      "contract": "ENJToken.sol:ENJToken",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "c4ea720a0c8d3023ca7bc578f015c881835c871b8c98192da3c2f8b84c5d400f",
+      "name": "Enjin Coin (ENJ)",
+      "runtime_code_hash": "0x208b5ad6bb318589feac3bfc961c0362bbaa0733e13164f19cb346ef0604919e",
+      "runtime_snapshot_sha256": "f776388acb2ef3f610b3af5ba376ae5daffe6d5b25101561b9400319c585ea65",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 9199,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "enj",
+      "snapshot_manifest": "data/research/token-sources/sourcify-enj-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "d3ee1e8129892e52762101cd1cb970617f5d44c77c309f1881dbf0f2024f0625",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 18285,
+          "original_name": "ENJToken.sol",
+          "path": "data/research/token-sources/sourcify-enj-20261029T161258Z/sources/ENJToken.sol",
+          "sha256": "6a2f28418297cf47a6261c33e088229396d3b7f87585dd958a4fc30616c4fe23"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Ordinary transfers are conditional on transfer-window/state checks, with privileged sender exceptions."
+    },
+    {
+      "address": "0x6810e776880c02933d47db1b9fc05908e5386b96",
+      "contract": "GnosisToken.sol:GnosisToken",
+      "decision": "IN_SCOPE",
+      "metadata_sha256": "746654a848357fcf96ad52ca4f39af91d138bc2afee8cedd4f2320a2199cf71a",
+      "name": "Gnosis (GNO)",
+      "runtime_code_hash": "0xe648613a94b5db10fc0bb665e7e9961440a9d75876ddc9b3dbec1f9e0e2dc43a",
+      "runtime_snapshot_sha256": "2b8a6afc199723de95c776020af93cea7e50706c16770fa1e2f6dd43fd4c7566",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 2556,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "gno",
+      "snapshot_manifest": "data/research/token-sources/sourcify-gno-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "6bd095e50dc765ab91f042b801ba31b736b449f08132f845df0037998e929810",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 5303,
+          "original_name": "GnosisToken.sol",
+          "path": "data/research/token-sources/sourcify-gno-20261029T161258Z/sources/GnosisToken.sol",
+          "sha256": "aaad1e0f962d499015236cd24ed0df5640f3455d9a524585f96550dda8c7627b"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Direct standard transfer and transferFrom move the exact requested amount and emit Transfer."
+    },
+    {
+      "address": "0xc944e90c64b2c07662a292be6244bdf05cda44a7",
+      "contract": "GraphToken.sol:GraphToken",
+      "decision": "IN_SCOPE",
+      "metadata_sha256": "a40ecc9234d83d1e723428d50cf8e43e292a74304d713a8aabc61b518004a0d1",
+      "name": "The Graph (GRT)",
+      "runtime_code_hash": "0xb964f76194a04272e7582382a4d6bd6271bbb90deb5c1fd3ae3913504ea3a830",
+      "runtime_snapshot_sha256": "e4ea222afdf3ca6fc307748ba2d2baf46747d79be87e62df0fe9a604e32e05c8",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6029,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "grt",
+      "snapshot_manifest": "data/research/token-sources/sourcify-grt-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "f3ed649893efe1314d7b750454db5aca41733177f2c93508307d52f2f2665da1",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 33336,
+          "original_name": "GraphToken.sol",
+          "path": "data/research/token-sources/sourcify-grt-20261029T161258Z/sources/GraphToken.sol",
+          "sha256": "81d76b86b7aa1540eba4449fecd14a3d28529e7aab148319a7719754c5bcf479"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Inherits OpenZeppelin ERC20; exact amount movement; inherited pre-transfer hook is empty."
+    },
+    {
+      "address": "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd",
+      "contract": "LRC_v2.sol:LRC_v2",
+      "decision": "IN_SCOPE",
+      "metadata_sha256": "f65724c8823649ee22f60f4b94dcee1af4cbe011261f383f55941dba74394d47",
+      "name": "Loopring (LRC)",
+      "runtime_code_hash": "0xa923edf1972a1586fea1e8dddeda8499ba562865ad24eab8ec8b5afab364939c",
+      "runtime_snapshot_sha256": "54995f248f2c20b208013941a6aeaa702b67d458a1c34243f24fde830255c9bf",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3553,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "lrc",
+      "snapshot_manifest": "data/research/token-sources/sourcify-lrc-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "95a0e3821bd0431e3527d0f957721e6beba1ceb0f8076e110682781c578b15ba",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 10347,
+          "original_name": "LRC_v2.sol",
+          "path": "data/research/token-sources/sourcify-lrc-20261029T161258Z/sources/LRC_v2.sol",
+          "sha256": "cb29b024c985d96161ad26fb610ef966f6d657c9c95ed1811d26c007e0f4cf34"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Exact amount movement for nonzero recipients. The zero-address branch intentionally burns and is outside Router02 pair-token path."
+    },
+    {
+      "address": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+      "contract": "MANAToken.sol:MANAToken",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "45767fb1c15e2404e7a1a4c48bab1dea21441ef01d28cbf2bfed4f33d8330cfd",
+      "name": "Decentraland (MANA)",
+      "runtime_code_hash": "0x617135cb93e6700b78456350434272421d4367454e668704eb4aa73b1db6e275",
+      "runtime_snapshot_sha256": "792fc505c29b5c2e6d2b55cd2f505f0a1ced29bcc9563e9b8a4d7fb6462d05d8",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3002,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "mana",
+      "snapshot_manifest": "data/research/token-sources/sourcify-mana-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "b3d145e465a126ca61d9dd50e3e17c56a7a9fa5634788c10d3fed0c7b9febf99",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 7941,
+          "original_name": "MANAToken.sol",
+          "path": "data/research/token-sources/sourcify-mana-20261029T161258Z/sources/MANAToken.sol",
+          "sha256": "18c56c284c769bd8a3dce7194494dea7f5177b2f1f6c936fd342c75fa41013b0"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Owner-controlled pause gates transfer and transferFrom."
+    },
+    {
+      "address": "0x9f8f72aa9304c8b593d555f12ef6589cc3a579a2",
+      "contract": "DSToken.sol:DSToken",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "b3a783d1aa14c68927455f20c0fe2785434a9f923e60c752eb1ad433fbc3d881",
+      "name": "Maker (MKR)",
+      "runtime_code_hash": "0x8f1fbeb4a337d5526b982caa415e71dc55dc8fa2585ab5e4b6df45bdb263bc7f",
+      "runtime_snapshot_sha256": "c336b81ad3c5120f25cc85616d4731cf9923460802d7ee030a1104959918def6",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3336,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "mkr",
+      "snapshot_manifest": "data/research/token-sources/sourcify-mkr-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "e0524a1b9b865dfd488a79d95f65ca341667b56cb765475bc9cf9fedca15c52d",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 15513,
+          "original_name": "DSToken.sol",
+          "path": "data/research/token-sources/sourcify-mkr-20261029T161258Z/sources/DSToken.sol",
+          "sha256": "331bf0ca47cd41202e11483581e0081fa918322ea842a1f96ad184729a904ac3"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Global stop state gates transferFrom and approval operations."
+    },
+    {
+      "address": "0x1776e1f26f98b1a5df9cd347953a26dd3cb46671",
+      "contract": "NumeraireBackend.sol:NumeraireBackend",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "c8fced4eaf1f4a7d33d230e1116a010ea32f83d00bc0d5c13862192f120f8bcf",
+      "name": "Numeraire (NMR)",
+      "runtime_code_hash": "0xe4a5c2be6761002f514ab42c24d18ec0306280d2a65e9a103cd42724d3d9f651",
+      "runtime_snapshot_sha256": "31e6ff5dab5d11d85ec35c4f7ed5c839c422774dea5f47e2a0652515da8c89b1",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 9561,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "nmr",
+      "snapshot_manifest": "data/research/token-sources/sourcify-nmr-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "a68b4252297462f8ef02079522bf63874ae44991730048a92eaba9e7606b9f91",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 18186,
+          "original_name": "NumeraireBackend.sol",
+          "path": "data/research/token-sources/sourcify-nmr-20261029T161258Z/sources/NumeraireBackend.sol",
+          "sha256": "f713a5c803bb573c4d337db5b9e66fe74fe5f1685fe2872b07933bee024cbe30"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Emergency-stop state gates transfer and transferFrom."
+    },
+    {
+      "address": "0x8207c1ffc5b6804f6024322ccf34f29c3541ae26",
+      "contract": "OriginToken.sol:OriginToken",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "bc9ac53e7ac54ca563fffca237e786e5f24834f3ffa655adbaaaea33e5b782aa",
+      "name": "OriginToken (OGN)",
+      "runtime_code_hash": "0xa4e21f18e393a96076ce39eb1d649c106ae646bdee572f6ea65b46171d167677",
+      "runtime_snapshot_sha256": "e0db1c266fa2ab745f9371e4638b717c99c8932bc9ca9cb85cb5b6f5e6acbc18",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6659,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "ogn",
+      "snapshot_manifest": "data/research/token-sources/sourcify-ogn-20261029T161258Z/manifest.json",
+      "snapshot_manifest_sha256": "35b435bdc95f584abee84ed673ce32c276f358fc8121d1a1c803e8617ed38508",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 18877,
+          "original_name": "OriginToken.sol",
+          "path": "data/research/token-sources/sourcify-ogn-20261029T161258Z/sources/OriginToken.sol",
+          "sha256": "015032f2d9d6aa50252ec851cb3affba6f8de7af37e7813e018469a793885295"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Owner-controlled pause gates transfer and transferFrom."
+    },
+    {
+      "address": "0x607f4c5bb672230e8672085532f7e901544a7375",
+      "contract": "RLC.sol:RLC",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "39290ce0723849a963ae7c180b239c72faf4ccfa2ad71803a0cf10fc875840da",
+      "name": "iExec RLC (RLC)",
+      "runtime_code_hash": "0xda9df4866469cd7a4255a79ad6a938d5fac56e3a10b1df91906b26e5e8b66908",
+      "runtime_snapshot_sha256": "ea77dfaf062bb6ea879e30437066394c937d008d194b823a0448dfdafc00264c",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3043,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "rlc",
+      "snapshot_manifest": "data/research/token-sources/sourcify-rlc-20261029T161328Z/manifest.json",
+      "snapshot_manifest_sha256": "e6c09e6f85116b033400a8e6d7c532ae56cb978ea2cee58bbb30268273df9e0f",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 5127,
+          "original_name": "RLC.sol",
+          "path": "data/research/token-sources/sourcify-rlc-20261029T161328Z/sources/RLC.sol",
+          "sha256": "c99201c473fea9dbaf2f2d0c3b931f3ab2bd25be236fc6e2c876e2233a846bac"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Ordinary transfers are conditional on the token lock state."
+    },
+    {
+      "address": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f",
+      "contract": "/contracts/contract/token/RocketTokenRPL.sol:RocketTokenRPL",
+      "decision": "IN_SCOPE",
+      "metadata_sha256": "b73b233aa639b42b6841ba27fc9a758e473d3feff56d508199d392687074037e",
+      "name": "Rocket Pool Protocol (RPL)",
+      "runtime_code_hash": "0xa3c3e92284a218a1ba6cd7bac933958415544aa62e5ff948adc6275eb8635cae",
+      "runtime_snapshot_sha256": "3eccbe6919fc4ff06a3065a66b7bb06da9655a7d3af0f0ad4b73d47cf413b7eb",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 7677,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "rpl",
+      "snapshot_manifest": "data/research/token-sources/sourcify-rpl-20261029T161344Z/manifest.json",
+      "snapshot_manifest_sha256": "3ef2506bb1e400a5e2d7f62968994bbf6eba05fad845e4b0b244b2bcb4c49144",
+      "source_file_count": 11,
+      "source_files": [
+        {
+          "bytes": 8203,
+          "original_name": "/contracts/contract/RocketBase.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/contract/RocketBase.sol",
+          "sha256": "a09ec704d3c98bf9cb8165cf1c67c534086e4ec1b3eba11a23e05e627859326a"
+        },
+        {
+          "bytes": 11000,
+          "original_name": "/contracts/contract/token/RocketTokenRPL.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/contract/token/RocketTokenRPL.sol",
+          "sha256": "525a55ef0c683fb4378c2d8c00aea43279e51bd6079904d3583e41c91dbabd8a"
+        },
+        {
+          "bytes": 3167,
+          "original_name": "/contracts/interface/RocketStorageInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/RocketStorageInterface.sol",
+          "sha256": "5f7083a8d994f48917794de2257314e36e9c4d458b9845e9531000d2c64c5f06"
+        },
+        {
+          "bytes": 1883,
+          "original_name": "/contracts/interface/RocketVaultInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/RocketVaultInterface.sol",
+          "sha256": "8d1a6fa00a28ff56a70132841d05fbfe8157e27ce7716939297899775be2f267"
+        },
+        {
+          "bytes": 1219,
+          "original_name": "/contracts/interface/dao/protocol/settings/RocketDAOProtocolSettingsInflationInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/dao/protocol/settings/RocketDAOProtocolSettingsInflationInterface.sol",
+          "sha256": "175fd79b28b51604b1f5178d2bab2808eddaeaa24f30e30445291ec27e9268eb"
+        },
+        {
+          "bytes": 1743,
+          "original_name": "/contracts/interface/token/RocketTokenRPLInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/token/RocketTokenRPLInterface.sol",
+          "sha256": "f403c6237f923667f9302a48d84560de1f6e45e2c0feb826aefced33005c3717"
+        },
+        {
+          "bytes": 7225,
+          "original_name": "@openzeppelin/contracts/math/SafeMath.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/math/SafeMath.sol",
+          "sha256": "4a04d0a20a19e3ef1dcabae9cad9ba006430a4e7eec4d9b519db87999722c98a"
+        },
+        {
+          "bytes": 10796,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "sha256": "eff65ebfa1cad6260b4916ce5293ed6c7231a34d2899c04227578c172990a1f8"
+        },
+        {
+          "bytes": 1212,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "sha256": "4eb365f96d91303d60ed4af72310093106ce8f650498f0dc39c5e33df2f00eac"
+        },
+        {
+          "bytes": 2704,
+          "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "sha256": "0573c2961569aa4906845d0cd428b5b7394956170054ceeaa8f8af96cd44875c"
+        },
+        {
+          "bytes": 941,
+          "original_name": "@openzeppelin/contracts/utils/Context.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/utils/Context.sol",
+          "sha256": "9a3d1e5be0f0ace13e2d9aa1d0a1c3a6574983983ad5de94fc412f878bf7fe89"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Inherits OpenZeppelin ERC20Burnable and has no ordinary transfer override or transfer hook."
+    },
+    {
+      "address": "0x8762db106b2c2a0bccb3a80d1ed41273552616e8",
+      "contract": "ReserveRightsToken.sol:ReserveRightsToken",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "75968cbb3d47eee23000ea619d81a951f8b530ded3504f8104ccc048617c4046",
+      "name": "Reserve Rights (RSR)",
+      "runtime_code_hash": "0x2dcc18b1245bbd9240a91cd2de6edcc5ca8b1b285419a86554c6106db0bd4c27",
+      "runtime_snapshot_sha256": "0f4c83a17ea4a86865475ccd0728463540b29da124ec1fe1a7b0f17b513b299a",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4427,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "slug": "rsr",
+      "snapshot_manifest": "data/research/token-sources/sourcify-rsr-20261029T161344Z/manifest.json",
+      "snapshot_manifest_sha256": "3902b09b0959dfd49bf2e69a2409dfe36fc9b77efb0013e17cd6dcc97760ecf4",
+      "source_file_count": 1,
+      "source_files": [
+        {
+          "bytes": 17961,
+          "original_name": "ReserveRightsToken.sol",
+          "path": "data/research/token-sources/sourcify-rsr-20261029T161344Z/sources/ReserveRightsToken.sol",
+          "sha256": "0a01a292a9fa1c0132c425bcad11a7cccdd697846d211e46e1450bd75bfd9964"
+        }
+      ],
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_path_review": "Pauser-controlled pause gates transfer and transferFrom."
+    },
+    {
+      "address": "0x3845badade8e6dff049820680d1f14bd3903a5d0",
+      "contract": "src/Sand.sol:Sand",
+      "decision": "EXCLUDED",
+      "metadata_sha256": "7beb5ad10c159e85e1ba0ee2d321edd74c795eeee47dd3c117c81b4b686b61d3",
+      "name": "The Sandbox (SAND)",
+      "runtime_code_hash": "0x32b6f29745f8c21bf5bb8cd20e5d440095f94ef12b9aaa12efd8e65b381db7fa",
+      "runtime_snapshot_sha256": "986f70643b735a4f302601752de70bf88f8d6fa0d7c5b0a763caba7c8b0b5fee",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "slug": "sand",
+      "snapshot_manifest": "data/research/token-sources/sourcify-sand-20261029T161344Z/manifest.json",
+      "snapshot_manifest_sha256": "035a9902863eca9bf8abf1bef18ccbb4691ebf611eb110e041608987f2805ede",
+      "source_file_count": 8,
+      "source_files": [
+        {
+          "bytes": 669,
+          "original_name": "contracts_common/src/BaseWithStorage/Admin.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/BaseWithStorage/Admin.sol",
+          "sha256": "4abf9abf2145a27629fb8e54bcda3bf0bdb9c2845f5f94e18e192d2aef115ee7"
+        },
+        {
+          "bytes": 1082,
+          "original_name": "contracts_common/src/BaseWithStorage/SuperOperators.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/BaseWithStorage/SuperOperators.sol",
+          "sha256": "307c0411cfc020057e1d38d9ff5a715b088bd074a8351f1cf572fe2b386dfe12"
+        },
+        {
+          "bytes": 256,
+          "original_name": "contracts_common/src/Interfaces/ERC20Events.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/Interfaces/ERC20Events.sol",
+          "sha256": "7d58efa0dc0a083cf7049309a0f7fa0ef133c29da0a4c09373435903c4c55077"
+        },
+        {
+          "bytes": 3564,
+          "original_name": "contracts_common/src/Libraries/BytesUtil.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/Libraries/BytesUtil.sol",
+          "sha256": "2f5a0247cb5b9d905c3f6c64edaa67613d12ebe0e646ffe51ecb00e699144578"
+        },
+        {
+          "bytes": 833,
+          "original_name": "src/Sand.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand.sol",
+          "sha256": "0fd0e82bed1f1f4ff5ecdf88f2c32230ff9bb778a63909d18d46bd1e2beff0eb"
+        },
+        {
+          "bytes": 7220,
+          "original_name": "src/Sand/erc20/ERC20BaseToken.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand/erc20/ERC20BaseToken.sol",
+          "sha256": "58dc46ab7946c54517517f0f372098edcabe043f81707a523cba451b0203492d"
+        },
+        {
+          "bytes": 2109,
+          "original_name": "src/Sand/erc20/ERC20BasicApproveExtension.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand/erc20/ERC20BasicApproveExtension.sol",
+          "sha256": "38239773e1f444dc4119fa34c195c0459831556747e15f769b870a743f7ed453"
+        },
+        {
+          "bytes": 7997,
+          "original_name": "src/Sand/erc20/ERC20ExecuteExtension.sol",
+          "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand/erc20/ERC20ExecuteExtension.sol",
+          "sha256": "9ef188608f08e7f89d816e9a8c198ea1996baad084b5bb04835a3cb31a35d051"
+        }
+      ],
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "transfer_path_review": "Super-operator privilege creates nonstandard authority to move balances through transferFrom."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "pool_addresses": [
+    "0x004375dff511095cc5a197a54140a24efef3a416",
+    "0x0379da7a5895d13037b6937b109fa8607a659adf",
+    "0x2fdbadf3c4d5a8666bc06645b8358ab803996e28",
+    "0x3071e2aad52f0ce5b1cade7046df356608881268",
+    "0x3da1313ae46132a397d90d95b1424a9a7e3e0fce",
+    "0x4cd36d6f32586177e36179a810595a33163a20bf",
+    "0x4d4786384eb4e356ea2df195bbe84c89440accf0",
+    "0x7dd3f5705504002dc946aeafe6629b9481b72272",
+    "0x8867f20c1c63baccec7617626254a060eeb0e61e",
+    "0x9dc696f1067a6b9929986283f6d316be9c9198fd",
+    "0xa150643d92e06317fb499eaef4f6d89b7107452d",
+    "0xa2107fa5b38d9bbd2c461d6edf11b11a50f6b974",
+    "0xaf944f825508ac2e382728d3044b811713ff876c",
+    "0xb0f2ed6c57a45e06b6422217184f8ebe2340ddd3",
+    "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+    "0xb6909b960dbbe7392d405429eb2b3649752b4838",
+    "0xbb2b8038a1640196fbe3e38816f3e67cba72d940",
+    "0xce84867c3c02b05dc570d0135103d3fb9cc19433",
+    "0xcffdded873554f362ac02f8fb1f02e5ada10516f",
+    "0xd3d2e2692501a5c9ca623199d38826e513033a17",
+    "0xd707feeeceb16b33a80c20f399a1dcd2b0ef2bd8"
+  ],
+  "purpose": "Exclude the existing pilot/primary pool set plus all previously selected external-shard-2 pools before the corrected-registry primary scan; block/signer/transaction leakage is still audited separately.",
+  "schema_version": 1,
+  "source_files_sha256": {
+    "data/manifests/RIS_9b868e474b7b_f181e339.cross-arm-overlap-audit.json": "c78c7f40d22ebdca762d33522fe00138aff36c5dd9e72e44684e108481ecb04b",
+    "data/manifests/holdout-external-shard2-20261029-20261028T175811Z.jsonl": "14aa97e34708b69cbd72971fd01ef5651c68b42a2a055127aa8ea29ae1a9ee91",
+    "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z.jsonl": "4a6d2ca663fd8b425ab4d512e5e73dd438f55328c1393ddf186eaffa62766535",
+    "data/manifests/rpc-pilot-and-prior-pool-exclusions-20261029-v3.json": "f06bbefe859d5ca46f4e1a2ab9502f36c23541037555c6d49f27b1678f111aa1"
+  }
+}

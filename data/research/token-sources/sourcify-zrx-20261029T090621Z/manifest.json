@@ -1,0 +1,29 @@
+{
+  "address": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+  "compiler": "0.4.11+commit.68ef5810",
+  "contract": "ZRXToken.sol:ZRXToken",
+  "metadata_path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/metadata.json",
+  "metadata_sha256": "bd6f982067240ef4f3218b7890170a7d13aa9996a64fd6c9d5e9ed833b4a0b80",
+  "name": "0x Protocol Token (ZRX)",
+  "runtime_code_hash": "0x44d31e602fd21d6ca2e92923b0a6626c47c1986a92e1abc87bea9ae71e553229",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "5e481ea2e1babdd6c2fd08c37c138e518d1a990a4bc0d823c7ef290dc656651a",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 2903,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 5364,
+      "original_name": "ZRXToken.sol",
+      "path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/sources/ZRXToken.sol",
+      "sha256": "1d3ff7bfabb1823a6ae89c0f928fd4579a4d3321fd89ebfdab2b6c30cc85269c"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xe41d2489571d322189246dafa5ebde1f4699f498?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-09-03T12:08:16Z"
+}

@@ -1,0 +1,69 @@
+{
+  "address": "0x3845badade8e6dff049820680d1f14bd3903a5d0",
+  "compiler": "0.5.9+commit.e560f70d",
+  "contract": "src/Sand.sol:Sand",
+  "metadata_path": "data/research/token-sources/sourcify-sand-20261029T161344Z/metadata.json",
+  "metadata_sha256": "7beb5ad10c159e85e1ba0ee2d321edd74c795eeee47dd3c117c81b4b686b61d3",
+  "name": "The Sandbox (SAND)",
+  "runtime_code_hash": "0x32b6f29745f8c21bf5bb8cd20e5d440095f94ef12b9aaa12efd8e65b381db7fa",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-sand-20261029T161344Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "986f70643b735a4f302601752de70bf88f8d6fa0d7c5b0a763caba7c8b0b5fee",
+  "runtime_transformation": {
+    "reason": "byte_for_byte_equal",
+    "type": "none"
+  },
+  "source_files": [
+    {
+      "bytes": 669,
+      "original_name": "contracts_common/src/BaseWithStorage/Admin.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/BaseWithStorage/Admin.sol",
+      "sha256": "4abf9abf2145a27629fb8e54bcda3bf0bdb9c2845f5f94e18e192d2aef115ee7"
+    },
+    {
+      "bytes": 1082,
+      "original_name": "contracts_common/src/BaseWithStorage/SuperOperators.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/BaseWithStorage/SuperOperators.sol",
+      "sha256": "307c0411cfc020057e1d38d9ff5a715b088bd074a8351f1cf572fe2b386dfe12"
+    },
+    {
+      "bytes": 256,
+      "original_name": "contracts_common/src/Interfaces/ERC20Events.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/Interfaces/ERC20Events.sol",
+      "sha256": "7d58efa0dc0a083cf7049309a0f7fa0ef133c29da0a4c09373435903c4c55077"
+    },
+    {
+      "bytes": 3564,
+      "original_name": "contracts_common/src/Libraries/BytesUtil.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/contracts_common/src/Libraries/BytesUtil.sol",
+      "sha256": "2f5a0247cb5b9d905c3f6c64edaa67613d12ebe0e646ffe51ecb00e699144578"
+    },
+    {
+      "bytes": 833,
+      "original_name": "src/Sand.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand.sol",
+      "sha256": "0fd0e82bed1f1f4ff5ecdf88f2c32230ff9bb778a63909d18d46bd1e2beff0eb"
+    },
+    {
+      "bytes": 7220,
+      "original_name": "src/Sand/erc20/ERC20BaseToken.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand/erc20/ERC20BaseToken.sol",
+      "sha256": "58dc46ab7946c54517517f0f372098edcabe043f81707a523cba451b0203492d"
+    },
+    {
+      "bytes": 2109,
+      "original_name": "src/Sand/erc20/ERC20BasicApproveExtension.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand/erc20/ERC20BasicApproveExtension.sol",
+      "sha256": "38239773e1f444dc4119fa34c195c0459831556747e15f769b870a743f7ed453"
+    },
+    {
+      "bytes": 7997,
+      "original_name": "src/Sand/erc20/ERC20ExecuteExtension.sol",
+      "path": "data/research/token-sources/sourcify-sand-20261029T161344Z/sources/src/Sand/erc20/ERC20ExecuteExtension.sol",
+      "sha256": "9ef188608f08e7f89d816e9a8c198ea1996baad084b5bb04835a3cb31a35d051"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x3845badade8e6dff049820680d1f14bd3903a5d0?fields=all",
+  "sourcify_match": "exact_match",
+  "sourcify_runtime_match": "exact_match",
+  "sourcify_verified_at": "2024-08-08T10:48:21Z"
+}

@@ -1,0 +1,174 @@
+{
+  "compiler": {
+    "version": "0.5.17+commit.d19bba13"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_logic",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "_proxyAdmin",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes",
+            "name": "_data",
+            "type": "bytes"
+          }
+        ],
+        "payable": true,
+        "stateMutability": "payable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "implementation",
+            "type": "address"
+          }
+        ],
+        "name": "Upgraded",
+        "type": "event"
+      },
+      {
+        "payable": true,
+        "stateMutability": "payable",
+        "type": "fallback"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "getAudiusProxyAdminAddress",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "payable": false,
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "implementation",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "payable": false,
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_adminAddress",
+            "type": "address"
+          }
+        ],
+        "name": "setAudiusProxyAdminAddress",
+        "outputs": [],
+        "payable": false,
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "_newImplementation",
+            "type": "address"
+          }
+        ],
+        "name": "upgradeTo",
+        "outputs": [],
+        "payable": false,
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "details": "Any logic contract that has a signature clash with this proxy contract will be unable to call those functions     Please ensure logic contract functions do not share a signature with any functions defined in this file",
+      "methods": {
+        "constructor": {
+          "params": {
+            "_data": "- data of function to be called on logic contract.     Passed to UpgradeabilityProxy constructor.",
+            "_logic": "- address of underlying logic contract.     Passed to UpgradeabilityProxy constructor.",
+            "_proxyAdmin": "- address of proxy admin     Set to governance contract address for all non-governance contracts     Governance is deployed and upgraded to have own address as admin"
+          }
+        },
+        "getAudiusProxyAdminAddress()": {
+          "return": "Current proxy admin address"
+        },
+        "implementation()": {
+          "return": "The address of the implementation."
+        },
+        "setAudiusProxyAdminAddress(address)": {
+          "details": "Only callable by current proxy admin address",
+          "params": {
+            "_adminAddress": "- new admin address"
+          }
+        },
+        "upgradeTo(address)": {
+          "details": "Recreation of AdminUpgradeabilityProxy._upgradeTo.     Adds a check to ensure msg.sender is the Audius Proxy Admin",
+          "params": {
+            "_newImplementation": "- new address of logic contract that the proxy will point to"
+          }
+        }
+      }
+    },
+    "userdoc": {
+      "methods": {
+        "constructor": "Sets admin address for future upgrades",
+        "setAudiusProxyAdminAddress(address)": {
+          "notice": "Set the Audius Proxy Admin"
+        },
+        "upgradeTo(address)": {
+          "notice": "Upgrade the address of the logic contract for this proxy"
+        }
+      },
+      "notice": "Wrapper around OpenZeppelin's UpgradeabilityProxy contract. Permissions proxy upgrade logic to Audius Governance contract. https://github.com/OpenZeppelin/openzeppelin-sdk/blob/release/2.8/packages/lib/contracts/upgradeability/UpgradeabilityProxy.sol"
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "AudiusAdminUpgradeabilityProxy.sol": "AudiusAdminUpgradeabilityProxy"
+    },
+    "evmVersion": "istanbul",
+    "libraries": {},
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "remappings": []
+  },
+  "sources": {
+    "AudiusAdminUpgradeabilityProxy.sol": {
+      "keccak256": "0x70e3186b6373fb3ac3ead44c9efa3820940ac5970adbd13a7fac2d9ef81e00b0",
+      "urls": [
+        "bzz-raw://514da8897d079c5f77c2ea14a877d6075eb80e9102aac4bd8f0b549d73530113",
+        "dweb:/ipfs/QmQ9yGbBV9ML9r4a8yTr9xoTJTJDw5CkgTKZ5QHnbkk2B1"
+      ]
+    }
+  },
+  "version": 1
+}

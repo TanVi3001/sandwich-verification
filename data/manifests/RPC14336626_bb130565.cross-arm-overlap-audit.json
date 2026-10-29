@@ -1,0 +1,79 @@
+{
+  "candidate": {
+    "blind_id": "RPC0001",
+    "block_hash": "0x2505d73ef9d979c6a6b819f5ee8de8dfbc8706ee348586b397be688fb90b3866",
+    "block_number": 14336626,
+    "case_id": "RPC14336626_bb130565",
+    "case_inclusion_probability_within_component": 1.0,
+    "component_id": "be334de45feba50a",
+    "component_inclusion_probability": 1.0,
+    "component_size": 1,
+    "pair": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+    "pilot_overlap": [],
+    "primary_stratum": "adjacent",
+    "role_hashes": [
+      "0x26c8e5c244733851bc5161dac735bf3dff900569e4794a0136ae57a8bd81f532",
+      "0x7053c0648ca59e0e8022d7546cd6cdaffb8a824a8e0ef059e752b8afa2030f81",
+      "0xbb130565541f302e93d4554918bf2299911ef9b2a4ce11e1d1826c94278b8130"
+    ],
+    "scope_gate_status": "SCOPE_VERIFIED",
+    "signers": [
+      "0x49f18c6370d3235fcc7cf4fd8167b8ca9bed0af8",
+      "0x5812e7582b2d8ae55e01ba4e76eef9362a0ce893"
+    ]
+  },
+  "case_id": "RPC14336626_bb130565",
+  "comparisons": {
+    "pilot": {
+      "block_overlap": false,
+      "pool_overlap": false,
+      "signer_overlap": [],
+      "status": "NO_OVERLAP_REPORTED_BY_SEED57_FRAME_AUDIT",
+      "transaction_overlap": []
+    },
+    "primary_seeds_20261043_48": {
+      "status": "NOT_RECOMPUTED_FOR_SEED57"
+    },
+    "prior_external_selected_rows": {
+      "status": "NOT_RECOMPUTED_FOR_SEED57"
+    },
+    "seed55_selected_case": {
+      "block_overlap": false,
+      "pool_overlap": true,
+      "signer_overlap": [],
+      "transaction_overlap": []
+    }
+  },
+  "component_merge": {
+    "case_inclusion_probability_within_component": 0.5,
+    "component_id": "0xa478c2975ab1ea89e8196811f51a7b7ade33eb11",
+    "component_inclusion_probability": 1.0,
+    "component_size": 2,
+    "decision": "Do not collect a full block or replay as an independent case: the DAI/WETH pool component already has a completed feasibility replay from seed 20261055.",
+    "independent_replay_authorized": false,
+    "members": [
+      "RPC14336626_bb130565",
+      "RPC15413917_cfac8b23"
+    ],
+    "shared_key": "pool address"
+  },
+  "created_at_utc": "2026-10-29T15:16:45.050841+00:00",
+  "input_sha256": {
+    "case55_cross_arm_audit": "data/manifests/RPC15413917_cfac8b23.cross-arm-overlap-audit.json",
+    "case55_cross_arm_audit_sha256": "c5e1e54151908eda5136c6c48c1144edf508da230e54482179e6eec9553b5483",
+    "seed55_frame": "data/manifests/rpc-holdout-seed-20261055-v1.jsonl",
+    "seed55_frame_sha256": "a6986b3a2854c3068de93cce3a2eef6aa7a2924ff148648d1286cf91cece6a61",
+    "seed57_frame_summary": "data/manifests/rpc-holdout-seed-20261057-v1.json",
+    "seed57_frame_summary_sha256": "eaa5b3b50db09b08abcd9bfe3796bccc511d269f07887db56870ed36ab51107f",
+    "seed57_selected_frame": "data/manifests/rpc-holdout-seed-20261057-v1.jsonl",
+    "seed57_selected_frame_sha256": "7c2e0b489f892c7d15e8e484bee9e871be10dbc14464f6e1f9f9b57e6cce60c7"
+  },
+  "limitations": [
+    "The seed57 frame audit checks pilot leakage. This cross-seed component audit directly compares seed57 with the completed seed55 case and establishes a shared pool, which is sufficient to exclude it from the independent replay set.",
+    "No new pairwise comparison to all other selected primary/external rows was computed because the shared-pool collision already disqualifies this candidate as independent.",
+    "This cross-seed component comparison does not cover every unselected frame row or unpublished source.",
+    "The scanner labels adjacent transactions as structural hypotheses; they are not ground-truth attack labels."
+  ],
+  "schema_version": 1,
+  "status": "EXCLUDED_CONNECTED_COMPONENT_OVERLAP"
+}

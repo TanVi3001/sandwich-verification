@@ -1,0 +1,636 @@
+{
+  "all_checks_passed": true,
+  "block_range": [
+    13171667,
+    15500000
+  ],
+  "candidate_count": 0,
+  "candidate_pool": "data/manifests/rpc-candidate-pool-20261029T152637Z_761c4c22.jsonl",
+  "candidate_pool_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checks": {
+    "candidate_pool_checksum": true,
+    "current_windows_disjoint": true,
+    "no_cross_scan_overlap": true,
+    "pool_exclusion_checksum": true,
+    "prior_manifest_checksums": true,
+    "raw_checksums_and_counts": true,
+    "sampled_blocks": true,
+    "scope_checksum": true,
+    "strata_checksum": true,
+    "window_count": true
+  },
+  "created_at_utc": "2026-10-29T15:26:53.223378+00:00",
+  "cross_scan_window_overlap_count": 0,
+  "internal_window_overlap_count": 0,
+  "limitations": [
+    "No candidate was emitted, so no replay unit was added.",
+    "This scan is post-hoc feasibility work, not confirmatory."
+  ],
+  "overlap_examples": [],
+  "pool_exclusion_manifest": "data/manifests/rpc-pilot-primary-external-pool-exclusions-20261029-v5.json",
+  "pool_exclusion_sha256": "d76f19fb2d23836f4a3c3a29a65f2a61156fc8988d9d5eb54e3ddb8c63c593f2",
+  "prior_manifest_checks": [
+    {
+      "path": "data/manifests/rpc-candidate-run-20261028T173623Z_fe363d1d.json",
+      "sha256": "92bea594c2b3a663cfc06bb4f40ca546926672e13953b7b16e6584ec8f00a527",
+      "valid": true,
+      "window_count": 10
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261028T184603Z_fe363d1d.json",
+      "sha256": "3b38b2bef5d3a187556f1a8c5edd3de1a097f1e90b503d8202e2c4c3e646bf99",
+      "valid": true,
+      "window_count": 5
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261028T184857Z_fe363d1d.json",
+      "sha256": "d58bee020e918da88851d01005febd297ea12d02512a0b5b15a712fa3acfd148",
+      "valid": true,
+      "window_count": 5
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261028T190200Z_a869051f.json",
+      "sha256": "8bfeca325af3a5d8f73c55da27ee3bf15a60b75aec8fd95796cc4f68d48f5039",
+      "valid": true,
+      "window_count": 5
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261028T190433Z_a869051f.json",
+      "sha256": "6ca336a20727e28b56ae3bcd836369df17b51e79d8564340388fceaaab0a749a",
+      "valid": true,
+      "window_count": 5
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261028T191110Z_d0b672ff.json",
+      "sha256": "3bf669ab1805c0be2694ee6de4e76a5666ff415ab893e1b1a943ee06140d2230",
+      "valid": true,
+      "window_count": 5
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T051153Z_e743bf89.json",
+      "sha256": "b6a5828a282a7bb21158748a9086ab3219724c28c5ff757552d7d035a65b5d02",
+      "valid": true,
+      "window_count": 25
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T051916Z_911cb894.json",
+      "sha256": "4715557086d21927028ef020191dd9e6723184df6ec124b8e3109efa0c239df9",
+      "valid": true,
+      "window_count": 50
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T053326Z_6899cb31.json",
+      "sha256": "7181a3d0670be38b1b1a3f011c519b986e6505a96cb9dfe930782488eb1816ef",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T054201Z_3570d155.json",
+      "sha256": "56281ba21f255142f4add2333f05c89fe68b0aafed94a59da89babc83942800f",
+      "valid": true,
+      "window_count": 200
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T054423Z_3570d155.json",
+      "sha256": "99119425ee8ca4844307a13ebf1ce7d15e7a8af535be2b8015d5531404961bb5",
+      "valid": true,
+      "window_count": 300
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T054852Z_3570d155.json",
+      "sha256": "b83f7e2ad9d6f4f659e24cc602d4e38112364dcf85a9a079b548f736749bd94a",
+      "valid": true,
+      "window_count": 500
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T054957Z_3570d155.json",
+      "sha256": "5dd7cf231d9b0884e797c11bf08ee07890029324ccbe7bb952b2b2a4c17bf05e",
+      "valid": true,
+      "window_count": 500
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T062519Z_aa35ba46.json",
+      "sha256": "10637d0a8fc18550a3ba72c671f683039718e3fed0dd0e72037becfa000d3341",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T063334Z_3706cb1a.json",
+      "sha256": "43f9a6548e7c0a072543afca994c42d500fe404b35d8e3087bd95255601eadab",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T073614Z_3706cb1a.json",
+      "sha256": "c76886f9dc427930a28db654aa0d1331606fc7e203fe4a15e1968ace65269e24",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T080508Z_3706cb1a.json",
+      "sha256": "c63ac51e4e2d523a809b1ef06707060381e644e332f6d5f2a7bd7c372f4c9e4b",
+      "valid": true,
+      "window_count": 15
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T080636Z_3706cb1a.json",
+      "sha256": "801c5012ebd1ff7091ef5cbd9026dc6f9281151f828bfa15c71b06a1b43f8530",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T080717Z_3706cb1a.json",
+      "sha256": "d487cc023756bd444ba88f03c26108c4afb6bb1719b513b74bb8f07f5ea8b6ab",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T080756Z_3706cb1a.json",
+      "sha256": "ae26490a3ee27072ba99841b14858ffd727e217f14fc64928a5de08fd869c796",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T081707Z_3706cb1a.json",
+      "sha256": "aae40d079ad03dfde8ae68194986e6d7e9fb0a7893e7f7ee53f000d00742e4ac",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T081745Z_3706cb1a.json",
+      "sha256": "8a45a1846b1175fb9dd833fe29f2006a1cbd854c529b33de671094489d01e6d0",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T081830Z_3706cb1a.json",
+      "sha256": "60cf3184340a6847577c68443090e386d57d6849f8b6577326fd22a5bc247fb3",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T081939Z_3706cb1a.json",
+      "sha256": "f9b3c72732b6eb683e25b1037c81a176534ec661b1c9144d6b356008d306bb43",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T091231Z_b4d493b1.json",
+      "sha256": "61139bd8b8cd04b5b56bfedb3faf959ac72e391d343929522a85070a369456ae",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T100234Z_b4d493b1.json",
+      "sha256": "6b633652c69991c4d48669ca20e400b9cae411253aefb556a5a5c6b5c0bf064e",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T103725Z_b4d493b1.json",
+      "sha256": "e5f816a1afd97800bab46e0570d1cc3f1ed5496a98745cf9ac686d9a9a4f49f5",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T114323Z_b4d493b1.json",
+      "sha256": "e2a302a44b9e73ef70931a7adbe1ac6601bbce1b4bd0962142bc1b03dae09a48",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T122959Z_b4d493b1.json",
+      "sha256": "a148cce6615c1499cf5c543ff885e4141cf1cc313fecf0a199c007354f6e5f3e",
+      "valid": true,
+      "window_count": 12
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T124731Z_b4d493b1.json",
+      "sha256": "6e4e2d26f60fb0698eb5e2b05d0e5ba2e78422b8bba847131f644f707bee413d",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T135722Z_0c4f1eea.json",
+      "sha256": "c9be09b25d6078ee896a9cfcffe42c45c650f6bd7040d1c04817b0e04ad196ef",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T140114Z_0c4f1eea.json",
+      "sha256": "950ea932a702b2e2ed3123c103201b3ae6fecea81ea297fa11d9a5c50abb7ff6",
+      "valid": true,
+      "window_count": 200
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T140440Z_761c4c22.json",
+      "sha256": "e1354074b3d3d56c54f82271a7fb4e8255013790ca43bec93bf73ee7d002b4eb",
+      "valid": true,
+      "window_count": 80
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T144415Z_761c4c22.json",
+      "sha256": "006d96eeb017092c177505c5fa72f30a07f1799d71cf4550fd3987dbfe576b60",
+      "valid": true,
+      "window_count": 50
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T145033Z_761c4c22.json",
+      "sha256": "7077ef3dfa6fa9e786db379d259a991e654fb16e24d2344a3d97a9d47612ce15",
+      "valid": true,
+      "window_count": 100
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T151236Z_761c4c22.json",
+      "sha256": "a6b630eaf2d62c9f8fb2bf5ad7f264c4771fd2126b7805245ff8145f47cdcfd1",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T151500Z_761c4c22.json",
+      "sha256": "93e9b3b8cfc24bb0b949c7cb5b22a6fb10994a5c69bf8dc192e5c69bf6f387f8",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T151812Z_761c4c22.json",
+      "sha256": "9e17cd07cca5de01d44290801f4c3cdc94f7ccf2e598b4ea58496a8048fa800e",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T151945Z_761c4c22.json",
+      "sha256": "e226bca96af639041b43bb3bdec817cd96e201d5159afed911c68ac90efd4bdd",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T152054Z_761c4c22.json",
+      "sha256": "54bb4777be6410a1d0e7eaea73e1030444bae0c73b1e8e638706abd618b3c8b8",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T152207Z_761c4c22.json",
+      "sha256": "1256cc996d356ada28c24ca69f7f54babdcc16679382897878f7b1f692cbe8a6",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T152310Z_761c4c22.json",
+      "sha256": "bf814d334c5165379ae57d903a3bccfd3e71312568c610004c2a2dc346df0912",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T152414Z_761c4c22.json",
+      "sha256": "626fabaa07f4e2bba4d25de756495c1a99df7eef7184835d8b019c54d8202731",
+      "valid": true,
+      "window_count": 40
+    },
+    {
+      "path": "data/manifests/rpc-candidate-run-20261029T152528Z_761c4c22.json",
+      "sha256": "21c86042db1049cf333940a1ddf292a43ce17c67830d1f5b1e37293983f94133",
+      "valid": true,
+      "window_count": 40
+    }
+  ],
+  "prior_scan_manifests_checked": 44,
+  "prior_windows_checked": 3511,
+  "raw_manifest": "data/raw/20261029T152608Z_public_rpc_v2_761c4c22/manifest.json",
+  "raw_manifest_sha256": "a6a4c0bd6cb45424174ce3a22487cff9cf6f62e200b86e83e3da485f626f78f9",
+  "raw_windows": [
+    {
+      "from_block": 13174620,
+      "raw_file": "swap_logs_13174620_13175119.json",
+      "sha256": "5790b9078487db5dcfd3679784adb8d10d13104575967766e1e371f8f26d5705",
+      "swap_log_count": 3,
+      "to_block": 13175119,
+      "valid": true
+    },
+    {
+      "from_block": 13258173,
+      "raw_file": "swap_logs_13258173_13258672.json",
+      "sha256": "e278a97819401054ed0fb23f618c3c1520ba01354514f9617d14f46a5b34860c",
+      "swap_log_count": 1,
+      "to_block": 13258672,
+      "valid": true
+    },
+    {
+      "from_block": 13298101,
+      "raw_file": "swap_logs_13298101_13298600.json",
+      "sha256": "b97097f0055542b26867ffb6b865937ad25843e2365e9ff202bfbb5735541ad0",
+      "swap_log_count": 3,
+      "to_block": 13298600,
+      "valid": true
+    },
+    {
+      "from_block": 13401546,
+      "raw_file": "swap_logs_13401546_13402045.json",
+      "sha256": "354c3b7d270bf5f65de42a7c9d31f8e812903ade6bc6d69e565831605e0c3011",
+      "swap_log_count": 4,
+      "to_block": 13402045,
+      "valid": true
+    },
+    {
+      "from_block": 13425135,
+      "raw_file": "swap_logs_13425135_13425634.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "swap_log_count": 0,
+      "to_block": 13425634,
+      "valid": true
+    },
+    {
+      "from_block": 13461929,
+      "raw_file": "swap_logs_13461929_13462428.json",
+      "sha256": "ba23571ddf30480eafa54411860f361662990e804460f8f097b032c5266d52db",
+      "swap_log_count": 5,
+      "to_block": 13462428,
+      "valid": true
+    },
+    {
+      "from_block": 13526369,
+      "raw_file": "swap_logs_13526369_13526868.json",
+      "sha256": "8b9f91a15e1be049ece2a8092f589551e494f357e034ca235ce646db533c87a8",
+      "swap_log_count": 3,
+      "to_block": 13526868,
+      "valid": true
+    },
+    {
+      "from_block": 13540062,
+      "raw_file": "swap_logs_13540062_13540561.json",
+      "sha256": "2c0f7d3e98aed2d179be49392bea481469d54ef506998a8e7adbd1abc190b567",
+      "swap_log_count": 2,
+      "to_block": 13540561,
+      "valid": true
+    },
+    {
+      "from_block": 13578303,
+      "raw_file": "swap_logs_13578303_13578802.json",
+      "sha256": "a3261eb2fc3b230e642f950909f9f8b8ce0926f29a3a0a556bcbb3f7ebba6f94",
+      "swap_log_count": 1,
+      "to_block": 13578802,
+      "valid": true
+    },
+    {
+      "from_block": 13630446,
+      "raw_file": "swap_logs_13630446_13630945.json",
+      "sha256": "a088f49443ce0da2c718fdcc8a1ff2ff2818967acdaae4a1acd46e6529930634",
+      "swap_log_count": 4,
+      "to_block": 13630945,
+      "valid": true
+    },
+    {
+      "from_block": 13756344,
+      "raw_file": "swap_logs_13756344_13756843.json",
+      "sha256": "ab55b95dafa6ec9fdc76c517ed728b87fb6033d50a426be8fa389f3b696e84d1",
+      "swap_log_count": 2,
+      "to_block": 13756843,
+      "valid": true
+    },
+    {
+      "from_block": 13915306,
+      "raw_file": "swap_logs_13915306_13915805.json",
+      "sha256": "4b3c968ce55f0f87a590108913238dc778778d2aad4d7ae1ba99ed30acce7d7f",
+      "swap_log_count": 5,
+      "to_block": 13915805,
+      "valid": true
+    },
+    {
+      "from_block": 13976005,
+      "raw_file": "swap_logs_13976005_13976504.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "swap_log_count": 0,
+      "to_block": 13976504,
+      "valid": true
+    },
+    {
+      "from_block": 14025040,
+      "raw_file": "swap_logs_14025040_14025539.json",
+      "sha256": "b57f5f8abd6f65e0e42a709e4f6aece7a49e6798111e209a7942649bff1b2b58",
+      "swap_log_count": 1,
+      "to_block": 14025539,
+      "valid": true
+    },
+    {
+      "from_block": 14067302,
+      "raw_file": "swap_logs_14067302_14067801.json",
+      "sha256": "07a9568420da2aeca901963e9db01eb95ee58447086c00d89459dc81c635b930",
+      "swap_log_count": 6,
+      "to_block": 14067801,
+      "valid": true
+    },
+    {
+      "from_block": 14083895,
+      "raw_file": "swap_logs_14083895_14084394.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "swap_log_count": 0,
+      "to_block": 14084394,
+      "valid": true
+    },
+    {
+      "from_block": 14098091,
+      "raw_file": "swap_logs_14098091_14098590.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "swap_log_count": 0,
+      "to_block": 14098590,
+      "valid": true
+    },
+    {
+      "from_block": 14180440,
+      "raw_file": "swap_logs_14180440_14180939.json",
+      "sha256": "375a5bd42df45d300235de5e74f71076f967b39fcc0c87d2ab1ffb19234efd97",
+      "swap_log_count": 1,
+      "to_block": 14180939,
+      "valid": true
+    },
+    {
+      "from_block": 14297429,
+      "raw_file": "swap_logs_14297429_14297928.json",
+      "sha256": "6eaf799ac5a1262e2cd552bae64653b0f23c7bd3916f52ceb0580f1864c93090",
+      "swap_log_count": 1,
+      "to_block": 14297928,
+      "valid": true
+    },
+    {
+      "from_block": 14303281,
+      "raw_file": "swap_logs_14303281_14303780.json",
+      "sha256": "d9437c7bb15e1a7bf4af2467d2f035c300d619b6a8bbc598b37732d6dd21ea80",
+      "swap_log_count": 2,
+      "to_block": 14303780,
+      "valid": true
+    },
+    {
+      "from_block": 14369696,
+      "raw_file": "swap_logs_14369696_14370195.json",
+      "sha256": "7c978b480dfb392d80349a94b1f1a5df2b6ddb106c550d721ce90cea77430b53",
+      "swap_log_count": 1,
+      "to_block": 14370195,
+      "valid": true
+    },
+    {
+      "from_block": 14396791,
+      "raw_file": "swap_logs_14396791_14397290.json",
+      "sha256": "4b605db10b501335c96e31b1802818913fd23b13338922364d11638709a02306",
+      "swap_log_count": 3,
+      "to_block": 14397290,
+      "valid": true
+    },
+    {
+      "from_block": 14416944,
+      "raw_file": "swap_logs_14416944_14417443.json",
+      "sha256": "fc3c0d132686826be1ea0e6c2885a9504c37d79218f863d5d393b28a178f8784",
+      "swap_log_count": 3,
+      "to_block": 14417443,
+      "valid": true
+    },
+    {
+      "from_block": 14515582,
+      "raw_file": "swap_logs_14515582_14516081.json",
+      "sha256": "1f417b1eaf3f8978975950deaa46d1270555325500c42c892d9ff17dbec9ecb9",
+      "swap_log_count": 5,
+      "to_block": 14516081,
+      "valid": true
+    },
+    {
+      "from_block": 14643341,
+      "raw_file": "swap_logs_14643341_14643840.json",
+      "sha256": "dc18b42af5cbf94b984a0c8160e27c7a94605f1ac434272d58e324a598774cd1",
+      "swap_log_count": 2,
+      "to_block": 14643840,
+      "valid": true
+    },
+    {
+      "from_block": 14661320,
+      "raw_file": "swap_logs_14661320_14661819.json",
+      "sha256": "245df18440ae6427e3bf38f3a54a0f0279a30f3fee49e291c12ffd1ffa6f5e89",
+      "swap_log_count": 4,
+      "to_block": 14661819,
+      "valid": true
+    },
+    {
+      "from_block": 14679355,
+      "raw_file": "swap_logs_14679355_14679854.json",
+      "sha256": "2fbe15ca61ba380944f13f80f6dc697acadd6e797e7e044fe4676551efe9f45d",
+      "swap_log_count": 2,
+      "to_block": 14679854,
+      "valid": true
+    },
+    {
+      "from_block": 14719132,
+      "raw_file": "swap_logs_14719132_14719631.json",
+      "sha256": "672f32c8d2147a42b21ca7d1d7bb7acdd37d3c9b908414d0e6cc22249b16c6fb",
+      "swap_log_count": 2,
+      "to_block": 14719631,
+      "valid": true
+    },
+    {
+      "from_block": 14798776,
+      "raw_file": "swap_logs_14798776_14799275.json",
+      "sha256": "04eb14a95e347a093ac932dc1bb653957cacfe26733b2960a240f727ffa10112",
+      "swap_log_count": 1,
+      "to_block": 14799275,
+      "valid": true
+    },
+    {
+      "from_block": 14803709,
+      "raw_file": "swap_logs_14803709_14804208.json",
+      "sha256": "a8cb52b61e99ffb0ff7a6cfc635a7b4bb3ea6e10e818b8b200a31574281b6c15",
+      "swap_log_count": 4,
+      "to_block": 14804208,
+      "valid": true
+    },
+    {
+      "from_block": 14858447,
+      "raw_file": "swap_logs_14858447_14858946.json",
+      "sha256": "5649b1b8563ece6cf07d5a6b28bf5b73d365494d9013ab21724bebb39140ce78",
+      "swap_log_count": 7,
+      "to_block": 14858946,
+      "valid": true
+    },
+    {
+      "from_block": 14904362,
+      "raw_file": "swap_logs_14904362_14904861.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "swap_log_count": 0,
+      "to_block": 14904861,
+      "valid": true
+    },
+    {
+      "from_block": 14911608,
+      "raw_file": "swap_logs_14911608_14912107.json",
+      "sha256": "c6d6518a8966d4df6ea566c1d0b4606f1ec319adccc8ae400029811c734137e6",
+      "swap_log_count": 5,
+      "to_block": 14912107,
+      "valid": true
+    },
+    {
+      "from_block": 14969317,
+      "raw_file": "swap_logs_14969317_14969816.json",
+      "sha256": "105758ba8c67ebc2b3d573928565f2e76a220cc918026dcea3d98b68627c3edf",
+      "swap_log_count": 3,
+      "to_block": 14969816,
+      "valid": true
+    },
+    {
+      "from_block": 15024232,
+      "raw_file": "swap_logs_15024232_15024731.json",
+      "sha256": "9774556e6d5c384553ff1a1c8d5e578538b71ea90b0661937689ca25776a2eea",
+      "swap_log_count": 2,
+      "to_block": 15024731,
+      "valid": true
+    },
+    {
+      "from_block": 15074547,
+      "raw_file": "swap_logs_15074547_15075046.json",
+      "sha256": "a0f6ddac844cf59ff788c9a43b07868315383e43a1b92d7b599346a1235c2cbe",
+      "swap_log_count": 4,
+      "to_block": 15075046,
+      "valid": true
+    },
+    {
+      "from_block": 15199940,
+      "raw_file": "swap_logs_15199940_15200439.json",
+      "sha256": "27dc50c018681ebd0ae6d1aed8ae3265eab1082a0d949edbdba9c722da6278bb",
+      "swap_log_count": 2,
+      "to_block": 15200439,
+      "valid": true
+    },
+    {
+      "from_block": 15291365,
+      "raw_file": "swap_logs_15291365_15291864.json",
+      "sha256": "399fde13ea898440595ce8b50ba81e02c339fc2fe401287271be9c8a40d89f0e",
+      "swap_log_count": 1,
+      "to_block": 15291864,
+      "valid": true
+    },
+    {
+      "from_block": 15327780,
+      "raw_file": "swap_logs_15327780_15328279.json",
+      "sha256": "daebba77da5c34fbac191970f88d2a4bde240f62b82df177e93037b6d2050907",
+      "swap_log_count": 1,
+      "to_block": 15328279,
+      "valid": true
+    },
+    {
+      "from_block": 15384812,
+      "raw_file": "swap_logs_15384812_15385311.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "swap_log_count": 0,
+      "to_block": 15385311,
+      "valid": true
+    }
+  ],
+  "run_manifest": "data/manifests/rpc-candidate-run-20261029T152637Z_761c4c22.json",
+  "run_manifest_sha256": "ded49c24ef73dae04b8550b1140318af5a5e59fe1fbbc188651052bee36dbd0c",
+  "sampled_blocks": 20000,
+  "sampled_windows": 40,
+  "schema_version": 1,
+  "scope_gate_counts": {},
+  "scope_results": "data/manifests/rpc-candidate-scope-20261029T152637Z_761c4c22.jsonl",
+  "scope_results_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "seed": 20261065,
+  "status": "COMPLETE_ZERO_CANDIDATES",
+  "swap_log_count": 96,
+  "window_size": 500
+}

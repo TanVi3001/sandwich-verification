@@ -1,0 +1,27 @@
+{
+  "block_timestamp_last": 1656047839,
+  "case_id": "RPC15016908_9241c5a7",
+  "inputs_sha256": {
+    "case": "b68587112643befdd167502239522049aced373fd9130e9226389fd9de369b3a",
+    "scope": "8b176ed888767aad9e0746e3c1a60c741aa9ee2700edbeb30925a916360f31fb"
+  },
+  "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+  "parent_hash": "0xf5bbd647f828bfd2ae5a6d1d952bf80f4da4af48197d9bbb19ef2c55504f117e",
+  "parent_state_root": "0x6c95fe2f7da08c84ca22b4947ce89879245195180095da4c0ac5391e247e1889",
+  "pool": "0x2fdbadf3c4d5a8666bc06645b8358ab803996e28",
+  "proof_artifact": "data/raw/20261029T094458Z_RPC15016908_9241c5a7_parent_reserves/eth_getProof.json",
+  "proof_sha256": "efd44bd8f76a67cc7d28598a364acbc2d6f58a0a5d6deab2eadd4f3a5648880f",
+  "proof_verified": true,
+  "proof_verifier": "sandwich_verification.replay.witness.Witness.proof; HexaryTrie EIP-1186 verification",
+  "reserve0": "28146103171774084302",
+  "reserve1": "133708900826488431280",
+  "rpc_calls": 4,
+  "rpc_source": "https://rpc.mevblocker.io",
+  "schema_version": 1,
+  "storage_slot": "0x8",
+  "storage_word": "0x62b548df0000000000073f9570e1aec6e2b0000000000001869b0bb5d516f4ce",
+  "token0": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "witness_artifact": "data/raw/20261029T094458Z_RPC15016908_9241c5a7_parent_reserves/witness.json",
+  "witness_sha256": "7010532904ffa3ac2014e123d2f77d29fd8ff702e2b581b58b17f3d1254d2e09"
+}

@@ -1,0 +1,29 @@
+{
+  "address": "0x1776e1f26f98b1a5df9cd347953a26dd3cb46671",
+  "compiler": "0.4.11+commit.68ef5810",
+  "contract": "NumeraireBackend.sol:NumeraireBackend",
+  "metadata_path": "data/research/token-sources/sourcify-nmr-20261029T161258Z/metadata.json",
+  "metadata_sha256": "c8fced4eaf1f4a7d33d230e1116a010ea32f83d00bc0d5c13862192f120f8bcf",
+  "name": "Numeraire (NMR)",
+  "runtime_code_hash": "0xe4a5c2be6761002f514ab42c24d18ec0306280d2a65e9a103cd42724d3d9f651",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-nmr-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "31e6ff5dab5d11d85ec35c4f7ed5c839c422774dea5f47e2a0652515da8c89b1",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 9561,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 18186,
+      "original_name": "NumeraireBackend.sol",
+      "path": "data/research/token-sources/sourcify-nmr-20261029T161258Z/sources/NumeraireBackend.sol",
+      "sha256": "f713a5c803bb573c4d337db5b9e66fe74fe5f1685fe2872b07933bee024cbe30"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x1776e1f26f98b1a5df9cd347953a26dd3cb46671?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-09-03T12:07:38Z"
+}

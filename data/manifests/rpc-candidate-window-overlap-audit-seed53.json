@@ -1,0 +1,44 @@
+{
+  "block_range": [
+    14000000,
+    15500000
+  ],
+  "blocks_with_three_same_pair_swap_transactions": 22,
+  "candidate_count": 0,
+  "candidate_pool": "data\\manifests\\rpc-candidate-pool-20261029T144415Z_761c4c22.jsonl",
+  "candidate_strata": {},
+  "checks": {
+    "candidate_pool_sha256_matches": true,
+    "cross_scan_window_overlap_count": 0,
+    "pool_exclusion_sha256_matches": true,
+    "prior_scan_manifest_checksums_valid": true,
+    "raw_manifest_sha256": "17d9849a6fb39e200c49104a3527be7ccf660ee54cff6461f5660e65c0148066",
+    "raw_window_files_sha256_and_count_valid": true,
+    "run_manifest_sha256": "006d96eeb017092c177505c5fa72f30a07f1799d71cf4550fd3987dbfe576b60",
+    "sampled_log_total_matches": true,
+    "sampled_windows_count_matches": true,
+    "scope_results_sha256_matches": true
+  },
+  "excluded_pools": 21,
+  "limitations": [
+    "The scan used the corrected token-scope registry and is post-hoc feasibility work; it is not confirmatory and does not count toward the powered primary holdout.",
+    "A zero-candidate result applies only to these seeded non-overlapping windows, the reviewed token/pool registry, and this candidate rule.",
+    "No scope, replay, economics, human labels, attacker identity, or intent can be inferred from this zero-candidate scan."
+  ],
+  "overlap_examples": [],
+  "pool_exclusion_manifest": "data\\manifests\\rpc-pilot-primary-external-pool-exclusions-20261029-v4.json",
+  "pool_exclusion_sha256": "e9968e3d7475ca075426417c2e60bd94ef699a53c1056ec60d565ac4d728eccb",
+  "prior_scan_manifests_checked": 33,
+  "raw_manifest": "data/raw/20261029T144330Z_public_rpc_v2_761c4c22/manifest.json",
+  "run_manifest": "data/manifests/rpc-candidate-run-20261029T144415Z_761c4c22.json",
+  "sampled_blocks": 50000,
+  "sampled_windows": 50,
+  "schema_version": 1,
+  "scope_cases_evaluated": 0,
+  "scope_gate_executed": true,
+  "scope_gate_note": "No candidate rows were emitted; no case reached scope evaluation.",
+  "scope_results": "data\\manifests\\rpc-candidate-scope-20261029T144415Z_761c4c22.jsonl",
+  "seed": 20261053,
+  "status": "COMPLETE_NO_CANDIDATES",
+  "swap_log_count": 3189
+}

@@ -1,0 +1,356 @@
+{
+  "block_window_sampling": {
+    "lower_block": 15433567,
+    "seed": 20261036,
+    "upper_block_exclusive": 15466859,
+    "window_count": 12,
+    "window_size": 1000,
+    "windows": [
+      {
+        "from_block": 15434069,
+        "to_block": 15435068
+      },
+      {
+        "from_block": 15436701,
+        "to_block": 15437700
+      },
+      {
+        "from_block": 15438998,
+        "to_block": 15439997
+      },
+      {
+        "from_block": 15440080,
+        "to_block": 15441079
+      },
+      {
+        "from_block": 15445308,
+        "to_block": 15446307
+      },
+      {
+        "from_block": 15446836,
+        "to_block": 15447835
+      },
+      {
+        "from_block": 15448288,
+        "to_block": 15449287
+      },
+      {
+        "from_block": 15451075,
+        "to_block": 15452074
+      },
+      {
+        "from_block": 15454082,
+        "to_block": 15455081
+      },
+      {
+        "from_block": 15458141,
+        "to_block": 15459140
+      },
+      {
+        "from_block": 15463189,
+        "to_block": 15464188
+      },
+      {
+        "from_block": 15464321,
+        "to_block": 15465320
+      }
+    ]
+  },
+  "blocks_with_three_same_pair_swap_transactions": 0,
+  "candidate_count": 0,
+  "candidate_pool_path": "data\\manifests\\rpc-candidate-pool-20261029T080636Z_3706cb1a.jsonl",
+  "candidate_pool_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "known_seed_role_hashes_excluded": [
+    "0x2ad9b21fcdcedd1442107e451faf283be735ab99d0eb94ae610a7b153d6903ad",
+    "0x38af50c691fe2c2441f4ddddb1aa3217581343d601165178807148d9266c0546",
+    "0x65a1a18bb912aa8db5bfd460bd6a7ac91aa6d5dbb8ca161b293b19316485b219",
+    "0x668f2a34df8542f7555ace6b11097659ca0f514497667412a5d80fe30854570e",
+    "0x751dd477da3938f1df632ffa77bd5fb0667ff0229eca42df5de5917ff323cef2",
+    "0x87b5d812c93001ec0d9f95c1922efed54b78b30e91805c09f86b1048e17c66d6",
+    "0x9e7704076894c0322297eab36eb06dda5e3cc53025494dc09189520576586105",
+    "0xac944197e1d1ea44750db16d228bb323c5517282e41edae483e2cc4788378ffc",
+    "0xbf6e1f11f53890455990ec10f3078549b12e05894eeb55f45c24267118038a6a",
+    "0xcef9ef2886b6fb04c7185673123b2f2794a048e41e45018ec6026d335226769c",
+    "0xd547e581b6d9f20362455d828a3e119283396fcdac7773113e357a6e44d5e893",
+    "0xded32160d46157f1315c99ac57414b634aecd72fa985a1f00d7ca700071746c8",
+    "0xea1f0d4b4e427671350db3c2c24d48bf06460eb08f901bc1b02e43221d1c7a1c",
+    "0xf493d8254568a7c89f4e2ad9e9fb5a7243374d3cd873dea3657e9b7d83be4054",
+    "0xf65a9e8cc12449b96e8552528b8dd662b4cc0d3dbd8f5d6aca56149e530589c8"
+  ],
+  "limitations": [
+    "Swap-event/Router02 rule creates candidates, not ground truth labels.",
+    "Roles are deterministic outer-bracketing hypotheses and do not identify common ownership or intent.",
+    "Scope was checked only on a deterministic stratified subsample; no full-block original replay or counterfactual was run.",
+    "A candidate outside the deterministic scope sample remains NOT_SELECTED_FOR_SCOPE_GATE.",
+    "Public RPC responses can change availability; raw responses and parent-root proof witnesses are checksummed locally."
+  ],
+  "log_filter": {
+    "actual_chunk_sizes_blocks": [
+      250
+    ],
+    "address_filter_applies_to": "newly fetched windows; each raw_window_files entry records its actual filter",
+    "addresses": [
+      "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+      "0x449f793dd300c9de286f87605a8542c88b294d85",
+      "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+      "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+    ],
+    "requested_chunk_size_blocks": 250,
+    "topic0": "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822"
+  },
+  "logs_count": 103,
+  "pair_prefilter": {
+    "candidate_pair_count": 4,
+    "eligible_tokens": [
+      "0x0f51bb10119727a7e5ea3538074fb341f56b09ad",
+      "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "0x31d457e7bcff5bc9a5ef86e6a5ea1db5b5c3bfb0",
+      "0x6af24f5336350f1d5589fd5d2116ef22ca1a2e39",
+      "0x6b1754740e89094c44da98b954eedeac495271d0f",
+      "0x6c5ba91642f10282b576d91922ae6448c9d52f4e",
+      "0x95a8a98727272ed6ee7b7834c081e55801dcd9e5",
+      "0xa7ed29b253d8b4e3109ce07c80fc570f81b63696",
+      "0xaec7e1f531bb09115103c53ba76829910ec48966",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "0xd0f57b427971ea60909a28648987141a81f8dc03",
+      "0xd2dda223b2617cb616c1580db421e4cfae6a8a85",
+      "0xea6412fb370e8d1605e6aeeaa21ad07c3c7e9f24"
+    ],
+    "excluded_pilot_pool_addresses": [
+      "0x3071e2aad52f0ce5b1cade7046df356608881268",
+      "0x4d4786384eb4e356ea2df195bbe84c89440accf0",
+      "0x7dd3f5705504002dc946aeafe6629b9481b72272",
+      "0x8867f20c1c63baccec7617626254a060eeb0e61e",
+      "0x9dc696f1067a6b9929986283f6d316be9c9198fd",
+      "0xa150643d92e06317fb499eaef4f6d89b7107452d",
+      "0xaf944f825508ac2e382728d3044b811713ff876c",
+      "0xb0f2ed6c57a45e06b6422217184f8ebe2340ddd3",
+      "0xd3d2e2692501a5c9ca623199d38826e513033a17",
+      "0xd707feeeceb16b33a80c20f399a1dcd2b0ef2bd8"
+    ],
+    "excluded_pilot_pool_count": 10,
+    "excluded_tokens": {
+      "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+    },
+    "factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "method": "getPair(address,address) at latest state",
+    "pair_catalog": [
+      {
+        "pair": "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "token_a": "0xa7ed29b253d8b4e3109ce07c80fc570f81b63696",
+        "token_b": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      },
+      {
+        "pair": "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "token_a": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "token_b": "0x95a8a98727272ed6ee7b7834c081e55801dcd9e5"
+      },
+      {
+        "pair": "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "token_a": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+        "token_b": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+      },
+      {
+        "pair": "0xbb2b8038a1640196fbe3e38816f3e67cba72d940",
+        "token_a": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "token_b": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      }
+    ],
+    "reviewed_pair_count": 14
+  },
+  "pilot_pool_exclusion": {
+    "path": "data\\manifests\\pilot-pool-exclusions-20261029.json",
+    "requested_pool_count": 10,
+    "sha256": "27541554a88afc8ebf9f76cdbe88fe58abe706e0cbf3a1b08c1415b641fee69f"
+  },
+  "preprocessing_script_sha256": "3706cb1aa1e0ab5b2743e48e01467b96bb802df5574ddca2df429b0b64f8327f",
+  "raw_dir": "data\\raw\\20261029T080532Z_public_rpc_v2_3706cb1a",
+  "raw_window_files": [
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15434069,
+      "raw_file": "swap_logs_15434069_15435068.json",
+      "sha256": "819d38c98e02001390fd6401a33bc9b0d70b040e382a453b239e8e1be422b3a2",
+      "swap_log_count": 17,
+      "to_block": 15435068
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15436701,
+      "raw_file": "swap_logs_15436701_15437700.json",
+      "sha256": "412c583aff6121441d59d80bba9273d54bc43d332a511fe12dd8e9b76197aab6",
+      "swap_log_count": 13,
+      "to_block": 15437700
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15438998,
+      "raw_file": "swap_logs_15438998_15439997.json",
+      "sha256": "20512cad83ae0cabaffdca74b816c67793cc78f911b36bba981935e8468ce29e",
+      "swap_log_count": 6,
+      "to_block": 15439997
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15440080,
+      "raw_file": "swap_logs_15440080_15441079.json",
+      "sha256": "65e0165c546d2a0d88c072aee7a3cdf57dbae4d9b1930520e793b4ddb0875ff3",
+      "swap_log_count": 8,
+      "to_block": 15441079
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15445308,
+      "raw_file": "swap_logs_15445308_15446307.json",
+      "sha256": "5408aea64a872dcbeb3d8fe0fcd3798a983fce12c07282e74504e31f5504163b",
+      "swap_log_count": 12,
+      "to_block": 15446307
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15446836,
+      "raw_file": "swap_logs_15446836_15447835.json",
+      "sha256": "2b5239582080e27b6e74a1ac33a22c43e5f151e8cd895bcf1e7e235691eef069",
+      "swap_log_count": 5,
+      "to_block": 15447835
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15448288,
+      "raw_file": "swap_logs_15448288_15449287.json",
+      "sha256": "734b8cc8c1b40439e519c92eb90c0be342fcd36378bfd8b8b8acb6e9632aaff2",
+      "swap_log_count": 11,
+      "to_block": 15449287
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15451075,
+      "raw_file": "swap_logs_15451075_15452074.json",
+      "sha256": "2bc50c07c407bd7e471eb4e0e2f7d688ae0b1dee13183041b92b76508a88a602",
+      "swap_log_count": 5,
+      "to_block": 15452074
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15454082,
+      "raw_file": "swap_logs_15454082_15455081.json",
+      "sha256": "823f30bc0f98a791e937b7b4288bf5e8c953dde0f495802ad6815ea9ca4cab9d",
+      "swap_log_count": 6,
+      "to_block": 15455081
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15458141,
+      "raw_file": "swap_logs_15458141_15459140.json",
+      "sha256": "e8ee56ef2f2eb227d90c3bb039027cb45ebec6ab6894b27ef0234af7b6e2b360",
+      "swap_log_count": 3,
+      "to_block": 15459140
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15463189,
+      "raw_file": "swap_logs_15463189_15464188.json",
+      "sha256": "0ae1e6688697bf367b21ded1f78675d2837742137ad2c2ecec84c127baa0f88b",
+      "swap_log_count": 7,
+      "to_block": 15464188
+    },
+    {
+      "fetch_address_filter": [
+        "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+        "0x449f793dd300c9de286f87605a8542c88b294d85",
+        "0xaa873c9da6541f13c89416c17271b4c21bf7b2d7",
+        "0xbb2b8038a1640196fbe3e38816f3e67cba72d940"
+      ],
+      "fetch_chunk_size_blocks": 250,
+      "from_block": 15464321,
+      "raw_file": "swap_logs_15464321_15465320.json",
+      "sha256": "a724ec115074514537a7a51152eb3b6bb2766fea56309079b1a2ec1bf473b28a",
+      "swap_log_count": 10,
+      "to_block": 15465320
+    }
+  ],
+  "rpc_calls": 166,
+  "rpc_retries": 1,
+  "run_id": "20261029T080532Z_public_rpc_v2_3706cb1a",
+  "scanner_sha256": "3706cb1aa1e0ab5b2743e48e01467b96bb802df5574ddca2df429b0b64f8327f",
+  "scope_case_ids_file": null,
+  "scope_gate_counts": {},
+  "scope_gate_executed": true,
+  "scope_results_path": "data\\manifests\\rpc-candidate-scope-20261029T080636Z_3706cb1a.jsonl",
+  "scope_results_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope_sample_limit_per_stratum": 50,
+  "scope_sample_seed": 20261036,
+  "source": "Ethereum mainnet public execution-layer JSON-RPC eth_getLogs, eth_getBlockByNumber, eth_getTransactionReceipt",
+  "source_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "source_labels_used": false,
+  "strata": {},
+  "strata_path": "data\\manifests\\rpc-candidate-strata-20261029T080636Z_3706cb1a.csv",
+  "strata_sha256": "a514b48732c2b5c2f83975a23915059be22bbdc2067d959f629136581f61acc2"
+}

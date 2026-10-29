@@ -1,0 +1,66 @@
+{
+  "actual_output_basis": "Exactly one canonical WETH Withdrawal in the matched original victim step; amount equals scope-sidecar output and replay matched the canonical block receipts.",
+  "actual_output_raw": "2372669959104276332",
+  "case_id": "RPC14856486_ab75600d",
+  "comparison": {
+    "actual_output_raw": "2372669959104276332",
+    "asset": "ETH",
+    "comparable": true,
+    "counterfactual_output_raw": "2397842897025639362"
+  },
+  "confirmatory_eligible": false,
+  "counterfactual_full_block_valid": true,
+  "counterfactual_output_basis": "Exactly one canonical WETH Withdrawal in the victim step of the complete valid remove-suspects EVM branch.",
+  "counterfactual_output_raw": "2397842897025639362",
+  "counterfactual_victim_status": 1,
+  "gas_used": {
+    "counterfactual": 115773,
+    "original": 105357
+  },
+  "horizon_kind": "FULL_VALID_BRANCH_VICTIM_STEP",
+  "inputs_sha256": {
+    "bundle_manifest": "949150b05820613325e2ffa242f0a00e99caabffa9cdf3023de403310dcd0bbd",
+    "case": "739797e470b2fb6b860bf00ab01685e6ed5874781f9fac813ce67d5a572b19bb",
+    "counterfactual_report": "b2f2c20bb46bc24f0bc559fe558364d18538b858f8c6a54de6c5589fdc88bfb2",
+    "original_report": "fc77675ffbcf3ca8977352f8f7b749f91e5d73eafca6d9f233b7d310115be434",
+    "parent_reserves": "91699b2b6b102ccd4d64000e45ee5bec7f6b6d060eb6983e176fb33398caaa65",
+    "scope": "b5d1d9a388e1e92d408e96e87e3ea1f90857aa331d9775fc864006ca0a739c07"
+  },
+  "limitations": [
+    "This native-output sidecar verifies output event and amount only; victim-boundary balance/gas reconciliation is recorded separately.",
+    "No common-numeraire valuation, attacker identity/profit, intent, or sandwich label is established.",
+    "Case was selected after scope/replay feasibility screening and belongs to an existing connected component; it is exploratory only."
+  ],
+  "original_comparison_matched": true,
+  "original_victim_status": 1,
+  "output_asset": "ETH",
+  "output_delta_raw": "25172937921363030",
+  "output_event": "canonical WETH Withdrawal",
+  "schema_version": 1,
+  "status": "FULL_VALID_NATIVE_OUTPUT_LOGS_MATCHED",
+  "topic0": "0x7fcf532c15f0a6db0bd6d0e038bea71d30d808c7d98cb3bf7268a95bf5081b65",
+  "victim_boundary_economics": {
+    "actual_amount_out_min_margin_raw": "4412497406183",
+    "actual_gas_fee_wei": "4129994400000000",
+    "actual_sender_native_balance_delta_wei": "2368539964704276332",
+    "amount_out_min_raw": "2372665546606870149",
+    "artifact": "data/manifests/pilot-victim-economics-cases-20261029T133941941954Z.jsonl",
+    "artifact_sha256": "f3738540beecb4c57d253f15a1e16c0dfda3b87957fcde870bf8b230733f6c1e",
+    "common_numeraire_valuation": null,
+    "counterfactual_amount_out_min_margin_raw": "25177350418769213",
+    "counterfactual_balance_observation_complete": true,
+    "counterfactual_gas_fee_wei": "4538301600000000",
+    "counterfactual_sender_native_balance_delta_wei": "2393304595425639362",
+    "counterfactual_status": "BALANCES_AND_GAS_RECONCILED",
+    "gas_fee_delta_wei": "408307200000000",
+    "input_asset": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+    "input_spend_matches_signed_amount_both_branches": true,
+    "input_spend_raw": "3500000000000000000000",
+    "limitation": "Input token expenditure and native ETH output/gas reconcile at the victim boundary; this is not a victim-loss or attacker-profit estimate.",
+    "net_same_account_balance_delta_difference_wei": "24764630721363030",
+    "original_balance_observation_complete": true,
+    "original_status": "BALANCES_AND_GAS_RECONCILED",
+    "output_balance_matches_withdrawal_both_branches": true
+  },
+  "weth_contract": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+}

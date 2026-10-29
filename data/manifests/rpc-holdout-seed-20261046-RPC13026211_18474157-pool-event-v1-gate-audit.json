@@ -1,0 +1,26 @@
+{
+    "schema_version":  1,
+    "case_id":  "RPC13026211_18474157",
+    "model":  "pool-event-v1",
+    "status":  "BASELINE_UNSUPPORTED",
+    "confirmatory_eligible":  false,
+    "reason_code":  "ORIGINAL_EVENT_REPLAY_MISMATCH",
+    "reason":  "The parent-proof initialized pool-event recurrence does not exactly reproduce an observed original pair swap, so the model-vs-EVM comparison gate is not satisfied.",
+    "script_exit_code":  1,
+    "failure_detail":  "Original event replay mismatch: predicted 19102362452591789715, observed 19102362449999998976.",
+    "predicted_output_raw":  "19102362452591789715",
+    "observed_output_raw":  "19102362449999998976",
+    "output_token":  "0xc00e94cb662c3520282e6f5717214004a7f26888",
+    "parent_state_proof_verified":  true,
+    "counterfactual_full_block_valid":  true,
+    "exploratory_case":  true,
+    "inputs_sha256":  {
+                          "data/manifests/RPC13026211_18474157.scope.json":  "588d9beabb6dedfc32629675ddafa95a5e14e2b5a1d393b10633ecd388f20e34",
+                          "artifacts/runs/20261029T114500389364Z_evm_original_d8f4613d/report.json":  "7858ab7b94abb459db91e59f5ea761f5be2c6eb0e8a38ddc053f2ff4ba0cc7ff",
+                          "scripts/compare_pool_event_baseline.py":  "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+                          "data/manifests/rpc-holdout-seed-20261046-RPC13026211_18474157-scoped-output.json":  "2a169901e336d05c7df7075d4d4ccd5f825f1c0d04daae29ded6a5460f351ee8",
+                          "data/manifests/rpc-holdout-seed-20261046-RPC13026211_18474157-baseline-case.json":  "44e28d708c30c4ee3d8ce22ffe705533f50d9038be07429f354c36fb1079922f",
+                          "data/raw/20261029_RPC13026211_18474157_parent_reserves/parent-reserves.json":  "69d45a0277756c2e9e3c3cf3e30d29316a92e269eba1c26d6c99cadc52ddd8fb",
+                          "artifacts/runs/20261029T121003683554Z_evm_remove_suspects_a80d79d3/report.json":  "82afa07998fb31bf9d9780d9c6968745382d2a72907400059b66489cb20bb789"
+                      }
+}

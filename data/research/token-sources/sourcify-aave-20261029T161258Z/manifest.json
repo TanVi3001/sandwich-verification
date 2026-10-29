@@ -1,0 +1,135 @@
+{
+  "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+  "compiler": "0.6.10+commit.00c0fcaf",
+  "contract": "contracts/open-zeppelin/InitializableAdminUpgradeabilityProxy.sol:InitializableAdminUpgradeabilityProxy",
+  "metadata_path": "data/research/token-sources/sourcify-aave-20261029T161258Z/metadata.json",
+  "metadata_sha256": "6583fb29968119f64d52f922beee3998fe6b7ea4e9b90a8420ef0c783ed9f6f7",
+  "name": "Aave Token (AAVE)",
+  "runtime_code_hash": "0x98a3150c9759d754a4b31f6fb3f4828371c60c2c07fb0754cfa2b230cb601001",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-aave-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "d0b8cba7d75e30a19c51e1099695e13e3416c1d9b02cddbca47b72f2c539a146",
+  "runtime_transformation": {
+    "reason": "byte_for_byte_equal",
+    "type": "none"
+  },
+  "source_files": [
+    {
+      "bytes": 2699,
+      "original_name": "contracts/interfaces/IERC20.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/interfaces/IERC20.sol",
+      "sha256": "cd38bcc43410aee096e8496a7756173c59e78b7bebf604c183ad28750e405228"
+    },
+    {
+      "bytes": 311,
+      "original_name": "contracts/interfaces/IERC20Detailed.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/interfaces/IERC20Detailed.sol",
+      "sha256": "6145455d7ff8773613b2583646dc27560c74a5337f38a499737937ebce8b638b"
+    },
+    {
+      "bytes": 165,
+      "original_name": "contracts/interfaces/ITransferHook.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/interfaces/ITransferHook.sol",
+      "sha256": "3595d3f9474da09a52b602481a357b8677e4045023d2720ac7afd8e28e62c67a"
+    },
+    {
+      "bytes": 2605,
+      "original_name": "contracts/open-zeppelin/Address.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/Address.sol",
+      "sha256": "e429663741b13d2c7fbca9b22b3bc1fd6ea507233303df8ed8358f9c94033342"
+    },
+    {
+      "bytes": 3732,
+      "original_name": "contracts/open-zeppelin/BaseAdminUpgradeabilityProxy.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/BaseAdminUpgradeabilityProxy.sol",
+      "sha256": "b92538330b22afea475149fdc7ef0161b80141d210093c90323a517356961bbf"
+    },
+    {
+      "bytes": 1822,
+      "original_name": "contracts/open-zeppelin/BaseUpgradeabilityProxy.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/BaseUpgradeabilityProxy.sol",
+      "sha256": "0d3c45ec26d0fe56e113249ab4a1b469caccbb84eb920e84a8df04544079021a"
+    },
+    {
+      "bytes": 932,
+      "original_name": "contracts/open-zeppelin/Context.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/Context.sol",
+      "sha256": "b830150076b8b0f78bb3e4ac11f3c05a9215be7be576d704b9db0157147867a6"
+    },
+    {
+      "bytes": 10778,
+      "original_name": "contracts/open-zeppelin/ERC20.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/ERC20.sol",
+      "sha256": "bf7b119174f83c7c723a7ac6933c4f0e0b5acdab93f78c87cae3d53d68076ead"
+    },
+    {
+      "bytes": 1591,
+      "original_name": "contracts/open-zeppelin/InitializableAdminUpgradeabilityProxy.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/InitializableAdminUpgradeabilityProxy.sol",
+      "sha256": "274820737a726289da187d475bc13ad982ae36888a2b1de09a2bf676d9b6ddcf"
+    },
+    {
+      "bytes": 1266,
+      "original_name": "contracts/open-zeppelin/InitializableUpgradeabilityProxy.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/InitializableUpgradeabilityProxy.sol",
+      "sha256": "4005e2876b606b87e77018de9efb14547ed2226a6c32fa225c6934904503b98f"
+    },
+    {
+      "bytes": 2081,
+      "original_name": "contracts/open-zeppelin/Proxy.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/Proxy.sol",
+      "sha256": "dc4d2f30c0da0219ae56507de357dee7ce73182fdf2fbf1b8a3570f879ca7ee9"
+    },
+    {
+      "bytes": 5177,
+      "original_name": "contracts/open-zeppelin/SafeMath.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/SafeMath.sol",
+      "sha256": "a1a4f2f0f0cecc6860a71d9076301bc506c11ff9f339b1f3dd986c579119ab78"
+    },
+    {
+      "bytes": 1108,
+      "original_name": "contracts/open-zeppelin/UpgradeabilityProxy.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/open-zeppelin/UpgradeabilityProxy.sol",
+      "sha256": "e827afd417f3ecb89f708a62dda56418e6db35fa2457348afff0429b8c095f2e"
+    },
+    {
+      "bytes": 6702,
+      "original_name": "contracts/token/AaveToken.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/token/AaveToken.sol",
+      "sha256": "136f572a630342dff529362d951a97d0aac22e7a402e3a1049d14609e044935b"
+    },
+    {
+      "bytes": 2310,
+      "original_name": "contracts/token/LendToAaveMigrator.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/token/LendToAaveMigrator.sol",
+      "sha256": "cbd1ea83af38696d8af4385a319b35daad3a78d3f96133ec85c7097f3454dd78"
+    },
+    {
+      "bytes": 392,
+      "original_name": "contracts/utils/DoubleTransferHelper.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/DoubleTransferHelper.sol",
+      "sha256": "654145d1a80a9808f2e8ff87064890009d8a52ebfa3bb612c912fce0224bcc00"
+    },
+    {
+      "bytes": 632,
+      "original_name": "contracts/utils/MintableErc20.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/MintableErc20.sol",
+      "sha256": "f91eb2b2ada7696e07da735d9d778fb2c7c84dedf37bc79064d56c6405afa908"
+    },
+    {
+      "bytes": 322,
+      "original_name": "contracts/utils/MockTransferHook.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/MockTransferHook.sol",
+      "sha256": "de38be427d6f56f2e4f4b6d1dd854dbad09b642d0badb22fa6966d1f34534f22"
+    },
+    {
+      "bytes": 1557,
+      "original_name": "contracts/utils/VersionedInitializable.sol",
+      "path": "data/research/token-sources/sourcify-aave-20261029T161258Z/sources/contracts/utils/VersionedInitializable.sol",
+      "sha256": "516173135e61ae7ce961e8e37ca5a419730632abb9268ae4cb3ceb40c57ebd0c"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9?fields=all",
+  "sourcify_match": "exact_match",
+  "sourcify_runtime_match": "exact_match",
+  "sourcify_verified_at": "2024-08-08T11:01:15Z"
+}

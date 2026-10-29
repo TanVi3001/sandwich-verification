@@ -191,10 +191,43 @@ The raw public chain identifiers may allow source recognition. Do not search can
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--cases-file", type=Path,
+                        help="JSON object with a cases list for additional reviewed cases")
+    parser.add_argument("--only-supplied-cases", action="store_true",
+                        help="when using --cases-file, omit the built-in feasibility cases")
     args = parser.parse_args()
     output = args.output if args.output.is_absolute() else ROOT / args.output
     if output.exists() and any(output.iterdir()):
         raise SystemExit(f"Refusing to overwrite non-empty review packet directory: {output}")
+    if args.only_supplied_cases and not args.cases_file:
+        raise SystemExit("--only-supplied-cases requires --cases-file")
+    cases = [] if args.only_supplied_cases else list(CASES)
+    cases_file = None
+    if args.cases_file:
+        cases_file = args.cases_file if args.cases_file.is_absolute() else ROOT / args.cases_file
+        cases_file = cases_file.resolve()
+        supplied = load_json(cases_file)
+        additional = supplied.get("cases") if isinstance(supplied, dict) else None
+        if not isinstance(additional, list):
+            raise SystemExit("--cases-file must contain a JSON object with a cases list")
+        for raw_case in additional:
+            if not isinstance(raw_case, dict):
+                raise SystemExit("Each additional case must be a JSON object")
+            case = dict(raw_case)
+            for field in ("bundle", "scope", "witness"):
+                if not isinstance(case.get(field), str):
+                    raise SystemExit(f"Additional case is missing a string {field} path")
+                path = Path(case[field])
+                case[field] = (path if path.is_absolute() else ROOT / path).resolve()
+                if not case[field].is_file() and not case[field].is_dir():
+                    raise SystemExit(f"Additional case {field} path does not exist")
+            for field in ("case_id", "stratum", "arm"):
+                if not isinstance(case.get(field), str) or not case[field]:
+                    raise SystemExit(f"Additional case is missing {field}")
+            cases.append(case)
+        case_ids = [case["case_id"] for case in cases]
+        if len(case_ids) != len(set(case_ids)):
+            raise SystemExit("Case IDs must be unique across the packet set")
     output.mkdir(parents=True, exist_ok=True)
     protocol_hash = sha256(PROTOCOL)
     reviewer_dirs = {"reviewer-a": "R-A", "reviewer-b": "R-B"}
@@ -208,7 +241,7 @@ def main() -> None:
     seed = random.SystemRandom().randrange(0, 2**63)
     for reviewer_index, (reviewer_dir, reviewer_id) in enumerate(reviewer_dirs.items()):
         reviewer_key = []
-        for index, case in enumerate(CASES):
+        for index, case in enumerate(cases):
             blind_id = uuid.uuid4().hex[:10].upper()
             packet_dir = output / reviewer_dir / blind_id
             record = build_packet(case, blind_id, reviewer_id, seed + reviewer_index * 100 + index, packet_dir)
@@ -225,10 +258,16 @@ def main() -> None:
         key["reviewers"][reviewer_id] = reviewer_key
 
     (output / "CUSTODIAN_ONLY_KEY.json").write_text(json.dumps(key, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    (output / "packet-checksums.json").write_text(json.dumps({"protocol_sha256": protocol_hash, "packets": packet_records}, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (output / "packet-checksums.json").write_text(json.dumps({
+        "protocol_sha256": protocol_hash,
+        "cases_file": str(cases_file.relative_to(ROOT)).replace("\\", "/") if cases_file else None,
+        "cases_file_sha256": sha256(cases_file) if cases_file else None,
+        "case_ids": [case["case_id"] for case in cases],
+        "packets": packet_records,
+    }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (output / "README.md").write_text(
         "# Feasibility annotation packets\n\n"
-        "This folder contains two role-unlabeled candidate packets for each of two externally discovered feasibility cases. It is not a power-qualified holdout. Send `reviewer-a/` and `reviewer-b/` separately; **never send `CUSTODIAN_ONLY_KEY.json` or `packet-checksums.json` with the source mapping to reviewers**. The same case has unrelated blind IDs in each folder. Freeze and hash the protocol before review; preserve each returned form unchanged.\n",
+        f"This folder contains role-unlabeled candidate packets for {len(cases)} feasibility case(s). It is not a power-qualified holdout. Send `reviewer-a/` and `reviewer-b/` separately to two different people; **never send `CUSTODIAN_ONLY_KEY.json` or `packet-checksums.json` with the source mapping to reviewers**. The same case has unrelated blind IDs in each folder. Freeze and hash the protocol before review; preserve each returned form unchanged.\n",
         encoding="utf-8",
     )
     print(json.dumps({"output": str(output), "protocol_sha256": protocol_hash, "packet_count": len(packet_records), "custodian_key": str(output / "CUSTODIAN_ONLY_KEY.json")}, indent=2))

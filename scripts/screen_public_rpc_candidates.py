@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+from itertools import combinations
 import json
 import os
 import random
@@ -43,9 +44,9 @@ USDC_PROXY_CODE_HASH = "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d313
 USDC_IMPLEMENTATION = "0xb7277a6e95992041568d9391d09d0122023778a2"
 USDC_IMPLEMENTATION_CODE_HASH = "0x6585b3e681cfbce2d13afdb0454af969e56e1bcc874f5445defd939a81d578d3"
 PAIR_CODE_HASH_REFERENCE = "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5"
+TOKEN_SCOPE_REGISTRY_PATH = REPO / "data" / "manifests" / "token-scope-registry.json"
 def load_token_registry() -> dict[str, dict]:
-    path = REPO / "data" / "manifests" / "token-scope-registry.json"
-    value = json.loads(path.read_text(encoding="utf-8"))
+    value = json.loads(TOKEN_SCOPE_REGISTRY_PATH.read_text(encoding="utf-8"))
     tokens = value.get("tokens")
     if not isinstance(tokens, list):
         raise ValueError("Token scope registry must contain a tokens list")
@@ -62,6 +63,10 @@ TOKEN_CODE_HASHES = {
     address: entry["expected_runtime_code_hash"].lower()
     for address, entry in TOKEN_REGISTRY.items()
 }
+HOLDOUT_SCOPE_EXCLUDED_TOKENS = {
+    USDC: "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS",
+}
+HOLDOUT_TOKENS = set(TOKEN_REGISTRY) - set(HOLDOUT_SCOPE_EXCLUDED_TOKENS)
 
 
 def rpc_pool(primary: str) -> RpcClient | RpcPool:
@@ -78,6 +83,7 @@ class RetryingRpc:
     """Retry only transient rate-limit responses after endpoint failover."""
     def __init__(self, rpc):
         self.rpc = rpc
+        self.retries = 0
 
     @property
     def calls(self):
@@ -96,8 +102,10 @@ class RetryingRpc:
             try:
                 return operation()
             except RpcError as exc:
-                if "(code 429)" not in str(exc) or attempt == 4:
+                transient = "(code 429)" in str(exc) or "transport or JSON error" in str(exc)
+                if not transient or attempt == 4:
                     raise
+                self.retries += 1
                 time.sleep(min(2 ** attempt, 16))
 
     def call(self, method, params):
@@ -107,21 +115,65 @@ class RetryingRpc:
         return self._run(lambda: self.rpc.call_batch(calls))
 
 
-def seeded_windows(seed: int, count: int, width: int, lower: int, upper_exclusive: int):
+def seeded_windows(seed: int, count: int, width: int, lower: int, upper_exclusive: int,
+                   excluded_ranges: list[tuple[int, int]] | None = None):
     rng = random.Random(seed)
-    possible = upper_exclusive - lower - width
-    if count < 1 or width < 1 or possible < 0:
+    max_start = upper_exclusive - width
+    if count < 1 or width < 1 or max_start < lower:
         raise ValueError("Invalid sampling window bounds")
-    starts: list[int] = []
-    attempts = 0
-    while len(starts) < count and attempts < count * 10000:
-        attempts += 1
-        candidate = rng.randrange(lower, upper_exclusive - width + 1)
-        if all(candidate + width <= value or value + width <= candidate for value in starts):
-            starts.append(candidate)
-    if len(starts) != count:
-        raise ValueError("Could not draw non-overlapping windows")
-    return [(start, start + width - 1) for start in sorted(starts)]
+
+    def merge_ranges(ranges: list[tuple[int, int]]) -> list[tuple[int, int]]:
+        merged: list[tuple[int, int]] = []
+        for start, end in sorted((int(a), int(b)) for a, b in ranges if int(a) <= int(b)):
+            if merged and start <= merged[-1][1] + 1:
+                merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+            else:
+                merged.append((start, end))
+        return merged
+
+    blocked = merge_ranges([
+        (max(lower, start), min(upper_exclusive - 1, end))
+        for start, end in (excluded_ranges or [])
+        if end >= lower and start < upper_exclusive
+    ])
+    selected: list[tuple[int, int]] = []
+
+    for _ in range(count):
+        # A blocked block interval [a,b] forbids every window start in
+        # [a-width+1,b]. Build the remaining integer start ranges directly;
+        # rejection sampling becomes extremely slow when historical scans
+        # have consumed most of the available space.
+        invalid_starts = merge_ranges([
+            (max(lower, start - width + 1), min(max_start, end))
+            for start, end in blocked
+            if end >= lower and start <= max_start + width - 1
+        ])
+        allowed_starts: list[tuple[int, int]] = []
+        cursor = lower
+        for start, end in invalid_starts:
+            if cursor < start:
+                allowed_starts.append((cursor, start - 1))
+            cursor = max(cursor, end + 1)
+        if cursor <= max_start:
+            allowed_starts.append((cursor, max_start))
+
+        available_count = sum(end - start + 1 for start, end in allowed_starts)
+        if available_count == 0:
+            raise ValueError("Could not draw non-overlapping windows")
+        offset = rng.randrange(available_count)
+        candidate = lower
+        for start, end in allowed_starts:
+            interval_size = end - start + 1
+            if offset < interval_size:
+                candidate = start + offset
+                break
+            offset -= interval_size
+
+        selected_window = (candidate, candidate + width - 1)
+        selected.append(selected_window)
+        blocked = merge_ranges([*blocked, selected_window])
+
+    return sorted(selected)
 
 
 def quantity(value: str) -> int:
@@ -164,12 +216,35 @@ def decode_router_swap(tx: dict) -> dict | None:
                 "0x" + payload[path_start + 44:path_start + 64].hex()]
         recipient_word = calldata_word(payload, to_word)
         recipient = "0x" + recipient_word.to_bytes(32, "big")[-20:].hex()
-        if amount_in <= 0 or path[0] not in KNOWN_TOKENS or path[1] not in KNOWN_TOKENS:
+        if amount_in <= 0 or path[0] not in HOLDOUT_TOKENS or path[1] not in HOLDOUT_TOKENS:
             return None
         return dict(selector=selector, method=method, path=path, token_in=path[0], token_out=path[1],
                     recipient=recipient, amount_in_raw=str(amount_in))
     except (ValueError, TypeError, OverflowError):
         return None
+
+
+def reviewed_pair_catalog(rpc) -> dict[str, tuple[str, str]]:
+    """Resolve canonical Uniswap V2 pairs for currently scope-eligible tokens.
+
+    This is an early candidate-frame filter. The later scope gate still proves
+    the factory/pair relation and code against each candidate's parent root.
+    """
+    tokens = sorted(HOLDOUT_TOKENS)
+    pairs = list(combinations(tokens, 2))
+    requests = []
+    selector = "e6a43905"  # UniswapV2Factory.getPair(address,address)
+    for token_a, token_b in pairs:
+        calldata = "0x" + selector + token_a[2:].rjust(64, "0") + token_b[2:].rjust(64, "0")
+        requests.append(("eth_call", [{"to": FACTORY, "data": calldata}, "latest"]))
+    catalog: dict[str, tuple[str, str]] = {}
+    for offset in range(0, len(requests), 100):
+        results = rpc.call_batch(requests[offset:offset + 100])
+        for token_pair, result in zip(pairs[offset:offset + 100], results):
+            address = word_address(result)
+            if address != "0x" + "0" * 40:
+                catalog[address] = token_pair
+    return catalog
 
 
 def known_transaction_hashes() -> set[str]:
@@ -187,7 +262,8 @@ def known_transaction_hashes() -> set[str]:
 
 
 def candidates_from_block(block_no: int, pools: list, block: dict | None, exclusions: set[str],
-                         source_hash: str, seen_victims: set[tuple[int, str]]) -> list[dict]:
+                         pair_catalog: dict[str, tuple[str, str]], source_hash: str,
+                         seen_victims: set[tuple[int, str]]) -> list[dict]:
     if not block or quantity(block.get("number", "0x0")) != block_no:
         return []
     block_hash = block["hash"].lower()
@@ -207,7 +283,7 @@ def candidates_from_block(block_no: int, pools: list, block: dict | None, exclus
                     or quantity(victim_log.get("transactionIndex", "0x0")) != victim_index):
                 continue
             victim = decode_router_swap(ordered[victim_index])
-            if not victim or not set(victim["path"]).issubset(KNOWN_TOKENS):
+            if not victim or set(victim["path"]) != set(pair_catalog.get(pair, ())):
                 continue
             left, right = swaps[:position], swaps[position + 1:]
             if not left or not right:
@@ -260,7 +336,10 @@ def candidates_from_block(block_no: int, pools: list, block: dict | None, exclus
     return rows
 
 
-def make_candidate_rows(rpc, logs: list[dict], source_hash: str, exclusions: set[str]):
+def make_candidate_rows(rpc, logs: list[dict], source_hash: str, exclusions: set[str],
+                        reviewed_catalog: dict[str, tuple[str, str]], excluded_pools: set[str]):
+    pair_catalog = {address: pair for address, pair in reviewed_catalog.items()
+                    if address not in excluded_pools}
     grouped: dict[tuple[int, str], dict[int, dict]] = defaultdict(dict)
     for log in logs:
         if not isinstance(log, dict) or not log.get("removed", False) is False:
@@ -269,6 +348,8 @@ def make_candidate_rows(rpc, logs: list[dict], source_hash: str, exclusions: set
             block_no = quantity(log["blockNumber"])
             tx_index = quantity(log["transactionIndex"])
             pair = log["address"].lower()
+            if pair not in pair_catalog:
+                continue
             tx_hash = log["transactionHash"].lower()
             if log.get("topics", [None])[0].lower() != SWAP_TOPIC:
                 continue
@@ -290,8 +371,8 @@ def make_candidate_rows(rpc, logs: list[dict], source_hash: str, exclusions: set
         results = rpc.call_batch([("eth_getBlockByNumber", [hex(block_no), True]) for block_no in batch])
         for block_no, block in zip(batch, results):
             rows.extend(candidates_from_block(block_no, by_block[block_no], block, exclusions,
-                                              source_hash, seen_victims))
-    return rows, len(block_numbers)
+                                              pair_catalog, source_hash, seen_victims))
+    return rows, len(block_numbers), reviewed_catalog, pair_catalog
 
 
 def word_address(result: str) -> str:
@@ -305,6 +386,14 @@ def call_at_parent(rpc, to: str, data: str, witness: Witness) -> str:
 def run_scope_gate(rpc, row: dict, raw_dir: Path) -> dict:
     case = row["case"]
     meta = row["metadata"]
+    excluded_tokens = sorted(set(meta.get("path", [])) & set(HOLDOUT_SCOPE_EXCLUDED_TOKENS))
+    if excluded_tokens:
+        return dict(case_id=case["case_id"], gate_status="REJECTED",
+                    reason_codes=["TOKEN_OUTSIDE_FROZEN_SCOPE"],
+                    primary_stratum=meta["primary_stratum"],
+                    evidence={"excluded_tokens": excluded_tokens,
+                              "exclusion_reasons": {address: HOLDOUT_SCOPE_EXCLUDED_TOKENS[address]
+                                                    for address in excluded_tokens}})
     block = rpc.call("eth_getBlockByHash", [case["block_hash"], False])
     parent = rpc.call("eth_getBlockByHash", [case["parent_hash"], False])
     if (not block or not parent or block.get("parentHash", "").lower() != case["parent_hash"]
@@ -451,16 +540,57 @@ def main():
     parser.add_argument("--upper-block-exclusive", type=int, default=15_500_000)
     parser.add_argument("--scope-per-stratum", type=int, default=10)
     parser.add_argument("--from-raw", type=Path, help="resume preprocessing from a completed raw-log directory")
+    parser.add_argument("--resume-raw", type=Path,
+                        help="complete missing seeded windows in an existing checkpoint directory")
     parser.add_argument("--scan-source-sha256", help="scanner SHA-256 recorded for already-collected raw logs")
+    parser.add_argument("--scope-case-ids", type=Path,
+                        help="JSONL selection key; scope-gate only these post-leakage selected cases")
+    parser.add_argument("--exclude-pools-file", type=Path,
+                        help="JSON manifest with a pool_addresses list to exclude before fetching full blocks")
+    parser.add_argument("--exclude-scan-manifest", type=Path, action="append", default=[],
+                        help="prior candidate-run manifest whose sampled block windows must be avoided; repeatable")
     parser.add_argument("--no-scope", action="store_true")
     args = parser.parse_args()
+    if args.from_raw and args.resume_raw:
+        raise SystemExit("Use only one of --from-raw or --resume-raw")
+    if args.no_scope and args.scope_case_ids:
+        raise SystemExit("--no-scope cannot be combined with --scope-case-ids")
     if args.lower_block < 12_965_000 or args.upper_block_exclusive > 15_537_394:
         raise SystemExit("The selected interval must be post-London and strictly pre-Merge")
     if not 1 <= args.log_chunk_size <= 1000:
         raise SystemExit("--log-chunk-size must be between 1 and 1000")
+    if args.exclude_scan_manifest and (args.from_raw or args.resume_raw):
+        raise SystemExit("--exclude-scan-manifest is only valid for a new raw scan")
+    excluded_scan_inputs = []
+    excluded_ranges = []
+    for manifest_path in args.exclude_scan_manifest:
+        resolved = manifest_path.resolve()
+        if not resolved.is_file():
+            raise SystemExit(f"--exclude-scan-manifest does not exist: {manifest_path}")
+        try:
+            prior = json.loads(resolved.read_text(encoding="utf-8"))
+            prior_windows = prior["block_window_sampling"]["windows"]
+            parsed_ranges = [(int(item["from_block"]), int(item["to_block"])) for item in prior_windows]
+        except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Invalid prior scan manifest {manifest_path}: {exc}")
+        parsed_ranges = [(max(start, args.lower_block), min(end, args.upper_block_exclusive - 1))
+                         for start, end in parsed_ranges
+                         if end >= args.lower_block and start < args.upper_block_exclusive and end >= start]
+        excluded_ranges.extend(parsed_ranges)
+        excluded_scan_inputs.append(dict(path=str(resolved.relative_to(REPO)), sha256=digest(resolved),
+                                         window_count=len(parsed_ranges)))
+    merged_excluded_ranges: list[tuple[int, int]] = []
+    for start, end in sorted(set(excluded_ranges)):
+        if merged_excluded_ranges and start <= merged_excluded_ranges[-1][1] + 1:
+            previous_start, previous_end = merged_excluded_ranges[-1]
+            merged_excluded_ranges[-1] = (previous_start, max(previous_end, end))
+        else:
+            merged_excluded_ranges.append((start, end))
+    excluded_ranges = merged_excluded_ranges
     windows = seeded_windows(args.seed, args.windows, args.window_size,
-                             args.lower_block, args.upper_block_exclusive)
+                             args.lower_block, args.upper_block_exclusive, excluded_ranges)
     rpc = rpc_pool(args.rpc_url)
+    rpc_calls_at_start = rpc.calls
     if quantity(rpc.call("eth_chainId", [])) != 1:
         raise SystemExit("RPC endpoint is not Ethereum mainnet")
     source_hash = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -468,13 +598,65 @@ def main():
     if len(scan_source_hash) != 64 or any(ch not in "0123456789abcdefABCDEF" for ch in scan_source_hash):
         raise SystemExit("--scan-source-sha256 must be a 64-character hexadecimal SHA-256")
     known = known_transaction_hashes()
+    excluded_pools = set()
+    if args.exclude_pools_file:
+        exclusion_path = args.exclude_pools_file.resolve()
+        if not exclusion_path.is_file():
+            raise SystemExit("--exclude-pools-file must point to an existing JSON manifest")
+        exclusion_manifest = json.loads(exclusion_path.read_text(encoding="utf-8"))
+        pool_addresses = exclusion_manifest.get("pool_addresses") if isinstance(exclusion_manifest, dict) else None
+        if not isinstance(pool_addresses, list) or any(not isinstance(value, str) for value in pool_addresses):
+            raise SystemExit("Pool exclusion manifest must contain a pool_addresses string list")
+        excluded_pools = {value.lower() for value in pool_addresses}
+        if any(len(value) != 42 or not value.startswith("0x") for value in excluded_pools):
+            raise SystemExit("Pool exclusions contain a malformed address")
+    reviewed_catalog = reviewed_pair_catalog(rpc)
+    pair_catalog = {address: pair for address, pair in reviewed_catalog.items()
+                    if address not in excluded_pools}
+    raw_address_filter = sorted(pair_catalog) if args.exclude_pools_file else None
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_public_rpc_v2_" + scan_source_hash[:8]
+
+    def fetch_swap_logs(start: int, end: int):
+        request = {"fromBlock": hex(start), "toBlock": hex(end), "topics": [SWAP_TOPIC]}
+        if raw_address_filter is not None:
+            request["address"] = raw_address_filter
+        return rpc.call("eth_getLogs", [request])
+
+    current_fetch_address_filter = raw_address_filter if raw_address_filter is not None else "all"
+
+    def write_raw_checkpoint(records: list[dict], status: str = "RAW_SCAN_IN_PROGRESS") -> None:
+        checkpoint_path = raw_dir / "checkpoint.json"
+        checkpoint_path.write_text(json.dumps(dict(
+            status=status, run_id=run_id,
+            block_window_sampling=dict(seed=args.seed, lower_block=args.lower_block,
+                upper_block_exclusive=args.upper_block_exclusive, window_count=args.windows,
+                window_size=args.window_size, windows=[dict(from_block=a, to_block=b) for a, b in windows]),
+            excluded_scan_manifests=excluded_scan_inputs,
+            log_filter=dict(topic0=SWAP_TOPIC, addresses=current_fetch_address_filter,
+                requested_chunk_size_blocks=args.log_chunk_size,
+                actual_chunk_sizes_blocks=sorted({item["fetch_chunk_size_blocks"] for item in records
+                                                  if item.get("fetch_chunk_size_blocks") is not None})),
+            raw_dir=str(raw_dir.relative_to(REPO)), raw_window_files=records,
+            completed_window_count=len(records), total_window_count=len(windows)),
+            indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if args.from_raw:
         raw_dir = args.from_raw.resolve()
         if not raw_dir.is_dir() or not raw_dir.is_relative_to(REPO / "data" / "raw"):
             raise SystemExit("--from-raw must point to a directory inside data/raw")
         run_id = raw_dir.name
         logs, window_records = [], []
+        prior_manifest = raw_dir / "manifest.json"
+        prior_chunk_size = None
+        prior_window_filters = {}
+        if prior_manifest.exists():
+            try:
+                prior_raw = json.loads(prior_manifest.read_text(encoding="utf-8"))
+                prior_chunk_size = (prior_raw.get("log_filter", {}).get("chunk_size_blocks")
+                                    or prior_raw.get("log_filter", {}).get("requested_chunk_size_blocks"))
+                prior_window_filters.update({item["raw_file"]: item.get("fetch_address_filter", "all")
+                    for item in prior_raw.get("raw_window_files", []) if item.get("raw_file")})
+            except (OSError, json.JSONDecodeError):
+                prior_chunk_size = None
         for path in sorted(raw_dir.glob("swap_logs_*_*.json")):
             try:
                 _, _, from_text, to_text = path.stem.split("_")
@@ -486,6 +668,8 @@ def main():
                 raise SystemExit(f"Saved raw log file is not a list: {path.name}")
             logs.extend(segment)
             window_records.append(dict(from_block=start, to_block=end, swap_log_count=len(segment),
+                                       fetch_chunk_size_blocks=prior_chunk_size,
+                                       fetch_address_filter=prior_window_filters.get(path.name, "all"),
                                        raw_file=path.name, sha256=digest(path)))
         if not window_records:
             raise SystemExit("No swap_logs_<from>_<to>.json files found under --from-raw")
@@ -494,6 +678,89 @@ def main():
         widths = {end - start + 1 for start, end in windows}
         args.window_size = next(iter(widths)) if len(widths) == 1 else None
         raw_dir.mkdir(parents=True, exist_ok=True)
+    elif args.resume_raw:
+        raw_dir = args.resume_raw.resolve()
+        if not raw_dir.is_dir() or not raw_dir.is_relative_to(REPO / "data" / "raw"):
+            raise SystemExit("--resume-raw must point to a directory inside data/raw")
+        run_id = raw_dir.name
+        prior_manifest_path = raw_dir / "manifest.json"
+        if not prior_manifest_path.exists():
+            prior_manifest_path = raw_dir / "checkpoint.json"
+        prior_chunk_size = None
+        prior_window_sizes = {}
+        prior_window_filters = {}
+        if prior_manifest_path.exists():
+            try:
+                prior_manifest = json.loads(prior_manifest_path.read_text(encoding="utf-8"))
+                sampling = prior_manifest.get("block_window_sampling", {})
+                saved_windows = sampling.get("windows")
+                if not isinstance(saved_windows, list) or not saved_windows:
+                    raise SystemExit("Resume checkpoint has no saved sampled-window plan")
+                windows = [(int(item["from_block"]), int(item["to_block"])) for item in saved_windows]
+                args.seed = int(sampling["seed"])
+                args.lower_block = int(sampling["lower_block"])
+                args.upper_block_exclusive = int(sampling["upper_block_exclusive"])
+                args.windows = len(windows)
+                widths = {end - start + 1 for start, end in windows}
+                args.window_size = next(iter(widths)) if len(widths) == 1 else None
+                excluded_scan_inputs = prior_manifest.get("excluded_scan_manifests", [])
+                prior_chunk_size = (prior_manifest.get("log_filter", {}).get("chunk_size_blocks")
+                                    or prior_manifest.get("log_filter", {}).get("requested_chunk_size_blocks"))
+                prior_filter = prior_manifest.get("log_filter", {}).get("addresses", "all")
+                if prior_filter != current_fetch_address_filter:
+                    raise SystemExit("Resume pool/address filter differs from the saved raw checkpoint")
+                prior_window_sizes.update({item["raw_file"]: item.get("fetch_chunk_size_blocks")
+                    for item in prior_manifest.get("raw_window_files", []) if item.get("raw_file")})
+                prior_window_filters.update({item["raw_file"]: item.get("fetch_address_filter", "all")
+                    for item in prior_manifest.get("raw_window_files", []) if item.get("raw_file")})
+            except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
+                raise SystemExit(f"Cannot resume from an invalid sampled-window checkpoint: {exc}")
+        for manifest_path in sorted((REPO / "data" / "manifests").glob("rpc-candidate-run-*.json")):
+            try:
+                prior_run = json.loads(manifest_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if prior_run.get("raw_dir") != str(raw_dir.relative_to(REPO)):
+                continue
+            prior_window_sizes.update({item["raw_file"]: item.get("fetch_chunk_size_blocks")
+                for item in prior_run.get("raw_window_files", []) if item.get("raw_file")})
+            prior_window_filters.update({item["raw_file"]: item.get("fetch_address_filter", "all")
+                for item in prior_run.get("raw_window_files", []) if item.get("raw_file")})
+        expected_names = {f"swap_logs_{start}_{end}.json" for start, end in windows}
+        present_names = {path.name for path in raw_dir.glob("swap_logs_*_*.json")}
+        if not present_names.issubset(expected_names):
+            raise SystemExit("Checkpoint contains windows that do not match the requested seed/bounds")
+        logs, window_records = [], []
+        for start, end in windows:
+            name = f"swap_logs_{start}_{end}.json"
+            path = raw_dir / name
+            if path.exists():
+                try:
+                    segment = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    raise SystemExit(f"Invalid saved raw log file: {name}")
+                if not isinstance(segment, list):
+                    raise SystemExit(f"Saved raw log file is not a list: {name}")
+                fetch_chunk_size = prior_window_sizes.get(name, prior_chunk_size)
+                fetch_address_filter = prior_window_filters.get(name, "UNKNOWN_CHECKPOINT_METADATA")
+            else:
+                segment = []
+                for chunk_start in range(start, end + 1, args.log_chunk_size):
+                    chunk_end = min(chunk_start + args.log_chunk_size - 1, end)
+                    result = fetch_swap_logs(chunk_start, chunk_end)
+                    if not isinstance(result, list):
+                        raise SystemExit("RPC returned a non-list eth_getLogs result")
+                    segment.extend(result)
+                write_json(path, segment)
+                fetch_chunk_size = args.log_chunk_size
+                fetch_address_filter = current_fetch_address_filter
+            window_records.append(dict(from_block=start, to_block=end, swap_log_count=len(segment),
+                                       fetch_chunk_size_blocks=fetch_chunk_size,
+                                       fetch_address_filter=fetch_address_filter,
+                                       raw_file=name, sha256=digest(path)))
+            logs.extend(segment)
+            write_raw_checkpoint(window_records)
+        args.windows = len(windows)
     else:
         raw_dir = REPO / "data" / "raw" / run_id
         raw_dir.mkdir(parents=True, exist_ok=False)
@@ -502,8 +769,7 @@ def main():
             segment = []
             for chunk_start in range(start, end + 1, args.log_chunk_size):
                 chunk_end = min(chunk_start + args.log_chunk_size - 1, end)
-                result = rpc.call("eth_getLogs", [{"fromBlock": hex(chunk_start), "toBlock": hex(chunk_end),
-                                                    "topics": [SWAP_TOPIC]}])
+                result = fetch_swap_logs(chunk_start, chunk_end)
                 if not isinstance(result, list):
                     raise SystemExit("RPC returned a non-list eth_getLogs result")
                 segment.extend(result)
@@ -511,15 +777,21 @@ def main():
             path = raw_dir / name
             write_json(path, segment)
             window_records.append(dict(from_block=start, to_block=end, swap_log_count=len(segment),
+                                       fetch_chunk_size_blocks=args.log_chunk_size,
+                                       fetch_address_filter=current_fetch_address_filter,
                                        raw_file=name, sha256=digest(path)))
             logs.extend(segment)
-    rpc_calls_before_processing = rpc.calls
-    rows, blocks = make_candidate_rows(rpc, logs, scan_source_hash, known)
+            write_raw_checkpoint(window_records)
+    rows, blocks, _, pair_catalog = make_candidate_rows(
+        rpc, logs, scan_source_hash, known, reviewed_catalog, excluded_pools)
     rows.sort(key=lambda row: (row["metadata"]["primary_stratum"], row["case"]["block_number"], row["case"]["case_id"]))
 
     run_tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + source_hash[:8]
     manifests = REPO / "data" / "manifests"
     manifests.mkdir(parents=True, exist_ok=True)
+    scanner_snapshot_path = REPO / "data" / "research" / "scanner-source-snapshots" / f"screen_public_rpc_candidates_{run_tag}.py"
+    scanner_snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+    scanner_snapshot_path.write_bytes(Path(__file__).read_bytes())
     pool_path = manifests / f"rpc-candidate-pool-{run_tag}.jsonl"
     strata_path = manifests / f"rpc-candidate-strata-{run_tag}.csv"
     scope_path = manifests / f"rpc-candidate-scope-{run_tag}.jsonl"
@@ -542,14 +814,28 @@ def main():
 
     scope_rows = []
     if not args.no_scope:
-        groups: dict[str, list[dict]] = defaultdict(list)
-        for row in rows:
-            groups[row["metadata"]["primary_stratum"]].append(row)
-        selected = []
-        for stratum in ("adjacent", "background_same_pool_swap", "disagreement_revert_ambiguous"):
-            ordered = sorted(groups.get(stratum, []), key=lambda row: hashlib.sha256(
-                f"{args.seed}:{row['case']['case_id']}".encode()).digest())
-            selected.extend(ordered[:args.scope_per_stratum])
+        if args.scope_case_ids:
+            selection_path = args.scope_case_ids.resolve()
+            if not selection_path.is_file():
+                raise SystemExit("--scope-case-ids must point to a JSONL selection file")
+            selected_ids = {
+                json.loads(line)["case_id"] for line in selection_path.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            }
+            rows_by_id = {row["case"]["case_id"]: row for row in rows}
+            missing_ids = selected_ids - set(rows_by_id)
+            if missing_ids:
+                raise SystemExit("Selection contains cases missing from candidate frame: " + ", ".join(sorted(missing_ids)))
+            selected = [rows_by_id[case_id] for case_id in sorted(selected_ids)]
+        else:
+            groups: dict[str, list[dict]] = defaultdict(list)
+            for row in rows:
+                groups[row["metadata"]["primary_stratum"]].append(row)
+            selected = []
+            for stratum in ("adjacent", "background_same_pool_swap", "disagreement_revert_ambiguous"):
+                ordered = sorted(groups.get(stratum, []), key=lambda row: hashlib.sha256(
+                    f"{args.seed}:{row['case']['case_id']}".encode()).digest())
+                selected.extend(ordered[:args.scope_per_stratum])
         for row in selected:
             scope_rows.append(run_scope_gate(rpc, row, raw_dir))
         with scope_path.open("x", encoding="utf-8", newline="\n") as stream:
@@ -578,23 +864,48 @@ def main():
     scope_counts = defaultdict(int)
     for item in scope_rows:
         scope_counts[item["gate_status"]] += 1
+    token_registry_document = json.loads(TOKEN_SCOPE_REGISTRY_PATH.read_text(encoding="utf-8"))
     manifest = dict(
         run_id=run_id,
         source="Ethereum mainnet public execution-layer JSON-RPC eth_getLogs, eth_getBlockByNumber, eth_getTransactionReceipt",
         source_hosts=rpc.source,
         scanner_sha256=scan_source_hash,
         preprocessing_script_sha256=source_hash,
+        preprocessing_script_snapshot=dict(path=scanner_snapshot_path.relative_to(REPO).as_posix(),
+            sha256=digest(scanner_snapshot_path)),
+        token_scope_registry=dict(path=TOKEN_SCOPE_REGISTRY_PATH.relative_to(REPO).as_posix(),
+            sha256=digest(TOKEN_SCOPE_REGISTRY_PATH),
+            registry_version=token_registry_document.get("registry_version"),
+            token_count=len(TOKEN_REGISTRY)),
         block_window_sampling=dict(seed=args.seed, lower_block=args.lower_block,
             upper_block_exclusive=args.upper_block_exclusive, window_count=args.windows,
             window_size=args.window_size, windows=[dict(from_block=a, to_block=b) for a,b in windows]),
-        log_filter=dict(topic0=SWAP_TOPIC, addresses="all; candidate victim must call canonical Router02 with a one-hop route over reviewed tokens",
-                        chunk_size_blocks=args.log_chunk_size),
+        excluded_scan_manifests=excluded_scan_inputs,
+        log_filter=dict(topic0=SWAP_TOPIC, addresses=current_fetch_address_filter,
+                        address_filter_applies_to="newly fetched windows; each raw_window_files entry records its actual filter",
+                        requested_chunk_size_blocks=args.log_chunk_size,
+                        actual_chunk_sizes_blocks=sorted({item["fetch_chunk_size_blocks"] for item in window_records
+                                                          if item.get("fetch_chunk_size_blocks") is not None})),
+        pair_prefilter=dict(factory=FACTORY, method="getPair(address,address) at latest state",
+            eligible_tokens=sorted(HOLDOUT_TOKENS), excluded_tokens=HOLDOUT_SCOPE_EXCLUDED_TOKENS,
+            reviewed_pair_count=len(reviewed_catalog),
+            excluded_pilot_pool_count=len(set(reviewed_catalog) & excluded_pools),
+            excluded_pilot_pool_addresses=sorted(set(reviewed_catalog) & excluded_pools),
+            candidate_pair_count=len(pair_catalog),
+            pair_catalog=[dict(pair=pair, token_a=token_pair[0], token_b=token_pair[1])
+                          for pair, token_pair in sorted(pair_catalog.items())]),
+        pilot_pool_exclusion=dict(path=str(args.exclude_pools_file.resolve().relative_to(REPO))
+                                  if args.exclude_pools_file else None,
+                                  sha256=digest(args.exclude_pools_file) if args.exclude_pools_file else None,
+                                  requested_pool_count=len(excluded_pools)),
         source_labels_used=False,
         known_seed_role_hashes_excluded=sorted(known),
         logs_count=len(logs), blocks_with_three_same_pair_swap_transactions=blocks,
         candidate_count=len(rows), strata=dict(counts), scope_sample_seed=args.seed,
         scope_sample_limit_per_stratum=args.scope_per_stratum, scope_gate_counts=dict(scope_counts),
-        scope_gate_executed=not args.no_scope, rpc_calls=rpc.calls-rpc_calls_before_processing,
+        scope_case_ids_file=str(args.scope_case_ids.resolve().relative_to(REPO)) if args.scope_case_ids else None,
+        scope_gate_executed=not args.no_scope, rpc_calls=rpc.calls-rpc_calls_at_start,
+        rpc_retries=rpc.retries,
         raw_dir=str(raw_dir.relative_to(REPO)), raw_window_files=window_records,
         candidate_pool_path=str(pool_path.relative_to(REPO)), candidate_pool_sha256=digest(pool_path),
         strata_path=str(strata_path.relative_to(REPO)), strata_sha256=digest(strata_path),

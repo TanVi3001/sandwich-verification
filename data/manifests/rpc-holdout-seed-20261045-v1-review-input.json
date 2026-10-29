@@ -1,0 +1,20 @@
+{
+    "cases":  [
+                  {
+                      "case_id":  "RPC14437569_cd63e7bd",
+                      "bundle":  "data/raw/20261029T105948232892Z_RPC14437569_cd63e7bd_b7728f30",
+                      "scope":  "data/manifests/rpc-candidate-scope-20261029T103725Z_b4d493b1.jsonl",
+                      "witness":  "data\\raw\\20261029T102500Z_public_rpc_v2_b4d493b1\\RPC14437569_cd63e7bd.witness.json",
+                      "stratum":  "disagreement_revert_ambiguous",
+                      "arm":  "primary_random_block"
+                  },
+                  {
+                      "case_id":  "RPC15098161_c92e22f2",
+                      "bundle":  "data/raw/20261029T103846366247Z_RPC15098161_c92e22f2_14269fd6",
+                      "scope":  "data/manifests/rpc-candidate-scope-20261029T103725Z_b4d493b1.jsonl",
+                      "witness":  "data\\raw\\20261029T102500Z_public_rpc_v2_b4d493b1\\RPC15098161_c92e22f2.witness.json",
+                      "stratum":  "background_same_pool_swap",
+                      "arm":  "primary_random_block"
+                  }
+              ]
+}

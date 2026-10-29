@@ -1,0 +1,20 @@
+{
+  "created_at_utc": "2026-10-29T09:15:00Z",
+  "status": "SCREENED_NOT_ADDED",
+  "tokens": [
+    {
+      "symbol": "AAVE",
+      "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9?fields=all",
+      "observed_contract": "InitializableAdminUpgradeabilityProxy",
+      "reason": "Proxy implementation must be resolved at each candidate parent state; current scope gate supports only the separately audited USDC proxy path."
+    },
+    {
+      "symbol": "BAL",
+      "address": "0xba100000625a3754423978a60c9317c58a424e3d",
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xba100000625a3754423978a60c9317c58a424e3d?fields=all",
+      "observed_transformations": ["immutable", "cborAuxdata"],
+      "reason": "Runtime identity requires resolving and verifying immutable reference values; the source/runtime collector intentionally accepts only byte-for-byte or CBOR-only matches."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "cases": [
+    {
+      "case_id": "RIS_9b868e474b7b_f181e339",
+      "bundle": "data/raw/20261029T141450042018Z_RIS_9b868e474b7b_f181e339_6f1d1d89",
+      "scope": "data/manifests/holdout-external-shard2-registry-v4-20261029-20261029T141225Z-scope.jsonl",
+      "witness": "data/raw/holdout-external-shard2-registry-v4-20261029-20261029T141225Z/RIS_9b868e474b7b_f181e339.witness.json",
+      "stratum": "disagreement_revert_ambiguous",
+      "arm": "external_candidate"
+    }
+  ]
+}

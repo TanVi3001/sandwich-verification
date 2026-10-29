@@ -1,0 +1,27 @@
+{
+  "address": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+  "compiler": "0.2.4+commit.7949850",
+  "contract": "Vyper_contract.vy:Vyper_contract",
+  "metadata_path": "data/research/token-sources/sourcify-crv-20261029T090621Z/metadata.json",
+  "metadata_sha256": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+  "name": "Curve DAO Token (CRV)",
+  "runtime_code_hash": "0xb76a9f27b7c56b437bd85288ec0b47df9b0dcbc0e8893940e7e1cb7fef862eef",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-crv-20261029T090621Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "52371ae7d88406aae8f5b5b53e5468846ddde18576134ab77b850ea8c7a59318",
+  "runtime_transformation": {
+    "reason": "byte_for_byte_equal",
+    "type": "none"
+  },
+  "source_files": [
+    {
+      "bytes": 11511,
+      "original_name": "Vyper_contract.vy",
+      "path": "data/research/token-sources/sourcify-crv-20261029T090621Z/sources/Vyper_contract.vy",
+      "sha256": "e839dda455f472f547aeb23da3db6b87c86dd8a72b301ee4ef98daac2e5188ed"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xd533a949740bb3306d119cc777fa900ba034cd52?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-01-08T11:12:10Z"
+}

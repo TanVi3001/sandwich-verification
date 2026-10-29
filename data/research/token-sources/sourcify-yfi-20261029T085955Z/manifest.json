@@ -1,0 +1,29 @@
+{
+  "address": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+  "compiler": "0.5.17+commit.d19bba13",
+  "contract": "YFI.sol:YFI",
+  "metadata_path": "data/research/token-sources/sourcify-yfi-20261029T085955Z/metadata.json",
+  "metadata_sha256": "9122dba24138cba0d3064263d36e50c5720fe84abee7c1e2d2af2cff0bfbd919",
+  "name": "yearn.finance (YFI)",
+  "runtime_code_hash": "0x042014159da09b02fb69cd3e5d771a9255e3a8c35c06db788ebc0d03f33dde26",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-yfi-20261029T085955Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "41a75a825d47ecc19ed36f7c773b2b878283273633df5ca50723adbbe07f1713",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 6367,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 8522,
+      "original_name": "YFI.sol",
+      "path": "data/research/token-sources/sourcify-yfi-20261029T085955Z/sources/YFI.sol",
+      "sha256": "68dbd5c0c2d0318aa1a3946fd9308b2c6f479d2db220a881fc8582b0f77b5c4a"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T14:46:38Z"
+}

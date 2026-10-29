@@ -1,0 +1,14 @@
+{
+  "candidate_audit_file": "data\\manifests\\rpc-holdout-frame-20261029-v6-audit.jsonl",
+  "candidate_audit_sha256": "1e0b2a1dd0dad098fd022106c944bfd9ccbe9c1c1cc2e5e5cb772698180e448b",
+  "candidate_scan_run": "data/manifests/rpc-candidate-run-20261029T054957Z_3570d155.json",
+  "case_id": "RPC13540927_329a3d1b",
+  "sample_path": "data/manifests/rpc-holdout-frame-20261029-v6-replay-sample.csv",
+  "scope_results_path": "data/manifests/rpc-candidate-scope-20261029T054957Z_3570d155.jsonl",
+  "scope_run_sha256": "f186f20cf0b857d9a93eaf487cf28b55777ae7067aabd1c10c93b24f5d2dfe66",
+  "selection_file": "data/manifests/rpc-holdout-frame-20261029-v6.jsonl",
+  "selection_sha256": "2e406f7663688e7f73479e805fe24f60385b8509562eea6596c3d697c1078f4c",
+  "source_pool": "data/manifests/rpc-candidate-pool-20261029T054957Z_3570d155.jsonl",
+  "source_pool_sha256": "82812429fb9fe18fb37c04274c0f22a2ee8b993b29fb7f733a3586a8b620e4fa",
+  "status": "SCOPE_VERIFIED_READY_FOR_ORIGINAL_REPLAY"
+}

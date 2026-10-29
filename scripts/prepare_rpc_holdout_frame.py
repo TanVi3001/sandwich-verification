@@ -17,6 +17,9 @@ DEFAULT_STRATA = ROOT / "data/manifests/rpc-candidate-strata-20261028T184857Z_fe
 DEFAULT_SCOPE = ROOT / "data/manifests/rpc-candidate-scope-20261028T184857Z_fe363d1d.jsonl"
 DEFAULT_PILOT = ROOT / "data/manifests/rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl"
 DEFAULT_RAW_SOURCE = ROOT / "data/raw/rolling-shadows-79d31e0a/mev_sandwich_results_1.json"
+HOLDOUT_SCOPE_EXCLUDED_TOKENS = {
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS",
+}
 
 import sys
 sys.path.insert(0, str(ROOT / "src"))
@@ -101,7 +104,9 @@ def main() -> int:
     parser.add_argument("--strata", type=Path, action="append", default=None,
                         help="candidate strata CSV; repeat in the same order as --pool")
     parser.add_argument("--scope", type=Path, action="append", default=None,
-                        help="scope result JSONL; repeat in the same order as --pool")
+                        help="available scope-result JSONL files; batches without scope records may be omitted")
+    parser.add_argument("--scan-manifest", type=Path, action="append", default=None,
+                        help="scanner run JSON; repeat in the same order as --pool")
     parser.add_argument("--pilot", type=Path, default=DEFAULT_PILOT)
     parser.add_argument("--pilot-pool", type=Path, default=ROOT / "data/manifests/rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl")
     parser.add_argument("--pilot-raw", type=Path, default=DEFAULT_RAW_SOURCE)
@@ -112,23 +117,38 @@ def main() -> int:
 
     args.pool = args.pool or [DEFAULT_POOL]
     args.strata = args.strata or [DEFAULT_STRATA]
-    args.scope = args.scope or [DEFAULT_SCOPE]
-    if not (len(args.pool) == len(args.strata) == len(args.scope)):
-        parser.error("repeat --pool, --strata, and --scope the same number of times")
-    for name in ("pool", "strata", "scope"):
+    args.scope = args.scope or []
+    args.scan_manifest = args.scan_manifest or []
+    if len(args.pool) != len(args.strata) or len(args.scope) > len(args.pool):
+        parser.error("repeat --pool and --strata equally; provide at most one --scope per pool")
+    if args.scan_manifest and len(args.pool) != len(args.scan_manifest):
+        parser.error("repeat --scan-manifest once per --pool, in the same order")
+    for name in ("pool", "strata", "scope", "scan_manifest"):
         setattr(args, name, [path if path.is_absolute() else ROOT / path for path in getattr(args, name)])
     for name in ("pilot", "pilot_pool", "pilot_raw"):
         value = getattr(args, name)
         if not value.is_absolute():
             setattr(args, name, ROOT / value)
 
-    pool = [case for path in args.pool for case in read_jsonl(path)]
+    pool_by_id = {}
+    for path in args.pool:
+        for case in read_jsonl(path):
+            case_id = case["case_id"]
+            prior = pool_by_id.get(case_id)
+            if prior is not None:
+                identity_fields = ("block_number", "block_hash", "victim_tx", "suspected_attacker_txs")
+                if any(prior.get(field) != case.get(field) for field in identity_fields):
+                    raise SystemExit(f"Conflicting duplicate candidate identity for {case_id}")
+                continue
+            pool_by_id[case_id] = case
+    pool = list(pool_by_id.values())
     pilot_pool, pilot_cases = read_jsonl(args.pilot_pool), read_jsonl(args.pilot)
     strata = {}
     for path in args.strata:
         with path.open(encoding="utf-8-sig", newline="") as stream:
             strata.update({row["case_id"]: row for row in csv.DictReader(stream)})
     scope = {row["case_id"]: row for path in args.scope for row in read_jsonl(path)}
+    token_scope_exclusions = []
     pilot, unmapped_pilot = pilot_entities(pilot_cases, pilot_pool, raw_index(args.pilot_raw))
     rpc_clients = [RpcClient(args.rpc_url, timeout=30)]
     if not os.environ.get("ETH_RPC_URL") and args.rpc_url == "https://eth-mainnet.public.blastapi.io":
@@ -142,6 +162,12 @@ def main() -> int:
             unmapped_candidate.append(case_id)
             continue
         meta = strata[case_id]
+        path_tokens = [token.lower() for token in str(meta.get("path", "")).split("->") if token]
+        excluded_tokens = sorted(set(path_tokens) & set(HOLDOUT_SCOPE_EXCLUDED_TOKENS))
+        if excluded_tokens:
+            token_scope_exclusions.append({"case_id": case_id, "excluded_tokens": excluded_tokens,
+                "reason_codes": sorted({HOLDOUT_SCOPE_EXCLUDED_TOKENS[token] for token in excluded_tokens})})
+            continue
         tx_hashes = [case["victim_tx"], *case.get("suspected_attacker_txs", [])]
         txs = [rpc.call("eth_getTransactionByHash", [tx_hash]) for tx_hash in tx_hashes]
         if any(tx is None for tx in txs):
@@ -171,6 +197,7 @@ def main() -> int:
         case = item["case"]
         keys = [("block", str(case["block_number"])), ("pool", item["pair"])]
         keys.extend(("signer", actor) for actor in item["actors"])
+        keys.extend(("transaction", tx_hash) for tx_hash in item["hashes"])
         for key in keys:
             if key in first:
                 dsu.union(i, first[key])
@@ -180,6 +207,11 @@ def main() -> int:
     for i, item in enumerate(eligible):
         components[dsu.find(i)].append(item)
     ordered = sorted(components.values(), key=lambda group: min(x["case"]["case_id"] for x in group))
+    component_id_by_case = {}
+    for group in ordered:
+        component_id = hashlib.sha256("|".join(sorted(x["case"]["case_id"] for x in group)).encode()).hexdigest()[:16]
+        for item in group:
+            component_id_by_case[item["case"]["case_id"]] = component_id
     rng = random.Random(args.seed)
     selected = []
     for number, group in enumerate(ordered, 1):
@@ -195,12 +227,79 @@ def main() -> int:
             "role_hashes": chosen["hashes"],
             "primary_stratum": meta["primary_stratum"],
             "scope_gate_status": chosen["scope_status"],
-            "component_id": hashlib.sha256("|".join([str(case["block_number"]), chosen["pair"], *chosen["actors"]]).encode()).hexdigest()[:16],
+            "component_id": component_id_by_case[case["case_id"]],
             "component_size": len(group),
             "case_inclusion_probability_within_component": 1 / len(group),
             "component_inclusion_probability": 1.0,
             "pilot_overlap": [],
             "blind_id": f"RPC{number:04d}",
+        })
+
+    mapped_by_id = {item["case"]["case_id"]: item for item in mapped}
+    token_exclusion_by_id = {item["case_id"]: item for item in token_scope_exclusions}
+    unmapped_ids = set(unmapped_candidate)
+    selected_ids = {item["case_id"] for item in selected}
+    audit_path = ROOT / "data/manifests" / f"{args.output_prefix}-audit.jsonl"
+    audit_records = []
+    for case in pool:
+        case_id = case["case_id"]
+        meta = strata.get(case_id, {})
+        item = mapped_by_id.get(case_id)
+        token_exclusion = token_exclusion_by_id.get(case_id)
+        if token_exclusion:
+            frame_status = "EXCLUDED_TOKEN_SCOPE"
+        elif item is None:
+            frame_status = "UNMAPPED_CANDIDATE" if case_id in unmapped_ids else "MISSING_AUDIT_RECORD"
+        elif item["pilot_overlap"]:
+            frame_status = "EXCLUDED_PILOT_OVERLAP"
+        else:
+            frame_status = "ELIGIBLE_COMPONENT"
+        audit_records.append({
+            "case_id": case_id,
+            "block_number": int(case["block_number"]),
+            "block_hash": case["block_hash"],
+            "pair": item["pair"] if item else str(meta.get("pair", "")).lower() or None,
+            "path": [token.lower() for token in str(meta.get("path", "")).split("->") if token],
+            "primary_stratum": meta.get("primary_stratum"),
+            "scope_gate_status": item["scope_status"] if item else scope.get(case_id, {}).get("gate_status", "MISSING_SCOPE_RECORD"),
+            "pilot_overlap": item["pilot_overlap"] if item else [],
+            "pilot_overlap_signers": sorted(set(item["actors"]) & pilot["actors"]) if item else [],
+            "pilot_overlap_transaction_hashes": sorted(set(item["hashes"]) & pilot["hashes"]) if item else [],
+            "token_scope_exclusion": token_exclusion,
+            "signers": item["actors"] if item else [],
+            "role_hashes": item["hashes"] if item else [],
+            "frame_status": frame_status,
+            "component_id": component_id_by_case.get(case_id),
+            "selected_for_scope_gate": case_id in selected_ids,
+        })
+    with audit_path.open("x", encoding="utf-8", newline="\n") as stream:
+        for item in audit_records:
+            stream.write(json.dumps(item, sort_keys=True, separators=(",", ":")) + "\n")
+
+    scan_window_audit = {"sources": [], "overlaps": [], "candidate_case_ids_in_overlaps": []}
+    if args.scan_manifest:
+        windows_by_source = []
+        for pool_path, manifest_path in zip(args.pool, args.scan_manifest):
+            scan_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            source = {"manifest": str(manifest_path.relative_to(ROOT)),
+                      "sha256": sha256(manifest_path), "windows": scan_manifest.get("block_window_sampling", {}).get("windows", [])}
+            scan_window_audit["sources"].append(source)
+            windows_by_source.append((pool_path, source["windows"]))
+        for i, (path_a, windows_a) in enumerate(windows_by_source):
+            for path_b, windows_b in windows_by_source[i + 1:]:
+                for window_a in windows_a:
+                    for window_b in windows_b:
+                        start = max(int(window_a["from_block"]), int(window_b["from_block"]))
+                        end = min(int(window_a["to_block"]), int(window_b["to_block"]))
+                        if start <= end:
+                            scan_window_audit["overlaps"].append({
+                                "source_a": path_a.name, "source_b": path_b.name,
+                                "from_block": start, "to_block": end,
+                                "overlapping_block_count": end - start + 1})
+        overlap_ranges = [(item["from_block"], item["to_block"]) for item in scan_window_audit["overlaps"]]
+        scan_window_audit["candidate_case_ids_in_overlaps"] = sorted({
+            item["case"]["case_id"] for item in mapped
+            if any(start <= int(item["case"]["block_number"]) <= end for start, end in overlap_ranges)
         })
 
     output_jsonl = ROOT / "data/manifests" / f"{args.output_prefix}.jsonl"
@@ -212,22 +311,28 @@ def main() -> int:
         "status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "seed": args.seed,
-        "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys and choose one random case per component.",
-        "inputs": {str(path.relative_to(ROOT)): sha256(path) for path in [*args.pool, *args.strata, *args.scope, args.pilot, args.pilot_pool, args.pilot_raw]},
+        "pilot_exclusion_rule": "Exclude every case sharing a pilot block, pool, sender, or role transaction hash, then form connected components on those same keys (including transaction hashes) and choose one random case per component.",
+        "inputs": {str(path.relative_to(ROOT)): sha256(path) for path in [*args.pool, *args.strata, *args.scope, *args.scan_manifest, args.pilot, args.pilot_pool, args.pilot_raw]},
         "pilot_entities": {"cases": len(pilot_cases), "mapped_cases": len(pilot_cases) - len(unmapped_pilot), "unmapped_case_ids": unmapped_pilot,
                            "blocks": len(pilot["blocks"]), "pools": len(pilot["pools"]), "signers": len(pilot["actors"]), "role_hashes": len(pilot["hashes"])},
         "frame": {"scanned_candidate_rows": len(pool), "mapped_with_sender_data": len(mapped), "unmapped_candidate_case_ids": unmapped_candidate,
                   "pilot_exclusions_nonexclusive": dict(excluded_counts), "eligible_after_pilot_exclusion": len(eligible),
+                  "excluded_by_frozen_token_scope": token_scope_exclusions,
                   "connected_components": len(ordered), "component_sizes_descending": sorted([len(group) for group in ordered], reverse=True),
                   "selected_one_per_component": len(selected), "selected_scope_status_counts": dict(Counter(item["scope_gate_status"] for item in selected))},
+        "scan_window_independence_audit": scan_window_audit,
         "rpc_hosts": rpc.source,
         "read_only_rpc_calls": rpc.calls,
         "selection_file": str(output_jsonl.relative_to(ROOT)),
         "selection_sha256": sha256(output_jsonl),
-        "limitations": ["Scope-unverified cases are not enrolled into a confirmatory denominator.", "The random-block screen is a candidate sample, not a prevalence or recall sample.", "This scan found no candidate passing the frozen ordinary-token scope gate; no original replay or counterfactual was run."],
+        "candidate_audit_file": str(audit_path.relative_to(ROOT)),
+        "candidate_audit_sha256": sha256(audit_path),
+        "limitations": ["Scope-unverified cases are not enrolled into a confirmatory denominator.", "The random-block screen is a candidate sample, not a prevalence or recall sample.", "A selected case with MISSING_SCOPE_RECORD must pass the frozen scope gate before original replay; counterfactuals require a matched original replay."],
     }
     output_json.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({"summary": str(output_json.relative_to(ROOT)), "selection": str(output_jsonl.relative_to(ROOT)), **summary["frame"]}, indent=2))
+    print(json.dumps({"summary": str(output_json.relative_to(ROOT)), "selection": str(output_jsonl.relative_to(ROOT)),
+                      "candidate_audit": str(audit_path.relative_to(ROOT)),
+                      "scan_window_overlaps": scan_window_audit["overlaps"], **summary["frame"]}, indent=2))
     return 0
 
 

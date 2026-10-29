@@ -1,0 +1,38 @@
+{
+  "case_count": 1,
+  "case_results": "data\\manifests\\pilot-victim-economics-cases-20261029T101835710340Z.jsonl",
+  "case_results_sha256": "3e180552180b5c7fe2d5038c91be9ec9980b3d8dace6b30f37a4199b6984159b",
+  "case_snapshot": "data\\manifests\\RPC14428248_87d9ea70.economics-input.jsonl",
+  "case_snapshot_sha256": "dade46ae128829c0241fdbd5b9674a7388fa065778ba08959bd8a0e733cb8372",
+  "checkpoint": "data\\raw\\victim-economics-20261029T101826287602Z",
+  "checkpoint_plan_sha256": "3bc16887eecf6c6670e2a877983f7ce1a3834f4ed3e5cd962d82d9c2dfb061c9",
+  "counterfactual_balance_observations_complete": 1,
+  "created_at_utc": "2026-10-29T10:18:35.713647+00:00",
+  "economics_scope": "Exact input/output token flows, victim gas fees, minimum-output margins and state-derived balances at the victim boundary; no cross-asset or USD valuation.",
+  "full_protocol_valid_branches": 0,
+  "limitations": [
+    "State-derived balanceOf/static reads use the same proof-backed EVM replay state, not a second independent client.",
+    "A protocol-invalid full branch can still have a valid prefix through the victim; it remains excluded from the full-branch count.",
+    "No USD prices, LP inventory valuation, attacker ownership, aggregate attacker profit, loss, intent, or final sandwich classification is established."
+  ],
+  "original_balance_observations_complete": 1,
+  "schema_version": 1,
+  "strata": {
+    "background_same_pool_swap": {
+      "cases": 1,
+      "counterfactual_balance_observations_complete": 1,
+      "full_branches_valid": 0,
+      "gas_balance_matches_counterfactual": 1,
+      "gas_balance_matches_original": 1,
+      "input_balance_matches_signed_amount_counterfactual": 1,
+      "input_balance_matches_signed_amount_original": 1,
+      "original_balance_observations_complete": 1,
+      "output_above_minimum_counterfactual": 1,
+      "output_above_minimum_original": 1,
+      "output_balance_matches_log_counterfactual": 1,
+      "output_balance_matches_log_original": 1
+    }
+  },
+  "summary_csv": "data\\manifests\\pilot-victim-economics-summary-20261029T101835710340Z.csv",
+  "summary_csv_sha256": "89d4ce2c1a70fc48475ca8a404b1afd845f041100509091009e10f34665ea688"
+}

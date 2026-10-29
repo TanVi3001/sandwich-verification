@@ -1,0 +1,303 @@
+{
+  "compiler": {
+    "version": "0.4.10+commit.f0d539ae"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "name",
+        "outputs": [
+          {
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_spender",
+            "type": "address"
+          },
+          {
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "approve",
+        "outputs": [
+          {
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "totalSupply",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_from",
+            "type": "address"
+          },
+          {
+            "name": "_to",
+            "type": "address"
+          },
+          {
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "transferFrom",
+        "outputs": [
+          {
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "decimals",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint8"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [
+          {
+            "name": "_owner",
+            "type": "address"
+          }
+        ],
+        "name": "balanceOf",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [],
+        "name": "symbol",
+        "outputs": [
+          {
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": false,
+        "inputs": [
+          {
+            "name": "_to",
+            "type": "address"
+          },
+          {
+            "name": "_value",
+            "type": "uint256"
+          }
+        ],
+        "name": "transfer",
+        "outputs": [
+          {
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "constant": true,
+        "inputs": [
+          {
+            "name": "_owner",
+            "type": "address"
+          },
+          {
+            "name": "_spender",
+            "type": "address"
+          }
+        ],
+        "name": "allowance",
+        "outputs": [
+          {
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "payable": false,
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "name": "dutchAuction",
+            "type": "address"
+          },
+          {
+            "name": "owners",
+            "type": "address[]"
+          },
+          {
+            "name": "tokens",
+            "type": "uint256[]"
+          }
+        ],
+        "payable": false,
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Transfer",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Approval",
+        "type": "event"
+      }
+    ],
+    "devdoc": {
+      "author": "Stefan George - <stefan.george@consensys.net>\r",
+      "methods": {
+        "allowance(address,address)": {
+          "details": "Returns number of allowed tokens for given address.\r",
+          "params": {
+            "_owner": "Address of token owner.\r",
+            "_spender": "Address of token spender.\r"
+          },
+          "return": "Returns remaining allowance for spender.\r"
+        },
+        "approve(address,uint256)": {
+          "details": "Sets approved amount of tokens for spender. Returns success.\r",
+          "params": {
+            "_spender": "Address of allowed account.\r",
+            "_value": "Number of approved tokens.\r"
+          },
+          "return": "Returns success of function call.\r"
+        },
+        "balanceOf(address)": {
+          "details": "Returns number of tokens owned by given address.\r",
+          "params": {
+            "_owner": "Address of token owner.\r"
+          },
+          "return": "Returns balance of owner.\r"
+        },
+        "transfer(address,uint256)": {
+          "details": "Transfers sender's tokens to a given address. Returns success.\r",
+          "params": {
+            "_to": "Address of token receiver.\r",
+            "_value": "Number of tokens to transfer.\r"
+          },
+          "return": "Returns success of function call.\r"
+        },
+        "transferFrom(address,address,uint256)": {
+          "details": "Allows allowed third party to transfer tokens from one address to another. Returns success.\r",
+          "params": {
+            "_from": "Address from where tokens are withdrawn.\r",
+            "_to": "Address to where tokens are sent.\r",
+            "_value": "Number of tokens to transfer.\r"
+          },
+          "return": "Returns success of function call.\r"
+        }
+      },
+      "title": "Gnosis token contract\r"
+    },
+    "userdoc": {
+      "methods": {}
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "GnosisToken.sol": "GnosisToken"
+    },
+    "libraries": {},
+    "optimizer": {
+      "enabled": false,
+      "runs": 200
+    },
+    "remappings": []
+  },
+  "sources": {
+    "GnosisToken.sol": {
+      "keccak256": "0xe1a922dc61c8e2584cdd85e95ccee49454b01a05dc9a45bb81e14551312d6174",
+      "urls": [
+        "bzzr://0eb1f1cbd854f91d64e6b32535b849ba0b193a52997a6ba2900e91c59450e0ca"
+      ]
+    }
+  },
+  "version": 1
+}

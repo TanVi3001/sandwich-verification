@@ -1,0 +1,29 @@
+{
+  "address": "0x607f4c5bb672230e8672085532f7e901544a7375",
+  "compiler": "0.4.8+commit.60cc1668",
+  "contract": "RLC.sol:RLC",
+  "metadata_path": "data/research/token-sources/sourcify-rlc-20261029T161328Z/metadata.json",
+  "metadata_sha256": "39290ce0723849a963ae7c180b239c72faf4ccfa2ad71803a0cf10fc875840da",
+  "name": "iExec RLC (RLC)",
+  "runtime_code_hash": "0xda9df4866469cd7a4255a79ad6a938d5fac56e3a10b1df91906b26e5e8b66908",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-rlc-20261029T161328Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "ea77dfaf062bb6ea879e30437066394c937d008d194b823a0448dfdafc00264c",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 3043,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 5127,
+      "original_name": "RLC.sol",
+      "path": "data/research/token-sources/sourcify-rlc-20261029T161328Z/sources/RLC.sol",
+      "sha256": "c99201c473fea9dbaf2f2d0c3b931f3ab2bd25be236fc6e2c876e2233a846bac"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x607f4c5bb672230e8672085532f7e901544a7375?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2026-03-19T20:30:06Z"
+}

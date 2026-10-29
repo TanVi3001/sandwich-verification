@@ -1,0 +1,106 @@
+{
+  "all_checks_passed": true,
+  "case_id": "RIS_9b868e474b7b_f181e339",
+  "checks": {
+    "case_scope_and_bundle_anchor": true,
+    "counterfactual_complete_valid": true,
+    "exploratory_only_exclusion_recorded": true,
+    "original_replay_matched": true,
+    "parent_slot8_proof_verified": true,
+    "pool_event_original_recurrence_reproduced": true,
+    "pool_event_uses_verified_parent_proof": true,
+    "scope_hash_and_parent_anchor": true,
+    "scoped_output_comparable_and_hash_linked": true,
+    "source_full_audit_hash": true
+  },
+  "comparison": {
+    "absolute_method_difference_bps_of_actual_output": 46.45792324812494,
+    "actual_output_raw": "34286737001509303788924",
+    "amount_out_min_raw": "33421498920861823718515",
+    "amount_out_min_status_disagrees": false,
+    "effect_direction_disagrees": true,
+    "full_evm_effect_raw": "-21882172626101845440",
+    "full_evm_remove_output_raw": "34264854828883201943484",
+    "material_disagreement": false,
+    "materiality_threshold_bps": 100,
+    "method_difference_raw": "-159289059604476486587",
+    "output_asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "pool_event_effect_raw": "137406886978374641147",
+    "pool_event_remove_output_raw": "34424143888487678430071"
+  },
+  "counterfactual": {
+    "full_block_valid": true,
+    "retained_transactions": 179,
+    "status": "COUNTERFACTUAL_REPLAYED"
+  },
+  "evidence": {
+    "case": {
+      "path": "data/manifests/RIS_9b868e474b7b_f181e339.pool-event-case.json",
+      "sha256": "cf5bb7a01481c0b14cd69c36fbf8d0c21292a4397d2e89b6c32c1cd2c04726ec"
+    },
+    "comparator": {
+      "path": "data/manifests/RIS_9b868e474b7b_f181e339.pool-event-v1-proof-backed-exploratory.json",
+      "sha256": "8ee02d4ec8656fe6aacd772ceb9c3b57c2bd9e88ade729f9e5ccb59bb5a535f4"
+    },
+    "comparator_script": {
+      "path": "scripts/compare_pool_event_baseline.py",
+      "sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7"
+    },
+    "counterfactual_report": {
+      "path": "artifacts/runs/20261029T143815010888Z_evm_remove_suspects_784c8b38/report.json",
+      "sha256": "a55bd0bc6d51594e2b8102194cbb3a68a4066d0dcb7025ed4e1cb98447000ea6"
+    },
+    "decoder_script": {
+      "path": "scripts/derive_scoped_victim_output.py",
+      "sha256": "9edb646fe760b06edc96b4daeddb42b0d7e79b66738409260617a16cbe7eebf7"
+    },
+    "full_replay_audit": {
+      "path": "data/manifests/RIS_9b868e474b7b_f181e339.full-replay-audit.json",
+      "sha256": "78aeb39f7713d63ad5db3d56df3472eeff06771733c673719661303d44e36244"
+    },
+    "original_report": {
+      "path": "artifacts/runs/20261029T142755289167Z_evm_original_f91974df/report.json",
+      "sha256": "f332828e2615404a62bb5e99b911dd4c1f9474a682ca13501e8f7ac426c12cc6"
+    },
+    "proof": {
+      "path": "data/raw/20261029T155538Z_RIS_9b868e474b7b_f181e339_parent_reserves/parent-reserves.json",
+      "sha256": "043d39dd8d2ce17d807ca58d7c409f792e2746e21982f18aeab7ef31e0e821e5"
+    },
+    "proof_input": {
+      "path": "data/manifests/RIS_9b868e474b7b_f181e339.parent-proof-input.json",
+      "sha256": "1a449c671d92b872cb089bb6ca9e66d3c1fb931ddf17501c0fb7f45a2d47171d"
+    },
+    "raw_proof": {
+      "path": "data/raw/20261029T155538Z_RIS_9b868e474b7b_f181e339_parent_reserves/eth_getProof.json",
+      "sha256": "87d984adf999dcc02f9f1e7fba577bd1014a09690e0b50e173f091cbd7f81bb8"
+    },
+    "scope": {
+      "path": "data/manifests/RIS_9b868e474b7b_f181e339.scope.json",
+      "sha256": "4617c74b0896b8cb7c994c363de98b0eb63b0599b7fbb4188eb462e85b0ed5b3"
+    },
+    "scoped_output": {
+      "path": "data/manifests/RIS_9b868e474b7b_f181e339.scoped-output.json",
+      "sha256": "a73ee98a61abf9794bce6dc08cd3d8d402a0bcd2f08f9fe67d4648e6a577f619"
+    }
+  },
+  "limitations": [
+    "Post-hoc external feasibility case; not confirmatory.",
+    "Pool-event v1 is a limited pair-state model and does not model router, token, nonce, funding, gas, or whole-block semantics.",
+    "No sandwich, common ownership, intent, attacker profit, or realized victim-loss conclusion follows."
+  ],
+  "original_replay": {
+    "difference_count": 0,
+    "matched": true,
+    "transactions": 181
+  },
+  "parent_reserves": {
+    "parent_state_root": "0x2c38be9d2f3d3e56ba41d25fcfb4c682f3b25117e692497f21c66c407c7f032c",
+    "reserve0_raw": "5078588304875081152881154",
+    "reserve1_raw": "14609024656631973905760",
+    "rpc_calls": 4,
+    "slot": "0x8",
+    "verified": true
+  },
+  "schema_version": 1,
+  "status": "PROOF_BACKED_POOL_EVENT_COMPLETED_EXPLORATORY"
+}

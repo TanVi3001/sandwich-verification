@@ -1,0 +1,26 @@
+{
+  "block_range": [
+    13171667,
+    15500000
+  ],
+  "candidate_rows": 0,
+  "created_at_utc": "2026-10-29T15:29:26.354514+00:00",
+  "error": "Could not draw non-overlapping windows",
+  "error_type": "ValueError",
+  "failed_before_rpc_client_initialization": true,
+  "inputs": {
+    "pool_exclusion_manifest": "data/manifests/rpc-pilot-primary-external-pool-exclusions-20261029-v5.json",
+    "pool_exclusion_sha256": "d76f19fb2d23836f4a3c3a29a65f2a61156fc8988d9d5eb54e3ddb8c63c593f2",
+    "prior_scan_manifest_count": 45,
+    "prior_scan_manifest_source": "data/manifests/rpc-candidate-run-20261029T152847Z_761c4c22.json excluded_scan_manifests; its audit verified all 45 manifest hashes and 3,551 prior windows."
+  },
+  "raw_directory_created": false,
+  "recovery": "Reduced the next request to 10 windows; seed 20261067 completed with checksum and zero-overlap audit.",
+  "requested_windows": 40,
+  "rpc_calls": 0,
+  "run_manifest_created": false,
+  "schema_version": 1,
+  "seed": 20261066,
+  "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+  "window_size": 500
+}

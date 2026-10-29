@@ -1,0 +1,121 @@
+{
+  "candidate_pool_path": "data\\manifests\\rpc-candidate-pool-20261029T091231Z_b4d493b1.jsonl",
+  "candidate_pool_sha256": "b005b94ea388b21794bae7e08ff626072c0cfd9056f9cf84ce6ea6edb838f84c",
+  "created_at_utc": "2026-10-29T09:30:00Z",
+  "new_sampled_blocks": 100000,
+  "new_window_count": 100,
+  "overlap_count": 0,
+  "overlaps": [],
+  "prior_manifest_files": 24,
+  "prior_manifest_inputs": [
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261028T173623Z_fe363d1d.json",
+      "sha256": "92bea594c2b3a663cfc06bb4f40ca546926672e13953b7b16e6584ec8f00a527"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261028T184603Z_fe363d1d.json",
+      "sha256": "3b38b2bef5d3a187556f1a8c5edd3de1a097f1e90b503d8202e2c4c3e646bf99"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261028T184857Z_fe363d1d.json",
+      "sha256": "d58bee020e918da88851d01005febd297ea12d02512a0b5b15a712fa3acfd148"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261028T190200Z_a869051f.json",
+      "sha256": "8bfeca325af3a5d8f73c55da27ee3bf15a60b75aec8fd95796cc4f68d48f5039"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261028T190433Z_a869051f.json",
+      "sha256": "6ca336a20727e28b56ae3bcd836369df17b51e79d8564340388fceaaab0a749a"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261028T191110Z_d0b672ff.json",
+      "sha256": "3bf669ab1805c0be2694ee6de4e76a5666ff415ab893e1b1a943ee06140d2230"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T051153Z_e743bf89.json",
+      "sha256": "b6a5828a282a7bb21158748a9086ab3219724c28c5ff757552d7d035a65b5d02"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T051916Z_911cb894.json",
+      "sha256": "4715557086d21927028ef020191dd9e6723184df6ec124b8e3109efa0c239df9"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T053326Z_6899cb31.json",
+      "sha256": "7181a3d0670be38b1b1a3f011c519b986e6505a96cb9dfe930782488eb1816ef"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T054201Z_3570d155.json",
+      "sha256": "56281ba21f255142f4add2333f05c89fe68b0aafed94a59da89babc83942800f"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T054423Z_3570d155.json",
+      "sha256": "99119425ee8ca4844307a13ebf1ce7d15e7a8af535be2b8015d5531404961bb5"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T054852Z_3570d155.json",
+      "sha256": "b83f7e2ad9d6f4f659e24cc602d4e38112364dcf85a9a079b548f736749bd94a"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T054957Z_3570d155.json",
+      "sha256": "5dd7cf231d9b0884e797c11bf08ee07890029324ccbe7bb952b2b2a4c17bf05e"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T062519Z_aa35ba46.json",
+      "sha256": "10637d0a8fc18550a3ba72c671f683039718e3fed0dd0e72037becfa000d3341"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T063334Z_3706cb1a.json",
+      "sha256": "43f9a6548e7c0a072543afca994c42d500fe404b35d8e3087bd95255601eadab"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T073614Z_3706cb1a.json",
+      "sha256": "c76886f9dc427930a28db654aa0d1331606fc7e203fe4a15e1968ace65269e24"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T080508Z_3706cb1a.json",
+      "sha256": "c63ac51e4e2d523a809b1ef06707060381e644e332f6d5f2a7bd7c372f4c9e4b"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T080636Z_3706cb1a.json",
+      "sha256": "801c5012ebd1ff7091ef5cbd9026dc6f9281151f828bfa15c71b06a1b43f8530"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T080717Z_3706cb1a.json",
+      "sha256": "d487cc023756bd444ba88f03c26108c4afb6bb1719b513b74bb8f07f5ea8b6ab"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T080756Z_3706cb1a.json",
+      "sha256": "ae26490a3ee27072ba99841b14858ffd727e217f14fc64928a5de08fd869c796"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T081707Z_3706cb1a.json",
+      "sha256": "aae40d079ad03dfde8ae68194986e6d7e9fb0a7893e7f7ee53f000d00742e4ac"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T081745Z_3706cb1a.json",
+      "sha256": "8a45a1846b1175fb9dd833fe29f2006a1cbd854c529b33de671094489d01e6d0"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T081830Z_3706cb1a.json",
+      "sha256": "60cf3184340a6847577c68443090e386d57d6849f8b6577326fd22a5bc247fb3"
+    },
+    {
+      "path": "data\\manifests\\rpc-candidate-run-20261029T081939Z_3706cb1a.json",
+      "sha256": "f9b3c72732b6eb683e25b1037c81a176534ec661b1c9144d6b356008d306bb43"
+    }
+  ],
+  "prior_unique_sampled_blocks": 919000,
+  "prior_unique_windows": 919,
+  "prior_window_records_in_manifests": 2109,
+  "run_manifest": "data/manifests/rpc-candidate-run-20261029T091231Z_b4d493b1.json",
+  "run_manifest_sha256": "61139bd8b8cd04b5b56bfedb3faf959ac72e391d343929522a85070a369456ae",
+  "scanner_sha256": "b4d493b15bdb1e4259d69f00f5591813277ef076e90c8ca397c0916a51b4ade1",
+  "scope_results_path": "data\\manifests\\rpc-candidate-scope-20261029T091231Z_b4d493b1.jsonl",
+  "scope_results_sha256": "3e4862fb4b4c23d941f6e5ab05d476d7e7f0dd556f436693a53e65d824d7d970",
+  "seed": 20261043,
+  "status": "NO_OVERLAP_TO_PRIOR_SCAN_WINDOWS",
+  "token_registry_snapshot": "data/manifests/token-scope-registry-snapshot-20261029T090054Z.json",
+  "token_registry_snapshot_sha256": "ded35a62b623326b2929542157619ee4da53f8716b48d2f9dee230e10c6c80a0",
+  "total_unique_sampled_blocks_after_run": 1019000
+}

@@ -1,0 +1,29 @@
+{
+  "address": "0x8762db106b2c2a0bccb3a80d1ed41273552616e8",
+  "compiler": "0.4.24+commit.e67f0147",
+  "contract": "ReserveRightsToken.sol:ReserveRightsToken",
+  "metadata_path": "data/research/token-sources/sourcify-rsr-20261029T161344Z/metadata.json",
+  "metadata_sha256": "75968cbb3d47eee23000ea619d81a951f8b530ded3504f8104ccc048617c4046",
+  "name": "Reserve Rights (RSR)",
+  "runtime_code_hash": "0x2dcc18b1245bbd9240a91cd2de6edcc5ca8b1b285419a86554c6106db0bd4c27",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-rsr-20261029T161344Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "0f4c83a17ea4a86865475ccd0728463540b29da124ec1fe1a7b0f17b513b299a",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 4427,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 17961,
+      "original_name": "ReserveRightsToken.sol",
+      "path": "data/research/token-sources/sourcify-rsr-20261029T161344Z/sources/ReserveRightsToken.sol",
+      "sha256": "0a01a292a9fa1c0132c425bcad11a7cccdd697846d211e46e1450bd75bfd9964"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x8762db106b2c2a0bccb3a80d1ed41273552616e8?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T15:33:56Z"
+}

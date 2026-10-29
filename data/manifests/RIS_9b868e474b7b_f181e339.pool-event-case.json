@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "case_id": "RIS_9b868e474b7b_f181e339",
+  "block_hash": "0x79f697e4bfe48ff8f9ef6a0b6c9bd191cf20c83027fa4466453042216e10130a",
+  "bundle": "data/raw/20261029T141450042018Z_RIS_9b868e474b7b_f181e339_6f1d1d89",
+  "parent_hash": "0x341992b1f9c6eacd0ff6e5e3ff75e20fddc2ad07968430342357dfea97d337df",
+  "parent_state_root": "0x2c38be9d2f3d3e56ba41d25fcfb4c682f3b25117e692497f21c66c407c7f032c",
+  "pool": "0x0379da7a5895d13037b6937b109fa8607a659adf",
+  "source_arm": "external_candidate_feasibility",
+  "primary_stratum": "disagreement_revert_ambiguous",
+  "confirmatory_status": "FEASIBILITY_ONLY_NOT_CONFIRMATORY",
+  "scope": {
+    "sidecar": "data/manifests/RIS_9b868e474b7b_f181e339.scope.json",
+    "status": "SCOPE_VERIFIED"
+  },
+  "original_run": "artifacts/runs/20261029T142755289167Z_evm_original_f91974df",
+  "counterfactual": {
+    "run": "artifacts/runs/20261029T143815010888Z_evm_remove_suspects_784c8b38",
+    "full_block_execution_complete": true,
+    "victim_output_comparable": true
+  },
+  "victim_tx": "0xf181e339f9122bf84f9d855e3c53a0bebe6259ca40d2279efa2b9917ffdfc6db",
+  "suspect_role_hashes_unlabeled": [
+    "0xe97c7f684e73827546d4aa6db1414afd996adccf00a471e1216c437abeb03b5f",
+    "0xf181e339f9122bf84f9d855e3c53a0bebe6259ca40d2279efa2b9917ffdfc6db",
+    "0x0b07e2aadd8ee05d2cafdb031c06e3486d8f714a10e328e7a5bf783d60ffc292"
+  ],
+  "source_lineage": {
+    "dataset": "Rolling in the Shadows, shard 2",
+    "source_sha256": "2aa4d02d2a1b6ce9019d4e6d1b0316e9f2e9a2301e6508dc765aaf75b2ca5567",
+    "component_id": "adaf17c2fe2bbd68",
+    "component_size": 1433,
+    "eligible_cases_in_component": 30,
+    "case_inclusion_probability": 0.03333333333333333,
+    "component_inclusion_probability": 1.0,
+    "independence_caveat": "No direct overlap with the listed pilot and selected arms was found; this candidate source overlaps the pilot source and selection followed feasibility outcome inspection. Excluded from confirmatory inference."
+  }
+}

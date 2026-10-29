@@ -1,0 +1,44 @@
+{
+  "chain_id": 1,
+  "created_at_utc": "2026-10-29T14:10:01.435722+00:00",
+  "review_limitation": "Source semantics were manually reviewed; each research candidate still needs parent-state code proof and protocol scope review.",
+  "runtime_rpc": "https://eth-mainnet.public.blastapi.io",
+  "source": "Sourcify API v2 full contract response",
+  "tokens": [
+    {
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "compiler": "0.5.12+commit.7709ece9",
+      "contract": "/nix/store/w5qm70gq7qwa3087hknnddpy3acn8fnp-dss/dapp/dss/src/dai.sol:Dai",
+      "manifest_path": "data/research/token-sources/sourcify-dai-20261029T141000Z/manifest.json",
+      "manifest_sha256": "bc2d25e77c38fd441154594b30da41f164cf6c893a98451b5e4ffc1c39999cd3",
+      "metadata_path": "data/research/token-sources/sourcify-dai-20261029T141000Z/metadata.json",
+      "metadata_sha256": "8cc21db50eabda67f1469db0f40102fb559fa83247890dfe2436d70e0c5c69b0",
+      "name": "Dai Stablecoin (DAI)",
+      "runtime_code_hash": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-dai-20261029T141000Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "c9b0cd7f2868f760ac2e0fdb8c63a0c291f83baadd6232865f197e5d3b6f1570",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "source_files": [
+        {
+          "bytes": 5650,
+          "original_name": "/nix/store/w5qm70gq7qwa3087hknnddpy3acn8fnp-dss/dapp/dss/src/dai.sol",
+          "path": "data/research/token-sources/sourcify-dai-20261029T141000Z/sources/dapp/dss/src/dai.sol",
+          "sha256": "abd0be4568fef540f914bb91f679f614652eb733c01e399ebbc4755428c3eb4d"
+        },
+        {
+          "bytes": 1834,
+          "original_name": "/nix/store/w5qm70gq7qwa3087hknnddpy3acn8fnp-dss/dapp/dss/src/lib.sol",
+          "path": "data/research/token-sources/sourcify-dai-20261029T141000Z/sources/dapp/dss/src/lib.sol",
+          "sha256": "b61d213bdfa2bc483d2d12937ea2c1272c40b3086774e82429916bcaf3b45909"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x6b175474e89094c44da98b954eedeac495271d0f?fields=all",
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "sourcify_verified_at": "2026-10-08T13:01:31Z"
+    }
+  ]
+}

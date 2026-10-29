@@ -1,0 +1,159 @@
+{
+  "artifacts": {
+    "bundle_manifest": {
+      "path": "data/raw/20261029T100330998385Z_RPC14428248_87d9ea70_ac038f92/manifest.json",
+      "sha256": "24a189ddeff6c6dd91dc2c816727070423ccfb977f6a0b548248ffb3d00379a7"
+    },
+    "counterfactual_report": {
+      "path": "artifacts/runs/20261029T101500749995Z_evm_remove_suspects_74a9f59a/report.json",
+      "sha256": "18269fb0a470fb151c9eede4a07bb55f90ae58f52e169e5bf6cced5b57d038c2"
+    },
+    "economics_aggregate": {
+      "path": "data/manifests/pilot-victim-economics-aggregate-20261029T102002292454Z.json",
+      "sha256": "ed59fbb7b921ddd4b3173e68bf239ee652bcbcbcf54b63ae228809eb264e6b9b"
+    },
+    "economics_cases": {
+      "path": "data/manifests/pilot-victim-economics-cases-20261029T102002292454Z.jsonl",
+      "sha256": "0e820d18ff87261ff716ef708d4e4546cefabb10304c07f0e832ee31e4f1ae70"
+    },
+    "frame": {
+      "path": "data/manifests/rpc-holdout-seed-20261044-v1.json",
+      "sha256": "535c2ff97603c9460843d3f1e864a5a7002cadb07240a3f3ffb4392a6b695099"
+    },
+    "frame_audit": {
+      "path": "data/manifests/rpc-holdout-seed-20261044-v1-audit.jsonl",
+      "sha256": "839ceb251f1fea5266c99a55b8c6621eedf9140e0f768056856f73a6b7512641"
+    },
+    "frame_selection": {
+      "path": "data/manifests/rpc-holdout-seed-20261044-v1.jsonl",
+      "sha256": "a96357215af1487eea911ac14c77200d8f95ed3dd55eaf99b623db4e9d11704c"
+    },
+    "nonce_audit": {
+      "path": "data/manifests/RPC14428248_87d9ea70.nonce-dependency-v2.json",
+      "sha256": "0058e1724ca306514e85df68337976b421331b9c1b4e941251b886e0441a1fb5"
+    },
+    "original_report": {
+      "path": "artifacts/runs/20261029T100341258515Z_evm_original_cf0c439a/report.json",
+      "sha256": "5923d8d3c236b3980c2bb30de70c89c138cfeb83f58c82e15bfcd71734d0e606"
+    },
+    "parent_reserves": {
+      "path": "data/manifests/RPC14428248_87d9ea70.parent-reserves.json",
+      "sha256": "6a9ffd9a96065a0d47e251b133ff0a84f7c2d6614a197800af079896355ee1e2"
+    },
+    "pool_event_comparison": {
+      "path": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory-v3.json",
+      "sha256": "81e262c9ef073cde27be68d7befebdf38abe0d7ec166464b4d767c0a1e0945d7"
+    },
+    "raw_checkpoint": {
+      "path": "data/raw/20261029T094909Z_public_rpc_v2_b4d493b1/checkpoint.json",
+      "sha256": "17701b04be4f1914dc8c198b17321c9840aff67a231fe3a2b2b1d4ffd6c36f8c"
+    },
+    "replay_adapter": {
+      "path": "data/manifests/rpc-holdout-seed-20261044-v1-replay-scope.json",
+      "sha256": "4e50db587c17c3dab3ecf9b3d94bf2ac174589f44222beab66cf07ff1c08ecff"
+    },
+    "review_packet_checksums": {
+      "path": "data/research/holdout-2026-10/review-packets-rpc-seed-20261044-v1/packet-checksums.json",
+      "sha256": "807bbd9f71b36dc55a06348fc1a2f93e47acd64a5606c3201657d9ba8bed26fa"
+    },
+    "scanner_run": {
+      "path": "data/manifests/rpc-candidate-run-20261029T100234Z_b4d493b1.json",
+      "sha256": "6b633652c69991c4d48669ca20e400b9cae411253aefb556a5a5c6b5c0bf064e"
+    },
+    "scope": {
+      "path": "data/manifests/RPC14428248_87d9ea70.scope.json",
+      "sha256": "e49c4ca2dc82077f0be09d64813be40312a83e298bb00d872d96379da5544b7f"
+    },
+    "scoped_output": {
+      "path": "data/manifests/RPC14428248_87d9ea70.scoped-output-v2.json",
+      "sha256": "5600863dc4c0d5c12cbf4b24a13e200fb4355c3be65643b0a4f63b84ca00f0e7"
+    }
+  },
+  "case_id": "RPC14428248_87d9ea70",
+  "economics": {
+    "amount_out_min_raw": "6616736613085189068701",
+    "common_numeraire_valuation": null,
+    "counterfactual_gas_fee_wei": "2333073115890396",
+    "counterfactual_input_spend_raw": "2000000000000000000",
+    "counterfactual_output_raw": "6928520013701768658326",
+    "counterfactual_prefix_status": "BALANCES_AND_GAS_RECONCILED",
+    "original_gas_fee_wei": "2123629795527084",
+    "original_input_spend_raw": "2000000000000000000",
+    "original_output_raw": "6617073208957493751507",
+    "original_status": "BALANCES_AND_GAS_RECONCILED",
+    "output_delta_horizon": "VICTIM_TRANSACTION_INCLUSIVE_PREFIX_ONLY",
+    "output_delta_raw": "311446804744274906819"
+  },
+  "interpretation": "One primary-random-block feasibility case; not part of the registered completed 385-case confirmatory sample. A matched victim-prefix output does not make the later-invalid full-block branch valid or establish sandwich intent, harm, ownership, or profit.",
+  "original_replay": {
+    "block_transactions": 178,
+    "matched": true,
+    "status": "ORIGINAL_REPLAY_MATCHED",
+    "transactions_compared": 178
+  },
+  "parent_reserves": {
+    "parent_state_root": "0x08e6bf8823fb5cc19196e4206582f06410150e46a25beb4a6c0388ca729dd5fd",
+    "proof_verified": true,
+    "reserve0": "417937341834223873702807",
+    "reserve1": "118286674367597182358",
+    "storage_slot": "0x8"
+  },
+  "pool_event_v1": {
+    "confirmatory_eligible": false,
+    "material_disagreement": false,
+    "original_pair_recurrence_reproduced": true,
+    "paired_victim_horizon_comparable": true,
+    "pool_vs_full_evm_prefix_difference_bps": 0.0,
+    "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED"
+  },
+  "remove_suspects": {
+    "failure_at_original_index": 3,
+    "failure_kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+    "full_block_complete": false,
+    "protocol_valid": false,
+    "removed_same_signer_nonce": 59171,
+    "status": "INCONCLUSIVE",
+    "victim_index": 2,
+    "victim_output_comparable_at_prefix": true,
+    "victim_prefix_delta_percent": "4.70671541494616029975278079108184505908698070509476140050846",
+    "victim_prefix_delta_raw": "311446804744274906819",
+    "victim_status": 1
+  },
+  "review": {
+    "directory": "data/research/holdout-2026-10/review-packets-rpc-seed-20261044-v1/",
+    "labels_received": 0,
+    "packets_prepared": 2,
+    "status": "PENDING_TWO_DISTINCT_REVIEWERS"
+  },
+  "sampling": {
+    "arm": "primary_random_block",
+    "candidate_count": 1,
+    "confirmatory_eligible": false,
+    "frame_status": "FEASIBILITY_FRAME_ONLY_NOT_CONFIRMATORY",
+    "new_blocks_sampled": 100000,
+    "new_scan_overlaps_prior_windows": 0,
+    "pilot_overlap": [],
+    "prior_unique_blocks": 1019000,
+    "scope_verified_count": 1,
+    "seed": 20261044,
+    "selected_components": 1,
+    "total_unique_blocks": 1119000,
+    "windows": 100
+  },
+  "schema_version": 1,
+  "scope": {
+    "assessment": "canonical Uniswap V2; Router02 one-hop exact-input; reviewed ordinary transfer",
+    "block_hash": "0x4d1eba94b833af949ae2ef0a0b86642bfa968f562c8d1509952d9c49dd74940c",
+    "block_number": 14428248,
+    "parent_state_root": "0x08e6bf8823fb5cc19196e4206582f06410150e46a25beb4a6c0388ca729dd5fd",
+    "pool": "0xb6909b960dbbe7392d405429eb2b3649752b4838",
+    "route": "WETH -> BAT",
+    "status": "SCOPE_VERIFIED",
+    "token": "BAT"
+  },
+  "status": "MACHINE_FEASIBILITY_COMPLETE_HUMAN_LABELS_PENDING",
+  "superseded_artifacts_manifest": {
+    "path": "data/manifests/RPC14428248_87d9ea70.superseded-artifacts.json",
+    "sha256": "207039dbeddc215b4194de2ff6183dbdc2ab020acad2551e5e0820aa1d42e798"
+  }
+}

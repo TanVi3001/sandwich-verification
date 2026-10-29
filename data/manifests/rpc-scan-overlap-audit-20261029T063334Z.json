@@ -1,0 +1,71 @@
+{
+  "conclusion": "No new candidate rows exist in this scan to enroll or replay; prior cases in sampled-window intersections are surfaced for leakage/component audit.",
+  "new_candidate_count": 0,
+  "new_scan_manifest": "data\\manifests\\rpc-candidate-run-20261029T063334Z_3706cb1a.json",
+  "new_scan_manifest_sha256": "43f9a6548e7c0a072543afca994c42d500fe404b35d8e3087bd95255601eadab",
+  "new_scan_seed": 20261033,
+  "new_scan_windows": 100,
+  "overlap_details": [
+    {
+      "new_window": [
+        14127591,
+        14128590
+      ],
+      "overlap": [
+        14127591,
+        14127845
+      ],
+      "overlap_blocks": 255,
+      "prior_sources": [
+        "data\\manifests\\rpc-candidate-run-20261028T190200Z_a869051f.json",
+        "data\\manifests\\rpc-candidate-run-20261028T190433Z_a869051f.json"
+      ],
+      "prior_window": [
+        14126846,
+        14127845
+      ]
+    },
+    {
+      "new_window": [
+        14530396,
+        14531395
+      ],
+      "overlap": [
+        14531317,
+        14531395
+      ],
+      "overlap_blocks": 79,
+      "prior_sources": [
+        "data\\manifests\\rpc-candidate-run-20261028T191110Z_d0b672ff.json"
+      ],
+      "prior_window": [
+        14531317,
+        14532316
+      ]
+    },
+    {
+      "new_window": [
+        14560559,
+        14561558
+      ],
+      "overlap": [
+        14560701,
+        14561558
+      ],
+      "overlap_blocks": 858,
+      "prior_sources": [
+        "data\\manifests\\rpc-candidate-run-20261028T191110Z_d0b672ff.json"
+      ],
+      "prior_window": [
+        14560701,
+        14561700
+      ]
+    }
+  ],
+  "overlapping_block_count_sum": 1192,
+  "overlapping_window_pairs": 3,
+  "prior_candidate_case_ids_in_overlap_windows": [],
+  "prior_scanner_manifests_checked": 14,
+  "prior_unique_windows_checked": 620,
+  "status": "WINDOW_OVERLAP_AUDIT_COMPLETE_NO_NEW_CANDIDATES"
+}

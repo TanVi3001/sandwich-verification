@@ -1,0 +1,12 @@
+{
+    "cases":  [
+                  {
+                      "case_id":  "RPC13056927_bd6e3a7c",
+                      "bundle":  "data/raw/20261029T121049596231Z_RPC13056927_bd6e3a7c_0e1c464b",
+                      "scope":  "data/manifests/RPC13056927_bd6e3a7c.scope.json",
+                      "witness":  "data/raw/20261029T113125Z_public_rpc_v2_b4d493b1/RPC13056927_bd6e3a7c.witness.json",
+                      "stratum":  "adjacent",
+                      "arm":  "primary_random_block_feasibility"
+                  }
+              ]
+}

@@ -1,0 +1,120 @@
+{
+  "all_checks_passed": true,
+  "checks": {
+    "all_exploratory_excluded": true,
+    "all_parent_proofs_verified": true,
+    "no_amount_out_min_disagreement": true,
+    "no_material_disagreement": true,
+    "one_effect_direction_disagreement": true,
+    "seven_unique_cases": true,
+    "six_zero_one_nonzero": true
+  },
+  "confirmatory_effective_n": 0,
+  "descriptive_summary": {
+    "amount_out_min_status_disagreement_cases": 0,
+    "cases": 7,
+    "direction_disagreement_cases": 1,
+    "inference": "These post-hoc, component/source-linked feasibility cases are not an independent sample; do not estimate a population disagreement rate or claim method validity/failure.",
+    "material_disagreement_cases": 0,
+    "nonzero_difference_cases": 1,
+    "proof_verified_cases": 7,
+    "zero_method_difference_cases": 6
+  },
+  "exploratory_cases": [
+    {
+      "amount_out_min_status_disagrees": false,
+      "artifact": "data/manifests/RPC13540927_329a3d1b.pool-event-v1-proof-backed-exploratory-v2.json",
+      "case_id": "RPC13540927_329a3d1b",
+      "confirmatory_eligible": false,
+      "difference_bps": 0.0,
+      "effect_direction_disagrees": false,
+      "material_disagreement": false,
+      "proof_verified": true,
+      "sha256": "49ed16afa424662b37513e72e71448ab13bb21fda3ba7833556ac61ad7d76d14",
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "victim_horizon": null
+    },
+    {
+      "amount_out_min_status_disagrees": false,
+      "artifact": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory-v3.json",
+      "case_id": "RPC14428248_87d9ea70",
+      "confirmatory_eligible": false,
+      "difference_bps": 0.0,
+      "effect_direction_disagrees": false,
+      "material_disagreement": false,
+      "proof_verified": true,
+      "sha256": "81e262c9ef073cde27be68d7befebdf38abe0d7ec166464b4d767c0a1e0945d7",
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "victim_horizon": "victim_transaction_inclusive_prefix_only"
+    },
+    {
+      "amount_out_min_status_disagrees": false,
+      "artifact": "data/manifests/RPC15098161_c92e22f2.pool-event-v1-proof-backed-exploratory.json",
+      "case_id": "RPC15098161_c92e22f2",
+      "confirmatory_eligible": false,
+      "difference_bps": 0.0,
+      "effect_direction_disagrees": false,
+      "material_disagreement": false,
+      "proof_verified": true,
+      "sha256": "f11fcb318250cfbbd746ce019402768a6ef898920eba20c00010e626239425b0",
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "victim_horizon": "victim_transaction_inclusive_prefix_only"
+    },
+    {
+      "amount_out_min_status_disagrees": false,
+      "artifact": "data/manifests/RPC15413917_cfac8b23.pool-event-v1-proof-backed-exploratory.json",
+      "case_id": "RPC15413917_cfac8b23",
+      "confirmatory_eligible": false,
+      "difference_bps": 0.0,
+      "effect_direction_disagrees": false,
+      "material_disagreement": false,
+      "proof_verified": true,
+      "sha256": "79c356bd219943f143cbcc4dc7ce1a58ce2cd862dbcefc3fbcfed6add860d47c",
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "victim_horizon": "full_valid_block_victim_step"
+    },
+    {
+      "amount_out_min_status_disagrees": false,
+      "artifact": "data/manifests/rpc-holdout-seed-20261046-RPC13056927_bd6e3a7c-pool-event-v1-exploratory.json",
+      "case_id": "RPC13056927_bd6e3a7c",
+      "confirmatory_eligible": false,
+      "difference_bps": 0.0,
+      "effect_direction_disagrees": false,
+      "material_disagreement": false,
+      "proof_verified": true,
+      "sha256": "3b51bdd1f11096a01e4232743024919a19dbb50aebb0018276c5e10fdfdccbb5",
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "victim_horizon": "full_valid_block_victim_step"
+    },
+    {
+      "amount_out_min_status_disagrees": false,
+      "artifact": "data/manifests/rpc-holdout-seed-20261046-RPC14856486_ab75600d-pool-event-v1-exploratory.json",
+      "case_id": "RPC14856486_ab75600d",
+      "confirmatory_eligible": false,
+      "difference_bps": 0.0,
+      "effect_direction_disagrees": false,
+      "material_disagreement": false,
+      "proof_verified": true,
+      "sha256": "58f41543020310be9c9eda891c496be5b670609a8e04491ede839b1fd53a71ae",
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "victim_horizon": "full_valid_block_victim_step"
+    },
+    {
+      "amount_out_min_status_disagrees": false,
+      "artifact": "data/manifests/RIS_9b868e474b7b_f181e339.pool-event-v1-proof-backed-exploratory.json",
+      "case_id": "RIS_9b868e474b7b_f181e339",
+      "confirmatory_eligible": false,
+      "difference_bps": 46.45792324812494,
+      "effect_direction_disagrees": true,
+      "material_disagreement": false,
+      "proof_verified": true,
+      "sha256": "8ee02d4ec8656fe6aacd772ceb9c3b57c2bd9e88ade729f9e5ccb59bb5a535f4",
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "victim_horizon": "full_valid_block_victim_step"
+    }
+  ],
+  "materiality_threshold_bps": 100,
+  "model": "pool-event-v1",
+  "schema_version": 1,
+  "status": "DESCRIPTIVE_FEASIBILITY_ONLY"
+}

@@ -1,0 +1,743 @@
+{
+  "compiler": {
+    "version": "0.7.6+commit.7338295f"
+  },
+  "language": "Solidity",
+  "output": {
+    "abi": [
+      {
+        "inputs": [
+          {
+            "internalType": "contract RocketStorageInterface",
+            "name": "_rocketStorageAddress",
+            "type": "address"
+          },
+          {
+            "internalType": "contract IERC20",
+            "name": "_rocketTokenRPLFixedSupplyAddress",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "constructor"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Approval",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "time",
+            "type": "uint256"
+          }
+        ],
+        "name": "RPLFixedSupplyBurn",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": false,
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "inflationCalcTime",
+            "type": "uint256"
+          }
+        ],
+        "name": "RPLInflationLog",
+        "type": "event"
+      },
+      {
+        "anonymous": false,
+        "inputs": [
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "indexed": true,
+            "internalType": "address",
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "indexed": false,
+            "internalType": "uint256",
+            "name": "value",
+            "type": "uint256"
+          }
+        ],
+        "name": "Transfer",
+        "type": "event"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "owner",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          }
+        ],
+        "name": "allowance",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "approve",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          }
+        ],
+        "name": "balanceOf",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "burn",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "account",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "burnFrom",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "decimals",
+        "outputs": [
+          {
+            "internalType": "uint8",
+            "name": "",
+            "type": "uint8"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "subtractedValue",
+            "type": "uint256"
+          }
+        ],
+        "name": "decreaseAllowance",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getInflationCalcTime",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getInflationIntervalRate",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getInflationIntervalStartTime",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getInflationIntervalTime",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "pure",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getInflationIntervalsPassed",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "getInflationRewardsContractAddress",
+        "outputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "spender",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "addedValue",
+            "type": "uint256"
+          }
+        ],
+        "name": "increaseAllowance",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "inflationCalculate",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "inflationMintTokens",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "name",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "uint256",
+            "name": "_amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "swapTokens",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "symbol",
+        "outputs": [
+          {
+            "internalType": "string",
+            "name": "",
+            "type": "string"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "totalSupply",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "totalSwappedRPL",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "recipient",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "transfer",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "sender",
+            "type": "address"
+          },
+          {
+            "internalType": "address",
+            "name": "recipient",
+            "type": "address"
+          },
+          {
+            "internalType": "uint256",
+            "name": "amount",
+            "type": "uint256"
+          }
+        ],
+        "name": "transferFrom",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
+          }
+        ],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      },
+      {
+        "inputs": [],
+        "name": "version",
+        "outputs": [
+          {
+            "internalType": "uint8",
+            "name": "",
+            "type": "uint8"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      }
+    ],
+    "devdoc": {
+      "kind": "dev",
+      "methods": {
+        "allowance(address,address)": {
+          "details": "See {IERC20-allowance}."
+        },
+        "approve(address,uint256)": {
+          "details": "See {IERC20-approve}. Requirements: - `spender` cannot be the zero address."
+        },
+        "balanceOf(address)": {
+          "details": "See {IERC20-balanceOf}."
+        },
+        "burn(uint256)": {
+          "details": "Destroys `amount` tokens from the caller. See {ERC20-_burn}."
+        },
+        "burnFrom(address,uint256)": {
+          "details": "Destroys `amount` tokens from `account`, deducting from the caller's allowance. See {ERC20-_burn} and {ERC20-allowance}. Requirements: - the caller must have allowance for ``accounts``'s tokens of at least `amount`."
+        },
+        "decimals()": {
+          "details": "Returns the number of decimals used to get its user representation. For example, if `decimals` equals `2`, a balance of `505` tokens should be displayed to a user as `5,05` (`505 / 10 ** 2`). Tokens usually opt for a value of 18, imitating the relationship between Ether and Wei. This is the value {ERC20} uses, unless {_setupDecimals} is called. NOTE: This information is only used for _display_ purposes: it in no way affects any of the arithmetic of the contract, including {IERC20-balanceOf} and {IERC20-transfer}."
+        },
+        "decreaseAllowance(address,uint256)": {
+          "details": "Atomically decreases the allowance granted to `spender` by the caller. This is an alternative to {approve} that can be used as a mitigation for problems described in {IERC20-approve}. Emits an {Approval} event indicating the updated allowance. Requirements: - `spender` cannot be the zero address. - `spender` must have allowance for the caller of at least `subtractedValue`."
+        },
+        "getInflationCalcTime()": {
+          "returns": {
+            "_0": "uint256 Last timestamp since inflation was calculated"
+          }
+        },
+        "getInflationIntervalRate()": {
+          "returns": {
+            "_0": "uint256 The current inflation rate per interval"
+          }
+        },
+        "getInflationIntervalStartTime()": {
+          "returns": {
+            "_0": "uint256 The current block to begin inflation at"
+          }
+        },
+        "getInflationIntervalTime()": {
+          "returns": {
+            "_0": "uint256 how many seconds to calculate inflation at"
+          }
+        },
+        "getInflationIntervalsPassed()": {
+          "returns": {
+            "_0": "uint256 Time intervals since last update"
+          }
+        },
+        "getInflationRewardsContractAddress()": {
+          "returns": {
+            "_0": "address The rewards pool contract address"
+          }
+        },
+        "increaseAllowance(address,uint256)": {
+          "details": "Atomically increases the allowance granted to `spender` by the caller. This is an alternative to {approve} that can be used as a mitigation for problems described in {IERC20-approve}. Emits an {Approval} event indicating the updated allowance. Requirements: - `spender` cannot be the zero address."
+        },
+        "inflationCalculate()": {
+          "details": "Function to compute how many tokens should be minted",
+          "returns": {
+            "_0": "A uint256 specifying number of new tokens to mint"
+          }
+        },
+        "inflationMintTokens()": {
+          "details": "Mint new tokens if enough time has elapsed since last mint",
+          "returns": {
+            "_0": "A uint256 specifying number of new tokens that were minted"
+          }
+        },
+        "name()": {
+          "details": "Returns the name of the token."
+        },
+        "swapTokens(uint256)": {
+          "details": "Swap current RPL fixed supply tokens for new RPL 1:1 to the same address from the user calling it",
+          "params": {
+            "_amount": "The amount of RPL fixed supply tokens to swap"
+          }
+        },
+        "symbol()": {
+          "details": "Returns the symbol of the token, usually a shorter version of the name."
+        },
+        "totalSupply()": {
+          "details": "See {IERC20-totalSupply}."
+        },
+        "transfer(address,uint256)": {
+          "details": "See {IERC20-transfer}. Requirements: - `recipient` cannot be the zero address. - the caller must have a balance of at least `amount`."
+        },
+        "transferFrom(address,address,uint256)": {
+          "details": "See {IERC20-transferFrom}. Emits an {Approval} event indicating the updated allowance. This is not required by the EIP. See the note at the beginning of {ERC20}. Requirements: - `sender` and `recipient` cannot be the zero address. - `sender` must have a balance of at least `amount`. - the caller must have allowance for ``sender``'s tokens of at least `amount`."
+        }
+      },
+      "version": 1
+    },
+    "userdoc": {
+      "kind": "user",
+      "methods": {
+        "getInflationCalcTime()": {
+          "notice": "Get the last time that inflation was calculated at"
+        },
+        "getInflationIntervalRate()": {
+          "notice": "The current inflation rate per interval (eg 1000133680617113500 = 5% annual)"
+        },
+        "getInflationIntervalStartTime()": {
+          "notice": "The current block to begin inflation at"
+        },
+        "getInflationIntervalTime()": {
+          "notice": "How many seconds to calculate inflation at"
+        },
+        "getInflationIntervalsPassed()": {
+          "notice": "Compute interval since last inflation update (on call)"
+        },
+        "getInflationRewardsContractAddress()": {
+          "notice": "The current rewards pool address that receives the inflation"
+        }
+      },
+      "version": 1
+    }
+  },
+  "settings": {
+    "compilationTarget": {
+      "/contracts/contract/token/RocketTokenRPL.sol": "RocketTokenRPL"
+    },
+    "evmVersion": "istanbul",
+    "libraries": {},
+    "metadata": {
+      "bytecodeHash": "ipfs"
+    },
+    "optimizer": {
+      "enabled": true,
+      "runs": 15000
+    },
+    "remappings": []
+  },
+  "sources": {
+    "/contracts/contract/RocketBase.sol": {
+      "keccak256": "0xe71610672ad67d994e7bba1491f7b4dbd99beec30b1bf2b2981213a93124ce36",
+      "license": "GPL-3.0-only",
+      "urls": [
+        "bzz-raw://9a88a2527b9dd4c833ce5139c3aceeb58b79662b0e79bc9cdee36a161adfc998",
+        "dweb:/ipfs/QmVhyU4MMvpYSJ1E5383nCQqn84SzaK4rquUoeQBFTcyuc"
+      ]
+    },
+    "/contracts/contract/token/RocketTokenRPL.sol": {
+      "keccak256": "0x3c605344598fc3c1b38badce64386a871014556702571be1575720cf733ad6a7",
+      "license": "GPL-3.0-only",
+      "urls": [
+        "bzz-raw://81cb152165c8a161c054f2e599d87ddd178c5305cd79438596156595489a73d4",
+        "dweb:/ipfs/QmSiJcEadHE8GwHK91KsGt2QM8QVMYouR8Ud8ic5Lfym4W"
+      ]
+    },
+    "/contracts/interface/RocketStorageInterface.sol": {
+      "keccak256": "0xad099744642b934fe16147dc375c3aecb59951cef79c4f8a8cefb6887324a1ca",
+      "license": "GPL-3.0-only",
+      "urls": [
+        "bzz-raw://8c64c55b811927bb98004e4c9d088d4156a050f1b8ce2b6802ff6810a44572d4",
+        "dweb:/ipfs/QmV2u5GD5Prf5XQKKZAMXLpxFHdT9giwk4ToQenbFDjLHt"
+      ]
+    },
+    "/contracts/interface/RocketVaultInterface.sol": {
+      "keccak256": "0x2d564e78b48447fbb5b0ddb73a82b20afc47d2e4cd3c0c75567cff7f7aa6d988",
+      "license": "GPL-3.0-only",
+      "urls": [
+        "bzz-raw://ef080ebc3a7f2c698f72636cafcc42c109be664d0f5216fe3029c8c96423da97",
+        "dweb:/ipfs/QmdYn77xpiBm5tBJWFDR6WvM3oWyxFVEtM2c2EJHHmMPdj"
+      ]
+    },
+    "/contracts/interface/dao/protocol/settings/RocketDAOProtocolSettingsInflationInterface.sol": {
+      "keccak256": "0x80bb6388f261e51736043c1f0f849961b8adcc6805fb6ff811e64740e368bd6a",
+      "license": "GPL-3.0-only",
+      "urls": [
+        "bzz-raw://6b39e4cbf620a506934870e576e66f35546d0bbb9f46d92281512c75c3273a65",
+        "dweb:/ipfs/QmZA5ZeusXZ1xyrBqjuLmnw6K8AdLcBW2WD7LebdVfoZP1"
+      ]
+    },
+    "/contracts/interface/token/RocketTokenRPLInterface.sol": {
+      "keccak256": "0x627002bbccad6795be1f653d3e4865553d4ae68ee49d0b85c030f137a322c658",
+      "license": "GPL-3.0-only",
+      "urls": [
+        "bzz-raw://4ba11d4a108bbe8f5ae915b6349a0b98fdd65f22536edc324a9cc3961bd30854",
+        "dweb:/ipfs/QmUviJsSn5Yp2jf7zoHvPVRDEs92E4WRbMxzCmMYjxBjPt"
+      ]
+    },
+    "@openzeppelin/contracts/math/SafeMath.sol": {
+      "keccak256": "0xcc78a17dd88fa5a2edc60c8489e2f405c0913b377216a5b26b35656b2d0dab52",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://526dc85e1f9b9b45830e202568d267d93dde7a4fcccf4ad7798dadcd92304d3c",
+        "dweb:/ipfs/QmaoXMB972J3cSDLtBq3xBo4jLwqD2uzXTwujtSPqkYVhR"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol": {
+      "keccak256": "0xca0c2396dbeb3503b51abf4248ebf77a1461edad513c01529df51850a012bee3",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://991b44ff44e0496e8554a90f4c0512c28faed45104d40430019f3c67ea67740e",
+        "dweb:/ipfs/Qmc3nRapVbcctELoZS5qe17zLkFB3bETBfwzCTMF1CSuGE"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol": {
+      "keccak256": "0x9c0eb3b0e11d2480d49991dc384f1e5f9c9b9967cc81944d50916a9b9c6c4984",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://99e4033d778624992e86f0b6d801a4f6d7b5c0cd5c79c1296be90a051ad5f5af",
+        "dweb:/ipfs/QmShYmkUqh6pDEeoWadZ24icmCr4C2Xys1uE5boivPmbwf"
+      ]
+    },
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol": {
+      "keccak256": "0x5f02220344881ce43204ae4a6281145a67bc52c2bb1290a791857df3d19d78f5",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://24427744bd3e6cb73c17010119af12a318289c0253a4d9acb8576c9fb3797b08",
+        "dweb:/ipfs/QmTLDqpKRBuxGxRAmjgXt9AkXyACW3MtKzi7PYjm5iMfGC"
+      ]
+    },
+    "@openzeppelin/contracts/utils/Context.sol": {
+      "keccak256": "0x8d3cb350f04ff49cfb10aef08d87f19dcbaecc8027b0bed12f3275cd12f38cf0",
+      "license": "MIT",
+      "urls": [
+        "bzz-raw://ded47ec7c96750f9bd04bbbc84f659992d4ba901cb7b532a52cd468272cf378f",
+        "dweb:/ipfs/QmfBrGtQP7rZEqEg6Wz6jh2N2Kukpj1z5v3CGWmAqrzm96"
+      ]
+    }
+  },
+  "version": 1
+}

@@ -1,10 +1,18 @@
 # sandwich-verification
 
-## Current research status — 2026-10-28
+Current evidence and remaining research gates are summarized in the [project status report](docs/project-status-2026-10-29.md).
+
+## Current research status — 2026-10-29
+
+**Expanded literature check (2026-10-29):** The exact full-retained-transaction removal and victim-horizon estimand remains distinguishable in the bounded review, but novelty for counterfactual replay, sandwich simulation, or victim-cost measurement is not supported. Recent S&P, FC, CCS, NDSS, and ACM TWEB work covers those broader pieces, while Bend-MEV’s public PRD already states the general remove/replay idea. Phase 3/4 remains **NO-GO** until an independent powered sample establishes a consequential gap. See the [major-venue review](docs/phase3-major-venues-review-20261029.md).
+
+**Latest feasibility continuation (seeds 20261046–20261048):** Cross-seed audit found 14 mapped candidates in five connected components; seed 20261048 added no component. `RPC13026211_18474157` is one new feasibility component with matched original and removal replay, but its proof-backed pool-event baseline failed the original-event gate. `RPC14249223_d78e18b9` has a matched original and full removal branch, but its victim reverted, so there is no paired output delta. The CRV/WETH case now has matched original replay, a valid remove-suspects branch, reconciled victim-boundary economics, and a proof-backed exploratory pool-event comparison; it overlaps an existing component. The batch adds one independent feasibility component but zero confirmatory or human-labeled cases. See the [seed 20261046 feasibility report](docs/seed-20261046-feasibility-report.md).
+
+**Paired comparison protocol (internal v1):** A fixed-input Uniswap V2 pool-event baseline now has a prospective protocol and reproducible sample-size calculation. Under the stated 5% vs 10% material-disagreement scenario, the exact one-sided design requires 169 effective, independently sampled, pool-baseline-comparable cases (212 enrolled with a 20% reserve). The feasibility case's parent slot-8 proof has now been verified against its pinned parent state root, and the comparator was rerun: pool-event and full-EVM removal outputs match exactly. This case remains excluded from confirmation because its outcome was inspected before protocol v1 was frozen. The current 385-primary target is usable only if selection and effective-comparable counts meet the protocol. See the [protocol](docs/pool-only-comparison-protocol-20261029.md), [sample plan](data/manifests/pool-event-v1-sample-size-20261029.json), [versioned reserve manifest](data/manifests/RPC13540927_329a3d1b.parent-reserves.json), and [proof-backed exploratory comparison](data/manifests/RPC13540927_329a3d1b.pool-event-v1-proof-backed-exploratory-v2.json).
 
 Phase 2 is **DONE for the documented 30-case pilot and related-baseline reproduction scope**. The bounded Phase 3 review is complete, but the decision remains **NO-GO for a novelty claim or Phase 4 method work**: a similar removal/replay concept exists in a product specification, no runnable same-intervention published baseline or baseline failure was established, no independent gold labels exist, and one nonce-gap case does not establish a recurring subgroup. The current 30 cases remain exploratory and `INCONCLUSIVE` for final sandwich classification. See the [Phase 3 review](docs/phase3-gap-review-20261028.md), [frozen labeling protocol](docs/labeling-protocol-2026-10.md), and [research decision](docs/research-gap-decision-2026-10.md).
 
-**Holdout collection (2026-10-29): PARTIAL; 0 scope-qualified independent random-block components from the current scan.** Across 25,000 sampled blocks and 372,798 Swap logs, 19 candidate rows formed one independent component after pilot exclusion; 18 USDC cases are outside the frozen ordinary-transfer scope, and the one ordinary-token scope-pass case shares a pool with the pilot. No original replay, counterfactual, or new labels were opened. See the [holdout feasibility audit](docs/holdout-feasibility-audit-20261029.md). The powered target remains 385 primary and 291 external completed independent cases, and Phase 4 remains **NO-GO**.
+**Holdout collection (2026-10-29): feasibility only.** A checkpointed 500-window scan (500,000 sampled blocks; 1,770,319 Swap logs) yielded one pilot-independent, scope-verified WBTC/WETH case. Original replay matched 494/494 transactions; remove-suspects replay executed the 492 retained transactions. A pinned Router02 log decoder and victim-boundary balance replay agree: the remove-suspects victim output is +0.4798235546 ETH gross (+0.49998%), while victim gas is 0.001525042 ETH higher, leaving +0.4782985126 ETH net account-balance difference at that boundary. This is an intervention-specific observation, not a sandwich label or attacker/victim harm finding. Eleven further seeded scans added 399,000 sampled blocks and 8,278 Swap logs. Ten yielded no candidate; one yielded a scope-passed candidate, excluded before replay because one signer overlapped with the pilot. The new proof-backed pool-event comparison is 0 bps different from full-EVM removal on the inspected case, so it remains feasibility evidence only. The latest window audit checked 820 prior unique windows and found no overlap among 99 new windows. No human labels have been returned; 385-primary / 291-external targets remain unmet and Phase 4 remains **NO-GO**. See the [holdout audit](docs/holdout-feasibility-audit-20261029.md), [scan overlap audit](data/manifests/rpc-scan-overlap-audit-20261029T081939Z.json), [case report](data/manifests/rpc-holdout-case-RPC13540927_329a3d1b-20261029.json), [proof-backed comparison](data/manifests/RPC13540927_329a3d1b.pool-event-v1-proof-backed-exploratory-v2.json), [victim-boundary economics](data/manifests/pilot-victim-economics-cases-20261029T062724539789Z.jsonl), and [nonce audit](data/manifests/RPC13540927_329a3d1b.nonce-dependency-v3.json).
 
 Repo GitHub **private**: [TanVi3001/sandwich-verification](https://github.com/TanVi3001/sandwich-verification), nhánh `main`.
 
@@ -104,4 +112,85 @@ The remove-suspects comparison question is now locked, and a separate `reorder-v
 
 The exact precision/power plan calls for 281 independent candidate cases to test precision 0.90 against 0.85 (one-sided alpha 0.05, power 0.80), and 385 effective cases to estimate nonce dependency within a 95% Wilson margin of ±5 percentage points. The separate external arm targets 97 cases per stratum. These are planning targets, not achieved sample sizes.
 
-The registered random-block scan found five candidates, but none is both pilot-independent and scope-verified. Two external feasibility cases passed scope; one original replay matched and its remove-suspects branch exposed a nonce gap after the successful victim. The second original replay remains `MISSING_STATE`, so no counterfactual was run. This gives one descriptive nonce-dependency observation, not a rate. Blinded packet templates are prepared, but no human reviews have been submitted. **Phase 4 remains NO-GO.** See the [holdout report](docs/holdout-design-20261029.md), [progress ledger](docs/progress.md), and [separate reviewer packets](data/research/holdout-2026-10/review-packets-20261029-v1/).
+The follow-up random-block scan screened 500 checkpointed 1,000-block windows, then excluded pilot pools and USDC under the frozen token rule. It produced one pilot-independent, scope-verified WBTC/WETH case. Its full-block original replay matched 494/494 transactions; the remove-suspects branch executed the remaining 492 transactions. A scoped native-ETH decoder and proof-backed victim-boundary balance replay agree: gross victim output delta is +0.4798235546 ETH, and the same-account net balance delta after victim gas is +0.4782985126 ETH. These are intervention-specific measurements, not a sandwich label or proof of attacker profit/intent. The case has blank double-blind packets for two different reviewers; no human labels have been returned. The 385-primary / 291-external targets are not met and **Phase 4 remains NO-GO**. See the [case audit](data/manifests/rpc-holdout-case-RPC13540927_329a3d1b-20261029.json), [holdout audit](docs/holdout-feasibility-audit-20261029.md), [progress ledger](docs/progress.md), and [review packets](data/research/holdout-2026-10/review-packets-rpc-primary-20261029-v2/).
+
+## Latest independent scan — 2026-10-29
+
+The ordinary-transfer registry now includes seven additional Sourcify source/runtime reviews (LINK, SUSHI, YFI, COMP, CRV, ZRX, BAT). A 100-window scan sampled 100,000 non-overlapping blocks and found two scope-verified candidates in one pool-connected component; one pilot-independent case, `RPC15016908_9241c5a7` (YFI/WETH), was selected. Its original replay matched 342/342 transactions. The remove-suspects branch completed 340 retained transactions, while the victim reverted with `INSUFFICIENT_OUTPUT_AMOUNT`; therefore no paired output delta or comparator result exists. Original victim balances and gas reconcile, parent reserves are proof-verified, and the pool-only quote is below `amountOutMin`. The case-wise nonce audit found no protocol-invalid nonce condition. Two blind packets are ready, but there are no human annotations. The case is feasibility-only; holdout targets and Phase 4 remain **NO-GO**. See the [case audit](data/manifests/RPC15016908_9241c5a7.feasibility-audit.json), [progress entry](docs/progress.md#source-expansion-and-seed-20261043-pilot-independent-feasibility-case--2026-10-29), and [holdout audit](docs/holdout-feasibility-audit-20261029.md).
+
+Another 100-window random-block scan (seed `20261044`) added a pilot-independent BAT/WETH feasibility case. The original matched 178/178 transactions; suspect removal made the full block nonce-invalid after a successful victim. The victim-prefix output rose 4.706715%, and the proof-backed pool-event model returned the same victim-prefix output (0 bps difference). This is not a valid full-block result or a confirmatory observation. Victim balances and gas reconcile on both prefixes. Two blank blind-review packets are ready, with no human labels. See the [case audit](data/manifests/RPC14428248_87d9ea70.feasibility-audit.json) and [holdout report](docs/holdout-feasibility-audit-20261029.md); the registered sample targets and Phase 4 remain **NO-GO**.
+
+### Seed 20261045 feasibility extension
+
+A later random-block seed selected two additional pilot-independent scope-pass candidates from separate components. Both originals matched (317/317 and 316/316). One removal branch is invalid after a nonce gap despite a successful victim prefix; the other completes the block but the victim reverts, so no paired output exists. A parent-root proof and exploratory pool-event comparison are supported only for the first case; the model and EVM prefix agree at 0 bps. Victim-boundary economics is recorded for both without common-numeraire valuation. The cases are not confirmatory, human review is still pending, and 385-primary / 291-external labeled targets remain unmet. See the [batch report](docs/seed-20261045-feasibility-report.md), [machine audit](data/manifests/rpc-holdout-seed-20261045-v1-feasibility-audit.json), and [review packets](data/research/holdout-2026-10/review-packets-rpc-seed-20261045-v1/).
+
+
+## Latest continuation ? external shard 2 case 5 (2026-10-29)
+
+A corrected-registry re-screen produced a feasibility case at block 11,577,854. Its original replay matched all 181 transactions; after that, the remove-suspects branch validly executed all 179 retained transactions. Victim-boundary DAI balance/log output and CASH input/gas reconcile; the intervention-specific branch delta is ?21.882172626101845440 DAI. It is not a sandwich or realized-loss finding. The case is post-hoc and not confirmatory; the sample targets and human double-label gate remain unmet. See [case evidence](docs/seed-20261029-external-case5-evidence.md) and [full replay audit](data/manifests/RIS_9b868e474b7b_f181e339.full-replay-audit.json).
+
+Its parent reserve slot-8 proof is now verified, and proof-backed pool-event v1 reproduces the original pair events. The pool-event and full-EVM removal outputs differ by 46.4579 bps of actual output and disagree on effect direction, below the registered 100 bps materiality cutoff; both pass `amountOutMin`. This remains an exploratory single-case measurement. See its [proof-backed comparison](data/manifests/RIS_9b868e474b7b_f181e339.pool-event-v1-proof-backed-exploratory.json) and [parent reserve record](data/raw/20261029T155538Z_RIS_9b868e474b7b_f181e339_parent_reserves/parent-reserves.json).
+
+The corrected-registry seed 20261053 scan added 50,000 non-overlapping sampled blocks, 3,189 Swap logs, and zero candidate rows. Seed 20261054 could not draw 100 additional disjoint 1,000-block windows from the remaining gaps and made no RPC call. Seed 20261055 then sampled 100 disjoint 500-block windows and produced one post-hoc scope-passed feasibility case; see the report below.
+
+### Seed 20261055 replay and comparator
+
+A corrected-registry scan of 100 disjoint 500-block windows (50,000 blocks) produced one scope-verified DAI/WETH feasibility candidate. Original replay matched 196/196 transactions; the later remove-suspects branch executed all 194 retained transactions. Victim-boundary balances and gas reconcile. Removal changes the victim output by +0.007148080680227383 DAI and adds 0.000149430192709728 ETH in victim gas; no cross-asset net valuation is available. A parent slot-8 proof was verified and pool-event v1 matched the EVM removal output exactly (0 bps), but this post-hoc case is excluded from confirmation. Two blind packet copies are prepared and blank; there are no human labels. The 385-primary / 291-external / 169-comparator targets remain unmet and Phase 4 is **NO-GO**. See the [case evidence](docs/seed-20261055-case-evidence.md), [full audit](data/manifests/RPC15413917_cfac8b23.full-replay-audit.json), and [review packets](data/research/holdout-2026-10/review-packets-rpc-seed-20261055-RPC15413917-v1/).
+
+### Seed 20261056 screening
+
+A further 20,000 disjoint sampled blocks (40 ? 500) produced 1,407 Swap logs and zero candidates under the full rule. Checksums and window exclusions passed against 3,151 prior windows with no overlap. This adds search coverage only; the sample-size and human-label gates remain unmet. See the [screening report](docs/seed-20261056-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed56.json).
+
+### Seed 20261057 component exclusion
+
+A 20,000-block scan found one scope-passed adjacent DAI/WETH candidate. Cross-seed grouping showed it uses the same pool as the completed seed-55 DAI/WETH case, so it was excluded before bundle collection and replay. Pool exclusions v5 now blocks this repeated component in later scans. See the [screening report](docs/seed-20261057-screening-report.md) and [component audit](data/manifests/RPC14336626_bb130565.cross-arm-overlap-audit.json).
+
+### Seed 20261058 screening
+
+A further 20,000 blocks in 40 disjoint 500-block windows yielded 104 Swap logs and zero candidates. The v5 pool exclusions and 3,231 earlier scan windows were checksum-verified; no window overlap was found. See the [screening report](docs/seed-20261058-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed58.json).
+
+### Seed 20261059 screening
+
+Another 20,000 sampled blocks (40 ? 500) yielded 120 Swap logs and no candidates. Checksums passed against 3,271 previous windows with zero overlap. See the [screening report](docs/seed-20261059-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed59.json).
+
+### Seed 20261060 screening
+
+The 20,000-block scan (40 ? 500) yielded 105 Swap logs and no candidates. Checksums passed against 3,311 prior windows with zero overlap. See the [report](docs/seed-20261060-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed60.json).
+
+### Seed 20261061 screening
+
+The 20,000-block scan (40 ? 500) yielded 82 Swap logs and no candidates. Checksums passed against 3,351 earlier windows with zero overlap. See the [report](docs/seed-20261061-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed61.json).
+
+### Seed 20261062 screening
+
+A further 20,000-block scan produced 123 Swap logs and no candidates. Checksums passed against 3,391 prior windows with zero overlap. See the [report](docs/seed-20261062-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed62.json).
+
+### Seed 20261063 screening
+
+A 20,000-block scan yielded 101 Swap logs and zero candidates; checksums passed against 3,431 prior windows with no overlap. See the [screening report](docs/seed-20261063-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed63.json).
+
+### Seed 20261064 screening
+
+A further 20,000-block scan collected 111 Swap logs and found no candidates. Checksums passed against 3,471 previous windows with zero overlap. See the [screening report](docs/seed-20261064-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed64.json).
+
+### Seed 20261065 screening
+
+A 20,000-block scan yielded 96 Swap logs and no candidate. Checksums passed against 3,511 earlier windows with no overlap. See the [screening report](docs/seed-20261065-screening-report.md) and [audit](data/manifests/rpc-candidate-window-overlap-audit-seed65.json).
+
+### Reduced-window continuation (seeds 20261066?20261067)
+
+The 40-window request could not draw enough non-overlapping windows and stopped before RPC. A 10-window retry sampled 5,000 blocks, collected 19 Swap logs, and found no candidate. Checksums passed against 3,551 previous windows with zero overlap. See the [report](docs/seed-20261067-screening-report.md).
+
+### Reduced-window continuation (seeds 20261068?20261069)
+
+The 20-window request failed before RPC because too few disjoint windows remained. A 10-window retry sampled 5,000 blocks, collected 32 Swap logs, and found no candidate. Its checksums passed against 3,561 prior windows with zero overlap. See the [report](docs/seed-20261068-69-screening-report.md).
+
+### Search continuation through seeds 20261080–20261095
+
+Fourteen completed disjoint scans covered 53,000 pre-Merge blocks, collected 250 Swap logs, and emitted zero candidates. The latest six scans (seeds 90–95) added 24,000 blocks and 115 Swap logs; all raw/source checksums and no-overlap audits pass. Across successful seeds 71–86 and 89–95, recorded scan coverage totals 67,500 blocks and 322 Swap logs. See the [consolidated report](docs/seed-20261080-95-screening-report.md), [attempt ledger](data/manifests/rpc-candidate-scan-attempts-20261029.json), and [window-audit script](scripts/audit_rpc_candidate_windows.py). These narrow post-hoc scans add no eligible case; the 385 primary / 291 external / 169 effective comparator targets remain unmet, there are no human double-review labels, and Phase 4 remains **NO-GO**.
+
+The proof-backed exploratory pool-event aggregate contains seven cases: six exact matches, one 46.46 bps difference, one effect-direction disagreement, and zero confirmatory cases. See the [aggregate](data/manifests/pool-event-v1-feasibility-aggregate-20261029.json) and [case5 proof/comparator report](docs/seed-20261029-external-case5-evidence.md). A working [feasibility manuscript](docs/paper-draft-feasibility.md) consolidates the project evidence while preserving the open scientific gates.
+
+## Source/runtime expansion and seeds 20261096-20261097 - 2026-10-29
+
+Fifteen new token source/runtime snapshots were reviewed. The strict token registry now contains 26 contracts: GNO, GRT, LRC, and RPL were added after ordinary transfer review; eleven tokens with unresolved proxies or nonstandard/conditional transfer behavior were excluded. Seeds 20261096-20261097 used that registry to scan 170 disjoint 250-block windows (42,500 blocks), collected 773 Swap logs from 38 non-excluded canonical pairs, and produced zero candidates. Both audits passed their prior-window comparisons and all raw/output/pool/registry checksums. It added no replay case or human label. See the [token review](docs/token-source-review.md), [scan report](docs/seed-20261096-screening-report.md), and the [seed96 audit](data/manifests/rpc-candidate-window-overlap-audit-seed96.json) / [seed97 audit](data/manifests/rpc-candidate-window-overlap-audit-seed97.json). The 385-primary / 291-external / 169-comparator targets and human double-review gate remain unmet; Phase 4 remains **NO-GO**.

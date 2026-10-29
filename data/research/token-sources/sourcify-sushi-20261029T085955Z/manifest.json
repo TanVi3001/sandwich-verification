@@ -1,0 +1,29 @@
+{
+  "address": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+  "compiler": "0.6.12+commit.27d51765",
+  "contract": "SushiToken.sol:SushiToken",
+  "metadata_path": "data/research/token-sources/sourcify-sushi-20261029T085955Z/metadata.json",
+  "metadata_sha256": "54ecb9a947bdc2399f4d2253d1b6671bcc6ae74b9174ee3da07c981cc5b14f12",
+  "name": "SushiToken (SUSHI)",
+  "runtime_code_hash": "0xe1f33fa2d48d368ec7cebe1d131dad69a0028ce9b186fa3d779e6d0fb28868c4",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-sushi-20261029T085955Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "93ec7b5a557ad197012d35170f18b18dd7495b16adf311cede807f033f65beb6",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 6844,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 37741,
+      "original_name": "SushiToken.sol",
+      "path": "data/research/token-sources/sourcify-sushi-20261029T085955Z/sources/SushiToken.sol",
+      "sha256": "9469fd05dfa54d91ee07bc44a2c1e421338be6fbbdf2542c9a77eebff647c458"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x6b3595068778dd592e39a122f4f5a5cf09c90fe2?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T15:23:06Z"
+}

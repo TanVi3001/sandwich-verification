@@ -1,0 +1,21 @@
+{
+    "case_id":  "RPC13056927_bd6e3a7c",
+    "pool":  "0xce84867c3c02b05dc570d0135103d3fb9cc19433",
+    "block_number":  13056927,
+    "block_hash":  "0x4405f5c98f8ea641898268e0409403c1e3c882c72f11569a58ebcddaecd552b2",
+    "parent_hash":  "0xdb53a9051dffa486d2c19e55aea75e72ddc575f63f8c845e372f89bee43815d1",
+    "parent_state_root":  "0x70c6740332819d14095cbadcaff0417fb8bde5ef8e50db66ffcca179e191dfb6",
+    "suspect_role_hashes_unlabeled":  [
+                                          "0x88d21351682edf966d860def3f8ac529847ebf5fe83528cf10ff66e746c9e32f",
+                                          "0x1dc12d532eeda15bc0b59432ae8d962fe098554d775d34c2b502388b327050e1",
+                                          "0xbd6e3a7cbc9758b1794f6cc8b8926ec86cd60dcb7bf11b96219b3ab67245e974"
+                                      ],
+    "scope":  {
+                  "status":  "SCOPE_VERIFIED"
+              },
+    "counterfactual":  {
+                           "victim_output_comparable":  true,
+                           "run":  "artifacts/runs/20261029T123619963126Z_evm_remove_suspects_d819b860",
+                           "full_block_execution_complete":  true
+                       }
+}

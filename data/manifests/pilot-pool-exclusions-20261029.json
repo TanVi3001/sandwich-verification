@@ -1,0 +1,23 @@
+{
+  "mapped_pilot_case_count": 30,
+  "pilot_case_count": 30,
+  "pool_addresses": [
+    "0x3071e2aad52f0ce5b1cade7046df356608881268",
+    "0x4d4786384eb4e356ea2df195bbe84c89440accf0",
+    "0x7dd3f5705504002dc946aeafe6629b9481b72272",
+    "0x8867f20c1c63baccec7617626254a060eeb0e61e",
+    "0x9dc696f1067a6b9929986283f6d316be9c9198fd",
+    "0xa150643d92e06317fb499eaef4f6d89b7107452d",
+    "0xaf944f825508ac2e382728d3044b811713ff876c",
+    "0xb0f2ed6c57a45e06b6422217184f8ebe2340ddd3",
+    "0xd3d2e2692501a5c9ca623199d38826e513033a17",
+    "0xd707feeeceb16b33a80c20f399a1dcd2b0ef2bd8"
+  ],
+  "purpose": "Early candidate-frame exclusion of pools already represented in the pilot; signer, block and tx overlap are still audited separately.",
+  "sources": {
+    "data/manifests/rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+    "data/manifests/rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+    "data/raw/rolling-shadows-79d31e0a/mev_sandwich_results_1.json": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b"
+  },
+  "unmapped_pilot_case_ids": []
+}

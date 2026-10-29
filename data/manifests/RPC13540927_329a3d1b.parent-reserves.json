@@ -1,0 +1,28 @@
+{
+  "block_timestamp_last": 1635901611,
+  "case_id": "RPC13540927_329a3d1b",
+  "inputs_sha256": {
+    "case": "7801fa6707de388df0a56323812c4afbdaec49241839c2af00a4a375a3a3621d",
+    "scope": "4198c42723a6df553820cc4be6f3e9152f32dc14032273c447b03672b6ff5f4f"
+  },
+  "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+  "parent_hash": "0xbce8b199cc8581059f2318c10ddbf5b010fa3e46029b7f01604dd6c79fdb337d",
+  "parent_state_root": "0xe712f6057bfb49a6950f930ae2e68d3389923f061a27432198ce07bab07aad66",
+  "pool": "0xbb2b8038a1640196fbe3e38816f3e67cba72d940",
+  "proof_artifact": "../raw/20261029T081004Z_RPC13540927_329a3d1b_parent_reserves/eth_getProof.json",
+  "proof_sha256": "ca8a40900b7db734c49c5a6914f1967327367ec9d4513745d5eba509f3f198d8",
+  "proof_verified": true,
+  "proof_verifier": "sandwich_verification.replay.witness.Witness.proof; HexaryTrie EIP-1186 verification",
+  "raw_artifacts_git_policy": "Raw proof and witness are preserved locally under ignored data/raw; re-fetch with prove_v2_parent_reserves.py if absent.",
+  "reserve0": "153851180169",
+  "reserve1": "21135427608707595609646",
+  "rpc_calls": 4,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io",
+  "schema_version": 1,
+  "storage_slot": "0x8",
+  "storage_word": "0x6181e0ab000000000479c0fac5d327f5a62e00000000000000000023d23eb489",
+  "token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+  "token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "witness_artifact": "../raw/20261029T081004Z_RPC13540927_329a3d1b_parent_reserves/witness.json",
+  "witness_sha256": "4597e227fa04ecb5fc1dae848249fd2df96fd208c177a63aff9653aae1a82762"
+}

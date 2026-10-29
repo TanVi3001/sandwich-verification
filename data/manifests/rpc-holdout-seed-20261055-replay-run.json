@@ -1,0 +1,6 @@
+{
+  "sample_path": "data/manifests/rpc-holdout-seed-20261055-replay-frame.csv",
+  "scope_results_path": "data/manifests/rpc-candidate-scope-20261029T145033Z_761c4c22.jsonl",
+  "source_pool": "data/manifests/rpc-candidate-pool-20261029T145033Z_761c4c22.jsonl",
+  "source_status": "POST_HOC_FEASIBILITY_ONLY_CORRECTED_DAI_REGISTRY"
+}

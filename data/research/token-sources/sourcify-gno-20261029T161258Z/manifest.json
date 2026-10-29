@@ -1,0 +1,29 @@
+{
+  "address": "0x6810e776880c02933d47db1b9fc05908e5386b96",
+  "compiler": "0.4.10+commit.f0d539ae",
+  "contract": "GnosisToken.sol:GnosisToken",
+  "metadata_path": "data/research/token-sources/sourcify-gno-20261029T161258Z/metadata.json",
+  "metadata_sha256": "746654a848357fcf96ad52ca4f39af91d138bc2afee8cedd4f2320a2199cf71a",
+  "name": "Gnosis (GNO)",
+  "runtime_code_hash": "0xe648613a94b5db10fc0bb665e7e9961440a9d75876ddc9b3dbec1f9e0e2dc43a",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-gno-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "2b8a6afc199723de95c776020af93cea7e50706c16770fa1e2f6dd43fd4c7566",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 2556,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 5303,
+      "original_name": "GnosisToken.sol",
+      "path": "data/research/token-sources/sourcify-gno-20261029T161258Z/sources/GnosisToken.sol",
+      "sha256": "aaad1e0f962d499015236cd24ed0df5640f3455d9a524585f96550dda8c7627b"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x6810e776880c02933d47db1b9fc05908e5386b96?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2026-03-19T20:50:00Z"
+}

@@ -1,0 +1,29 @@
+{
+  "address": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+  "compiler": "0.4.11+commit.68ef5810",
+  "contract": "MANAToken.sol:MANAToken",
+  "metadata_path": "data/research/token-sources/sourcify-mana-20261029T161258Z/metadata.json",
+  "metadata_sha256": "45767fb1c15e2404e7a1a4c48bab1dea21441ef01d28cbf2bfed4f33d8330cfd",
+  "name": "Decentraland (MANA)",
+  "runtime_code_hash": "0x617135cb93e6700b78456350434272421d4367454e668704eb4aa73b1db6e275",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-mana-20261029T161258Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "792fc505c29b5c2e6d2b55cd2f505f0a1ced29bcc9563e9b8a4d7fb6462d05d8",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 3002,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 7941,
+      "original_name": "MANAToken.sol",
+      "path": "data/research/token-sources/sourcify-mana-20261029T161258Z/sources/MANAToken.sol",
+      "sha256": "18c56c284c769bd8a3dce7194494dea7f5177b2f1f6c936fd342c75fa41013b0"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x0f5d2fb29fb7d3cfee444a200298f468908cc942?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2026-09-01T12:01:28Z"
+}

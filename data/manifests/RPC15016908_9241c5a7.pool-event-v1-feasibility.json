@@ -1,0 +1,93 @@
+{
+  "case_id": "RPC15016908_9241c5a7",
+  "confirmatory_eligible": false,
+  "confirmatory_exclusion_reasons": [
+    "external_candidate arm is excluded from primary random-block estimand absent source-level independence and known inclusion probabilities",
+    "case is a feasibility observation, not a powered holdout"
+  ],
+  "full_evm_remove_suspects": {
+    "execution_complete": true,
+    "full_block_status": "COUNTERFACTUAL_REPLAYED",
+    "revert_reason": "UniswapV2Router: INSUFFICIENT_OUTPUT_AMOUNT",
+    "revert_selector": "0x08c379a0",
+    "victim_gas_used": 31648,
+    "victim_output_comparable": false,
+    "victim_status": 0
+  },
+  "inputs_sha256": {
+    "bundle_manifest": "429f91b0827337ed6693058d62fe7daa4a886f3d2380d1d3f9ce20103b19865a",
+    "counterfactual_report": "a911d4670a88028b2624f356d4bad7ab4e637ca9b691a72f64b3e1f21dae0eda",
+    "original_report": "72b5dc3b6a3bbcf3bf3d035e34258c11259d0d6957a37ffb5f5d75e614d17516",
+    "parent_reserve_manifest": "8f41182567a3996bf7db5b0414cc8c67b379b3dc94a58df622d802263bc6520d",
+    "raw_parent_proof": "efd44bd8f76a67cc7d28598a364acbc2d6f58a0a5d6deab2eadd4f3a5648880f",
+    "scope": "8b176ed888767aad9e0746e3c1a60c741aa9ee2700edbeb30925a916360f31fb"
+  },
+  "model": "pool-event-v1",
+  "original_matched": true,
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_transaction_count": 342,
+  "pair": "0x2fdbadf3c4d5a8666bc06645b8358ab803996e28",
+  "pair_event_support": {
+    "events_through_victim": 2,
+    "original_recurrence_reproduced": true,
+    "per_event_reproduction": [
+      {
+        "observed_output_raw": "1638697470730998505",
+        "predicted_output_raw": "1638697470730998505",
+        "sync_reserves_after": [
+          "28496384553212861879",
+          "132070203355757432775"
+        ],
+        "tx_hash": "0x323d522659f8299b247db9d91498d78e6efa394c3e8b98591ea352e74639d4c9"
+      },
+      {
+        "observed_output_raw": "283445719950523821",
+        "predicted_output_raw": "283445719950523821",
+        "sync_reserves_after": [
+          "28212938833262338058",
+          "133401059961093560482"
+        ],
+        "tx_hash": "0x9241c5a7bae0ddc55e609524719d98c0457bc06e824249b3f5902c4b4605150d"
+      }
+    ],
+    "victim_original_quote_matches_scope_output": true
+  },
+  "paired_comparator": {
+    "reason": "Full-EVM removal victim reverted (status=0); protocol requires a successful victim in both branches. No full-EVM output delta, method difference, or material-disagreement endpoint is defined.",
+    "status": "NOT_RUN_NONCOMPARABLE_VICTIM"
+  },
+  "parent_reserves_proof_verified": true,
+  "parent_reserves_raw": {
+    "reserve0": "28146103171774084302",
+    "reserve1": "133708900826488431280"
+  },
+  "parent_state_root": "0x6c95fe2f7da08c84ca22b4947ce89879245195180095da4c0ac5391e247e1889",
+  "pool_event_remove_suspects_quote": {
+    "amount_out_min_raw": "282584456608991896",
+    "comparison_note": "The pool-only quote falls below amountOutMin and its predicted failure is consistent with the decoded Router02 revert. This agreement does not create a paired output metric or establish victim harm.",
+    "model": "hold observed retained pair inputs fixed; omit two suspect transaction hashes; quote victim input at victim horizon",
+    "note": "Exploratory pool-only estimate; not a paired method comparison, economic loss, or sandwich label.",
+    "predicted_meets_amount_out_min": false,
+    "suspect_hashes_removed": [
+      "0x2aa5b3889bc79732b5dab95f2b93ae92e519f51c7457dc38080a06af0a51c5a8",
+      "0x323d522659f8299b247db9d91498d78e6efa394c3e8b98591ea352e74639d4c9"
+    ],
+    "versus_original_output_raw": "-6881566173713062",
+    "victim_output_raw": "276564153776810759"
+  },
+  "reserve_slot": "0x8",
+  "schema_version": 1,
+  "scope_status": "SCOPE_VERIFIED",
+  "scoped_output_comparison": {
+    "actual_output_raw": null,
+    "comparable": false,
+    "counterfactual_output_raw": null,
+    "delta_output_raw": null,
+    "detail": "Reverted victim output has no comparable delta",
+    "independently_checked_balances": false,
+    "reason_codes": [
+      "VICTIM_NOT_SUCCESSFUL"
+    ]
+  },
+  "status": "POOL_BASELINE_SUPPORTED_UNPAIRED"
+}

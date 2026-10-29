@@ -1,0 +1,30 @@
+{
+    "block_timestamp_last":  1645443378,
+    "case_id":  "RPC14249223_d78e18b9",
+    "inputs_sha256":  {
+                          "case":  "c718adb4ee32d1fb6baf906c3d9840a4b2db95d78dcff537169cfcb5c1cac1bf",
+                          "scope":  "d763975b86160de0c8ad8ab1092dfeec6fd178710726532125b794215a5dd300"
+                      },
+    "pair_code_hash":  "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "parent_hash":  "0xa8a8533641a04baa9162615522ddd55941067d843b1b6ae6c7b0dc62daf398eb",
+    "parent_state_root":  "0x7705794398fc73b2ac59007bd82f0539f289ccdeeffc6d2b4b39b94bd91d6800",
+    "pool":  "0xa2107fa5b38d9bbd2c461d6edf11b11a50f6b974",
+    "proof_artifact":  "eth_getProof.json",
+    "proof_sha256":  "e912227ed8fcc7d45402df0ecde3541c4168a6c544ebd100bbaeb1fc7f12f4a5",
+    "proof_verified":  true,
+    "proof_verifier":  "sandwich_verification.replay.witness.Witness.proof; HexaryTrie EIP-1186 verification",
+    "reserve0":  "473085202381383613127357",
+    "reserve1":  "2581764195556620368878",
+    "rpc_calls":  4,
+    "rpc_source":  "https://eth-mainnet.public.blastapi.io",
+    "schema_version":  1,
+    "storage_slot":  "0x8",
+    "storage_word":  "0x6213793200000000008bf52cf915f67dfbee00000000642e000dbd0ab93d9abd",
+    "token0":  "0x514910771af9ca656af840dff83e8264ecf986ca",
+    "token1":  "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "witness_artifact":  "witness.json",
+    "witness_sha256":  "13a5e91ffdbb8fc68f6a9e1b244fa46299e5e6b30f24a43825f46f1b7e1354f7",
+    "raw_artifact_directory":  "data/raw/20261029T132527Z_RPC14249223_d78e18b9_parent_reserves",
+    "scope_sidecar":  "data/manifests/RPC14249223_d78e18b9.scope.json",
+    "scope_sidecar_sha256":  "d763975b86160de0c8ad8ab1092dfeec6fd178710726532125b794215a5dd300"
+}

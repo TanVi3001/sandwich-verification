@@ -35,6 +35,46 @@ candidate/strata/scope manifests and preserves raw RPC logs and witnesses; it
 never overwrites an earlier run. See `docs/candidate-pool-2026-10.md` for the
 filters, stratum definitions, current screening results, and limitations.
 
+## Full-EVM vs pool-event comparison
+
+`plan_gap_comparison_sample.py` reproduces the exact one-sided binomial plan in
+[`pool-event-v1`](../docs/pool-only-comparison-protocol-20261029.md). The
+default assumptions are a 5% null rate, 10% alternative material-disagreement
+rate, alpha 0.05, power 0.80, and a 20% enrollment reserve:
+
+```powershell
+uv run python scripts/plan_gap_comparison_sample.py --out data/manifests/pool-event-v1-sample-size-20261029.json
+```
+
+`prove_v2_parent_reserves.py` fetches the canonical pair's slot-8 `eth_getProof`
+at the pinned parent block and verifies the account/storage proof against the
+parent state root using the project's `Witness` verifier. The default public
+BlastAPI endpoint succeeded for the feasibility case; configure `ETH_RPC_URL`
+to another archive endpoint if the public service limits historical proofs or
+is unavailable. It writes the raw proof, replayable witness, and reserve sidecar
+under a new `data/raw/` directory.
+
+`compare_pool_event_baseline.py` checks a matched original's pair Swap/Sync
+events, then compares the fixed-input pool-only victim quote with the saved
+full-EVM remove-suspects output. Confirmatory use requires the proof sidecar
+produced above at the exact parent state root. The explicit
+`--allow-inferred-parent-reserves` option exists for exploratory feasibility
+only; its output sets `confirmatory_eligible=false`. Use
+`--exclude-from-confirmatory` when a proof-backed case was already inspected
+before the protocol was frozen; that output remains explicitly exploratory.
+
+The single exploratory run is recorded at
+[`RPC13540927_329a3d1b.pool-event-v1-exploratory.json`](../data/manifests/RPC13540927_329a3d1b.pool-event-v1-exploratory.json).
+Do not count it toward the holdout sample: its initial reserves were inferred
+backward from block Sync/Swap logs rather than verified against a parent
+storage proof.
+
+After the parent proof was acquired, the same already-inspected case was rerun
+with `--parent-reserves` and `--exclude-from-confirmatory`; see the
+[proof-backed result](../data/manifests/RPC13540927_329a3d1b.pool-event-v1-proof-backed-exploratory-v2.json).
+It remains exploratory because this case's outcome was known before protocol
+v1 froze, even though the reserve source is now proven.
+
 `screen_public_rpc_candidates.py` is a separate raw-chain scanner that samples
 non-overlapping block windows and derives candidates from Uniswap V2 `Swap`
 logs. To repeat the supplementary ten-window run against public read-only RPC:
@@ -87,6 +127,8 @@ uv run python scripts/report_pilot_resume.py --batch-manifest data/manifests/<fi
 Supply the batch manifests in chronological order; only one is needed for an uninterrupted batch. The report checks artifact hashes, witness predecessor reuse, stage gates, shared request counts, and retained transaction order. It writes a new aggregate/case snapshot, a CSV, and a Markdown report with per-stratum denominators. Complete branches, protocol-invalid branches, RPC/state failures, and unavailable output comparisons remain distinct. A native-ETH output case can have complete EVM replay while its output is unavailable to the current ERC-20 Transfer recipient extractor.
 
 The supplementary `scoped_output.py` decoder can compare gross routed output from the preserved logs after all replay/scope gates pass. It uses the Router calldata recipient, matches the pair Swap to the exact output Transfer, and for native ETH additionally requires the pinned Router02 runtime plus a matching subsequent WETH Withdrawal. It checks the original amount against scope receipt evidence and agrees with the existing backend wherever that backend already has comparable output. Reverts, incomplete/protocol-invalid branches, ambiguous events, or unreviewed runtime/anchors have no output delta. These are log-derived quantities, not independent wallet balances or economic loss estimates; the original replay reports are preserved.
+
+`derive_scoped_victim_output.py` is the stricter case-manifest entry point for a proof-backed paired output. It verifies the saved bundle, scope record, matched original, counterfactual branch, and pinned Router02 runtime before decoding the victim output. The case manifest must link the immutable input artifacts and exact replay reports. Its output is still a routed-token quantity; consult the separate victim-boundary economics record for balance/gas reconciliation and do not interpret a token delta as net economic loss.
 
 
 ## Victim-boundary balance and economics pass
@@ -142,8 +184,12 @@ uv run python scripts/report_nonce_dependency_case.py `
   --original artifacts/runs/<matched-original-run> `
   --counterfactual artifacts/runs/<remove-suspects-run> `
   --scope-results data/manifests/<scope-results>.jsonl `
-  --case-id <case-id>
+  --case-id <case-id> --source-arm primary_random_block
 ```
+
+Use `--source-arm external_candidate` for the external-source arm (the default). Native-ETH output is labeled ETH and checked through canonical Router02 WETH Withdrawal. A single case diagnostic is not a nonce-dependency rate estimate.
+
+For a protocol-invalid branch whose victim succeeded before a later, nonce-audited gap, use `compare_scoped_victim_prefix.py` to decode and checksum the victim-horizon output. `compare_pool_event_baseline.py --victim-prefix-audit <nonce-sidecar>` then permits a paired victim-horizon calculation only when the audit hashes match the exact replay reports and the first invalid transaction is after the victim. The output keeps `full_block_branch_valid=false`; it does not turn the partial branch into a valid full-block replay.
 
 ## Blinded feasibility packets
 
@@ -157,4 +203,16 @@ The prepared packet set is [`review-packets-20261029-v1`](../data/research/holdo
 
 ## Holdout feasibility audit
 
-`audit_usdc_sourcify_source.py` pins Sourcify's exact-match implementation runtime against the saved parent-state witness and archives the returned source. `reclassify_usdc_scope_candidates.py` applies the frozen ordinary-transfer rule to the USDC candidate rows. `prepare_rpc_holdout_frame.py` fetches role transaction senders, excludes pilot-overlapping block/pool/signer/hash entities, builds connected components, and samples one candidate per component. See [the audit report](../docs/holdout-feasibility-audit-20261029.md) for the current 0-eligible outcome and reproduction commands.
+`audit_usdc_sourcify_source.py` pins Sourcify's exact-match implementation runtime against the saved parent-state witness and archives the returned source. `reclassify_usdc_scope_candidates.py` applies the frozen ordinary-transfer rule to the USDC candidate rows. `prepare_rpc_holdout_frame.py` fetches role transaction senders, excludes pilot-overlapping block/pool/signer/hash entities, builds connected components, and samples one candidate per component. The extended seeded scan uses `screen_public_rpc_candidates.py`; `--resume-raw` continues saved windows with checkpointed transient retries, while `--exclude-pools-file` excludes pilot pools before full-block fetch and narrows newly fetched log queries to the reviewed pool registry. For a new sample disjoint from prior scans, repeat `--exclude-scan-manifest data/manifests/<prior-run>.json` for each prior candidate-run manifest; the selected windows and checksums of these exclusion manifests are recorded in the new checkpoint and run manifest. This option is for new scans and cannot be combined with resume or raw reprocessing. Each completed raw window is checksummed in `checkpoint.json`; the completed scanner manifest records the filter and chunk size used per window. The frame command can consume scanner manifests to audit sampled-window overlap. See the [audit report](../docs/holdout-feasibility-audit-20261029.md) and [progress ledger](../docs/progress.md) for replay gates.
+
+`review_standard_tokens_sourcify.py` archives Sourcify source and runtime evidence for LINK, SUSHI, YFI, COMP, CRV, ZRX, and BAT. The source transfer review is recorded in `token-scope-registry.json`; every candidate still needs a parent-state proof before it passes scope.
+
+```powershell
+uv run python scripts/review_standard_tokens_sourcify.py
+```
+
+The seed-`20261034` frame contains one scope-passed candidate, excluded before replay due to a pilot signer overlap; see the [`v8 frame audit`](../data/manifests/rpc-holdout-frame-20261029-v8-audit.jsonl). [`prove_v2_parent_reserves.py`](prove_v2_parent_reserves.py) validates `eth_getProof` against the exact parent state root and pair code hash, then writes proof and sidecar artifacts without overwriting prior data. It has now succeeded for the feasibility case through the default public BlastAPI endpoint. Other tested endpoints may be demo-only or impose a historical-proof window, so keep the exact-root verifier as the gate. The proof-backed comparator was run with `--exclude-from-confirmatory` because this case's outcome was known before protocol v1 froze.
+
+For `RPC15016908_9241c5a7`, the parent-reserve proof and source/role-blind packet set are also recorded. Its original matched, but the removal victim reverted with `INSUFFICIENT_OUTPUT_AMOUNT`; `pool-event-v1` can reproduce the original pair recurrence and produce an unpaired feasibility quote, while its paired comparator must remain unrun. See the [case audit](../data/manifests/RPC15016908_9241c5a7.feasibility-audit.json) and [pool-event feasibility record](../data/manifests/RPC15016908_9241c5a7.pool-event-v1-feasibility.json).
+
+To make blind packets for a named eligible case, pass its JSON manifest with `--cases-file`; `--only-supplied-cases` keeps the packet set limited to that manifest. This only creates separate blind reviewer folders and forms: it does not create human labels. Keep the custodian key private and send the two folders to different reviewers.

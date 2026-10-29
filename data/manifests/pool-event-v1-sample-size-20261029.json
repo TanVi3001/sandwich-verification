@@ -1,0 +1,46 @@
+{
+  "alpha": 0.05,
+  "alternative_rate": 0.1,
+  "assumptions": [
+    "effective independent cases after baseline-eligibility and design-weight losses",
+    "no interim efficacy stopping",
+    "stratification and clustering may require a larger raw sample"
+  ],
+  "endpoint": "material_disagreement_rate",
+  "materiality_threshold_bps": 100,
+  "null_rate": 0.05,
+  "primary_plan": {
+    "achieved_alpha": 0.045036075504879765,
+    "achieved_power": 0.8062637938176939,
+    "completed_effective_n": 169,
+    "enroll_at_least": 212,
+    "enrollment_reserve_fraction": 0.2,
+    "reject_if_material_disagreements_at_least": 14
+  },
+  "protocol": "pool-event-v1",
+  "sensitivity": [
+    {
+      "achieved_alpha": 0.045036075504879765,
+      "achieved_power": 0.8062637938176939,
+      "alternative_rate": 0.1,
+      "completed_effective_n": 169,
+      "reject_if_material_disagreements_at_least": 14
+    },
+    {
+      "achieved_alpha": 0.0445355731845923,
+      "achieved_power": 0.8118943390933635,
+      "alternative_rate": 0.15,
+      "completed_effective_n": 52,
+      "reject_if_material_disagreements_at_least": 6
+    },
+    {
+      "achieved_alpha": 0.043735945290519364,
+      "achieved_power": 0.8177166537612329,
+      "alternative_rate": 0.2,
+      "completed_effective_n": 27,
+      "reject_if_material_disagreements_at_least": 4
+    }
+  ],
+  "target_power": 0.8,
+  "test": "one-sided exact binomial"
+}

@@ -1,0 +1,15 @@
+{
+  "holdout_frame": "data/manifests/rpc-holdout-seed-20261044-v1.json",
+  "holdout_frame_sha256": "535c2ff97603c9460843d3f1e864a5a7002cadb07240a3f3ffb4392a6b695099",
+  "sample_path": "data/manifests/rpc-candidate-strata-20261029T100234Z_b4d493b1.csv",
+  "sample_sha256": "b2790dded0ae4e8ab167b35ad7ad365565226c5526194ab6d91cc72bf8ba8308",
+  "scanner_run_manifest": "data/manifests/rpc-candidate-run-20261029T100234Z_b4d493b1.json",
+  "scanner_run_manifest_sha256": "6b633652c69991c4d48669ca20e400b9cae411253aefb556a5a5c6b5c0bf064e",
+  "scope_results_path": "data/manifests/rpc-candidate-scope-20261029T100234Z_b4d493b1.jsonl",
+  "scope_results_sha256": "83f021382cdef3a79b08d93821ed4552675e7d62ad33eb287975677ebaba5fde",
+  "source_pool": "data/manifests/rpc-candidate-pool-20261029T100234Z_b4d493b1.jsonl",
+  "source_pool_sha256": "d55292633adf62673a275d858b49cb1771df22eecb6b223deed2aba57ad66db0",
+  "status": "POST_LEAKAGE_SCOPE_SELECTION_FOR_REPLAY",
+  "token_registry": "data/manifests/token-scope-registry.json",
+  "token_registry_sha256": "6375e117a669009db8b07511fce6840aa7d015586995b24ac0b098b002ee9528"
+}

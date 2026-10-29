@@ -185,7 +185,9 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
                 if any(cache[key] != supplied[key] for key in ("format", "parent_hash", "parent_state_root")):
                     raise ReplayError("MISSING_STATE", "Witness files have different trust anchors")
                 cache = {**cache, "entries": [*cache["entries"], *supplied["entries"]]}
-        witness = Witness(parent_data["hash"], parent_data["stateRoot"], cache, rpc, max_calls)
+        witness = Witness(parent_data["hash"], parent_data["stateRoot"], cache, rpc, max_calls,
+                          checkpoint_path=output/"state-witness.json")
+        witness.save_checkpoint()
         db = AtomicDB()
         state_class = base_vm_class.get_state_class().configure(account_db_class=account_db_class(witness))
         engine_class = base_vm_class.configure(_state_class=state_class)
@@ -354,8 +356,9 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
             report["counterfactual_execution"]["valid"] = False
     except (FileNotFoundError, KeyError):
         report.update(reason_codes=["MISSING_STATE"], detail="Required source/witness field or file is missing")
-    except (TypeError, ValueError, OSError):
-        report.update(reason_codes=["INSUFFICIENT_EVIDENCE"], detail="Invalid source/witness format or I/O failure")
+    except (TypeError, ValueError, OSError) as error:
+        report.update(reason_codes=["INSUFFICIENT_EVIDENCE"],
+                      detail=f"Invalid source/witness format or I/O failure ({type(error).__name__})")
     except Exception as error:
         # Missing trie/code nodes must never become a zero value or successful
         # execution. Report exception type only; do not leak provider credentials.
@@ -372,10 +375,11 @@ def replay_bundle(directory: Path, root: Path, rpc=None, witness_path: Path | No
         if execution["valid"] is not False:
             execution["valid"] = True if complete else None
     elapsed = time.perf_counter()-start
-    cache = witness.export() if witness is not None else None
     witness_calls = witness.calls if witness is not None else 0
-    write_json(output/"state-witness.json", cache)
-    del cache
+    if witness is not None:
+        witness.save_checkpoint()
+    else:
+        write_json(output/"state-witness.json", None)
     if "engine" in locals(): del engine
     if "db" in locals(): del db
     if "engine_class" in locals(): del engine_class
