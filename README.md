@@ -16,6 +16,8 @@ Phase 2 is **DONE for the documented 30-case pilot and related-baseline reproduc
 
 **Latest expanded-registry scan (seeds 20261098–20261100):** 102,500 additional pre-Merge blocks, 1,650 non-overlapping windows and 1,809 Swap logs produced zero candidates. All three audits passed checksum and cross-scan overlap checks. Combined with seeds 96–97, this registry expansion covers 145,000 blocks and 2,582 Swap logs with zero candidates. These post-hoc scans do not count toward the holdout. No independent reviewer labels exist; the 385-primary, 291-external, and 169-effective-comparator gates remain open. Details: [report](docs/seed-20261098-100-screening-report.md).
 
+**Candidate-source review (2026-10-30):** a bounded review of public alternatives found no additional dataset ready for the pre-Merge replay pipeline. The checked sources were synthetic, already represented in a case-study block, detector output without a reproducible full-block case bundle, or a paper result without a downloadable candidate manifest. See the [source review](docs/independent-candidate-source-review-20261030.md). This is not an exhaustive claim that no compatible source exists.
+
 Repo GitHub **private**: [TanVi3001/sandwich-verification](https://github.com/TanVi3001/sandwich-verification), nhánh `main`.
 
 Nghiên cứu kiểm chứng sandwich bằng replay và đối chứng thực thi. Phiên bản 0.3.0 có hai luồng riêng: mô hình pool synthetic và replay bytecode EVM từ witness trạng thái parent block.
