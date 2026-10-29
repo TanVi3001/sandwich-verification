@@ -1,0 +1,20 @@
+{
+  "block_hash": "0xb18c901b5919dbbac332a5b49b1d71e907b3466cab1f6c069b11c58a7d0cb0d8",
+  "block_number": 12993417,
+  "candidate_source": "Ethereum mainnet execution-layer Swap logs via public read-only JSON-RPC",
+  "case_id": "RPC12993417_0be89a58",
+  "chain_id": 1,
+  "hardfork": "London pre-Merge (block below 15,537,394)",
+  "intervention_spec_version": "remove-suspects-v1",
+  "kind": "ETHEREUM_SEED",
+  "note": "Primary stratum background_same_pool_swap (outer_bracket_has_other_pool_swaps); candidate generated from three or more same-pair Swap events and a successful Uniswap V2 Router02 one-hop exact-input call. Front/back are deterministic outer-bracketing hypotheses, not attack labels, ownership, or intent.",
+  "parent_hash": "0x0c6b8679adae2c93cf206f01fa0c99f4aa4fa8d4d867add1d9d529a2996178cf",
+  "sampling_group": "outside_detector",
+  "scope_verified": false,
+  "source_commit": "scanner_sha256:b70e4cd667cade417558a3ab52adc73eef921103debe8e81cbb432165d3284b2",
+  "suspected_attacker_txs": [
+    "0x355878bcab2629a9fa69402363556b237d5893f8eeb17ead369e8d976a58b9e2",
+    "0x67a11dded3131d15e7f4c0b3a87b17c3248aff333cd0be962e6cbcafdc57e629"
+  ],
+  "victim_tx": "0x0be89a586126af860b567e231b7fe3e34f6984080142d3899ae0d93c4980c6e7"
+}

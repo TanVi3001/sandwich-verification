@@ -1,0 +1,40 @@
+{
+  "case_id": "RPC12993417_0be89a58",
+  "comparison": {
+    "actual_output_raw": 3735755999727208770,
+    "asset": "ETH",
+    "asset_kind": "NATIVE_ETH",
+    "basis": "Scoped pair Swap output equals the exact ERC-20 Transfer from that pair to the Router calldata recipient in each victim prefix.",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 4,
+      "transfer": 2,
+      "withdrawal": 5
+    },
+    "counterfactual_output_raw": 3922376073938178496,
+    "delta_output_percent": "4.99551025882303447762165246538660931031505954331340076288272",
+    "delta_output_raw": 186620074210969726,
+    "first_invalid_original_index": 6,
+    "full_block_branch_valid": false,
+    "horizon_kind": "VICTIM_TRANSACTION_INCLUSIVE_PREFIX_ONLY",
+    "independently_checked_balances": false,
+    "nonce_gap_after_victim": true,
+    "original_event_positions": {
+      "swap": 4,
+      "transfer": 2,
+      "withdrawal": 5
+    },
+    "reason_codes": [],
+    "recipient": "0x221856c687333a29bbf5c8f29e7e0247436ccf7d",
+    "router_runtime_code_hash": "0xa324bc7db3d091b6f1a2d526e48a9c7039e03b3cc35f7d44b15ac7a1544c11d2"
+  },
+  "inputs_sha256": {
+    "bundle_manifest": "fab0977d7af3c428885d137bbe0ef048cfc87253c061105c64df3c1dca9ff386",
+    "counterfactual_report": "fadb2ccc60f87e4081eb3a1738595a71792f575617101aa346d362cf281873f2",
+    "nonce_audit": "8448a7b2e72087459104d65cd54e551dd199f5a1388236c1fbccb7a5520c6703",
+    "original_report": "444cbd8b15a9af20486646aaa45f853ab7ca1db0de2a9147306888965bcdedd6",
+    "original_witness": "9b273a9c655fb1401174017c3509b80d05aa1fbc26e50703aaea13a160343e07",
+    "scope": "d79de44996d6da160ce63907671d9dc957fd99d07f51cedda1331fea438ba7cb"
+  },
+  "schema_version": 1
+}

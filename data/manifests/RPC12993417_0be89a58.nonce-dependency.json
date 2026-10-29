@@ -1,0 +1,67 @@
+{
+  "artifacts": {
+    "bundle": "data\\raw\\20261029T172718551130Z_RPC12993417_0be89a58_20f75260",
+    "counterfactual_report_sha256": "fadb2ccc60f87e4081eb3a1738595a71792f575617101aa346d362cf281873f2",
+    "counterfactual_run": "artifacts\\runs\\20261029T174719209520Z_evm_remove_suspects_1c7e98c3",
+    "original_report_sha256": "444cbd8b15a9af20486646aaa45f853ab7ca1db0de2a9147306888965bcdedd6",
+    "original_run": "artifacts\\runs\\20261029T173032544689Z_evm_original_4428a0a6",
+    "scope_results": "data\\manifests\\rpc-candidate-scope-20261029T172544Z_ccf4ccbe.jsonl",
+    "scope_results_sha256": "43aee93c113c662c25b10d72762ee6804bc687b78e9e08d8025baef147d7d386",
+    "witness_sha256": "9b273a9c655fb1401174017c3509b80d05aa1fbc26e50703aaea13a160343e07"
+  },
+  "case_id": "RPC12993417_0be89a58",
+  "counterfactual_full_block_status": "INCONCLUSIVE",
+  "limitations": [
+    "One exploratory case is not a rate estimate or powered stratum result.",
+    "A nonce gap after a successful victim invalidates the full-block branch but leaves only a prefix comparison.",
+    "The output delta is log-derived gross routed asset output (native ETH is inferred from Router02 WETH Withdrawal), not total economic harm or a sandwich label."
+  ],
+  "nonce_dependency": {
+    "accepted_same_sender_transactions": 0,
+    "dependency": true,
+    "executed_prefix_transactions": 5,
+    "expected_nonce": 2030,
+    "failing_original_index": 6,
+    "failing_tx_hash": "0xf49ce04a7a364e4378b1db04b821d4e20c4788279b4c520b8199c12a176b190b",
+    "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+    "missing_nonce_values": [],
+    "parent_nonce": 2030,
+    "parent_state_root": "0x90f83b89a21ca518a8fbc83cd77864e389698a1006754a681614963d4374ab11",
+    "removed_same_sender": [
+      {
+        "index": 4,
+        "nonce": 2030,
+        "tx_hash": "0x355878bcab2629a9fa69402363556b237d5893f8eeb17ead369e8d976a58b9e2"
+      }
+    ],
+    "sender": "0x4f80b2cd1f550f81581c15f690bdd623f3824c86",
+    "signed_nonce": 2031
+  },
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "scope_status": "SCOPE_VERIFIED",
+  "source_arm": "external_candidate",
+  "stratum": "background_same_pool_swap",
+  "victim_horizon": {
+    "actual_output_raw": 3735755999727208770,
+    "asset": "ETH",
+    "asset_kind": "NATIVE_ETH",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 4,
+      "transfer": 2,
+      "withdrawal": 5
+    },
+    "counterfactual_output_raw": 3922376073938178496,
+    "delta_output_percent": "4.99551025882303447762165246538660931031505954331340076288272",
+    "delta_output_raw": 186620074210969726,
+    "full_block_branch_valid": false,
+    "horizon": "victim_transaction_inclusive_prefix_only",
+    "independently_checked_balances": false,
+    "original_event_positions": {
+      "swap": 4,
+      "transfer": 2,
+      "withdrawal": 5
+    },
+    "recipient": "0x221856c687333a29bbf5c8f29e7e0247436ccf7d"
+  }
+}

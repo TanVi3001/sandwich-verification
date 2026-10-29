@@ -171,7 +171,6 @@ def main() -> int:
     expected_blocks = int(sample["window_count"]) * int(sample["window_size"])
     expected_run_hashes = {
         "candidate_pool": (run.get("candidate_pool_path"), run.get("candidate_pool_sha256")),
-        "scope": (run.get("scope_results_path"), run.get("scope_results_sha256")),
         "strata": (run.get("strata_path"), run.get("strata_sha256")),
     }
     source_checks = {}
@@ -179,6 +178,16 @@ def main() -> int:
         path = repo_path(path_value) if path_value else None
         actual = sha256(path) if path and path.is_file() else None
         source_checks[name] = bool(actual is not None and actual == expected_hash)
+    scope_path_value = run.get("scope_results_path")
+    if scope_path_value:
+        scope_path = repo_path(scope_path_value)
+        scope_hash = sha256(scope_path) if scope_path.is_file() else None
+        source_checks["scope"] = bool(scope_hash is not None and scope_hash == run.get("scope_results_sha256"))
+    else:
+        source_checks["scope"] = (
+            run.get("scope_gate_executed") is False
+            and run.get("scope_results_sha256") is None
+        )
     exclusion = run.get("pilot_pool_exclusion", {})
     exclusion_path = repo_path(exclusion["path"]) if exclusion.get("path") else None
     exclusion_hash = sha256(exclusion_path) if exclusion_path and exclusion_path.is_file() else None
@@ -240,7 +249,8 @@ def main() -> int:
         "schema_version": 1,
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "seed": seed,
-        "status": ("COMPLETE_ZERO_CANDIDATES" if int(run.get("candidate_count", 0)) == 0 else "CANDIDATES_EMITTED"),
+        "status": ("COMPLETE_ZERO_CANDIDATES" if int(run.get("candidate_count", 0)) == 0 else
+                   "CANDIDATES_SCOPE_PENDING" if run.get("scope_gate_executed") is False else "CANDIDATES_EMITTED"),
         "all_checks_passed": all_pass,
         "checks": checks,
         "block_range": [int(sample["lower_block"]), int(sample["upper_block_exclusive"]) - 1],
@@ -255,7 +265,8 @@ def main() -> int:
         "raw_manifest_sha256": raw_manifest_digest,
         "candidate_pool": Path(run["candidate_pool_path"]).as_posix(),
         "candidate_pool_sha256": run.get("candidate_pool_sha256"),
-        "scope_results": Path(run["scope_results_path"]).as_posix(),
+        "scope_results": (Path(run["scope_results_path"]).as_posix()
+                          if run.get("scope_results_path") else None),
         "scope_results_sha256": run.get("scope_results_sha256"),
         "strata": Path(run["strata_path"]).as_posix(),
         "strata_sha256": run.get("strata_sha256"),
@@ -275,6 +286,7 @@ def main() -> int:
         "raw_windows": raw_windows,
         "limitations": [
             "No candidate was emitted, so no replay unit was added." if int(run.get("candidate_count", 0)) == 0 else "Candidate output exists; scope and connected-component checks still govern eligibility.",
+            "Scope gate was not executed for this run; pilot-leakage and component selection must precede scope gating." if run.get("scope_gate_executed") is False else "Scope results are recorded in the linked scope manifest.",
             "These post-hoc scans add search coverage only and are not confirmatory.",
         ],
     }

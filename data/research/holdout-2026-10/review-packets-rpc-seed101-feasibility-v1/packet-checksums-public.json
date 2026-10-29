@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+  "packets": [
+    {
+      "blind_case_id": "1A4FDF9596",
+      "reviewer_packet": "reviewer-a",
+      "packet_directory": "data\\research\\holdout-2026-10\\review-packets-rpc-seed101-feasibility-v1\\reviewer-a\\1A4FDF9596",
+      "files": {
+        "README.md": "8123470dbfc2cc6f6abae7644c9fa968e8bc905c24997ab149b3db34dc5bb075",
+        "annotation.csv": "e8edbd371affa02413428e778d29cc52ad1c2f9079c0f1f53c89b1f1c7e83c0f",
+        "packet.json": "f544b51637fd36211237f6c17003b6f21981a4e03b889d536d6420e6f8fe94a5",
+        "primary-evidence/block.json": "f2749b4a1f4d17dd0270e407b695c422fb37f299ad9ba76c09c9bb3511078672",
+        "primary-evidence/chain_id.json": "fae4dddc4b7c3f7629012a6bf13afe4f674adebe6a220b863e8434d2848d18c2",
+        "primary-evidence/client_version.json": "de0ced6e6b90611e525e06d6cb8fc68d1aa2f6bee0548499a91182c962a47616",
+        "primary-evidence/parent-state-witness.json": "75ecb8ee3cc70ca0b34e9e518d863cf403b15f8c7e7e6ff1323f15895e230f0b",
+        "primary-evidence/parent.json": "b33c7d8160784d3650bdfffe07fa6b7ebfb97893a4724a636fcf4c64a2886999",
+        "primary-evidence/receipts.jsonl": "ec021184ad56b702dbbd95bc5c999080be1ef2eb185b8093ff36f68413ee467f",
+        "protocol-v1.md": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801"
+      }
+    },
+    {
+      "blind_case_id": "B68558BB52",
+      "reviewer_packet": "reviewer-a",
+      "packet_directory": "data\\research\\holdout-2026-10\\review-packets-rpc-seed101-feasibility-v1\\reviewer-a\\B68558BB52",
+      "files": {
+        "README.md": "a7d4e370d9728e1d2dda28c70d87ad674b2934c650075d62f008264fb4da076d",
+        "annotation.csv": "3e1a38cf0af4001080a0dfd060e770eef3b29e9d4dc7ccc405361c7b0cfcca46",
+        "packet.json": "82c33efac7cf1225ae0b5cda17f778ef0e01857450ed1054969f38fcbf81fc77",
+        "primary-evidence/block.json": "b02020e7a204a1c75bc282ab0a014530b009b1624681f581bf13701895e02f94",
+        "primary-evidence/chain_id.json": "fae4dddc4b7c3f7629012a6bf13afe4f674adebe6a220b863e8434d2848d18c2",
+        "primary-evidence/client_version.json": "de0ced6e6b90611e525e06d6cb8fc68d1aa2f6bee0548499a91182c962a47616",
+        "primary-evidence/parent-state-witness.json": "00c04669bd66f170c9ad61e42b356c36e3481860966263f67f69ecb6eab4cfbc",
+        "primary-evidence/parent.json": "3a8f63b527fcd3d958973c6108b8bcff9f0c4705951b0a35a784ceb8b066a54c",
+        "primary-evidence/receipts.jsonl": "d7dedad0162f63f8928c4f49d292b01ebaa6a377ce68299ca982d7308009ae76",
+        "protocol-v1.md": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801"
+      }
+    },
+    {
+      "blind_case_id": "3AC5195C9F",
+      "reviewer_packet": "reviewer-a",
+      "packet_directory": "data\\research\\holdout-2026-10\\review-packets-rpc-seed101-feasibility-v1\\reviewer-a\\3AC5195C9F",
+      "files": {
+        "README.md": "f419c74df5bdcb748fd9905051d48e702be36211b2a07239168ffc59813498b2",
+        "annotation.csv": "0605c0ab8fc3fb6f1ef56f388460701b8e757ff24b320b4470e646f6b0704167",
+        "packet.json": "476baa92bdbb197be5fb4223ae400e9c34a64eeaa084439477d76aedab4672ba",
+        "primary-evidence/block.json": "b3838051268534cef5040ac2ce4a88dae1126ccd413fd92d5eb8ff4d0321d974",
+        "primary-evidence/chain_id.json": "fae4dddc4b7c3f7629012a6bf13afe4f674adebe6a220b863e8434d2848d18c2",
+        "primary-evidence/client_version.json": "de0ced6e6b90611e525e06d6cb8fc68d1aa2f6bee0548499a91182c962a47616",
+        "primary-evidence/parent-state-witness.json": "b7f15a8aae7cfb5e129edcb996bf84f85bfc1b4624430cda2e1aad87aa17658f",
+        "primary-evidence/parent.json": "15f343d648f552f61f230425ab43897e0ee27b3bdbebbaaea9f9bc8327a32ab6",
+        "primary-evidence/receipts.jsonl": "b10d8bcd6100833435c1f5b52cecdc8debeab5d0c581bc077ca182bc419fe4c6",
+        "protocol-v1.md": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801"
+      }
+    },
+    {
+      "blind_case_id": "755E1C87CA",
+      "reviewer_packet": "reviewer-b",
+      "packet_directory": "data\\research\\holdout-2026-10\\review-packets-rpc-seed101-feasibility-v1\\reviewer-b\\755E1C87CA",
+      "files": {
+        "README.md": "5dea9de91569d8a4df5e7605e4f16708751b6d8a5246f46aa0ec22d30816b6ca",
+        "annotation.csv": "612712996081c4e5b2180071e97aff3c349181576df248d7789933e7dfe2eddd",
+        "packet.json": "654e5e0a1f1745289e5cd979073541cff21e08d3c6faa36fea9f944ffe3d849a",
+        "primary-evidence/block.json": "f2749b4a1f4d17dd0270e407b695c422fb37f299ad9ba76c09c9bb3511078672",
+        "primary-evidence/chain_id.json": "fae4dddc4b7c3f7629012a6bf13afe4f674adebe6a220b863e8434d2848d18c2",
+        "primary-evidence/client_version.json": "de0ced6e6b90611e525e06d6cb8fc68d1aa2f6bee0548499a91182c962a47616",
+        "primary-evidence/parent-state-witness.json": "75ecb8ee3cc70ca0b34e9e518d863cf403b15f8c7e7e6ff1323f15895e230f0b",
+        "primary-evidence/parent.json": "b33c7d8160784d3650bdfffe07fa6b7ebfb97893a4724a636fcf4c64a2886999",
+        "primary-evidence/receipts.jsonl": "ec021184ad56b702dbbd95bc5c999080be1ef2eb185b8093ff36f68413ee467f",
+        "protocol-v1.md": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801"
+      }
+    },
+    {
+      "blind_case_id": "AE8A196A74",
+      "reviewer_packet": "reviewer-b",
+      "packet_directory": "data\\research\\holdout-2026-10\\review-packets-rpc-seed101-feasibility-v1\\reviewer-b\\AE8A196A74",
+      "files": {
+        "README.md": "b613d96f02478b744503b1b3b779fb086389568bc568a6896a84d3d6d7d54d18",
+        "annotation.csv": "f8447f558b654d62a31ea8e13b2dd2e916aabb9153e25f2d5cad75fe2c429f6a",
+        "packet.json": "f1596852f707f1ab585a730693efe5a6094d0ead91c55965675cac985ad47006",
+        "primary-evidence/block.json": "b02020e7a204a1c75bc282ab0a014530b009b1624681f581bf13701895e02f94",
+        "primary-evidence/chain_id.json": "fae4dddc4b7c3f7629012a6bf13afe4f674adebe6a220b863e8434d2848d18c2",
+        "primary-evidence/client_version.json": "de0ced6e6b90611e525e06d6cb8fc68d1aa2f6bee0548499a91182c962a47616",
+        "primary-evidence/parent-state-witness.json": "00c04669bd66f170c9ad61e42b356c36e3481860966263f67f69ecb6eab4cfbc",
+        "primary-evidence/parent.json": "3a8f63b527fcd3d958973c6108b8bcff9f0c4705951b0a35a784ceb8b066a54c",
+        "primary-evidence/receipts.jsonl": "d7dedad0162f63f8928c4f49d292b01ebaa6a377ce68299ca982d7308009ae76",
+        "protocol-v1.md": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801"
+      }
+    },
+    {
+      "blind_case_id": "239D40D821",
+      "reviewer_packet": "reviewer-b",
+      "packet_directory": "data\\research\\holdout-2026-10\\review-packets-rpc-seed101-feasibility-v1\\reviewer-b\\239D40D821",
+      "files": {
+        "README.md": "e00f7b59a43e6257c44665e43912f477a60f2809499e760692c7d41ba94d9255",
+        "annotation.csv": "f1c59fa5d4db259e5f4d0b7fb49af51bd7809d5a39d2911d2f01b913aa3d9d47",
+        "packet.json": "6d794c08f630948085de6473c5baa503bc80407b29055da6c2df3f19e6f03237",
+        "primary-evidence/block.json": "b3838051268534cef5040ac2ce4a88dae1126ccd413fd92d5eb8ff4d0321d974",
+        "primary-evidence/chain_id.json": "fae4dddc4b7c3f7629012a6bf13afe4f674adebe6a220b863e8434d2848d18c2",
+        "primary-evidence/client_version.json": "de0ced6e6b90611e525e06d6cb8fc68d1aa2f6bee0548499a91182c962a47616",
+        "primary-evidence/parent-state-witness.json": "b7f15a8aae7cfb5e129edcb996bf84f85bfc1b4624430cda2e1aad87aa17658f",
+        "primary-evidence/parent.json": "15f343d648f552f61f230425ab43897e0ee27b3bdbebbaaea9f9bc8327a32ab6",
+        "primary-evidence/receipts.jsonl": "b10d8bcd6100833435c1f5b52cecdc8debeab5d0c581bc077ca182bc419fe4c6",
+        "protocol-v1.md": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801"
+      }
+    }
+  ],
+  "note": "Contains file checksums only; source-case mapping and custodian identity key are intentionally omitted."
+}

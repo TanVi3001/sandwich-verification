@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-29T20:23:18Z",
+  "title": "Seed 20261101 feasibility continuation completion record",
+  "status": "MACHINE_FEASIBILITY_STEPS_COMPLETE_FOR_SELECTED_CASES; CONFIRMATORY_RESEARCH_INCOMPLETE",
+  "sampling_design": "Post-hoc feasibility frame only; one selected case per connected component, seed 20261101.",
+  "source_selection": {
+    "path": "data/manifests/rpc-holdout-feasibility-seed20261101-final.jsonl",
+    "sha256": "0bf46b59b19e09269f69c8df759795708867cf2bffc15a4bf51985098fca42e6",
+    "selected_cases": 3,
+    "eligible_frame_cases": 10,
+    "component_sizes": [
+      8,
+      1,
+      1
+    ]
+  },
+  "window_audit": {
+    "path": "data/manifests/rpc-candidate-window-overlap-audit-seed101-scoped.json",
+    "sha256": "df7453e21d5c9a4ff81806ab42029b0098fa13283491a7055c0945215e79ed4c",
+    "sampled_blocks": 50000,
+    "windows": 500,
+    "swap_logs": 1192,
+    "structural_candidates": 11,
+    "prior_scan_manifests": 129,
+    "cross_scan_window_overlap": 0,
+    "audit_passed": true
+  },
+  "cases": [
+    {
+      "case_id": "RPC12993417_0be89a58",
+      "block_number": 12993417,
+      "block_hash": "0xb18c901b5919dbbac332a5b49b1d71e907b3466cab1f6c069b11c58a7d0cb0d8",
+      "stratum": "background_same_pool_swap",
+      "component_size": 1,
+      "scope": {
+        "status": "SCOPE_VERIFIED",
+        "path": "data/manifests/RPC12993417_0be89a58.scope.json",
+        "sha256": "d79de44996d6da160ce63907671d9dc957fd99d07f51cedda1331fea438ba7cb",
+        "scope_sha256": "d79de44996d6da160ce63907671d9dc957fd99d07f51cedda1331fea438ba7cb"
+      },
+      "full_block_bundle": {
+        "path": "data/raw/20261029T172718551130Z_RPC12993417_0be89a58_20f75260",
+        "manifest_sha256": "fab0977d7af3c428885d137bbe0ef048cfc87253c061105c64df3c1dca9ff386",
+        "manifest_intake_status": "PARTIAL",
+        "receipt_files": 244,
+        "expected_receipts": 244,
+        "check_bundle_valid": true,
+        "raw_bundle_git_policy": "ignored_by_repository_policy"
+      },
+      "original_replay": {
+        "path": "artifacts/runs/20261029T173032544689Z_evm_original_4428a0a6",
+        "report_sha256": "444cbd8b15a9af20486646aaa45f853ab7ca1db0de2a9147306888965bcdedd6",
+        "run_manifest_sha256": "d5dfbbe488b66a99456fd9185758111be2ab549e02f4d7a8154f8ab619936b49",
+        "replay_status": "ORIGINAL_REPLAY_MATCHED",
+        "compared_transactions": 244,
+        "matched": true,
+        "differences": [],
+        "parent_state_root_verified": true,
+        "block_finalization_performed": false
+      },
+      "counterfactual": {
+        "path": "artifacts/runs/20261029T174719209520Z_evm_remove_suspects_1c7e98c3",
+        "report_sha256": "fadb2ccc60f87e4081eb3a1738595a71792f575617101aa346d362cf281873f2",
+        "run_manifest_sha256": "114cfd83a97ec794be5d1547c92fa6d748eea3b867edc2cf6ee45ea60a559a6d",
+        "replay_status": "INCONCLUSIVE",
+        "intervention": "remove-suspects-v1",
+        "retained_transaction_count": 242,
+        "full_block_execution_complete": false,
+        "executed_steps": 5,
+        "victim_reached": true,
+        "victim_horizon_status": "VICTIM_PREFIX_REPLAYED"
+      },
+      "nonce_dependency": {
+        "path": "data/manifests/RPC12993417_0be89a58.nonce-dependency.json",
+        "sha256": "8448a7b2e72087459104d65cd54e551dd199f5a1388236c1fbccb7a5520c6703",
+        "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+        "victim_horizon_status": "VICTIM_PREFIX_REPLAYED"
+      },
+      "parent_reserves": {
+        "path": "data/manifests/RPC12993417_0be89a58.parent-reserves.json",
+        "sha256": "5c1c68a81d52509bc1d393720fceec6511e86aa636e34eff1f054f4b0905f438",
+        "proof_verified": true,
+        "storage_slot": "0x8",
+        "parent_state_root": "0x90f83b89a21ca518a8fbc83cd77864e389698a1006754a681614963d4374ab11",
+        "reserve0": "261254613410453585054",
+        "reserve1": "1135555892707253651783378"
+      },
+      "economics": {
+        "results_path": "data/manifests/pilot-victim-economics-cases-20261029T175917528433Z.jsonl",
+        "original_status": "BALANCES_AND_GAS_RECONCILED",
+        "counterfactual_status": "BALANCES_AND_GAS_RECONCILED",
+        "output_delta_raw": "186620074210969726",
+        "output_delta_horizon": "VICTIM_TRANSACTION_INCLUSIVE_PREFIX_ONLY",
+        "sender_native_balance_delta_difference_wei": "185517557888270270",
+        "original_observation_complete": true,
+        "counterfactual_observation_complete": true
+      },
+      "comparator": {
+        "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+        "path": "data/manifests/RPC12993417_0be89a58.pool-event-v1-proof-backed-exploratory.json",
+        "sha256": "89a48c0657e6e4c50bfff82a4673e8949c9e50bd313ba3b672ab912ad90bc92c",
+        "difference_bps": 0.0,
+        "confirmatory_eligible": false
+      },
+      "case_input_snapshot": {
+        "path": "data/manifests/rpc-seed101-case-inputs-v1/RPC12993417_0be89a58.json",
+        "sha256": "0ca1f5f4d0ef91fb25cd2c3c66685cf7e3cd37ea8d87f50c086a8466ea3e3f2d",
+        "intake_scope_verified_field": false,
+        "final_scope_status": "SCOPE_VERIFIED",
+        "status_authority": "scope sidecar and this completion manifest"
+      }
+    },
+    {
+      "case_id": "RPC12996087_215240f9",
+      "block_number": 12996087,
+      "block_hash": "0xd96beb6b8c46bb54322dcdc83e92020406d2699f33fbddc380aeb57efdcfb1f9",
+      "stratum": "adjacent",
+      "component_size": 1,
+      "scope": {
+        "status": "SCOPE_VERIFIED",
+        "path": "data/manifests/RPC12996087_215240f9.scope.json",
+        "sha256": "90fe2ac19522c133646898284abeda3c31b3d4c1d15010f2cfe27db2d1f83e05",
+        "scope_sha256": "90fe2ac19522c133646898284abeda3c31b3d4c1d15010f2cfe27db2d1f83e05"
+      },
+      "full_block_bundle": {
+        "path": "data/raw/20261029T172908731865Z_RPC12996087_215240f9_0c436477",
+        "manifest_sha256": "8ce8ac694d0a439478cc5b27a6ea7b0b6b74b873a08224b9944b67f40653f72d",
+        "manifest_intake_status": "PARTIAL",
+        "receipt_files": 302,
+        "expected_receipts": 302,
+        "check_bundle_valid": true,
+        "raw_bundle_git_policy": "ignored_by_repository_policy"
+      },
+      "original_replay": {
+        "path": "artifacts/runs/20261029T173516497604Z_evm_original_83627c67",
+        "report_sha256": "b521770f0b51b76209efe8fa331ec8267f00d36f62e002278469a8dd5e1e6637",
+        "run_manifest_sha256": "e16af4562cb890ba837cc7aaf67239ec7d89f7ef0b523e40b849b5ef03298943",
+        "replay_status": "ORIGINAL_REPLAY_MATCHED",
+        "compared_transactions": 302,
+        "matched": true,
+        "differences": [],
+        "parent_state_root_verified": true,
+        "block_finalization_performed": false
+      },
+      "counterfactual": {
+        "path": "artifacts/runs/20261029T175729470815Z_evm_remove_suspects_99dd38d4",
+        "report_sha256": "8d00e4da9ca3eccf91a9ec54dfe8c5c844f6ab365aa1069381af5dca12d47b11",
+        "run_manifest_sha256": "504736eabcd55e4832050bac44509df1f3c014e6ada7c0ba290fbe72155ef0ae",
+        "replay_status": "COUNTERFACTUAL_REPLAYED",
+        "intervention": "remove-suspects-v1",
+        "retained_transaction_count": 300,
+        "full_block_execution_complete": true,
+        "executed_steps": 300,
+        "victim_reached": true,
+        "victim_horizon_status": "VICTIM_PREFIX_REPLAYED"
+      },
+      "nonce_dependency": {
+        "path": "data/manifests/RPC12996087_215240f9.nonce-dependency.json",
+        "sha256": null,
+        "kind": null,
+        "victim_horizon_status": "VICTIM_PREFIX_REPLAYED"
+      },
+      "parent_reserves": {
+        "path": "data/manifests/RPC12996087_215240f9.parent-reserves.json",
+        "sha256": "f6a5e6523573aa8e9cadefebaa41a361ef978ebc1519ec811b7a57d04a5ab955",
+        "proof_verified": true,
+        "storage_slot": "0x8",
+        "parent_state_root": "0xc87bf40367521e478139c3bf7804af41f3bb448547553db7ad0491c9a1e8d17a",
+        "reserve0": "133825409337601728100",
+        "reserve1": "438863722988847612451878"
+      },
+      "economics": {
+        "results_path": "data/manifests/pilot-victim-economics-cases-20261029T175917528433Z.jsonl",
+        "original_status": "BALANCES_AND_GAS_RECONCILED",
+        "counterfactual_status": "BALANCES_AND_GAS_RECONCILED",
+        "output_delta_raw": "82695131369895120",
+        "output_delta_horizon": "FULL_VALID_BRANCH",
+        "sender_native_balance_delta_difference_wei": "82413899369895120",
+        "original_observation_complete": true,
+        "counterfactual_observation_complete": true
+      },
+      "comparator": {
+        "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+        "path": "data/manifests/RPC12996087_215240f9.pool-event-v1-proof-backed-exploratory.json",
+        "sha256": "ce265fec27e08adaea7d40a8084c9799d2115c38173c25c0d713970f26c05a17",
+        "difference_bps": 0.0,
+        "confirmatory_eligible": false
+      },
+      "case_input_snapshot": {
+        "path": "data/manifests/rpc-seed101-case-inputs-v1/RPC12996087_215240f9.json",
+        "sha256": "e6d878fe2beb63189e5c5bad5ce5cb494c26ce2aded9de3534590443a7d8936d",
+        "intake_scope_verified_field": false,
+        "final_scope_status": "SCOPE_VERIFIED",
+        "status_authority": "scope sidecar and this completion manifest"
+      }
+    },
+    {
+      "case_id": "RPC13124205_09fe49b9",
+      "block_number": 13124205,
+      "block_hash": "0x2753bcecc2077e4fee677702de3bfd51908e2ba658b284524606712cd892d30d",
+      "stratum": "disagreement_revert_ambiguous",
+      "component_size": 8,
+      "scope": {
+        "status": "SCOPE_VERIFIED",
+        "path": "data/manifests/RPC13124205_09fe49b9.scope.json",
+        "sha256": "96b7f38ccf1988ac7929cc80527df386adb9100b742357eb69249164273db89d",
+        "scope_sha256": "96b7f38ccf1988ac7929cc80527df386adb9100b742357eb69249164273db89d"
+      },
+      "full_block_bundle": {
+        "path": "data/raw/20261029T173124603420Z_RPC13124205_09fe49b9_17771741",
+        "manifest_sha256": "11967882a7ebaef007f81c403aad3f26f051e56f0386fdfb84581fec425a19b9",
+        "manifest_intake_status": "PARTIAL",
+        "receipt_files": 66,
+        "expected_receipts": 66,
+        "check_bundle_valid": true,
+        "raw_bundle_git_policy": "ignored_by_repository_policy"
+      },
+      "original_replay": {
+        "path": "artifacts/runs/20261029T173604188967Z_evm_original_97afce50",
+        "report_sha256": "03f374e23a5cf4294929cce6dbdf7a3d39045d552230a024229a753f6463b833",
+        "run_manifest_sha256": "a3f8a1063f37f891fb514c860fab395db4525799882c486a69636af85fbb5d71",
+        "replay_status": "ORIGINAL_REPLAY_MATCHED",
+        "compared_transactions": 66,
+        "matched": true,
+        "differences": [],
+        "parent_state_root_verified": true,
+        "block_finalization_performed": false
+      },
+      "counterfactual": {
+        "path": "artifacts/runs/20261029T174010654929Z_evm_remove_suspects_e96756c4",
+        "report_sha256": "69ecb325d0a0c906d05b8b4ca755914ff4db947f1a7ac7856c9931ea099147ad",
+        "run_manifest_sha256": "a1f4027ef781f7002b125a9e62aff137fc066e940f92894234d891d733162ad8",
+        "replay_status": "INCONCLUSIVE",
+        "intervention": "remove-suspects-v1",
+        "retained_transaction_count": 64,
+        "full_block_execution_complete": false,
+        "executed_steps": 5,
+        "victim_reached": false,
+        "victim_horizon_status": "INCONCLUSIVE"
+      },
+      "nonce_dependency": {
+        "path": "data/manifests/RPC13124205_09fe49b9.nonce-dependency.json",
+        "sha256": "6a9b0454a94b30b9979f32a6fdde135298afdea71d0bceca78dc77737c9283a8",
+        "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+        "victim_horizon_status": "INCONCLUSIVE"
+      },
+      "parent_reserves": {
+        "path": "data/manifests/RPC13124205_09fe49b9.parent-reserves.json",
+        "sha256": "61cdd7870357450bff1356377adbd8ffb9c63b68aecc9bd95a7684f3b60726dd",
+        "proof_verified": true,
+        "storage_slot": "0x8",
+        "parent_state_root": "0xbf2205e4f513adfc102534eb359d3d1c454fab423f8b5dd4ac9917c022626dcd",
+        "reserve0": "388699911498692022592",
+        "reserve1": "48200459605088790506"
+      },
+      "economics": {
+        "results_path": "data/manifests/pilot-victim-economics-cases-20261029T175917528433Z.jsonl",
+        "original_status": "BALANCES_AND_GAS_RECONCILED",
+        "counterfactual_status": "UNAVAILABLE",
+        "output_delta_raw": null,
+        "output_delta_horizon": null,
+        "sender_native_balance_delta_difference_wei": null,
+        "original_observation_complete": true,
+        "counterfactual_observation_complete": false
+      },
+      "comparator": {
+        "status": "NOT_RUN_NO_VALID_VICTIM_HORIZON",
+        "path": null,
+        "sha256": null,
+        "difference_bps": null,
+        "confirmatory_eligible": false
+      },
+      "case_input_snapshot": {
+        "path": "data/manifests/rpc-seed101-case-inputs-v1/RPC13124205_09fe49b9.json",
+        "sha256": "85296905852349669024b4b24b026f46ae299a204e162cd2d1ce2b00e5386670",
+        "intake_scope_verified_field": false,
+        "final_scope_status": "SCOPE_VERIFIED",
+        "status_authority": "scope sidecar and this completion manifest"
+      }
+    }
+  ],
+  "human_review": {
+    "reviewer_identities": "NOT_AVAILABLE",
+    "annotations_received": 0,
+    "packets_prepared": true,
+    "packets_sent": false,
+    "labels_fabricated": false,
+    "packet_checksums": "data/research/holdout-2026-10/review-packets-rpc-seed101-feasibility-v1/packet-checksums-public.json",
+    "packet_checksums_sha256": "05d361234d5b4bbed692c4aef81f5e12beb3c6c8e8b0c32fccd7eb348272b93f"
+  },
+  "registered_targets": {
+    "primary_cases": 385,
+    "external_cases": 291,
+    "effective_comparator_cases": 169,
+    "human_reviewers_required": 2,
+    "targets_met": false
+  },
+  "research_conclusion": {
+    "phase4": "NO-GO",
+    "sandwich_classification": "NOT_ESTABLISHED",
+    "intent_or_ownership": "NOT_ESTABLISHED",
+    "attacker_profit_or_realized_victim_loss": "NOT_ESTABLISHED",
+    "confirmatory_estimates_supported": false
+  },
+  "global_limitations": [
+    "Original replay does not execute block finalization or certify the post-block state root.",
+    "State-derived balances were read within the proof-backed replay state, not cross-checked by an independent EVM client.",
+    "No proof was obtained for actor ownership or intent; no cross-asset common-numeraire valuation was established.",
+    "All selected cases are post-hoc feasibility observations and are excluded from confirmatory estimates."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "blind_case_id": "3AC5195C9F",
+  "block_reference": {
+    "block_hash": "0x2753bcecc2077e4fee677702de3bfd51908e2ba658b284524606712cd892d30d",
+    "block_number": 13124205,
+    "chain_id": 1,
+    "parent_hash": "0x9d7e3c3b58b18e1ff055442088e04caa42b20ecba98b60d3a98cedcaa8b68fde",
+    "transaction_count": 66
+  },
+  "candidate_source": "WITHHELD",
+  "candidate_source_label": "WITHHELD",
+  "candidate_transaction_hashes_unordered": [
+    "0xc75e66c8a3031877653941a5f4b57671fd7d4da47ce3256f6cd6da1e5d925c48",
+    "0x51f9ee6715e668ecdd8d7296718bd47092e809b78209710a7f1ae9d0eeab0c04",
+    "0x09fe49b9e7eed1025d743175ce9d9a0f9eb87535f3f6ef0af53c83b5b0631921"
+  ],
+  "known_packet_limitations": [
+    "The candidate transaction hashes are supplied as an unordered set; no role is assigned to any hash.",
+    "Public on-chain identifiers can make source recognition possible; reviewers must not search candidate-source labels or detector outputs before locking their form.",
+    "Reviewers must mark missing asset-flow, valuation, cost, or matched-branch evidence as UNKNOWN, UNVALUED, or INCONCLUSIVE under protocol v1."
+  ],
+  "nonce_dependency_result": "WITHHELD",
+  "project_prediction": "WITHHELD",
+  "project_replay_or_counterfactual_results": "WITHHELD",
+  "protocol_sha256": "8488db7fd4c0d51b6c1cc11c4e1e5bcaac4aad9038b3ad03cb71415691311801",
+  "protocol_version": "v1",
+  "review_scope": "Independently adjudicate the seven protocol axes using only this packet and cited primary evidence.",
+  "reviewer_id": "R-A",
+  "scope_primary_evidence": {
+    "all_parent_code_proofs_verified": true,
+    "factory_get_pair": "0x3e8468f66d30fc99f745481d4b383f89861702c6",
+    "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "pair_token0": "0x6810e776880c02933d47db1b9fc05908e5386b96",
+    "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "parent_state_root": "0xbf2205e4f513adfc102534eb359d3d1c454fab423f8b5dd4ac9917c022626dcd",
+    "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token_registry_review": {
+      "0x6810e776880c02933d47db1b9fc05908e5386b96": {
+        "expected_runtime_code_hash": "0xe648613a94b5db10fc0bb665e7e9961440a9d75876ddc9b3dbec1f9e0e2dc43a",
+        "source_snapshot_sha256": "6bd095e50dc765ab91f042b801ba31b736b449f08132f845df0037998e929810",
+        "transfer_review": "GNO direct transfer and transferFrom subtract the exact amount, add the same amount, and emit Transfer; no fee, pause, allowlist, or custom hook in the ordinary path."
+      },
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+        "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+        "source_snapshot_sha256": null,
+        "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+      }
+    },
+    "token_runtime_code_hashes": {
+      "0x6810e776880c02933d47db1b9fc05908e5386b96": "0xe648613a94b5db10fc0bb665e7e9961440a9d75876ddc9b3dbec1f9e0e2dc43a",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+    },
+    "token_source_references": {
+      "0x6810e776880c02933d47db1b9fc05908e5386b96": "https://sourcify.dev/server/v2/contract/1/0x6810e776880c02933d47db1b9fc05908e5386b96?fields=all",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+    },
+    "transfer_matches_swap": true,
+    "victim_output_kind": "erc20_transfer",
+    "victim_output_raw": "299338726024002241",
+    "victim_receipt_status": 1
+  }
+}

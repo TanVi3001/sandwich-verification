@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "arm": "feasibility_only",
+      "bundle": "data/raw/20261029T172718551130Z_RPC12993417_0be89a58_20f75260",
+      "case_id": "RPC12993417_0be89a58",
+      "scope": "data/manifests/RPC12993417_0be89a58.scope.json",
+      "stratum": "background_same_pool_swap",
+      "witness": "data/raw/20261029T170749Z_public_rpc_v2_b70e4cd6/RPC12993417_0be89a58.witness.json"
+    },
+    {
+      "arm": "feasibility_only",
+      "bundle": "data/raw/20261029T172908731865Z_RPC12996087_215240f9_0c436477",
+      "case_id": "RPC12996087_215240f9",
+      "scope": "data/manifests/RPC12996087_215240f9.scope.json",
+      "stratum": "adjacent",
+      "witness": "data/raw/20261029T170749Z_public_rpc_v2_b70e4cd6/RPC12996087_215240f9.witness.json"
+    },
+    {
+      "arm": "feasibility_only",
+      "bundle": "data/raw/20261029T173124603420Z_RPC13124205_09fe49b9_17771741",
+      "case_id": "RPC13124205_09fe49b9",
+      "scope": "data/manifests/RPC13124205_09fe49b9.scope.json",
+      "stratum": "disagreement_revert_ambiguous",
+      "witness": "data/raw/20261029T170749Z_public_rpc_v2_b70e4cd6/RPC13124205_09fe49b9.witness.json"
+    }
+  ]
+}

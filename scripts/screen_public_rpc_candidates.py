@@ -383,6 +383,25 @@ def call_at_parent(rpc, to: str, data: str, witness: Witness) -> str:
     return rpc.call("eth_call", [{"to": to, "data": data}, witness.tag])
 
 
+def persist_witness(path: Path, payload: dict) -> Path:
+    """Preserve prior witness files and reuse an identical parent-root cache."""
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if existing == payload:
+            return path
+        cache_hash = hashlib.sha256(
+            json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()[:12]
+        path = path.with_name(f"{path.stem}-{cache_hash}{path.suffix}")
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if existing != payload:
+            raise ValueError(f"Witness cache name collision: {path.name}")
+        return path
+    write_json(path, payload)
+    return path
+
+
 def run_scope_gate(rpc, row: dict, raw_dir: Path) -> dict:
     case = row["case"]
     meta = row["metadata"]
@@ -401,7 +420,11 @@ def run_scope_gate(rpc, row: dict, raw_dir: Path) -> dict:
             or quantity(block.get("difficulty", "0x0")) == 0):
         return dict(case_id=case["case_id"], gate_status="REJECTED", reason_codes=["NOT_PREMERGE_OR_PARENT_MISMATCH"])
     root = parent.get("stateRoot")
-    witness = Witness(case["parent_hash"], root, rpc=rpc, max_calls=80)
+    full_witness_path = raw_dir / f"{case['case_id']}.witness.json"
+    partial_witness_path = raw_dir / f"{case['case_id']}.witness.partial.json"
+    cache_path = full_witness_path if full_witness_path.exists() else partial_witness_path
+    cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else None
+    witness = Witness(case["parent_hash"], root, cache=cache, rpc=rpc, max_calls=80)
     token_in, token_out = meta["path"]
     checks: dict[str, object] = {}
     try:
@@ -507,8 +530,7 @@ def run_scope_gate(rpc, row: dict, raw_dir: Path) -> dict:
                           transfer_matches_swap=True)
         checks.update(victim_receipt_status=1, victim_output_raw=str(output_amount),
                       all_parent_code_proofs_verified=True)
-        witness_path = raw_dir / f"{case['case_id']}.witness.json"
-        write_json(witness_path, witness.export())
+        witness_path = persist_witness(full_witness_path, witness.export())
         checks["witness_path"] = str(witness_path.relative_to(REPO))
         checks["witness_sha256"] = digest(witness_path)
         return dict(case_id=case["case_id"], gate_status="SCOPE_VERIFIED", reason_codes=[],
@@ -516,9 +538,9 @@ def run_scope_gate(rpc, row: dict, raw_dir: Path) -> dict:
                     note="Scope only; original full-block replay is still required before any counterfactual.")
     except (RpcError, ReplayError, KeyError, IndexError, TypeError, ValueError) as exc:
         # Error strings originate in local validation; RPC server payloads are sanitized by RpcClient.
-        witness_path = raw_dir / f"{case['case_id']}.witness.partial.json"
+        witness_path = partial_witness_path
         try:
-            write_json(witness_path, witness.export())
+            witness_path = persist_witness(witness_path, witness.export())
             checks["partial_witness_path"] = str(witness_path.relative_to(REPO))
             checks["partial_witness_sha256"] = digest(witness_path)
         except (OSError, ValueError):
@@ -646,11 +668,23 @@ def main():
         run_id = raw_dir.name
         logs, window_records = [], []
         prior_manifest = raw_dir / "manifest.json"
+        if not prior_manifest.exists():
+            prior_manifest = raw_dir / "checkpoint.json"
         prior_chunk_size = None
         prior_window_filters = {}
+        saved_windows = None
         if prior_manifest.exists():
             try:
                 prior_raw = json.loads(prior_manifest.read_text(encoding="utf-8"))
+                sampling = prior_raw.get("block_window_sampling", {})
+                saved_windows = sampling.get("windows")
+                if isinstance(saved_windows, list) and saved_windows:
+                    args.seed = int(sampling["seed"])
+                    args.lower_block = int(sampling["lower_block"])
+                    args.upper_block_exclusive = int(sampling["upper_block_exclusive"])
+                    args.windows = int(sampling.get("window_count", len(saved_windows)))
+                    args.window_size = sampling.get("window_size")
+                    excluded_scan_inputs = prior_raw.get("excluded_scan_manifests", [])
                 prior_chunk_size = (prior_raw.get("log_filter", {}).get("chunk_size_blocks")
                                     or prior_raw.get("log_filter", {}).get("requested_chunk_size_blocks"))
                 prior_window_filters.update({item["raw_file"]: item.get("fetch_address_filter", "all")
@@ -674,9 +708,14 @@ def main():
         if not window_records:
             raise SystemExit("No swap_logs_<from>_<to>.json files found under --from-raw")
         windows = [(item["from_block"], item["to_block"]) for item in window_records]
+        if isinstance(saved_windows, list) and saved_windows:
+            saved_ranges = [(int(item["from_block"]), int(item["to_block"])) for item in saved_windows]
+            if windows != saved_ranges:
+                raise SystemExit("Saved raw log files do not match the original sampled-window plan")
         args.windows = len(windows)
-        widths = {end - start + 1 for start, end in windows}
-        args.window_size = next(iter(widths)) if len(widths) == 1 else None
+        if args.window_size is None:
+            widths = {end - start + 1 for start, end in windows}
+            args.window_size = next(iter(widths)) if len(widths) == 1 else None
         raw_dir.mkdir(parents=True, exist_ok=True)
     elif args.resume_raw:
         raw_dir = args.resume_raw.resolve()

@@ -2,6 +2,8 @@
 
 Current evidence and remaining research gates are summarized in the [project status report](docs/project-status-2026-10-29.md).
 
+**Seed 20261101 feasibility continuation (2026-10-30):** 50,000 sampled blocks across 500 disjoint windows yielded 11 structural candidates; leakage and component filtering left 10 eligible rows in three components, from which three cases were selected for feasibility only. All three passed scope and original full-block replay; parent reserve proofs verified for all. Remove-suspects reached the victim in two cases (one full-block branch valid) and was nonce-invalid before the victim in the third. See the [screening report](docs/seed-20261101-screening-and-feasibility-report.md) and [completion manifest](data/manifests/rpc-seed101-completion-20261030.json). No human labels were received; confirmatory targets remain unmet and Phase 4 remains **NO-GO**.
+
 ## Current research status — 2026-10-30
 
 **Expanded literature check (2026-10-29):** The exact full-retained-transaction removal and victim-horizon estimand remains distinguishable in the bounded review, but novelty for counterfactual replay, sandwich simulation, or victim-cost measurement is not supported. Recent S&P, FC, CCS, NDSS, and ACM TWEB work covers those broader pieces, while Bend-MEV’s public PRD already states the general remove/replay idea. Phase 3/4 remains **NO-GO** until an independent powered sample establishes a consequential gap. See the [major-venue review](docs/phase3-major-venues-review-20261029.md).

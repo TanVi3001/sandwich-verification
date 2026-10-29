@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "bundle": "data\\raw\\20261029T173124603420Z_RPC13124205_09fe49b9_17771741",
+    "counterfactual_report_sha256": "69ecb325d0a0c906d05b8b4ca755914ff4db947f1a7ac7856c9931ea099147ad",
+    "counterfactual_run": "artifacts\\runs\\20261029T174010654929Z_evm_remove_suspects_e96756c4",
+    "original_report_sha256": "03f374e23a5cf4294929cce6dbdf7a3d39045d552230a024229a753f6463b833",
+    "original_run": "artifacts\\runs\\20261029T173604188967Z_evm_original_97afce50",
+    "scope_results": "data\\manifests\\rpc-candidate-scope-20261029T172544Z_ccf4ccbe.jsonl",
+    "scope_results_sha256": "43aee93c113c662c25b10d72762ee6804bc687b78e9e08d8025baef147d7d386",
+    "witness_sha256": "2ab9d1fffc0e0cdc3f3d894f3d5645f2271e13901112e72971e67ac7bf50df3b"
+  },
+  "case_id": "RPC13124205_09fe49b9",
+  "counterfactual_full_block_status": "INCONCLUSIVE",
+  "limitations": [
+    "One exploratory case is not a rate estimate or powered stratum result.",
+    "A nonce gap after a successful victim invalidates the full-block branch but leaves only a prefix comparison.",
+    "The output delta is log-derived gross routed asset output (native ETH is inferred from Router02 WETH Withdrawal), not total economic harm or a sandwich label."
+  ],
+  "nonce_dependency": {
+    "accepted_same_sender_transactions": 0,
+    "dependency": true,
+    "executed_prefix_transactions": 5,
+    "expected_nonce": 141738,
+    "failing_original_index": 6,
+    "failing_tx_hash": "0x3652c5bb2328f25d659e4a3f7194bc54fe3e69b1e57be202f721e36dee8611dd",
+    "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+    "missing_nonce_values": [],
+    "parent_nonce": 141738,
+    "parent_state_root": "0xbf2205e4f513adfc102534eb359d3d1c454fab423f8b5dd4ac9917c022626dcd",
+    "removed_same_sender": [
+      {
+        "index": 5,
+        "nonce": 141738,
+        "tx_hash": "0xc75e66c8a3031877653941a5f4b57671fd7d4da47ce3256f6cd6da1e5d925c48"
+      }
+    ],
+    "sender": "0x2e3381202988d535e8185e7089f633f7c9998e83",
+    "signed_nonce": 141739
+  },
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "scope_status": "SCOPE_VERIFIED",
+  "source_arm": "external_candidate",
+  "stratum": "disagreement_revert_ambiguous",
+  "victim_horizon": {
+    "comparable": false,
+    "reason": "VICTIM_NOT_PRESENT_OR_SUCCESSFUL_ON_BOTH_PREFIXES"
+  }
+}

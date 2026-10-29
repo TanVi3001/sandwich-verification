@@ -17,3 +17,5 @@ artifacts/runs/*
 !artifacts/runs/.gitkeep
 artifacts/reports/*
 !artifacts/reports/.gitkeep
+data/research/holdout-2026-10/review-packets-rpc-seed101-feasibility-v1/CUSTODIAN_ONLY_KEY.json
+data/research/holdout-2026-10/review-packets-rpc-seed101-feasibility-v1/packet-checksums.json
