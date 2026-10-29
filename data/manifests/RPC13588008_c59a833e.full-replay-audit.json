@@ -1,6 +1,6 @@
 {
   "artifacts_sha256": {
-    "README.md": "4bc1b5c9072de7c621c6c34bd71ee3788acd05127a91e1052a4731f04a35b679",
+    "README.md": "3a1924f9c92baebb80ddf22639559fbccf18338f729817e0cb415bd7e211e229",
     "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05/case.json": "4b869ba0cedcc3f57d5f52c5bf877e6e045af1b806b3e825b86c93f469113ccd",
     "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05/manifest.json": "e2988296c83a3afbd0ef1639c7f6409b2317b8d70a7e938761a69b909184d6a5",
     "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05/report.json": "d79289ab814cc0e8c83a5ecd4c54bdb05050b42c634f19e51e5493210b315828",
@@ -117,7 +117,7 @@
     "data/raw/20261029T211925756057Z_RPC13588008_c59a833e_dfe66c3f/role_tx_0xc59a833ee2a251fa76d90000230f4b758841ba3d797a60a2e2ca6c6ef60c75a7.json": "345c35d419e4ae6362cffb58d33bc658cf9e14cf810cd296ad9555b705735e9a",
     "data/raw/20261029T211925756057Z_RPC13588008_c59a833e_dfe66c3f/role_tx_0xcc6960b6bb6797cb53886193524874ad740148b7faa844e8303514dd5c60ae42.json": "38b5c9b1869085628b814fb7f0881de90c67d84f965f84d60bd3c4d3b6975c46",
     "docs/paper-draft-feasibility.md": "5a7298f35ad9449154ba425a2b13e90dcf94dc60e3f2f044e93fa5145bb9bdd0",
-    "docs/progress.md": "b0846bbb09598c86cca9dbc0a255d46716197957292f2990a0450cc8391dacb0",
+    "docs/progress.md": "092fa9acee31ad2ab2d6da4131ee308db3b3c5554d997db49d57a12f1d78271a",
     "docs/seed-20261102-09-screening-and-case-report.md": "eab208a1fda9fa6d7f1cd9e551dca97bd91b24d512f28872e74792ab7b919202",
     "scripts/compare_pool_event_baseline.py": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
     "scripts/prove_v2_parent_reserves.py": "ba9f4bd77808c69d6058e49e2050b49abbc30f40b8361e463973a2244df1add4",
