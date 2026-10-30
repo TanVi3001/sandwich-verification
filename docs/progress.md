@@ -495,3 +495,10 @@ Seed121's 500-window allocation failed before RPC with no data. Seed122 retried 
 ## Seed 123 single-block independent scan - 2026-10-30
 
 Seed123 sampled 250 individual blocks after excluding 97 prior run manifests. All raw/checksum and overlap checks passed; the audit covered 15,239 previous windows with zero overlap. It collected zero Swap logs and zero candidates (560 RPC calls), so no scope or replay ran. Across successful seeds111-120 and122-123, independent coverage is 40,250 blocks and 363 Swap logs. Seed121's failed allocation contributes no data. The corrected prior-component audit excludes all seed120 candidates; no new case was added. Holdout and reviewer-label gates remain unmet; Phase4 remains **NO-GO**. See the [seed123 report](seed-20261123-screening-report.md) and [window audit](../data/manifests/rpc-candidate-window-overlap-audit-seed123.json).
+
+
+## Seed 124 component-safe full-range scan - 2026-10-30
+
+Seed124 sampled 2,500 disjoint five-block windows (12,500 blocks) over the full post-London, pre-Merge interval, using the pinned source-reviewed token registry and pool-exclusion manifest v7. All raw windows completed. The run collected 33 Swap logs, emitted zero structural candidates, and made 2,980 RPC calls. The independent audit passed all checks, verified 15,489 prior in-range windows, and found zero cross-scan overlap. No scope, replay, or counterfactual was needed.
+
+Across successful seeds111-120 and122-124, coverage is 52,750 blocks and 396 Swap logs with no overlapping windows. Seed121 stopped before RPC and adds no observations. No holdout case or human label was added; the 385-primary / 291-external / 169-effective-comparator targets and two-reviewer label gate remain unmet. Phase 4 remains **NO-GO**. See the [seed124 report](seed-20261124-screening-report.md), [run manifest](../data/manifests/rpc-candidate-run-20261030T002729Z_5cefbd71.json), and [window audit](../data/manifests/rpc-candidate-window-overlap-audit-seed124.json).
