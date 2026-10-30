@@ -2,6 +2,8 @@
 
 Current evidence and remaining research gates are summarized in the [project status report](docs/project-status-2026-10-29.md).
 
+**Latest component-safe scan (seed 20261125):** 5,000 independently sampled single blocks, 21 Swap logs, and zero structural candidates; all audit checks passed with zero overlap across 17,989 prior windows. Combined with seeds111-120 and122-124, scan coverage is 57,750 blocks and 417 Swap logs. These scans add no holdout cases or human labels; Phase 4 remains **NO-GO**. See the [seed125 report](docs/seed-20261125-screening-report.md).
+
 **Seed 20261101 feasibility continuation (2026-10-30):** 50,000 sampled blocks across 500 disjoint windows yielded 11 structural candidates; leakage and component filtering left 10 eligible rows in three components, from which three cases were selected for feasibility only. All three passed scope and original full-block replay; parent reserve proofs verified for all. Remove-suspects reached the victim in two cases (one full-block branch valid) and was nonce-invalid before the victim in the third. See the [screening report](docs/seed-20261101-screening-and-feasibility-report.md) and [completion manifest](data/manifests/rpc-seed101-completion-20261030.json). No human labels were received; confirmatory targets remain unmet and Phase 4 remains **NO-GO**.
 
 ## Current research status — 2026-10-30
@@ -267,3 +269,7 @@ Seed123 scanned 250 independent blocks after excluding 97 prior manifests; its a
 ## Seed 124 component-safe public RPC scan
 
 Seed124 completed 2,500 disjoint five-block windows (12,500 blocks), collected 33 Swap logs, and found zero structural candidates. The audit checked 15,489 prior windows, all artifact checksums, and found zero overlap. Across successful seeds111-120 and122-124, coverage is 52,750 blocks and 396 Swap logs. Seed121's failed allocation contributes no data. No candidate advanced to scope or replay; holdout targets and human-review gates remain unmet, so Phase 4 remains **NO-GO**. See the [seed124 report](docs/seed-20261124-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed124.json).
+
+## Seed 125 remaining-block single-block scan
+
+Seed125 completed 5,000 individual blocks from the remaining unscanned history. It collected 21 Swap logs and no candidates; the checksum/overlap audit passed across 17,989 prior windows. An initial 2,500-window, five-block allocation failed before RPC because only 480 such windows fit; the one-block retry matches the within-block candidate rule. Across successful seeds111-120 and122-125, scan coverage is 57,750 blocks and 417 Swap logs. No case or label was added; holdout targets and reviewer gates remain unmet, so Phase 4 remains **NO-GO**. See the [seed125 report](docs/seed-20261125-screening-report.md) and [window audit](data/manifests/rpc-candidate-window-overlap-audit-seed125.json).

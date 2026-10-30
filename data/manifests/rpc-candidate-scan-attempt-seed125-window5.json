@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-10-30",
+  "seed": 20261125,
+  "requested_windows": 2500,
+  "window_size": 5,
+  "block_range": [12965000, 15537393],
+  "status": "BLOCKED_NO_NONOVERLAPPING_WINDOWS",
+  "error": "Could not draw non-overlapping windows",
+  "rpc_calls": 0,
+  "raw_directory_created": false,
+  "run_manifest_created": false,
+  "exclusion_basis": {
+    "prior_scan_manifest_count": 99,
+    "prior_sampled_windows": 17989,
+    "available_unscanned_blocks": 19319,
+    "max_nonoverlapping_width5_windows": 480,
+    "latest_prior_run_manifest": "data/manifests/rpc-candidate-run-20261030T002729Z_5cefbd71.json",
+    "pool_exclusion_manifest": "data/manifests/rpc-pilot-primary-external-seed101-pool-exclusions-20261030-v7.json"
+  },
+  "reduced_retry": {
+    "seed": 20261125,
+    "windows": 5000,
+    "window_size": 1,
+    "available_before_rpc": true,
+    "run_manifest": "data/manifests/rpc-candidate-run-20261030T012718Z_0604dc91.json"
+  },
+  "note": "The five-block allocation failed before making RPC requests and contributes no sampled blocks or logs. The retry samples individual blocks, matching the within-block candidate rule, from the same full pre-Merge interval and excludes all prior scan manifests."
+}

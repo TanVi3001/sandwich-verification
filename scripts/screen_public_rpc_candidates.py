@@ -7,6 +7,7 @@ attack roles, ownership, intent, or ground truth.
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 import csv
 import hashlib
 from itertools import combinations
@@ -136,6 +137,37 @@ def seeded_windows(seed: int, count: int, width: int, lower: int, upper_exclusiv
         for start, end in (excluded_ranges or [])
         if end >= lower and start < upper_exclusive
     ])
+    if width == 1:
+        # For single-block windows, sequentially rebuilding every allowed
+        # interval for each draw is quadratic when the range is fragmented by
+        # many earlier scans. A uniform sample of integer offsets from the
+        # remaining blocks has the same without-replacement distribution.
+        available_ranges: list[tuple[int, int]] = []
+        cursor = lower
+        for start, end in blocked:
+            start, end = max(lower, start), min(max_start, end)
+            if cursor < start:
+                available_ranges.append((cursor, start - 1))
+            cursor = max(cursor, end + 1)
+        if cursor <= max_start:
+            available_ranges.append((cursor, max_start))
+        cumulative_sizes: list[int] = []
+        available_count = 0
+        for start, end in available_ranges:
+            available_count += end - start + 1
+            cumulative_sizes.append(available_count)
+        if count > available_count:
+            raise ValueError("Could not draw non-overlapping windows")
+        offsets = sorted(rng.sample(range(available_count), count))
+        windows = []
+        for offset in offsets:
+            range_index = bisect_right(cumulative_sizes, offset)
+            preceding = cumulative_sizes[range_index - 1] if range_index else 0
+            start, _ = available_ranges[range_index]
+            block = start + offset - preceding
+            windows.append((block, block))
+        return windows
+
     selected: list[tuple[int, int]] = []
 
     for _ in range(count):
