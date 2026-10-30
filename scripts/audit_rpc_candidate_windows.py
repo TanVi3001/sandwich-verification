@@ -11,6 +11,7 @@ audit verifies those checksums and compares the sampled inclusive block ranges.
 from __future__ import annotations
 
 import argparse
+import heapq
 import hashlib
 import json
 from datetime import datetime, timezone
@@ -62,6 +63,89 @@ def check_disjoint(items: list[dict[str, int]]) -> tuple[bool, list[dict[str, in
                 "right_from": right["from_block"], "right_to": right["to_block"],
             })
     return not overlaps, overlaps
+
+
+def cross_overlap_summary(
+    current: list[dict[str, int]], prior: list[dict[str, int]], example_limit: int = 20,
+) -> tuple[int, list[dict[str, int]]]:
+    """Count intersecting interval pairs with a sweep instead of a Cartesian scan."""
+    ordered_current = sorted(current, key=lambda item: (item["from_block"], item["to_block"]))
+    ordered_prior = sorted(prior, key=lambda item: (item["from_block"], item["to_block"]))
+    if not check_disjoint(ordered_current)[0]:
+        examples = []
+        overlap_count = 0
+        for now in ordered_current:
+            for before in ordered_prior:
+                if now["from_block"] <= before["to_block"] and before["from_block"] <= now["to_block"]:
+                    overlap_count += 1
+                    if len(examples) < example_limit:
+                        examples.append({
+                            "current_from": now["from_block"], "current_to": now["to_block"],
+                            "prior_from": before["from_block"], "prior_to": before["to_block"],
+                        })
+        return overlap_count, examples
+    active: dict[int, dict[str, int]] = {}
+    ending: list[tuple[int, int]] = []
+    prior_index = 0
+    overlap_count = 0
+    examples = []
+    for now in ordered_current:
+        while (prior_index < len(ordered_prior)
+               and ordered_prior[prior_index]["from_block"] <= now["to_block"]):
+            before = ordered_prior[prior_index]
+            active[prior_index] = before
+            heapq.heappush(ending, (before["to_block"], prior_index))
+            prior_index += 1
+        while ending and ending[0][0] < now["from_block"]:
+            _, expired_index = heapq.heappop(ending)
+            active.pop(expired_index, None)
+        overlap_count += len(active)
+        for before in active.values():
+            if len(examples) >= example_limit:
+                break
+            examples.append({
+                "current_from": now["from_block"], "current_to": now["to_block"],
+                "prior_from": before["from_block"], "prior_to": before["to_block"],
+            })
+    return overlap_count, examples
+
+
+def coverage_union_summary(
+    intervals: list[dict[str, int]], lower: int, upper: int,
+) -> dict[str, Any]:
+    """Describe the union coverage and any block gaps in an inclusive range."""
+    merged: list[tuple[int, int]] = []
+    clipped = sorted((max(lower, row["from_block"]), min(upper, row["to_block"]))
+                     for row in intervals
+                     if row["to_block"] >= lower and row["from_block"] <= upper)
+    for start, end in clipped:
+        if start > end:
+            continue
+        if merged and start <= merged[-1][1] + 1:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((start, end))
+    gaps: list[tuple[int, int]] = []
+    cursor = lower
+    for start, end in merged:
+        if cursor < start:
+            gaps.append((cursor, start - 1))
+        cursor = max(cursor, end + 1)
+    if cursor <= upper:
+        gaps.append((cursor, upper))
+    covered_blocks = sum(end - start + 1 for start, end in merged)
+    return {
+        "block_range": [lower, upper],
+        "total_blocks": upper - lower + 1,
+        "covered_blocks": covered_blocks,
+        "remaining_unscanned_blocks": sum(end - start + 1 for start, end in gaps),
+        "remaining_unscanned_interval_count": len(gaps),
+        "remaining_unscanned_interval_examples": [
+            {"from_block": start, "to_block": end} for start, end in gaps[:20]
+        ],
+        "complete": not gaps,
+        "included_window_count": len(intervals),
+    }
 
 
 def main() -> int:
@@ -149,23 +233,8 @@ def main() -> int:
         })
 
     current_disjoint, internal_overlaps = check_disjoint(current)
-    overlap_examples = []
-    for now in current:
-        for before in prior_intervals:
-            if now["from_block"] <= before["to_block"] and before["from_block"] <= now["to_block"]:
-                overlap_examples.append({
-                    "current_from": now["from_block"], "current_to": now["to_block"],
-                    "prior_from": before["from_block"], "prior_to": before["to_block"],
-                })
-                if len(overlap_examples) >= 20:
-                    break
-        if len(overlap_examples) >= 20:
-            break
-
-    prior_overlap_count = sum(
-        1 for now in current for before in prior_intervals
-        if now["from_block"] <= before["to_block"] and before["from_block"] <= now["to_block"]
-    )
+    prior_overlap_count, overlap_examples = cross_overlap_summary(current, prior_intervals)
+    coverage_union = coverage_union_summary([*prior_intervals, *current], lower, upper)
     sampled_blocks = sum(item["to_block"] - item["from_block"] + 1 for item in current)
     sample = run["block_window_sampling"]
     expected_blocks = int(sample["window_count"]) * int(sample["window_size"])
@@ -279,6 +348,7 @@ def main() -> int:
             sha256=snapshot_hash) if scanner_snapshot else None),
         "prior_scan_manifests_checked": len(prior_checks),
         "prior_windows_checked": len(prior_intervals),
+        "coverage_union": coverage_union,
         "prior_manifest_checks": prior_checks,
         "internal_window_overlap_count": len(internal_overlaps),
         "cross_scan_window_overlap_count": prior_overlap_count,

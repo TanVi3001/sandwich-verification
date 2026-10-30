@@ -590,6 +590,8 @@ def main():
     parser.add_argument("--window-size", type=int, default=1000)
     parser.add_argument("--log-chunk-size", type=int, default=10,
                         help="blocks per eth_getLogs request (1-1000); recorded in the manifest")
+    parser.add_argument("--rpc-batch-size", type=int, default=20,
+                        help="read-only JSON-RPC requests per batch (1-100); failed batches fall back to individual calls")
     parser.add_argument("--lower-block", type=int, default=14_000_000)
     parser.add_argument("--upper-block-exclusive", type=int, default=15_500_000)
     parser.add_argument("--scope-per-stratum", type=int, default=10)
@@ -613,6 +615,8 @@ def main():
         raise SystemExit("The selected interval must be post-London and strictly pre-Merge")
     if not 1 <= args.log_chunk_size <= 1000:
         raise SystemExit("--log-chunk-size must be between 1 and 1000")
+    if not 1 <= args.rpc_batch_size <= 100:
+        raise SystemExit("--rpc-batch-size must be between 1 and 100")
     if args.exclude_scan_manifest and (args.from_raw or args.resume_raw):
         raise SystemExit("--exclude-scan-manifest is only valid for a new raw scan")
     excluded_scan_inputs = []
@@ -670,11 +674,36 @@ def main():
     raw_address_filter = sorted(pair_catalog) if args.exclude_pools_file else None
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_public_rpc_v2_" + scan_source_hash[:8]
 
-    def fetch_swap_logs(start: int, end: int):
-        request = {"fromBlock": hex(start), "toBlock": hex(end), "topics": [SWAP_TOPIC]}
-        if raw_address_filter is not None:
-            request["address"] = raw_address_filter
-        return rpc.call("eth_getLogs", [request])
+    def fetch_window_segments(batch_windows: list[tuple[int, int]]) -> list[list[dict]]:
+        segments: list[list[dict]] = [[] for _ in batch_windows]
+        requests: list[tuple[str, list]] = []
+        references: list[tuple[int, int, int]] = []
+        for window_index, (start, end) in enumerate(batch_windows):
+            for chunk_start in range(start, end + 1, args.log_chunk_size):
+                chunk_end = min(chunk_start + args.log_chunk_size - 1, end)
+                request = {"fromBlock": hex(chunk_start), "toBlock": hex(chunk_end),
+                           "topics": [SWAP_TOPIC]}
+                if raw_address_filter is not None:
+                    request["address"] = raw_address_filter
+                requests.append(("eth_getLogs", [request]))
+                references.append((window_index, chunk_start, chunk_end))
+        for offset in range(0, len(requests), args.rpc_batch_size):
+            call_batch = requests[offset:offset + args.rpc_batch_size]
+            try:
+                if len(call_batch) == 1:
+                    results = [rpc.call(*call_batch[0])]
+                else:
+                    results = rpc.call_batch(call_batch)
+            except RpcError:
+                # Some public endpoints reject a batch or impose a smaller
+                # limit. Individual read-only retries preserve the same sample.
+                results = [rpc.call(method, params) for method, params in call_batch]
+            for reference, result in zip(references[offset:offset + len(call_batch)], results, strict=True):
+                if not isinstance(result, list):
+                    raise SystemExit("RPC returned a non-list eth_getLogs result")
+                window_index, _, _ = reference
+                segments[window_index].extend(result)
+        return segments
 
     current_fetch_address_filter = raw_address_filter if raw_address_filter is not None else "all"
 
@@ -688,6 +717,7 @@ def main():
             excluded_scan_manifests=excluded_scan_inputs,
             log_filter=dict(topic0=SWAP_TOPIC, addresses=current_fetch_address_filter,
                 requested_chunk_size_blocks=args.log_chunk_size,
+                rpc_batch_size=args.rpc_batch_size,
                 actual_chunk_sizes_blocks=sorted({item["fetch_chunk_size_blocks"] for item in records
                                                   if item.get("fetch_chunk_size_blocks") is not None})),
             raw_dir=str(raw_dir.relative_to(REPO)), raw_window_files=records,
@@ -719,6 +749,7 @@ def main():
                     excluded_scan_inputs = prior_raw.get("excluded_scan_manifests", [])
                 prior_chunk_size = (prior_raw.get("log_filter", {}).get("chunk_size_blocks")
                                     or prior_raw.get("log_filter", {}).get("requested_chunk_size_blocks"))
+                args.rpc_batch_size = int(prior_raw.get("log_filter", {}).get("rpc_batch_size", 1))
                 prior_window_filters.update({item["raw_file"]: item.get("fetch_address_filter", "all")
                     for item in prior_raw.get("raw_window_files", []) if item.get("raw_file")})
             except (OSError, json.JSONDecodeError):
@@ -777,6 +808,7 @@ def main():
                 excluded_scan_inputs = prior_manifest.get("excluded_scan_manifests", [])
                 prior_chunk_size = (prior_manifest.get("log_filter", {}).get("chunk_size_blocks")
                                     or prior_manifest.get("log_filter", {}).get("requested_chunk_size_blocks"))
+                args.rpc_batch_size = int(prior_manifest.get("log_filter", {}).get("rpc_batch_size", 1))
                 prior_filter = prior_manifest.get("log_filter", {}).get("addresses", "all")
                 if prior_filter != current_fetch_address_filter:
                     raise SystemExit("Resume pool/address filter differs from the saved raw checkpoint")
@@ -802,6 +834,8 @@ def main():
         if not present_names.issubset(expected_names):
             raise SystemExit("Checkpoint contains windows that do not match the requested seed/bounds")
         logs, window_records = [], []
+        record_by_name = {}
+        missing_windows = []
         for start, end in windows:
             name = f"swap_logs_{start}_{end}.json"
             path = raw_dir / name
@@ -814,44 +848,44 @@ def main():
                     raise SystemExit(f"Saved raw log file is not a list: {name}")
                 fetch_chunk_size = prior_window_sizes.get(name, prior_chunk_size)
                 fetch_address_filter = prior_window_filters.get(name, "UNKNOWN_CHECKPOINT_METADATA")
+                record_by_name[name] = dict(from_block=start, to_block=end, swap_log_count=len(segment),
+                    fetch_chunk_size_blocks=fetch_chunk_size, fetch_address_filter=fetch_address_filter,
+                    raw_file=name, sha256=digest(path))
+                logs.extend(segment)
             else:
-                segment = []
-                for chunk_start in range(start, end + 1, args.log_chunk_size):
-                    chunk_end = min(chunk_start + args.log_chunk_size - 1, end)
-                    result = fetch_swap_logs(chunk_start, chunk_end)
-                    if not isinstance(result, list):
-                        raise SystemExit("RPC returned a non-list eth_getLogs result")
-                    segment.extend(result)
+                missing_windows.append((start, end, name))
+        for offset in range(0, len(missing_windows), args.rpc_batch_size):
+            batch = missing_windows[offset:offset + args.rpc_batch_size]
+            segments = fetch_window_segments([(start, end) for start, end, _ in batch])
+            for (start, end, name), segment in zip(batch, segments, strict=True):
+                path = raw_dir / name
                 write_json(path, segment)
-                fetch_chunk_size = args.log_chunk_size
-                fetch_address_filter = current_fetch_address_filter
-            window_records.append(dict(from_block=start, to_block=end, swap_log_count=len(segment),
-                                       fetch_chunk_size_blocks=fetch_chunk_size,
-                                       fetch_address_filter=fetch_address_filter,
-                                       raw_file=name, sha256=digest(path)))
-            logs.extend(segment)
+                record_by_name[name] = dict(from_block=start, to_block=end, swap_log_count=len(segment),
+                    fetch_chunk_size_blocks=args.log_chunk_size,
+                    fetch_address_filter=current_fetch_address_filter, raw_file=name, sha256=digest(path))
+                logs.extend(segment)
+            window_records = [record_by_name[f"swap_logs_{start}_{end}.json"]
+                              for start, end in windows if f"swap_logs_{start}_{end}.json" in record_by_name]
             write_raw_checkpoint(window_records)
+        window_records = [record_by_name[f"swap_logs_{start}_{end}.json"] for start, end in windows]
         args.windows = len(windows)
     else:
         raw_dir = REPO / "data" / "raw" / run_id
         raw_dir.mkdir(parents=True, exist_ok=False)
         logs, window_records = [], []
-        for start, end in windows:
-            segment = []
-            for chunk_start in range(start, end + 1, args.log_chunk_size):
-                chunk_end = min(chunk_start + args.log_chunk_size - 1, end)
-                result = fetch_swap_logs(chunk_start, chunk_end)
-                if not isinstance(result, list):
-                    raise SystemExit("RPC returned a non-list eth_getLogs result")
-                segment.extend(result)
-            name = f"swap_logs_{start}_{end}.json"
-            path = raw_dir / name
-            write_json(path, segment)
-            window_records.append(dict(from_block=start, to_block=end, swap_log_count=len(segment),
-                                       fetch_chunk_size_blocks=args.log_chunk_size,
-                                       fetch_address_filter=current_fetch_address_filter,
-                                       raw_file=name, sha256=digest(path)))
-            logs.extend(segment)
+        write_raw_checkpoint(window_records)
+        for offset in range(0, len(windows), args.rpc_batch_size):
+            batch = windows[offset:offset + args.rpc_batch_size]
+            segments = fetch_window_segments(batch)
+            for (start, end), segment in zip(batch, segments, strict=True):
+                name = f"swap_logs_{start}_{end}.json"
+                path = raw_dir / name
+                write_json(path, segment)
+                window_records.append(dict(from_block=start, to_block=end, swap_log_count=len(segment),
+                    fetch_chunk_size_blocks=args.log_chunk_size,
+                    fetch_address_filter=current_fetch_address_filter,
+                    raw_file=name, sha256=digest(path)))
+                logs.extend(segment)
             write_raw_checkpoint(window_records)
     write_raw_checkpoint(window_records, status="RAW_SCAN_COMPLETE")
     rows, blocks, _, pair_catalog = make_candidate_rows(
@@ -956,6 +990,7 @@ def main():
         log_filter=dict(topic0=SWAP_TOPIC, addresses=current_fetch_address_filter,
                         address_filter_applies_to="newly fetched windows; each raw_window_files entry records its actual filter",
                         requested_chunk_size_blocks=args.log_chunk_size,
+            rpc_batch_size=args.rpc_batch_size,
                         actual_chunk_sizes_blocks=sorted({item["fetch_chunk_size_blocks"] for item in window_records
                                                           if item.get("fetch_chunk_size_blocks") is not None})),
         pair_prefilter=dict(factory=FACTORY, method="getPair(address,address) at latest state",
