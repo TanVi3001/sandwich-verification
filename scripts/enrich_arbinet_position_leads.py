@@ -36,6 +36,25 @@ MIN_OUT_ARGUMENT = {
     "0xb6f9de95": 0,
     "0x791ac947": 1,
 }
+LEGACY_REVIEWED_CORE_TOKENS = {
+    "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2":
+        "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+}
+
+
+def _token_review_basis(row: dict):
+    if row.get("source_verified") and row.get("parent_latest_runtime_matches"):
+        return "explicit_source_and_parent_runtime_flags"
+    address = row.get("address", "").lower()
+    source_evidence = (row.get("source_evidence") or "").lower()
+    if (address in LEGACY_REVIEWED_CORE_TOKENS
+            and row.get("expected_runtime_code_hash", "").lower()
+            == LEGACY_REVIEWED_CORE_TOKENS[address]
+            and "existing reviewed core-token source registry" in source_evidence
+            and "parent-state code proofs" in source_evidence
+            and row.get("transfer_review")):
+        return "legacy_core_registry_transfer_review_and_parent_proof_record"
+    return None
 
 
 def _write_json(path: Path, value: dict):
@@ -159,8 +178,11 @@ def main():
             or screen.get("dataset_sha256") != sample.get("dataset_sha256")):
         raise ValueError("Sample and full-block screen manifests do not match")
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    reviewed_tokens = {row["address"].lower(): row for row in registry.get("tokens", [])
-                       if row.get("source_verified") and row.get("parent_latest_runtime_matches")}
+    reviewed_tokens = {}
+    for row in registry.get("tokens", []):
+        basis = _token_review_basis(row)
+        if basis:
+            reviewed_tokens[row["address"].lower()] = basis
     selected = []
     same_target_count = 0
     for lead in screen["position_only_router02_leads"]:
@@ -250,6 +272,7 @@ def main():
                            & set(observations["after"]["swap_pairs"]))
         route_tokens = route.get("path", [])
         token_review = {token: token in reviewed_tokens for token in route_tokens}
+        token_review_basis = {token: reviewed_tokens.get(token) for token in route_tokens}
         results.append({
             "block_number": number,
             "block_hash": lead["block_hash"],
@@ -264,6 +287,7 @@ def main():
             "receipt_observations": observations,
             "same_pair_swap_addresses": same_pool,
             "route_tokens_source_runtime_reviewed": token_review,
+            "route_token_review_basis": token_review_basis,
             "all_route_tokens_source_runtime_reviewed": bool(route_tokens) and all(token_review.values()),
             "same_pair_swap_pattern": bool(same_pool),
             "scope_gate_passed": False,

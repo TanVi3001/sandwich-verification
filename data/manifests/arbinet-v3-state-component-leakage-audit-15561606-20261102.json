@@ -1,0 +1,1408 @@
+{
+  "schema_version": 1,
+  "case_id": "ARBI_STATE_WETH_V3_15561606",
+  "audit_scope": "Locally recorded top-level data/manifests JSON/JSONL; explicit candidate-source files excluded.",
+  "manifest_file_count": 1071,
+  "candidate_block": 15561606,
+  "exact_identity_hits": [
+    {
+      "file": "arbinet-training-dataset-audit-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/13/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/13/position_only_candidates/0/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/21/source_positive_transactions/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/25/source_positive_transactions/4/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/27/source_positive_transactions/11/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/28/source_positive_transactions/4/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample50-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/15/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/39/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/68/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/75/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/82/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/94/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/123/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/153/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/194/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/253/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/305/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/316/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/344/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/360/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/411/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/412/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/428/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/472/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-20261102.json",
+      "case_id": null,
+      "location": "0/positive_lookup_results/479/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/41/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/42/source_positive_transactions/0/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/97/source_positive_transactions/2/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/97/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/101/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/106/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/123/source_positive_transactions/2/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/134/source_positive_transactions/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/134/position_only_candidates/0/suspect_before_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/153/source_positive_transactions/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/184/source_positive_transactions/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/184/position_only_candidates/0/suspect_before_candidates/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/187/source_positive_transactions/4/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/197/source_positive_transactions/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/198/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/198/source_positive_transactions/10/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/202/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/212/source_positive_transactions/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/216/source_positive_transactions/7/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/217/source_positive_transactions/2/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/217/position_only_candidates/0/suspect_after_candidates/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/220/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/220/position_only_candidates/0/suspect_before_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/223/source_positive_transactions/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/225/source_positive_transactions/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/225/position_only_candidates/0/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/225/position_only_candidates/1/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/226/source_positive_transactions/4/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/226/position_only_candidates/0/suspect_after_candidates/2/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/226/position_only_candidates/1/suspect_before_candidates/4/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/234/source_positive_transactions/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/234/router02_exact_input_transactions/0/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/234/position_only_candidates/0/victim_candidate/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/234/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/235/source_positive_transactions/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/240/source_positive_transactions/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/247/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/source_positive_transactions/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/router02_exact_input_transactions/4/sender",
+      "value": "0xe3bf3e1e0516d21d62800f05ab4ff95c730abfa7"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/router02_exact_input_transactions/5/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/router02_exact_input_transactions/7/sender",
+      "value": "0x34c6be233fd5d17d8b1f94b478adeea53123f128"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/0/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/1/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/2/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/3/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/3/victim_candidate/sender",
+      "value": "0xe3bf3e1e0516d21d62800f05ab4ff95c730abfa7"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/4/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/4/victim_candidate/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/250/position_only_candidates/5/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/252/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/253/source_positive_transactions/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/253/position_only_candidates/0/suspect_before_candidates/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/253/position_only_candidates/1/suspect_before_candidates/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/253/position_only_candidates/2/suspect_before_candidates/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/257/source_positive_transactions/11/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/263/source_positive_transactions/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/266/source_positive_transactions/4/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/266/position_only_candidates/0/suspect_after_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/283/source_positive_transactions/5/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/287/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/288/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/290/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/300/source_positive_transactions/8/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/300/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/300/position_only_candidates/1/suspect_before_candidates/8/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/305/source_positive_transactions/4/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/305/position_only_candidates/0/suspect_after_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/310/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/319/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/323/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/324/source_positive_transactions/3/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/329/source_positive_transactions/0/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/339/source_positive_transactions/0/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/346/source_positive_transactions/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/361/source_positive_transactions/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/362/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/362/position_only_candidates/0/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/363/source_positive_transactions/3/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/363/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/366/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/373/source_positive_transactions/4/sender",
+      "value": "0x93e77ac5a0450dedb8afc0320f620e315146e219"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/373/source_positive_transactions/5/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/388/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/388/position_only_candidates/0/suspect_before_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/388/position_only_candidates/1/suspect_before_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/399/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/401/router02_exact_input_transactions/1/sender",
+      "value": "0xe3bf3e1e0516d21d62800f05ab4ff95c730abfa7"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/406/source_positive_transactions/3/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/406/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/406/position_only_candidates/1/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/406/position_only_candidates/2/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/416/source_positive_transactions/7/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/416/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/422/source_positive_transactions/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/440/source_positive_transactions/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/440/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/440/position_only_candidates/1/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/0/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/1/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/2/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/3/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/4/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/5/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/6/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/449/position_only_candidates/7/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/461/source_positive_transactions/10/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/461/position_only_candidates/0/suspect_after_candidates/7/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/461/position_only_candidates/1/suspect_after_candidates/7/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/461/position_only_candidates/2/suspect_after_candidates/7/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/461/position_only_candidates/3/suspect_after_candidates/4/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/473/source_positive_transactions/8/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/473/position_only_candidates/0/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/473/position_only_candidates/1/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/477/source_positive_transactions/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/478/router02_exact_input_transactions/1/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/blocks/478/position_only_candidates/0/victim_candidate/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/79/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/95/suspect_before_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/132/suspect_before_candidates/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/154/suspect_after_candidates/1/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/155/suspect_before_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/158/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/159/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/160/suspect_after_candidates/2/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/161/suspect_before_candidates/4/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/164/victim_candidate/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/164/suspect_after_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/179/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/180/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/181/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/182/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/182/victim_candidate/sender",
+      "value": "0xe3bf3e1e0516d21d62800f05ab4ff95c730abfa7"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/183/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/183/victim_candidate/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/184/suspect_before_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/185/suspect_before_candidates/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/186/suspect_before_candidates/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/187/suspect_before_candidates/1/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/204/suspect_after_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/227/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/228/suspect_before_candidates/8/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/232/suspect_after_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/284/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/285/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/326/suspect_before_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/327/suspect_before_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/348/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/349/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/350/suspect_after_candidates/0/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/361/suspect_after_candidates/0/sender",
+      "value": "0xb54694daf0553a58e9dd025dcad14440d6632845"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/378/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/379/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/393/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/394/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/395/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/396/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/397/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/398/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/399/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/400/suspect_before_candidates/1/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/408/suspect_after_candidates/7/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/409/suspect_after_candidates/7/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/410/suspect_after_candidates/7/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/411/suspect_after_candidates/4/sender",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/421/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/422/suspect_after_candidates/0/sender",
+      "value": "0xa883fbb4f116c14946c93fe2a976c20a8b9889dd"
+    },
+    {
+      "file": "arbinet-training-positive-sample500-block-screen-20261102.json",
+      "case_id": null,
+      "location": "0/position_only_router02_leads/427/victim_candidate/sender",
+      "value": "0x604e26677c4a56924b3c335faccaec7f407b6df4"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC11380592_1e18116e",
+      "location": "322/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC11380592_1e18116e",
+      "location": "319/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-audit.jsonl",
+      "case_id": "RPC12428639_0f4c919d",
+      "location": "871/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-audit.jsonl",
+      "case_id": "RPC12428639_a8b63111",
+      "location": "872/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-audit.jsonl",
+      "case_id": "RPC12428639_ffb5c6a8",
+      "location": "873/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7425/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8855/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-identity.jsonl",
+      "case_id": "RPC12428639_0f4c919d",
+      "location": "872/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-identity.jsonl",
+      "case_id": "RPC12428639_a8b63111",
+      "location": "873/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261215-identity.jsonl",
+      "case_id": "RPC12428639_ffb5c6a8",
+      "location": "874/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-audit.jsonl",
+      "case_id": "RPC11792452_83abba90",
+      "location": "420/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-audit.jsonl",
+      "case_id": "RPC12415778_1ab26d65",
+      "location": "967/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7301/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8706/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/10821/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/10823/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/10825/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/12279/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/12281/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/12283/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-identity.jsonl",
+      "case_id": "RPC11792452_83abba90",
+      "location": "420/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261219-identity.jsonl",
+      "case_id": "RPC12415778_1ab26d65",
+      "location": "967/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-audit.jsonl",
+      "case_id": "RPC11492258_60d39eb0",
+      "location": "346/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7268/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8683/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/10799/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/10801/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/10803/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/12215/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/12217/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/12219/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/22228/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/22867/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/23805/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/24444/value",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261222-identity.jsonl",
+      "case_id": "RPC11492258_60d39eb0",
+      "location": "361/signers/0",
+      "value": "0x029f388ac4d5c8bff490550ce0853221030e822b"
+    }
+  ],
+  "candidate_block_window_overlaps": [],
+  "unique_prior_case_ids_with_identity_overlap": [
+    "RPC11380592_1e18116e",
+    "RPC11492258_60d39eb0",
+    "RPC11792452_83abba90",
+    "RPC12415778_1ab26d65",
+    "RPC12428639_0f4c919d",
+    "RPC12428639_a8b63111",
+    "RPC12428639_ffb5c6a8"
+  ],
+  "selection_independent_under_this_bounded_audit": false,
+  "limitations": "Does not test latent ownership or records unavailable locally; source detector roles are hypotheses.",
+  "created_at_utc": "2026-11-01T20:54:32.984262+00:00"
+}

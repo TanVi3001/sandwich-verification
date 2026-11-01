@@ -184,6 +184,8 @@ def main():
     parser.add_argument("dataset", type=Path, help="Locally acquired .pt file")
     parser.add_argument("--sample-positive", type=int, default=0,
                         help="Hash-ranked positive sample to resolve through Blockscout")
+    parser.add_argument("--exclude-sample-manifest", type=Path, action="append", default=[],
+                        help="Previously selected lookup manifest; its hashes are skipped")
     parser.add_argument("--workers", type=int, default=4,
                         help="Maximum concurrent read-only Blockscout lookups")
     parser.add_argument("--seed", default="arbinet-source-audit-v1")
@@ -199,7 +201,31 @@ def main():
     if args.workers < 1 or args.workers > 16:
         parser.error("--workers must be between 1 and 16")
     positives = [row["tx_hash"] for row in rows if row["source_label"] == 1]
-    sample = sorted(positives, key=lambda tx: hashlib.sha256((args.seed + tx).encode()).digest())
+    excluded = set()
+    excluded_manifests = []
+    for manifest_path in args.exclude_sample_manifest:
+        prior = json.loads(manifest_path.read_text(encoding="utf-8"))
+        prior_rows = prior.get("positive_lookup_results")
+        if not isinstance(prior_rows, list):
+            parser.error(f"Exclusion manifest has no positive_lookup_results list: {manifest_path}")
+        prior_hashes = set()
+        for item in prior_rows:
+            tx_hash = item.get("tx_hash") if isinstance(item, dict) else None
+            if not isinstance(tx_hash, str) or not HASH_RE.fullmatch(tx_hash):
+                parser.error(f"Invalid transaction hash in exclusion manifest: {manifest_path}")
+            prior_hashes.add(tx_hash.lower())
+        excluded.update(prior_hashes)
+        excluded_manifests.append({
+            "path": str(manifest_path),
+            "sha256": _digest(manifest_path),
+            "hash_count": len(prior_hashes),
+        })
+    unknown_exclusions = excluded.difference(positives)
+    if unknown_exclusions:
+        parser.error("Exclusion manifest contains hashes absent from this dataset")
+    eligible_positives = [tx for tx in positives if tx not in excluded]
+    sample = sorted(eligible_positives,
+                    key=lambda tx: hashlib.sha256((args.seed + tx).encode()).digest())
     sample = sample[:args.sample_positive]
     lookup = (_rpc_row if args.lookup_source == "rpc" else _blockscout_row)
     lookup_url = args.rpc_url if args.lookup_source == "rpc" else args.blockscout_base
@@ -223,6 +249,9 @@ def main():
         "label_storage_types": dict(storage_types),
         "block_number_in_dataset": False,
         "selection_seed": args.seed,
+        "excluded_sample_manifests": excluded_manifests,
+        "excluded_positive_hash_count": len(excluded),
+        "eligible_positive_hash_count": len(eligible_positives),
         "lookup_source": args.lookup_source,
         "lookup_endpoint": (args.rpc_url if args.lookup_source == "rpc"
                             else args.blockscout_base),

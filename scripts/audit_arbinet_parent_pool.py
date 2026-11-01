@@ -76,11 +76,11 @@ def main():
         raise ValueError("No same-pair Swap leads in the enrichment manifest")
 
     pools = {pool for row in candidates for pool in row["same_pair_swap_addresses"]}
-    routes = {tuple(row["victim"].get("path", [])) for row in candidates}
-    if len(pools) != 1 or len(routes) != 1:
-        raise ValueError("Expected one pool and one token route for this bounded audit")
+    route_sets = {frozenset(row["victim"].get("path", [])) for row in candidates}
+    if len(pools) != 1 or len(route_sets) != 1:
+        raise ValueError("Expected one pool and one token pair for this bounded audit")
     pair = next(iter(pools))
-    route = list(next(iter(routes)))
+    route = sorted(next(iter(route_sets)))
     if len(route) != 2 or WETH not in route:
         raise ValueError("This audit expects the observed one-hop STATE/WETH route")
     token = next(address for address in route if address != WETH)

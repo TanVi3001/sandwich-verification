@@ -27,6 +27,17 @@ A deterministic subset of 32 leads was first enriched where the nearest source-p
 
 The all-lead enrichment is a candidate prefilter only. It does not establish attacker/victim roles, ownership, intent, sandwich classification, or economic harm.
 
+## Additional non-overlapping hash sample
+
+A second deterministic sample selected 1,000 positive hashes after excluding all 500 hashes in the first sample manifest. All 1,000 resolved through Ethereum RPC to 940 blocks; the 940-block screen found 834 position-only leads. A block-level comparison against the first ArbiNet screen removed 37 overlapping blocks, leaving 903 blocks and 792 leads for receipt enrichment.
+
+- Receipt enrichment covered all 792 retained leads. Six one-hop triples shared a `Swap` pair across the before, victim, and after receipts; all three transactions succeeded in each triple. They span three blocks and six distinct victim hashes, but every candidate uses the same pair and WETH/STATE token set as the first sample's component. This is a repeated same-source, same-pool component, not an independent holdout component.
+- Parent-block RPC getters and historical code hashes matched the canonical factory/pair and pinned token runtime observations at all three blocks. The RPC again refused every `eth_getProof` request with `distance to target block exceeds maximum proof window`; no cryptographic parent-state proof was produced.
+- The same verified STATE source allows the owner to pause ordinary transfers, so all six candidates fail the frozen token-behavior scope. They did not enter original replay, counterfactual, or comparator.
+- A bounded local scan of 1,071 manifests per candidate block found exact signer overlaps with seven prior case IDs and zero local block-window overlaps. The signer matches are identity leakage only; they do not establish common ownership or intent. The same-pool overlap with the first ArbiNet sample is independently sufficient to exclude this component from holdout.
+
+This second sample extends exploration within the same detector-labeled dataset; it is neither an independent data source nor independent ground truth. The full block interval is post-Merge Paris, which the current original-replay backend rejects.
+
 ## Fork and replay boundary
 
 The sampled interval starts after the Ethereum Merge block (`15,537,394`) and ends before Shanghai (`17,034,870`). It is a Paris-era post-Merge cohort. The current historical EVM backend deliberately rejects block numbers at or after the Merge boundary. Therefore no ArbiNet lead was submitted to original replay, no counterfactual ran, and no pool-event comparator was run on this source.
@@ -42,11 +53,23 @@ The existing proof-backed pool-event inventory remains separate exploratory evid
 - [All 439 receipt and route enrichment](../data/manifests/arbinet-training-positive-sample500-enriched-all-20261102.json), SHA-256 `be69239605aa7c95a5b5cafe0c86d6a384c370fa8fa841cc0cc0be0dff1c0e2b`
 - [Parent-pool and state-proof probe](../data/manifests/arbinet-state-pool-parent-probe-20261102.json), SHA-256 `91f6742be3cb1e67eaf7e4b2468e642659931181b261ba8ac82ab91e7edf7ede`
 - [STATE source/runtime review](../data/manifests/token-source-runtime-review-20261101T203106Z.json), SHA-256 `814d302629869d90ddb1511ff877eb17dd55e9373795b726a96472d45d1589a6`, and [pinned source snapshot](../data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/)
-- [Four per-block leakage audit manifests](../data/manifests/)
+- [First-sample block 15561275 leakage audit](../data/manifests/arbinet-state-component-leakage-audit-15561275-20261102.json)
+- [First-sample block 15561589 leakage audit](../data/manifests/arbinet-state-component-leakage-audit-15561589-20261102.json)
+- [First-sample block 15561726 leakage audit](../data/manifests/arbinet-state-component-leakage-audit-15561726-20261102.json)
+- [First-sample block 15562855 leakage audit](../data/manifests/arbinet-state-component-leakage-audit-15562855-20261102.json)
 - [Dataset audit script](../scripts/audit_arbinet_tensor_dataset.py)
 - [Full-block screening script](../scripts/screen_arbinet_positive_blocks.py)
 - [Lead enrichment script](../scripts/enrich_arbinet_position_leads.py)
 - [Parent-pool audit script](../scripts/audit_arbinet_parent_pool.py)
+- [Block-overlap filter](../scripts/filter_arbinet_screen_block_overlap.py)
+- [Non-overlapping 1,000-hash sample](../data/manifests/arbinet-training-positive-sample1000-v3-20261102.json), SHA-256 `8792e0bd7a46bb6432a5f2646ce809204528993dd32be8e7de0cc24e4a7f1234`
+- [940-block screen](../data/manifests/arbinet-training-positive-sample1000-v3-block-screen-20261102.json), SHA-256 `f1eb07dd123a83522047336cf41a552637e7372473dfd6ab59d259a316976599`
+- [903-block overlap-filtered screen](../data/manifests/arbinet-training-positive-sample1000-v3-block-independent-20261102.json), SHA-256 `da16034481e139bc16039c62ba22244d880d2ba8a0d1a23ff1a0b558dfc2f15a`
+- [792-lead receipt enrichment](../data/manifests/arbinet-training-positive-sample1000-v3-enriched-20261102.json), SHA-256 `4999339efde045f8c31d6498db8ed33dfa318cb3f1b4b715cc553cd1f80f8049`
+- [Three-block parent probe](../data/manifests/arbinet-training-positive-sample1000-v3-parent-pool-probe-20261102.json), SHA-256 `44cdb55e9c956eb24f666849c55b11b441fa6ad060d6c83551330db35dd7a611`
+- [Second-sample block 15561606 leakage audit](../data/manifests/arbinet-v3-state-component-leakage-audit-15561606-20261102.json)
+- [Second-sample block 15561920 leakage audit](../data/manifests/arbinet-v3-state-component-leakage-audit-15561920-20261102.json)
+- [Second-sample block 15562840 leakage audit](../data/manifests/arbinet-v3-state-component-leakage-audit-15562840-20261102.json)
 
 The recorded sample and screen can be reproduced with the local ignored `.pt` file using:
 
@@ -55,12 +78,17 @@ python scripts/audit_arbinet_tensor_dataset.py data/raw/external-arbinet-test_da
 python scripts/screen_arbinet_positive_blocks.py data/raw/external-arbinet-test_dataset.pt data/manifests/arbinet-training-positive-sample500-20261102.json --rpc-url https://ethereum.publicnode.com --out data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json
 python scripts/enrich_arbinet_position_leads.py data/manifests/arbinet-training-positive-sample500-20261102.json data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json --rpc-url https://rpc.mevblocker.io --block-rpc-url https://ethereum.publicnode.com --selection nearest-same-target --out data/manifests/arbinet-training-positive-sample500-enriched-20261102.json
 python scripts/enrich_arbinet_position_leads.py data/manifests/arbinet-training-positive-sample500-20261102.json data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json --rpc-url https://mainnet.gateway.tenderly.co --block-rpc-url https://ethereum.publicnode.com --selection all --out data/manifests/arbinet-training-positive-sample500-enriched-all-20261102.json
+python scripts/audit_arbinet_tensor_dataset.py data/raw/external-arbinet-test_dataset.pt --sample-positive 1000 --workers 12 --seed arbinet-paris-probe-v3 --exclude-sample-manifest data/manifests/arbinet-training-positive-sample500-20261102.json --lookup-source rpc --rpc-url https://ethereum.publicnode.com --out data/manifests/arbinet-training-positive-sample1000-v3-20261102.json
+python scripts/screen_arbinet_positive_blocks.py data/raw/external-arbinet-test_dataset.pt data/manifests/arbinet-training-positive-sample1000-v3-20261102.json --rpc-url https://ethereum.publicnode.com --out data/manifests/arbinet-training-positive-sample1000-v3-block-screen-20261102.json
+python scripts/filter_arbinet_screen_block_overlap.py data/manifests/arbinet-training-positive-sample1000-v3-block-screen-20261102.json --exclude-block-screen data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json --out data/manifests/arbinet-training-positive-sample1000-v3-block-independent-20261102.json
+python scripts/enrich_arbinet_position_leads.py data/manifests/arbinet-training-positive-sample1000-v3-20261102.json data/manifests/arbinet-training-positive-sample1000-v3-block-independent-20261102.json --rpc-url https://mainnet.gateway.tenderly.co --block-rpc-url https://ethereum.publicnode.com --workers 12 --selection all --out data/manifests/arbinet-training-positive-sample1000-v3-enriched-20261102.json
+python scripts/audit_arbinet_parent_pool.py data/manifests/arbinet-training-positive-sample1000-v3-enriched-20261102.json --token-source-manifest data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/manifest.json --rpc-url https://mainnet.gateway.tenderly.co --out data/manifests/arbinet-training-positive-sample1000-v3-parent-pool-probe-20261102.json
 ```
 
 The all-lead manifest was produced from the same deterministic sample and block-screen manifests listed above. The local leakage scan examined 1,066-1,069 locally available manifests per block; all exact identity hits were the single signer listed in the findings, and the four scanned blocks had zero local block-window overlaps. This bounded scan cannot establish ownership or cover records absent from the local repository.
 
 ## Status and next gate
 
-ArbiNet source ingestion, the 500-hash exploratory block screen, and receipt enrichment are **DONE** (439/439 positional leads). The all-lead scan found one pool-connected, seven-victim-hash component, which is **EXCLUDED** from the frozen scope because STATE transfers can be paused by its owner; parent-state proofs are also unavailable from the queried RPC, and local leakage screening found signer overlap with prior cases. No ArbiNet candidate entered original replay or counterfactual. This source has added zero cases toward the 385-primary or 291-external holdout targets.
+ArbiNet source ingestion, the initial 500-hash sample, and its 439-lead enrichment are **DONE**. A second 1,000-hash sample and 792-lead enrichment are also **DONE** after removing repeated transaction hashes and 37 repeated blocks. It found six additional same-pair triples, but all join the earlier STATE/WETH pool component, fail the token scope because STATE is owner-pausable, and overlap signer identities with prior cases. No ArbiNet candidate entered original replay or counterfactual. ArbiNet has added zero cases toward the 385-primary or 291-external holdout targets.
 
 Next, continue independent source discovery outside overlapping blocks, signers, pools, and transactions, and assess a separately validated Paris execution path as its own cohort. Only scope-qualified candidates may enter that path; original replay must match before any removal counterfactual. The two-reviewer gate remains open.

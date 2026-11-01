@@ -330,3 +330,22 @@ uv run python scripts/scope_breaking_ptxs_sample.py --limit 2
 ```
 
 Neither script admits rows to the holdout. See the [source audit](../docs/breaking-ptxs-pow-source-audit-2026-11-01.md).
+
+## Draw a non-overlapping ArbiNet positive-hash sample
+
+`audit_arbinet_tensor_dataset.py` can skip hashes recorded in an earlier sample
+manifest. Add one `--exclude-sample-manifest` for each previous sample; the
+output records each manifest checksum and the excluded hash count. Exclusion is
+by transaction hash only. Block, signer, pool, and transaction-component
+leakage still needs a separate audit after resolution and full-block screening.
+
+```powershell
+uv run python scripts/audit_arbinet_tensor_dataset.py data/raw/external-arbinet-test_dataset.pt --sample-positive 1000 --workers 12 --seed arbinet-paris-probe-v3 --exclude-sample-manifest data/manifests/arbinet-training-positive-sample500-20261102.json --lookup-source rpc --rpc-url https://ethereum.publicnode.com --out data/manifests/arbinet-training-positive-sample1000-v3-20261102.json
+```
+
+After full-block screening, remove blocks already present in earlier ArbiNet
+screens before enriching leads:
+
+```powershell
+uv run python scripts/filter_arbinet_screen_block_overlap.py data/manifests/<new-screen>.json --exclude-block-screen data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json --out data/manifests/<new-screen>-block-independent.json
+```

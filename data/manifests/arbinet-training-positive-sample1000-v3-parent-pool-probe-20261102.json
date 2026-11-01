@@ -1,0 +1,176 @@
+{
+  "schema_version": "arbinet-parent-pool-probe-v1",
+  "created_at_utc": "2026-11-01T20:52:53.602500+00:00",
+  "chain_id": 1,
+  "rpc_endpoint": "https://mainnet.gateway.tenderly.co",
+  "enrichment_manifest": "data/manifests/arbinet-training-positive-sample1000-v3-enriched-20261102.json",
+  "enrichment_manifest_sha256": "4999339efde045f8c31d6498db8ed33dfa318cb3f1b4b715cc553cd1f80f8049",
+  "token_source_manifest": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/manifest.json",
+  "token_source_manifest_sha256": "b641e90afd9ed025c6bf087656d38c950a47e78958f8333a2eeb412cae5cdae2",
+  "token_registry": "data/manifests/token-scope-registry-2026-11-01.4.json",
+  "token_registry_sha256": "04f59dd66c0053adadc91740603fcb39eac41630c544eeb41a69c1be224de8ba",
+  "component": {
+    "candidate_occurrences": 6,
+    "unique_victim_hashes": 6,
+    "unique_blocks": [
+      15561606,
+      15561920,
+      15562840
+    ],
+    "pair": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+    "route": [
+      "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    ],
+    "token_address": "0x00c2999c8b2adf4abc835cc63209533973718eb1"
+  },
+  "pool_parent_observations": [
+    {
+      "block_number": 15561606,
+      "block_hash": "0xb436816913ce38993ca89d497d4328161f0c826c83ec9a16c4175249c1a2640d",
+      "parent_number": 15561605,
+      "parent_hash": "0xd435d7bf56b396637ccee62f28b0091c77a3a64249bd1ffcc6cd6ce4564b5b4d",
+      "parent_state_root": "0xf3381ee9b28fe48d6b4da3c78c28cf85a33391cc6f971b3fd5d924b401694fcd",
+      "factory_get_pair": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "factory_and_pair_match": true,
+      "parent_runtime_code": [
+        {
+          "address": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+          "byte_length": 11293,
+          "keccak256": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+          "sha256": "8b5db55fa9ab3b9527508d4abe0b39eb588bf310270c8e04b3f38214e8ba63b4"
+        },
+        {
+          "address": "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+          "byte_length": 19196,
+          "keccak256": "0xa1c80c9ec6a95f0706c431e1a845aaaadce0e5350d2b524ea91f4939b09453df",
+          "sha256": "72d7a193a8c0fd541404b2e31108fdb39a1560c4388bc659602edce87644f6f5"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "byte_length": 3124,
+          "keccak256": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "sha256": "5566bf50796faf93c9b6f6adacd3b32c70bfe16b48ffc59db6cd144cbdc89739"
+        }
+      ],
+      "state_proof": {
+        "available": false,
+        "error": {
+          "code": -32603,
+          "message": "distance to target block exceeds maximum proof window"
+        }
+      }
+    },
+    {
+      "block_number": 15561920,
+      "block_hash": "0x0c5759e06f5b81c6b605222fc90bfa73adbb2701f0be4e8792a60aa27d307214",
+      "parent_number": 15561919,
+      "parent_hash": "0x076ea1d19e98f79d5c24e6aee40ac1009d470cea2daf545860121ef6b8f73731",
+      "parent_state_root": "0x6bfcbe8ee9d9fca803ba7483aa66e432bcd93004e78e64a1f31ff7bef3ead0c1",
+      "factory_get_pair": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "factory_and_pair_match": true,
+      "parent_runtime_code": [
+        {
+          "address": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+          "byte_length": 11293,
+          "keccak256": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+          "sha256": "8b5db55fa9ab3b9527508d4abe0b39eb588bf310270c8e04b3f38214e8ba63b4"
+        },
+        {
+          "address": "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+          "byte_length": 19196,
+          "keccak256": "0xa1c80c9ec6a95f0706c431e1a845aaaadce0e5350d2b524ea91f4939b09453df",
+          "sha256": "72d7a193a8c0fd541404b2e31108fdb39a1560c4388bc659602edce87644f6f5"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "byte_length": 3124,
+          "keccak256": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "sha256": "5566bf50796faf93c9b6f6adacd3b32c70bfe16b48ffc59db6cd144cbdc89739"
+        }
+      ],
+      "state_proof": {
+        "available": false,
+        "error": {
+          "code": -32603,
+          "message": "distance to target block exceeds maximum proof window"
+        }
+      }
+    },
+    {
+      "block_number": 15562840,
+      "block_hash": "0x412d487ce2e52ef3679409ae6b7e8c559385d5f3091c95ace09ad8ea8bd1f1c7",
+      "parent_number": 15562839,
+      "parent_hash": "0x72501218a754bfdaaed6cf66a76a76633b8fbdec65c0412f0ce13712ce04b346",
+      "parent_state_root": "0xbef7c972d1f1b86a74eb23ec3637f0eb7cc1f78773be476ec8e499fc7f515d44",
+      "factory_get_pair": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "factory_and_pair_match": true,
+      "parent_runtime_code": [
+        {
+          "address": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+          "byte_length": 11293,
+          "keccak256": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+          "sha256": "8b5db55fa9ab3b9527508d4abe0b39eb588bf310270c8e04b3f38214e8ba63b4"
+        },
+        {
+          "address": "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+          "byte_length": 19196,
+          "keccak256": "0xa1c80c9ec6a95f0706c431e1a845aaaadce0e5350d2b524ea91f4939b09453df",
+          "sha256": "72d7a193a8c0fd541404b2e31108fdb39a1560c4388bc659602edce87644f6f5"
+        },
+        {
+          "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "byte_length": 3124,
+          "keccak256": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "sha256": "5566bf50796faf93c9b6f6adacd3b32c70bfe16b48ffc59db6cd144cbdc89739"
+        }
+      ],
+      "state_proof": {
+        "available": false,
+        "error": {
+          "code": -32603,
+          "message": "distance to target block exceeds maximum proof window"
+        }
+      }
+    }
+  ],
+  "factory_at_parent_rpc_calls_match": true,
+  "token_source_runtime_hash_matches_parent_rpc_code": true,
+  "weth_registry_hash_matches_parent_rpc_code": true,
+  "all_parent_token_code_hashes_match_rpc_observations": true,
+  "token_source_transfer_review": {
+    "token_name": "New World Order (STATE)",
+    "sourcify_match": "exact_match",
+    "sourcify_runtime_match": "exact_match",
+    "runtime_code_hash": "0xa1c80c9ec6a95f0706c431e1a845aaaadce0e5350d2b524ea91f4939b09453df",
+    "source_path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/contracts/NewWorldOrder.sol",
+    "source_path_sha256": "116d88a2c7c9b84c09183422b3643777e4a14d7eef7e9a19a988456feb40c795",
+    "source_checks": {
+      "owner_only_pause_function": true,
+      "owner_only_unpause_function": true,
+      "ordinary_transfer_hook_gated_when_paused": true
+    },
+    "scope_decision": "EXCLUDED_ADMIN_PAUSE_CAN_BLOCK_ORDINARY_TRANSFERS"
+  },
+  "scope_gate_passed": false,
+  "scope_gate_status": "NOT_PASSED_PARENT_EIP1186_PROOF_UNAVAILABLE_AND_TOKEN_HAS_ADMIN_PAUSE",
+  "parent_state_proof_verified": false,
+  "original_replay_run": false,
+  "counterfactual_run": false,
+  "human_label_status": "PENDING_TWO_INDEPENDENT_REVIEWERS",
+  "limitations": [
+    "eth_call and eth_getCode responses are RPC observations, not cryptographic proofs against the recorded parent state root.",
+    "The proof endpoint reported a historical proof-window limitation; no parent account proof is claimed.",
+    "Source/runtime verification at latest and matching historical eth_getCode observations do not replace EIP-1186 parent proofs.",
+    "Same-pool ordering does not establish common ownership, intent, or sandwich ground truth."
+  ]
+}
