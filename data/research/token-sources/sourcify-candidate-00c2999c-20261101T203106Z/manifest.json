@@ -1,0 +1,160 @@
+{
+  "address": "0x00c2999c8b2adf4abc835cc63209533973718eb1",
+  "compiler": "0.8.4+commit.c7e474f2",
+  "contract": "contracts/NewWorldOrder.sol:NewWorldOrder",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/metadata.json",
+  "metadata_sha256": "b25f74367ac4274ffdc754d0008289668c47c1a92d16e06ccae9a1d7d4c21105",
+  "name": "External candidate 0x00c2999c8b2adf4abc835cc63209533973718eb1",
+  "runtime_code_hash": "0xa1c80c9ec6a95f0706c431e1a845aaaadce0e5350d2b524ea91f4939b09453df",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "8835a310f294f485cb947596e1570de68b79c30812fbf18ac68ce686d15e4bc7",
+  "runtime_transformation": {
+    "references": [
+      {
+        "id": "1908",
+        "length": 32,
+        "offset": 4884
+      },
+      {
+        "id": "2454",
+        "length": 32,
+        "offset": 7960
+      },
+      {
+        "id": "2456",
+        "length": 32,
+        "offset": 7920
+      },
+      {
+        "id": "2458",
+        "length": 32,
+        "offset": 8036
+      },
+      {
+        "id": "2460",
+        "length": 32,
+        "offset": 8069
+      },
+      {
+        "id": "2462",
+        "length": 32,
+        "offset": 8003
+      }
+    ],
+    "type": "verified_immutable_replacements"
+  },
+  "source_files": [
+    {
+      "bytes": 2213,
+      "original_name": "@openzeppelin/contracts/access/Ownable.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/access/Ownable.sol",
+      "sha256": "0195650aabf5270babe540969c56f8f244342aebce89266787a3b015e41d608f"
+    },
+    {
+      "bytes": 2173,
+      "original_name": "@openzeppelin/contracts/security/Pausable.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/security/Pausable.sol",
+      "sha256": "18e9c654be32b98232273f21457785e5ca5209ee978e84035634cf947e4a10bb"
+    },
+    {
+      "bytes": 11738,
+      "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "sha256": "045a7904337eca879d18f485d26ffa40fab899dd516cadee49358d1e55bd296f"
+    },
+    {
+      "bytes": 2726,
+      "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "sha256": "b2565dec975f684ef0edfa505e212d0d0b602e1311afab782ea06ea8d3f49bb6"
+    },
+    {
+      "bytes": 1246,
+      "original_name": "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+      "sha256": "600052c7df2ee2e969592df597ae5f78aad5822c8bee181e58b2713321efb888"
+    },
+    {
+      "bytes": 8710,
+      "original_name": "@openzeppelin/contracts/token/ERC20/extensions/ERC20Snapshot.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/extensions/ERC20Snapshot.sol",
+      "sha256": "cd072ee3d83f3758b507c3ea7c39b83311043247807a78a2832099a6c38440c4"
+    },
+    {
+      "bytes": 9654,
+      "original_name": "@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol",
+      "sha256": "4c82ad33252664f710c6ace2a68f49db365f531e787b9d1625ad4c2ac70e0247"
+    },
+    {
+      "bytes": 606,
+      "original_name": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "sha256": "4e2ce556a0419415ec3b01a0fa0322c20d6d53de5a05728c068e90d5684486c1"
+    },
+    {
+      "bytes": 2876,
+      "original_name": "@openzeppelin/contracts/token/ERC20/extensions/draft-ERC20Permit.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/extensions/draft-ERC20Permit.sol",
+      "sha256": "4caeef3716ac6c9bed65567dbc61169bc9740824e8791bfced2775dfd5a4f06b"
+    },
+    {
+      "bytes": 2171,
+      "original_name": "@openzeppelin/contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+      "sha256": "0d1854245c9e46c351d403ccc3e5979582e8451a3c729dee7d0c0cddf3166cd8"
+    },
+    {
+      "bytes": 1477,
+      "original_name": "@openzeppelin/contracts/utils/Arrays.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/utils/Arrays.sol",
+      "sha256": "28c1c0c9e6f645643973e00fab4473d098e0d0038002deaeb67c98ea8e72e660"
+    },
+    {
+      "bytes": 790,
+      "original_name": "@openzeppelin/contracts/utils/Context.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/utils/Context.sol",
+      "sha256": "810e94131350fcdbbed52a2a10523565ef98f4c9dda441495262923f251b0d12"
+    },
+    {
+      "bytes": 1342,
+      "original_name": "@openzeppelin/contracts/utils/Counters.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/utils/Counters.sol",
+      "sha256": "e664dd2b610b11a9a060e109027a2acdc8c8555de0b99b6071fddf719a27c8ac"
+    },
+    {
+      "bytes": 5842,
+      "original_name": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+      "sha256": "3fa160c88e0c85d9493dfa9599223e96d77ecacfac338a2f3f2e411d779f48dd"
+    },
+    {
+      "bytes": 4321,
+      "original_name": "@openzeppelin/contracts/utils/cryptography/draft-EIP712.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/utils/cryptography/draft-EIP712.sol",
+      "sha256": "60c2fd58640750c2f47472c5221cd99308260214ef1f2926ba3bc9daf0d3a2b9"
+    },
+    {
+      "bytes": 1199,
+      "original_name": "@openzeppelin/contracts/utils/math/Math.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/utils/math/Math.sol",
+      "sha256": "40aef7c97beee695ad0738cf93d143181dd76162b64a6d573036560a27701790"
+    },
+    {
+      "bytes": 7759,
+      "original_name": "@openzeppelin/contracts/utils/math/SafeCast.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/@openzeppelin/contracts/utils/math/SafeCast.sol",
+      "sha256": "8dec6dd63908459be4b909861eb3a00b31431575f8169c1f0cbb6519af754bfe"
+    },
+    {
+      "bytes": 1644,
+      "original_name": "contracts/NewWorldOrder.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/sources/contracts/NewWorldOrder.sol",
+      "sha256": "116d88a2c7c9b84c09183422b3643777e4a14d7eef7e9a19a988456feb40c795"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x00c2999c8b2adf4abc835cc63209533973718eb1?fields=all",
+  "sourcify_match": "exact_match",
+  "sourcify_runtime_match": "exact_match",
+  "sourcify_verified_at": "2024-08-08T10:13:06Z"
+}

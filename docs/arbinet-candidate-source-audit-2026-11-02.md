@@ -12,17 +12,20 @@ The script selected 500 positive-labeled hashes by sorting `SHA256(seed || lower
 
 The lead screen emitted 439 position-only leads: a Router02 exact-input transaction had at least one ArbiNet-positive transaction before and after it in the same block. This rule does not establish attacker/victim roles, a shared pool, common ownership, or a sandwich. It is an exploratory prefilter, not the study's scope gate.
 
-## Bounded receipt and route enrichment
+## Full receipt and route enrichment
 
-A deterministic subset of 32 leads was chosen where the nearest source-positive transaction before and after the Router02 transaction had the same `to` address. Full transaction and receipt observations were fetched for all three positions and cross-checked against block hash, transaction hash, and transaction index.
+A deterministic subset of 32 leads was first enriched where the nearest source-positive transaction before and after the Router02 transaction had the same `to` address. A later all-lead run fetched transaction and receipt observations for all 439 positional leads and cross-checked them against block hash, transaction hash, and transaction index.
 
 - All 32 Router02 calldata paths decoded: 29 were one-hop and 3 were two-hop.
 - The victim transaction succeeded in 27 cases and reverted in 5.
-- No Uniswap V2 `Swap` event address was common to the before, victim, and after receipts in any of the 32 triples.
-- Zero of the 32 routes had every token present in the pinned source/runtime-reviewed registry.
-- No case passed the canonical factory, parent code, token-behavior, and replay scope gate.
+- Across all 439 leads, seven one-hop triples had a common Uniswap V2 `Swap` event address in the before, victim, and after receipts. These seven nominations are in four blocks but form one pool-connected component: pair `0xd34d4916440dba56a5719af981e646d69c9cec0d`, route WETH/STATE, seven distinct victim hashes. All three receipts in each triple have status 1.
+- Parent-block RPC calls returned the canonical Uniswap V2 factory mapping and pair token/factory getters for all four blocks. Historical `eth_getCode` hashes for the pair and tokens matched the recorded Sourcify/runtime observations. These are provider observations, not verified EIP-1186 proofs.
+- The STATE token has an exact Sourcify source/runtime match. Its owner-only `pause()` function gates ordinary transfers with `whenNotPaused`; it is excluded by the frozen ordinary-transfer scope rule. WETH has a prior reviewed core-token source record; the route still fails because STATE is out of scope.
+- The public RPC refused all four parent-state proof requests with `distance to target block exceeds maximum proof window`. Thus no cryptographic parent-state proof was obtained and no candidate passed the complete scope gate.
+- A bounded local leakage audit found exact role-identity overlap with 34 prior case IDs, all hits resolving to the same signer `0x0197abe48f0a9826d10f44dad7050f26586eb9ba`; it found no candidate block-window overlap. The connected component is not independent for holdout use. This is an identity overlap only and does not establish common ownership or intent.
+- No original replay, counterfactual, or comparator was run for these candidates.
 
-This subset does not establish that all 439 positional leads lack a same-pool pattern. The remaining leads were not receipt-enriched. A later attempt to enrich all 439 was stopped after public RPC providers began returning HTTP 429/403; no partial batch was published as complete.
+The all-lead enrichment is a candidate prefilter only. It does not establish attacker/victim roles, ownership, intent, sandwich classification, or economic harm.
 
 ## Fork and replay boundary
 
@@ -36,9 +39,14 @@ The existing proof-backed pool-event inventory remains separate exploratory evid
 - [Deterministic 500-positive lookup](../data/manifests/arbinet-training-positive-sample500-20261102.json), SHA-256 `899288936fdb2b6209695e58afaac73e1af9f41023d3a5940f84db275e8e7fae`
 - [489-block full-body screen](../data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json), SHA-256 `03003b3ba669d7ae13aa0d7bdc291c9572643c2be66a710048275491960a8f15`
 - [32-lead receipt and route prefilter](../data/manifests/arbinet-training-positive-sample500-enriched-20261102.json), SHA-256 `eba5960b12090fc38dcae10be57159504842731305d148fc2f5f2091db463c40`
+- [All 439 receipt and route enrichment](../data/manifests/arbinet-training-positive-sample500-enriched-all-20261102.json), SHA-256 `be69239605aa7c95a5b5cafe0c86d6a384c370fa8fa841cc0cc0be0dff1c0e2b`
+- [Parent-pool and state-proof probe](../data/manifests/arbinet-state-pool-parent-probe-20261102.json), SHA-256 `91f6742be3cb1e67eaf7e4b2468e642659931181b261ba8ac82ab91e7edf7ede`
+- [STATE source/runtime review](../data/manifests/token-source-runtime-review-20261101T203106Z.json), SHA-256 `814d302629869d90ddb1511ff877eb17dd55e9373795b726a96472d45d1589a6`, and [pinned source snapshot](../data/research/token-sources/sourcify-candidate-00c2999c-20261101T203106Z/)
+- [Four per-block leakage audit manifests](../data/manifests/)
 - [Dataset audit script](../scripts/audit_arbinet_tensor_dataset.py)
 - [Full-block screening script](../scripts/screen_arbinet_positive_blocks.py)
 - [Lead enrichment script](../scripts/enrich_arbinet_position_leads.py)
+- [Parent-pool audit script](../scripts/audit_arbinet_parent_pool.py)
 
 The recorded sample and screen can be reproduced with the local ignored `.pt` file using:
 
@@ -46,10 +54,13 @@ The recorded sample and screen can be reproduced with the local ignored `.pt` fi
 python scripts/audit_arbinet_tensor_dataset.py data/raw/external-arbinet-test_dataset.pt --sample-positive 500 --workers 12 --seed arbinet-paris-probe-v2 --lookup-source rpc --out data/manifests/arbinet-training-positive-sample500-20261102.json
 python scripts/screen_arbinet_positive_blocks.py data/raw/external-arbinet-test_dataset.pt data/manifests/arbinet-training-positive-sample500-20261102.json --rpc-url https://ethereum.publicnode.com --out data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json
 python scripts/enrich_arbinet_position_leads.py data/manifests/arbinet-training-positive-sample500-20261102.json data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json --rpc-url https://rpc.mevblocker.io --block-rpc-url https://ethereum.publicnode.com --selection nearest-same-target --out data/manifests/arbinet-training-positive-sample500-enriched-20261102.json
+python scripts/enrich_arbinet_position_leads.py data/manifests/arbinet-training-positive-sample500-20261102.json data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json --rpc-url https://mainnet.gateway.tenderly.co --block-rpc-url https://ethereum.publicnode.com --selection all --out data/manifests/arbinet-training-positive-sample500-enriched-all-20261102.json
 ```
+
+The all-lead manifest was produced from the same deterministic sample and block-screen manifests listed above. The local leakage scan examined 1,066-1,069 locally available manifests per block; all exact identity hits were the single signer listed in the findings, and the four scanned blocks had zero local block-window overlaps. This bounded scan cannot establish ownership or cover records absent from the local repository.
 
 ## Status and next gate
 
-ArbiNet source ingestion and the 500-hash exploratory block screen are **DONE**. Receipt enrichment is **PARTIAL** (32/439 positional leads); canonical scope, original replay, and counterfactual are **NOT STARTED** for this source. This source has not been counted toward the 385-primary or 291-external holdout targets.
+ArbiNet source ingestion, the 500-hash exploratory block screen, and receipt enrichment are **DONE** (439/439 positional leads). The all-lead scan found one pool-connected, seven-victim-hash component, which is **EXCLUDED** from the frozen scope because STATE transfers can be paused by its owner; parent-state proofs are also unavailable from the queried RPC, and local leakage screening found signer overlap with prior cases. No ArbiNet candidate entered original replay or counterfactual. This source has added zero cases toward the 385-primary or 291-external holdout targets.
 
-Next, finish same-pool receipt screening with a stable historical RPC, perform block/signer/pool/transaction component leakage checks, and decide whether to add a separately validated Paris execution path. Only scope-qualified candidates may enter that path; original replay must match before any removal counterfactual. The reviewer gate remains open.
+Next, continue independent source discovery outside overlapping blocks, signers, pools, and transactions, and assess a separately validated Paris execution path as its own cohort. Only scope-qualified candidates may enter that path; original replay must match before any removal counterfactual. The two-reviewer gate remains open.

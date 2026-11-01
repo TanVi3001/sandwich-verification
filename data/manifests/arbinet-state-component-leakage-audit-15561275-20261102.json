@@ -1,0 +1,1189 @@
+{
+  "schema_version": 1,
+  "case_id": "ARBI_STATE_WETH_15561275",
+  "audit_scope": "Locally recorded top-level data/manifests JSON/JSONL; explicit candidate-source files excluded.",
+  "manifest_file_count": 1066,
+  "candidate_block": 15561275,
+  "exact_identity_hits": [
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261212-audit.jsonl",
+      "case_id": "RPC12391283_5e1a36f2",
+      "location": "849/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261212-audit.jsonl",
+      "case_id": "RPC12391283_bc80495d",
+      "location": "850/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261212-identity.jsonl",
+      "case_id": "RPC12391283_5e1a36f2",
+      "location": "858/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261212-identity.jsonl",
+      "case_id": "RPC12391283_bc80495d",
+      "location": "859/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-audit.jsonl",
+      "case_id": "RPC12391228_a35ece61",
+      "location": "766/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-audit.jsonl",
+      "case_id": "RPC12391228_ab1cb507",
+      "location": "767/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-audit.jsonl",
+      "case_id": "RPC11584594_b91cbcb2",
+      "location": "1225/signers/2",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1216/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1218/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/2988/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/2990/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-identity.jsonl",
+      "case_id": "RPC12391228_a35ece61",
+      "location": "766/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-identity.jsonl",
+      "case_id": "RPC12391228_ab1cb507",
+      "location": "767/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261213-identity.jsonl",
+      "case_id": "RPC11584594_b91cbcb2",
+      "location": "1227/signers/2",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC11472768_f1e4101c",
+      "location": "340/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC12395679_14c46621",
+      "location": "722/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC12395679_661a8a80",
+      "location": "723/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC12395679_95233835",
+      "location": "724/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC12395679_e23e45a0",
+      "location": "725/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC12395679_e53c255c",
+      "location": "726/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+      "case_id": "RPC12395679_e6a199f4",
+      "location": "727/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1227/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1229/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/3023/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/3025/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4627/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4629/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/5213/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6244/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6246/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6832/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC11472768_f1e4101c",
+      "location": "337/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC12395679_14c46621",
+      "location": "722/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC12395679_661a8a80",
+      "location": "723/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC12395679_95233835",
+      "location": "724/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC12395679_e23e45a0",
+      "location": "725/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC12395679_e53c255c",
+      "location": "726/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+      "case_id": "RPC12395679_e6a199f4",
+      "location": "727/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+      "case_id": "RPC12399679_6de47d35",
+      "location": "800/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+      "case_id": "RPC12399679_927aa33b",
+      "location": "801/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+      "case_id": "RPC12399679_943dbf9f",
+      "location": "802/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+      "case_id": "RPC12399679_9a5d1ed1",
+      "location": "803/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+      "case_id": "RPC12399679_cddddfe3",
+      "location": "804/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+      "case_id": "RPC12399679_e6e25df0",
+      "location": "805/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+      "case_id": "RPC12399679_f92dc01b",
+      "location": "806/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1360/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1362/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/3153/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/3155/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4746/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4749/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/5320/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6362/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6365/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6938/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7515/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7964/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7966/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7968/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7970/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7972/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7974/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8957/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9410/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9412/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9414/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9416/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9418/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9420/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+      "case_id": "RPC12399679_6de47d35",
+      "location": "802/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+      "case_id": "RPC12399679_927aa33b",
+      "location": "803/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+      "case_id": "RPC12399679_943dbf9f",
+      "location": "804/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+      "case_id": "RPC12399679_9a5d1ed1",
+      "location": "805/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+      "case_id": "RPC12399679_cddddfe3",
+      "location": "806/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+      "case_id": "RPC12399679_e6e25df0",
+      "location": "807/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+      "case_id": "RPC12399679_f92dc01b",
+      "location": "808/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-audit.jsonl",
+      "case_id": "RPC12406847_6833825d",
+      "location": "785/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-audit.jsonl",
+      "case_id": "RPC12406847_e53935fc",
+      "location": "786/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-audit.jsonl",
+      "case_id": "RPC12406847_e5c8c03a",
+      "location": "787/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-audit.jsonl",
+      "case_id": "RPC12406847_ee176e5c",
+      "location": "788/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1187/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1189/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/2946/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/2948/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4577/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4580/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/5183/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6231/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6234/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6838/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7373/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7832/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7834/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7836/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7838/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7840/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7842/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8789/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9250/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9252/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9254/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9256/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9258/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9260/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13665/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13667/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13669/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13671/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13673/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13675/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13677/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15209/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15211/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15213/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15215/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15217/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15219/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15221/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-identity.jsonl",
+      "case_id": "RPC12406847_6833825d",
+      "location": "789/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-identity.jsonl",
+      "case_id": "RPC12406847_e53935fc",
+      "location": "790/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-identity.jsonl",
+      "case_id": "RPC12406847_e5c8c03a",
+      "location": "791/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261221-identity.jsonl",
+      "case_id": "RPC12406847_ee176e5c",
+      "location": "792/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_298d0d31",
+      "location": "865/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_357bcc17",
+      "location": "866/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_6b8fe7de",
+      "location": "867/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_6e4df8b0",
+      "location": "868/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_b7212ed7",
+      "location": "869/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_b72fcb49",
+      "location": "870/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_cf37cab7",
+      "location": "871/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_d40b15ca",
+      "location": "872/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12397812_e2028034",
+      "location": "873/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC12448441_a6e021cb",
+      "location": "1073/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-audit.jsonl",
+      "case_id": "RPC11476230_77546f6f",
+      "location": "1237/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1362/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/1364/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/3205/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/3207/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4825/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/4829/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/5396/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6430/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/6434/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7003/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/7555/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8003/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8005/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8007/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8009/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8011/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8013/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/8979/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9431/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9433/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9435/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9437/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9439/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/9441/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13807/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13809/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13811/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13813/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13815/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13817/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/13819/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15352/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15354/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15356/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15358/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15360/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15362/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/15364/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/29328/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/29330/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/29332/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/29334/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/30790/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/30792/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/30794/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-direct-overlap.json",
+      "case_id": null,
+      "location": "0/matches/30796/value",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_298d0d31",
+      "location": "873/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_357bcc17",
+      "location": "874/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_6b8fe7de",
+      "location": "875/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_6e4df8b0",
+      "location": "876/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_b7212ed7",
+      "location": "877/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_b72fcb49",
+      "location": "878/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_cf37cab7",
+      "location": "879/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_d40b15ca",
+      "location": "880/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12397812_e2028034",
+      "location": "881/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC12448441_a6e021cb",
+      "location": "1081/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    },
+    {
+      "file": "rpc-holdout-prelondon-discovery-20261223-identity.jsonl",
+      "case_id": "RPC11476230_77546f6f",
+      "location": "1248/signers/0",
+      "value": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba"
+    }
+  ],
+  "candidate_block_window_overlaps": [],
+  "unique_prior_case_ids_with_identity_overlap": [
+    "RPC11472768_f1e4101c",
+    "RPC11476230_77546f6f",
+    "RPC11584594_b91cbcb2",
+    "RPC12391228_a35ece61",
+    "RPC12391228_ab1cb507",
+    "RPC12391283_5e1a36f2",
+    "RPC12391283_bc80495d",
+    "RPC12395679_14c46621",
+    "RPC12395679_661a8a80",
+    "RPC12395679_95233835",
+    "RPC12395679_e23e45a0",
+    "RPC12395679_e53c255c",
+    "RPC12395679_e6a199f4",
+    "RPC12397812_298d0d31",
+    "RPC12397812_357bcc17",
+    "RPC12397812_6b8fe7de",
+    "RPC12397812_6e4df8b0",
+    "RPC12397812_b7212ed7",
+    "RPC12397812_b72fcb49",
+    "RPC12397812_cf37cab7",
+    "RPC12397812_d40b15ca",
+    "RPC12397812_e2028034",
+    "RPC12399679_6de47d35",
+    "RPC12399679_927aa33b",
+    "RPC12399679_943dbf9f",
+    "RPC12399679_9a5d1ed1",
+    "RPC12399679_cddddfe3",
+    "RPC12399679_e6e25df0",
+    "RPC12399679_f92dc01b",
+    "RPC12406847_6833825d",
+    "RPC12406847_e53935fc",
+    "RPC12406847_e5c8c03a",
+    "RPC12406847_ee176e5c",
+    "RPC12448441_a6e021cb"
+  ],
+  "selection_independent_under_this_bounded_audit": false,
+  "limitations": "Does not test latent ownership or records unavailable locally; source detector roles are hypotheses.",
+  "created_at_utc": "2026-11-01T20:34:24.905174+00:00"
+}
