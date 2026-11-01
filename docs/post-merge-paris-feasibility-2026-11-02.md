@@ -23,7 +23,9 @@ Paris also changes header-field semantics. Before any Paris replay is admitted, 
 
 ## Candidate source status
 
-The pinned public [ArbiNet source](https://github.com/etelpmoc/arbinet) now provides an acquired Paris-era detector nomination pool. A deterministic 500-positive sample resolved to 489 blocks and emitted 439 Router02 position-only leads. A bounded receipt/route prefilter of 32 leads found no shared V2 Swap pair and no fully source/runtime-reviewed route. The other 407 leads remain receipt-unchecked; ArbiNet labels are detector-generated, and no lead is a human-labeled holdout. See the [source audit](arbinet-candidate-source-audit-2026-11-02.md). No case has been admitted from this source; the full frozen scope gate and Paris cohort leakage audit remain NOT RUN.
+The pinned public [ArbiNet source](https://github.com/etelpmoc/arbinet) provides a reproducible Paris-era detector nomination pool. Three positive-hash samples totaling 2,500 source nominations have been screened; the newest complete sample resolved 1,000/1,000 hashes and retained 672 position-only leads after block-overlap exclusion. Receipt enrichment found six same-pair triples, all excluded by existing pool/token/signer gates. No case has been admitted; full scope and replay remain NOT RUN. ArbiNet labels are detector-generated, not human ground truth. The [separate Paris protocol](paris-exploratory-protocol-v1.md), [third-sample report](arbinet-paris-sample-v4-screening-report-2026-11-02.md), and [source audit](arbinet-candidate-source-audit-2026-11-02.md) record the evidence.
+
+An exploratory proof-provider preflight against an already matched pre-Merge case also failed: none of four public endpoints produced a parent-state account/storage proof that verified against the pinned root. This does not establish that no archive provider can serve proofs; it establishes that the tested endpoints did not pass this specific check. See the [endpoint audit](archive-proof-endpoint-audit-2026-11-02.md).
 
 ## Required gates before a first case
 

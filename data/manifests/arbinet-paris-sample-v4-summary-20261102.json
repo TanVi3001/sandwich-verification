@@ -1,0 +1,95 @@
+{
+  "schema_version": "arbinet-paris-exploratory-screen-v1",
+  "protocol": {
+    "name": "paris-exploratory-v1",
+    "path": "docs/paris-exploratory-protocol-v1.md",
+    "sha256": "40feb9266773dbb184414c91ba872624c6f6784dcb7cde9a4b61373af96c446a",
+    "frozen_before_sample": true,
+    "confirmatory": false
+  },
+  "source": {
+    "repository": "https://github.com/etelpmoc/arbinet",
+    "commit": "214e20d396e540fd4295c43c7875afbc3511c120",
+    "dataset_path_local_ignored": "data/raw/external-arbinet-test_dataset.pt",
+    "dataset_sha256": "4186e11d3808c369621b6ef2c0cc3478a0027ab0b03aea82694a61eb87753569",
+    "record_count": 91393,
+    "positive_label_count": 45704,
+    "label_type": "upstream detector nomination; not human ground truth"
+  },
+  "sample": {
+    "seed": "arbinet-paris-probe-v4",
+    "selected_positive_hashes": 1000,
+    "excluded_prior_hashes": 1500,
+    "prior_sample_manifests": [
+      {
+        "path": "data/manifests/arbinet-training-positive-sample500-20261102.json",
+        "sha256": "899288936fdb2b6209695e58afaac73e1af9f41023d3a5940f84db275e8e7fae"
+      },
+      {
+        "path": "data/manifests/arbinet-training-positive-sample1000-v3-20261102.json",
+        "sha256": "8792e0bd7a46bb6432a5f2646ce809204528993dd32be8e7de0cc24e4a7f1234"
+      }
+    ],
+    "blockscout_first_pass_resolved": 748,
+    "publicnode_fallback_resolved": 252,
+    "unresolved_hashes": 0,
+    "complete_sample_manifest": "data/manifests/arbinet-training-positive-sample1000-v4-complete-20261102.json",
+    "complete_sample_manifest_sha256": "33321dcbdcd75503f065f858f8b9e05bbe0aa75f9c8c13b645afd2f99896f92c",
+    "fallback_manifest": "data/manifests/arbinet-training-positive-sample1000-v4-rpc-fallback-20261102.json",
+    "fallback_manifest_sha256": "5b07a7a6df39e19a11a5c8b49c7fcf25585f06ac07b4684c887e41f2a0340f8e"
+  },
+  "screen": {
+    "distinct_blocks_fetched": 945,
+    "positive_transactions_matched_in_blocks": 4724,
+    "position_only_router02_leads": 808,
+    "complete_block_screen": "data/manifests/arbinet-training-positive-sample1000-v4-complete-block-screen-20261102.json",
+    "complete_block_screen_sha256": "1ab6fcb601eb227f5e39360a909a1499ac769390f6136da0c6faafe30055b9ad",
+    "previous_sample_block_union_count": 1392,
+    "overlapping_blocks_removed": 108,
+    "retained_independent_within_source_blocks": 837,
+    "retained_position_only_leads": 672,
+    "block_independent_screen": "data/manifests/arbinet-training-positive-sample1000-v4-block-independent-20261102.json",
+    "block_independent_screen_sha256": "9f6fd54adc6e9bc70cbb6d544ccc7d8ee19d8242b102cce0ec559f7afeb2d85e"
+  },
+  "receipt_enrichment": {
+    "manifest": "data/manifests/arbinet-training-positive-sample1000-v4-lead-enrichment-20261102.json",
+    "manifest_sha256": "4d88b527a25ec61acabc8a5325a3b64af778f96d35d37261c04fe0e19da56c9c",
+    "enrichment_script_sha256": "581b18bca7efad0988d0cdb6003311fd7d88b778318ec5c469a1ec04b369e8d4",
+    "leads_enriched": 672,
+    "same_pair_successful_one_hop_leads": 6,
+    "receipt_statuses_all_success_in_six_prefilter_leads": true,
+    "distinct_pools": [
+      "0x3155acd9f75915fcc21d34035f440da7040bd3ba",
+      "0xd34d4916440dba56a5719af981e646d69c9cec0d"
+    ],
+    "routes": [
+      ["0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", "0x8642a849d0dcb7a15a974794668adcfbe4794b56"],
+      ["0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2", "0x00c2999c8b2adf4abc835cc63209533973718eb1"]
+    ],
+    "scope_reviewed_token_route_count": 0
+  },
+  "leakage_and_scope": {
+    "connected_pool_components": 2,
+    "same_source_prior_pool_overlap": ["0xd34d4916440dba56a5719af981e646d69c9cec0d"],
+    "same_source_sender_identity_intersections": 6,
+    "bounded_prior_project_identity_manifests_scanned": 13,
+    "prior_project_sender_identity_intersections": 1,
+    "transaction_identity_intersections": 0,
+    "scope_dispositions": {
+      "STATE": "EXCLUDED_OWNER_CONTROLLED_PAUSE",
+      "USDC": "EXCLUDED_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+    },
+    "cases_remaining_after_pool_signer_transaction_and_token_scope_rules": 0,
+    "full_scope_gate_run": false
+  },
+  "execution": {
+    "parent_eip1186_proof_verified": false,
+    "original_replay_run": false,
+    "counterfactual_run": false,
+    "pool_event_comparison_run": false,
+    "holdout_cases_added": 0,
+    "human_labels_added": 0,
+    "human_double_blind_status": "PENDING_TWO_DISTINCT_REVIEWERS"
+  },
+  "report": "docs/arbinet-paris-sample-v4-screening-report-2026-11-02.md"
+}

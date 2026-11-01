@@ -9,7 +9,9 @@ import argparse
 import concurrent.futures
 import hashlib
 import json
+import os
 import time
+import uuid
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -58,9 +60,19 @@ def _token_review_basis(row: dict):
 
 
 def _write_json(path: Path, value: dict):
-    temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(json.dumps(value) + "\n", encoding="utf-8")
-    temporary.replace(path)
+    temporary = path.with_name(f"{path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
+    try:
+        temporary.write_text(json.dumps(value) + "\n", encoding="utf-8")
+        for attempt in range(6):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError:
+                if attempt == 5:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def _rpc(url: str, method: str, params: list):

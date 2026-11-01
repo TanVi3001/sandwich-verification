@@ -1,0 +1,61 @@
+{
+  "schema_version": "historical-eip1186-endpoint-preflight-v1",
+  "reviewed_at": "2026-11-02",
+  "pinned_case": {
+    "case_id": "RPC12584666_bbe41768",
+    "block_number": 12584666,
+    "parent_block_number": 12584665,
+    "parent_hash": "0x7b0bd8754370eb8443155d8990a52d0b75ab6e19f94dcd76fe7fdc15501793c5",
+    "parent_state_root": "0xeeba3623575f39d2bb6842fc0861b2854bb930de984d4177af1814f2fff7cf0f",
+    "pair": "0x231b7589426ffe1b75405526fc32ac09d44364c4",
+    "storage_slot": "0x8",
+    "expected_pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5"
+  },
+  "verification": {
+    "verifier": "sandwich_verification.replay.witness.Witness.proof using HexaryTrie",
+    "required_anchor": "exact case parent state root",
+    "expected_code_hash_checked": true,
+    "proof_verified_count": 0,
+    "credential_used": false,
+    "transaction_sent": false
+  },
+  "providers": [
+    {
+      "name": "Ethereum PublicNode",
+      "endpoint": "https://ethereum-rpc.publicnode.com",
+      "chain_id_confirmed": 1,
+      "eip1898_parent_hash_proof_error": "-32602",
+      "numeric_parent_block_proof_error": "RPC transport or JSON error",
+      "proof_verified": false,
+      "provider_page": "https://ethereum.publicnode.com/"
+    },
+    {
+      "name": "dRPC",
+      "endpoint": "https://eth.drpc.org",
+      "chain_id_confirmed": 1,
+      "eip1898_parent_hash_proof_error": "-32000",
+      "numeric_parent_block_proof_error": "RPC transport or JSON error",
+      "proof_verified": false
+    },
+    {
+      "name": "Cloudflare Ethereum Gateway",
+      "endpoint": "https://cloudflare-eth.com",
+      "chain_id_confirmed": 1,
+      "eip1898_parent_hash_proof_error": "-32602",
+      "numeric_parent_block_proof_error": "-32046",
+      "proof_verified": false
+    },
+    {
+      "name": "rpcfree.com",
+      "endpoint": "https://rpcfree.com/ethereum-rpc",
+      "chain_id_confirmed": false,
+      "chain_id_error": "RPC transport or JSON error",
+      "page_status_note": "The provider page stated the RPC was paused at the time checked.",
+      "proof_attempted": false,
+      "proof_verified": false,
+      "provider_page": "https://rpcfree.com/ethereum-rpc/"
+    }
+  ],
+  "conclusion": "NO_TESTED_UNAUTHENTICATED_ENDPOINT_PRODUCED_A_PARENT_ROOT_VERIFIED_HISTORICAL_EIP1186_PROOF",
+  "report": "docs/archive-proof-endpoint-audit-2026-11-02.md"
+}
