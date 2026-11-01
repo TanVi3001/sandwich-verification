@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Transaction-level counterfactuals are useful for asking how a victim swap would execute under a specified intervention, but the output depends on what the intervention preserves and whether the retained signed transactions remain executable. We built a reproducible Ethereum replay workflow for a narrow pre-Merge scope: canonical Uniswap V2, one-hop exact-input victims, and tokens whose parent-state source/runtime review supports ordinary transfers. The locked `remove-suspects-v1` intervention deletes specified transactions, preserves every other signed transaction and relative order, and replays from the same parent state. We evaluated the workflow on a curated 30-case pilot, reproduced selected published-method outputs under their own definitions, and added post-hoc feasibility cases. All 30 pilot originals and all three seed101 originals matched. A bounded major-venue review found adjacent work on sandwich economics, swap-cost measurement, transaction-order dependence, and EVM replay, but did not establish a strong novelty claim. Ten proof-backed pool-event comparisons are exploratory: nine exactly match full-EVM victim output and one differs by 46.46 basis points, with a sign change in the intervention effect but no disagreement on the victim's minimum-output condition. These post-hoc observations are not a statistical sample. A residual scan covered all previously unscanned block positions in the recorded frame and found no candidate under the current reviewed registry, but historical runs span different registry snapshots. The preregistered independent, double-labeled holdout remains incomplete. We therefore report an artifact-centered feasibility study, not detector accuracy, sandwich prevalence, victim loss, attacker profit, or a validated research gap. Human double annotation and the powered independent holdout remain open requirements.
+Transaction-level counterfactuals are useful for asking how a victim swap would execute under a specified intervention, but the output depends on what the intervention preserves and whether the retained signed transactions remain executable. We built a reproducible Ethereum replay workflow for a narrow pre-Merge scope: canonical Uniswap V2, one-hop exact-input victims, and tokens whose parent-state source/runtime review supports ordinary transfers. The locked `remove-suspects-v1` intervention deletes specified transactions, preserves every other signed transaction and relative order, and replays from the same parent state. We evaluated the workflow on a curated 30-case pilot, reproduced selected published-method outputs under their own definitions, and added post-hoc feasibility cases. All 30 pilot originals and all three seed101 originals matched. A bounded major-venue review found adjacent work on sandwich economics, swap-cost measurement, transaction-order dependence, and EVM replay, but did not establish a strong novelty claim. Twelve proof-backed pool-event comparisons are exploratory: ten exactly match full-EVM victim output, two differ (one by 46.46 basis points and one beyond 100 bps), and one has an effect-direction disagreement; all agree on the victim's minimum-output condition. These post-hoc observations are not a statistical sample. A post-London residual scan completed its recorded frame, while a separate pre-London interval remains partially sampled; its latest residual candidates collapsed into a pilot-overlapping pool component and were excluded before scope. Historical runs span different registry snapshots. The preregistered independent, double-labeled holdout remains incomplete. We therefore report an artifact-centered feasibility study, not detector accuracy, sandwich prevalence, victim loss, attacker profit, or a validated research gap. Human double annotation and the powered independent holdout remain open requirements.
 
 ## 1. Research question and contribution boundary
 
@@ -56,9 +56,9 @@ The adapted, pinned T-RACE `overall` check returned transaction-order dependence
 
 ### 3.3 Proof-backed exploratory pool-event comparisons
 
-Ten unique exploratory artifacts have verified parent reserve proofs and paired victim outputs. Nine report zero output difference between `pool-event-v1` and full-EVM removal. One reports a 46.4579 bps difference, with opposite signs for the two methods' effects relative to the observed victim output. No case crosses the registered 100 bps materiality threshold, and all ten agree on whether `amountOutMin` passes. The refreshed aggregate explicitly has zero confirmatory effective cases and labels the set descriptive feasibility only.
+Twelve unique exploratory artifacts have verified parent reserve proofs and paired victim outputs. Ten report zero output difference between `pool-event-v1` and full-EVM removal. Two report nonzero differences: 46.4579 bps and a second difference above the registered 100 bps threshold. The aggregate records one effect-direction disagreement and no `amountOutMin` status disagreement. It explicitly has zero confirmatory effective cases and labels the set descriptive feasibility only.
 
-This set was assembled post hoc across pilot-linked and later feasibility components and includes different victim horizons, including prefix-only branches. It cannot estimate a population disagreement rate, prove equivalence, or show either method is generally correct or incorrect. The refreshed case-level proof, replay, comparator, and checksums are listed in [`pool-event-v1-feasibility-aggregate-refresh-20261030.json`](../data/manifests/pool-event-v1-feasibility-aggregate-refresh-20261030.json). The earlier aggregate is preserved; the refreshed file adds two seed101 comparisons and records that the prior aggregate's numeric summary agrees with the current artifact while the cause of its stale checksum is unknown.
+This set was assembled post hoc across pilot-linked and later feasibility components and includes different victim horizons, including prefix-only branches. It cannot estimate a population disagreement rate, prove equivalence, or show either method is generally correct or incorrect. The refreshed case-level proof, replay, comparator, and checksums are listed in [`pool-event-v1-feasibility-aggregate-refresh-20261101.json`](../data/manifests/pool-event-v1-feasibility-aggregate-refresh-20261101.json). The earlier aggregate is preserved; the refreshed file adds later proof-backed exploratory comparisons and records that the prior aggregate's numeric summary agrees with the current artifacts while the cause of its stale checksum is unknown.
 
 ### 3.4 External feasibility case
 
@@ -66,7 +66,7 @@ The corrected-registry external shard case `RIS_9b868e474b7b_f181e339` passed th
 
 ### 3.5 Candidate-screening outcome
 
-After source/runtime review expanded the token registry to 26 contracts (25 eligible after USDC exclusion), seeds 96-100 screened 145,000 blocks and found zero candidates. Later seeds 111-120 and 122-126 added 72,069 blocks and 466 Swap logs. Seed126 queried all 14,319 positions left uncovered by the audited prior windows and found zero candidates. The audited union covers all 2,572,394 block positions in `[12,965,000, 15,537,394)`, but historical runs used different scanner and registry snapshots; this is block-coverage accounting, not a frozen-registry census. See the [residual frame report](seed-20261126-residual-frame-closure.md) and its linked manifests. Earlier allocation failures stopped before RPC and are not observations. The scanner covers only the recorded token/pool registry and structural rule. Zero candidates cannot be generalized to the chain or interpreted as evidence that sandwiches are absent.
+After source/runtime review expanded the token registry to 26 contracts (25 eligible after USDC exclusion), seeds 96-100 screened 145,000 blocks and found zero candidates. Later seeds 111-120 and 122-126 added 72,069 blocks and 466 Swap logs. Seed126 queried all 14,319 positions left uncovered by the audited prior windows and found zero candidates. The audited post-London union covers all 2,572,394 block positions in `[12,965,000, 15,537,394)`, but historical runs used different scanner and registry snapshots; this is block-coverage accounting, not a frozen-registry census. A separate pre-London scan series now covers 2,750,000/2,964,165 positions. Its six latest residual batches produced 688 raw candidates in one pilot/prior-overlapping pool component, followed by four pool-filtered zero-candidate batches; no case was sent to scope. See the [post-London residual report](seed-20261126-residual-frame-closure.md), [pre-London residual report](pre-london-residual-screening-20261101.md), and their linked manifests. Earlier allocation failures stopped before RPC and are not observations. The scanner covers only the recorded token/pool registry and structural rule. Zero candidates cannot be generalized to the chain or interpreted as evidence that sandwiches are absent.
 
 ### 3.6 Seed 109 independent feasibility case
 
@@ -78,7 +78,13 @@ For `RPC13588008_c59a833e`, full-block collection captured 67 transactions and r
 
 Seed101 selected one case from each of three connected components after block, signer, pool, and transaction overlap checks. All three cases passed the scope gate and their original replay matched all receipts and checked observations. Exact suspect removal yielded three different outcomes: one full-block-valid victim comparison, one successful victim prefix followed by a later nonce gap, and one nonce gap before the victim with no comparable effect. The first two have proof-backed pool-event comparisons that match their respective EVM victim outputs exactly. These post-hoc feasibility cases do not add confirmatory observations. See the [seed101 report](seed-20261101-screening-and-feasibility-report.md) and [completion manifest](../data/manifests/rpc-seed101-completion-20261030.json).
 
-### 3.8 Labels and power
+### 3.8 External nomination and pre-London residual follow-up
+
+The GasTrace Figshare v1 account nomination source lists 464 reported malicious accounts. A read-only Blockscout scan produced 123 direct canonical-Router02 one-hop exact-input leads; canonical Ethereum RPC matched 111, of which 110 used previously excluded pools. The only remaining successful lead had one same-pair Swap in its block, so no structural case passed to scope or replay. The account-level output is a nomination source, not transaction ground truth.
+
+Six checkpointed pre-London scans sampled 30,000 additional disjoint block positions and collected 3,745 Swap logs. The first two runs emitted 688 structural rows, but canonical sender checks and cross-run identity grouping showed they form one pool-linked component. Pilot-signer overlap tainted the entire component, so no case was scope-gated. Four later scans applied a 30-pool exploratory exclusion union and yielded zero candidates. Pre-London coverage is 2,750,000/2,964,165 positions, leaving 214,165 unsampled; registry snapshots vary across the historical union. These scans contribute no holdout cases and do not estimate prevalence. See the [GasTrace source report](gastrace-candidate-source-followup-20261101.md) and [pre-London residual component report](pre-london-residual-screening-20261101.md).
+
+### 3.9 Labels and power
 
 There are currently zero returned independent human labels. Separate blind packet folders and blank forms are prepared, but no two reviewer identities or completed forms are available. Consequently there is no inter-rater agreement, adjudicated ground truth, detector precision/recall, or population nonce-dependency estimate. The registered sample targets of 385 primary cases, 291 external cases, and 169 effective paired-comparator cases remain unmet.
 
@@ -96,7 +102,7 @@ Accordingly, generic novelty for replaying or deleting transactions is unsupport
 4. The available replay proofs do not establish PoW/consensus validity or reconstruct every end-of-block root; per-case audits state exact checked fields.
 5. Victim-boundary balances are derived from the same proof-backed EVM state transition, not an independent client. The project does not yet account for full victim portfolios or independently value all assets in one numeraire.
 6. Suspect-role inputs do not prove common ownership or intent. The project has not established attacker net profit, realized victim loss, or a confirmed sandwich.
-7. The pool-event comparison has ten exploratory cases and zero confirmatory cases. The internal protocol was not externally timestamped and does not justify equivalence or general performance claims.
+7. The pool-event comparison has twelve exploratory cases and zero confirmatory cases. The internal protocol was not externally timestamped and does not justify equivalence or general performance claims.
 8. The literature review is targeted and bounded, not systematic or exhaustive.
 
 ## 6. Conclusion and completion status
@@ -118,7 +124,7 @@ The scope and comparison boundaries for these works are documented in the [bound
 
 ## Artifact map
 
-- [Project status and open gates](project-status-2026-10-30.md)
+- [Project status and open gates](project-status-2026-11-01.md)
 - [Phase 2/3 research-gap decision](research-gap-decision-2026-10.md)
 - [Major-venue literature review](phase3-major-venues-review-20261029.md)
 - [Pilot replay report](pilot-batch-20261028T120700493441Z.md)
@@ -126,5 +132,7 @@ The scope and comparison boundaries for these works are documented in the [bound
 - [T-RACE reproduction](lechner-tod-pilot-20261028.md)
 - [Remeasuring structural reproduction](baseline-reproduction-20261028.md)
 - [Holdout feasibility audit](holdout-feasibility-audit-20261029.md)
+- [GasTrace account nomination follow-up](gastrace-candidate-source-followup-20261101.md)
+- [Pre-London residual candidate and component audit](pre-london-residual-screening-20261101.md)
 - [Frozen labeling protocol](labeling-protocol-2026-10.md)
 - [Pool-event comparison protocol](pool-only-comparison-protocol-20261029.md)

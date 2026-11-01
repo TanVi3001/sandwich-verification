@@ -87,6 +87,23 @@ The first exploratory attempt's saved logs are under `data/raw/`; its partial
 attempt note and one scope-verified case are documented in the candidate-pool
 report. Future invocations write a timestamped run manifest.
 
+`collect_gastrace_account_transactions.py` is a separate candidate-lead
+collector for the pinned GasTrace v1 account nominations. It pages public
+Blockscout address history into compressed, checksummed checkpoints and emits
+direct Router02 one-hop exact-input transaction leads in the pre-Merge interval.
+These leads are not canonical replay evidence or labels. See the
+[source follow-up](../docs/gastrace-candidate-source-followup-20261101.md).
+
+`screen_gastrace_router_leads.py` verifies those hashes, senders, calldata,
+block positions, and receipts through the configured read-only Ethereum RPC,
+then checks parent-state pair lookup and same-block pair Swap logs. It applies
+the current prior-pool exclusion list and emits only nominated outer-leg
+structural candidates. It never opens scope or replay gates by itself:
+
+```powershell
+uv run python scripts/screen_gastrace_router_leads.py --rpc-batch-size 20
+```
+
 The scanner also supports the distinct pre-London interval
 `[10,000,835, 12,965,000)`. Its cohort is marked
 `pre_london_exploratory` and cannot cross the London boundary. See the
@@ -235,6 +252,10 @@ To make blind packets for a named eligible case, pass its JSON manifest with `--
 ## One-case RPC replay after screening
 
 `audit_rpc_holdout_direct_overlap.py` checks exact block, pair, signer, and transaction identities against archived holdout JSONL files and writes a checksummed-input audit. Use it as a supplement to `prepare_rpc_holdout_frame.py`; it does not replace the pilot/component audit. `replay_scoped_rpc_candidate.py` requires a `SCOPE_VERIFIED` record and a checksum-matched witness, collects the complete block, runs original EVM replay, and opens `remove-suspects-v1` only if that original matches. Its default witness budget is 5,000 RPC requests; `--no-counterfactual` stops after the original.
+
+For an already-scanned, no-scope exploratory candidate frame, `audit_rpc_candidate_signers.py` attaches canonical senders to the front/victim/back transaction hashes and checks transaction hash, block hash, block number, and transaction index. Then `audit_rpc_holdout_direct_overlap.py` checks exact identities against archived selections. `select_rpc_components_from_identity_audit.py` validates those checksums, groups all candidate rows on shared block/pool/signer/transaction identities, and propagates pilot or prior-overlap taint to the entire component before choosing one row per remaining component. This route does not bypass `prepare_rpc_holdout_frame.py` for a new or differently scoped holdout; only rows from eligible audited components may be sent to a later scope gate.
+
+`build_exploratory_pool_exclusions.py` creates a separate, checksum-pinned pool union from a frozen exclusion base, prior holdout identity files, and previously observed exploratory candidate pools. It is an efficiency filter for exploratory continuation only; because it changes the sampling frame, its output must not be described as a frozen confirmatory sample. The 2026-11-01 run and its limits are in [`pre-london-residual-screening-20261101.md`](../docs/pre-london-residual-screening-20261101.md).
 
 ```powershell
 uv run python scripts/audit_rpc_holdout_direct_overlap.py --candidate-frame data/manifests/<selection>.jsonl --exclude-prefix <selection-prefix> --output data/manifests/<selection>-direct-overlap-audit.json

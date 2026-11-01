@@ -1,0 +1,102 @@
+{
+  "schema_version": "candidate-source-manifest-v1",
+  "source": {
+    "title": "GasTrace: Detecting Sandwich Attack Malicious Accounts in Ethereum",
+    "authors": ["Zekai Liu", "Xiaoqi Li", "Hongli Peng", "Wenkai Li"],
+    "paper_url": "https://arxiv.org/abs/2405.19971",
+    "dataset_title": "Gas Features and Cascade Classification: A New Approach for Detecting Sandwich Attack Malicious",
+    "figshare_version_doi": "10.6084/m9.figshare.25142996.v1",
+    "figshare_version_api": "https://api.figshare.com/v2/articles/25142996/versions/1",
+    "license": "CC BY 4.0",
+    "attribution": "GasTrace authors, version 1 (2024-02-05), Figshare DOI 10.6084/m9.figshare.25142996.v1",
+    "archive_filename": "GFCC.zip",
+    "archive_sha256": "4fb56bc36679079b8e6e810b180260693eb99a498a2182c13ce5ee0c771f0b2a",
+    "selected_member": "GFCC/Attacker_addresses.json",
+    "selected_member_sha256": "ffa08e2fddb4016c9159ba0e660aeb371a05f452cb10929cf48b63688685ba70"
+  },
+  "local_artifact": {
+    "path": "reported-attacker-accounts.json",
+    "sha256": "ffa08e2fddb4016c9159ba0e660aeb371a05f452cb10929cf48b63688685ba70",
+    "entry_count": 464,
+    "unique_valid_ethereum_addresses": 464
+  },
+  "interpretation": {
+    "use": "account-level candidate nomination only",
+    "not_ground_truth": true,
+    "reported_class": "author-reported sandwich-malicious account",
+    "does_not_establish": [
+      "transaction-level attack role",
+      "victim identity",
+      "same ownership or intent",
+      "same-block scope",
+      "canonical Uniswap V2 pair membership",
+      "economic harm or attacker profit"
+    ],
+    "historical_range": "not specified as a case-level pre-Merge transaction manifest by the source; this project screens [10000835, 15537394)"
+  },
+  "quality_checks": {
+    "positive_and_negative_source_lists_disjoint": true,
+    "sqlite_flag_matches_source_lists_for_all_1834_rows": true,
+    "account_list_rows_match_positive_flag_count": 464,
+    "address_equality_overlap_with_prior_external_signers": 0,
+    "address_equality_overlap_with_pilot_signers": 0,
+    "overlap_method_limit": "address equality only; does not replace block, signer, pool, transaction, or connected-component leakage audit"
+  },
+  "handling": {
+    "upstream_python_source_executed": false,
+    "upstream_files_with_embedded_third_party_credential_retained_or_redistributed": false,
+    "retained_content": "the CC BY 4.0 positive address list only; upstream formatting preserved"
+  },
+  "blockscout_collection": {
+    "api": "https://eth.blockscout.com/api/v2/addresses/{address}/transactions?filter=from",
+    "api_documentation": "https://github.com/blockscout/blockscout-api-v2-swagger/blob/main/swagger.yaml",
+    "use": "read-only lead collection; canonical Ethereum JSON-RPC remains authoritative for scope and replay",
+    "block_range": {
+      "lower_inclusive": 10000835,
+      "upper_exclusive": 15537394
+    },
+    "collector": "scripts/collect_gastrace_account_transactions.py",
+    "checkpointed": true,
+    "status": "COMPLETE",
+    "completed_accounts": 464,
+    "pages": 1634,
+    "outgoing_transaction_rows_in_premerge_range": 50302,
+    "router02_one_hop_in_scope_transaction_leads": 123,
+    "unique_lead_transaction_hashes": 123,
+    "unique_lead_blocks": 119,
+    "unique_lead_source_accounts": 20,
+    "tracked_summary_path": "collection-summary.json",
+    "tracked_summary_sha256": "266d68635e518e8aab6d3f324074cd91bd3b8c8ac86d5547c527d02b6661acac",
+    "tracked_lead_frame_path": "router-swap-leads.jsonl",
+    "tracked_lead_frame_sha256": "97ce20cf5cdb4047255c5f5523fa56f99bbe51c5b42e15ad7d537265723d2aaa",
+    "canonical_rpc_screen": {
+      "screen_script": "scripts/screen_gastrace_router_leads.py",
+      "lead_identity_frame": "canonical-lead-identities.jsonl",
+      "lead_identity_frame_sha256": "bf34f1c5791330b5a2f9f3c9b5c50be149e3572984246c43aac766287c95f091",
+      "lead_audit": "canonical-lead-audit.json",
+      "lead_audit_sha256": "d8056f6cf031956aecf1115a68668f7f4b9610c5d4d6db7a42dae1bbb541d80d",
+      "canonical_transaction_and_receipt_matched": 111,
+      "canonical_original_receipt_reverted": 12,
+      "successful_leads_on_prior_excluded_pools": 110,
+      "nonexcluded_successful_leads": 1,
+      "swap_logs_for_nonexcluded_lead_in_same_block": 1,
+      "same_pair_blocks_with_at_least_three_swaps_after_exclusions": 0,
+      "structural_candidates_with_gastrace_outer_leg": 0,
+      "scope_gate": "NOT_RUN; no structural candidate remained",
+      "original_replay": "NOT_RUN; no case remained",
+      "counterfactual": "NOT_RUN; original replay prerequisite was not reached"
+    },
+    "direct_overlap_audit": {
+      "path": "../../../manifests/gastrace-v1-lead-direct-overlap-audit-20261101.json",
+      "sha256": "6bb25bbf74df1e3d47dd39de0200b9b06b013dc04844baafc0688c6c454945f3",
+      "candidate_identity_rows": 123,
+      "prior_holdout_files": 66,
+      "prior_holdout_rows": 317,
+      "overlap_records": 106,
+      "overlap_types": {"pool": 106, "block": 0, "signer": 0, "transaction": 0},
+      "unique_overlapping_pools": 13,
+      "unique_leads_touched_by_overlap": 30
+    },
+    "lead_frame_interpretation": "Blockscout nominations only; canonical screening found no eligible structural candidate, so no scope or replay case was created"
+  }
+}

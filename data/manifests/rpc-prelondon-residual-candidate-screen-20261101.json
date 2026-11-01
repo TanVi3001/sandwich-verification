@@ -1,0 +1,332 @@
+{
+  "aggregate": {
+    "candidate_case_ids_unique_across_nonoverlapping_scans": 688,
+    "candidate_pool_addresses": [
+      "0x811beed0119b4afce20d2583eb608c6f7af1954f"
+    ],
+    "candidate_rows": 688,
+    "candidate_strata": {
+      "adjacent": 2,
+      "background_same_pool_swap": 619,
+      "disagreement_revert_ambiguous": 67
+    },
+    "canonical_role_identity_matched_rows": 688,
+    "combined_candidate_component_count": 1,
+    "combined_component_size": 688,
+    "counterfactual_cases": 0,
+    "direct_prior_overlap_entity_type_records": {
+      "pool": 348,
+      "signer": 35
+    },
+    "direct_prior_overlap_records_in_second_batch": 383,
+    "direct_prior_overlap_unique_entities": {
+      "pool": 1,
+      "signer": 10
+    },
+    "holdout_denominator_additions": 0,
+    "original_replay_cases": 0,
+    "pilot_overlapping_rows_nonexclusive": 11,
+    "scope_passed_cases": 0,
+    "scope_selected_cases": 0,
+    "unique_candidate_pools": 1
+  },
+  "component_audits": [
+    {
+      "frame": {
+        "candidate_rows": 348,
+        "canonical_identity_matched": 348,
+        "component_exclusion_reason_counts_nonexclusive": {
+          "PILOT_SIGNER": 1
+        },
+        "component_sizes_descending": [
+          348
+        ],
+        "connected_components": 1,
+        "counterfactual_run": false,
+        "direct_prior_overlap_record_count": 0,
+        "original_replay_run": false,
+        "pilot_overlapping_rows": 10,
+        "scope_gate_run": false,
+        "selected_for_scope": 0,
+        "tainted_components": 1
+      },
+      "path": "data/manifests/rpc-holdout-prelondon-seed20261127-final.json",
+      "sha256": "9866220ca79127d76f2374a0cff4d712ee91fb002046ec58c685a22036d26054"
+    },
+    {
+      "frame": {
+        "candidate_rows": 340,
+        "canonical_identity_matched": 340,
+        "component_exclusion_reason_counts_nonexclusive": {
+          "PILOT_SIGNER": 1,
+          "PRIOR_HOLDOUT_IDENTITY_OVERLAP": 1
+        },
+        "component_sizes_descending": [
+          340
+        ],
+        "connected_components": 1,
+        "counterfactual_run": false,
+        "direct_prior_overlap_record_count": 383,
+        "original_replay_run": false,
+        "pilot_overlapping_rows": 1,
+        "scope_gate_run": false,
+        "selected_for_scope": 0,
+        "tainted_components": 1
+      },
+      "path": "data/manifests/rpc-holdout-prelondon-seed20261128-final.json",
+      "sha256": "42c03c916ca9999e2cef836568f9d61e0d8115708312a56675fdd7f9df87f52e"
+    }
+  ],
+  "created_at_utc": "2026-11-01T07:43:14.463005+00:00",
+  "exploratory_pool_exclusions": {
+    "path": "data/manifests/rpc-prelondon-exploratory-pool-exclusions-20261101.json",
+    "pool_count": 30,
+    "purpose": "exclude previously observed/tainted pools from later exploratory follow-up scans; changes the sampling frame",
+    "sha256": "4d7f4dd61ee5acb07114c481cf11967ca230a0c9f5986d3e6e110c2536b1c726"
+  },
+  "frame": {
+    "final_union": {
+      "covered_blocks": 2750000,
+      "path": "data/manifests/rpc-prelondon-window-union-20261101-post-residual4.json",
+      "residual_blocks": 214165,
+      "residual_intervals": 78884,
+      "sha256": "4c6cbbe16fc6b5e1ca538bc78bbad347de6a31f4ecb3549886fccd91ed3b2f79",
+      "source_manifest_count": 33,
+      "total_blocks": 2964165
+    },
+    "historical_union_at_start": {
+      "covered_blocks": 2720000,
+      "path": "data/manifests/rpc-prelondon-prior-window-union-20261101.json",
+      "sha256": "b550b0ca5d6fcddd13a0f12eaed37c8ac5ac15209ecade3cbe47ef49fb928db9"
+    },
+    "interval": [
+      10000835,
+      12965000
+    ],
+    "new_distinct_sampled_blocks": 30000,
+    "scanner_registry_snapshots_mixed": true
+  },
+  "identity_audits": [
+    {
+      "path": "data/manifests/rpc-candidate-signers-seed20261127-summary.json",
+      "sha256": "4e09e02ae0c69551117c1af6c5e198778f6c9383710f20b1f87581e3b99c3c1a"
+    },
+    {
+      "path": "data/manifests/rpc-candidate-direct-overlap-seed20261127.json",
+      "sha256": "d8ba4f76274fef16f72f7f61f7e22245b2151067e0cfc8af47f73ad514dad963"
+    },
+    {
+      "path": "data/manifests/rpc-holdout-prelondon-seed20261127-final.json",
+      "sha256": "9866220ca79127d76f2374a0cff4d712ee91fb002046ec58c685a22036d26054"
+    },
+    {
+      "path": "data/manifests/rpc-candidate-signers-seed20261128-summary.json",
+      "sha256": "d42f88b6b5c4acbc07df3ea918668c899146d16eb06b2ac22071c5fe31ac6f34"
+    },
+    {
+      "path": "data/manifests/rpc-candidate-direct-overlap-seed20261128.json",
+      "sha256": "559e9feaf52a78cdd76c8e464f4fb5cf89b480f98ead1675c5254ebb84b09ee3"
+    },
+    {
+      "path": "data/manifests/rpc-holdout-prelondon-seed20261128-final.json",
+      "sha256": "42c03c916ca9999e2cef836568f9d61e0d8115708312a56675fdd7f9df87f52e"
+    }
+  ],
+  "limitations": [
+    "The 688 structural rows reduce to one shared-pool connected component across the two candidate-producing runs; that component touches the pilot through signer overlap and the second run also overlaps the first run pool/signer identities.",
+    "Component taint is propagated across the entire connected component before selection. No row from that component was sent to the scope gate.",
+    "The four later scans applied a 30-pool exploratory exclusion union. Results from those filtered scans are not a probability sample from the unfiltered block interval.",
+    "The block union combines historical scanner and registry snapshots, so coverage is interval accounting, not a census under one frozen registry.",
+    "No original replay/counterfactual or human label is added by this scan batch."
+  ],
+  "runs": [
+    {
+      "candidate_pool": {
+        "path": "data/manifests/rpc-candidate-pool-20261101T071959Z_2248e970.jsonl",
+        "sha256": "27aca929cb5f98f739d770492d2be2ee07b0b48028ac2ab77fc7087eebd919ab"
+      },
+      "candidate_rows": 348,
+      "excluded_scan_manifest_count": 1,
+      "logs": 1758,
+      "path": "data/manifests/rpc-candidate-run-20261101T071959Z_2248e970.json",
+      "raw_data_path": "data\\raw\\20261101T071718Z_public_rpc_v2_2248e970",
+      "rpc_calls": 6143,
+      "run_id": "20261101T071718Z_public_rpc_v2_2248e970",
+      "sampling": {
+        "cohort": "pre_london_exploratory",
+        "lower_block": 10000835,
+        "upper_block_exclusive": 12965000,
+        "window_count": 5000,
+        "window_size": 1
+      },
+      "scope_gate_executed": false,
+      "seed": 20261127,
+      "sha256": "3edf8f9c1c261176cc2216c732c62c185790f217d836127acb9dd3f692dd7a2f",
+      "strata": {
+        "background_same_pool_swap": 315,
+        "disagreement_revert_ambiguous": 33
+      },
+      "strata_file": {
+        "path": "data/manifests/rpc-candidate-strata-20261101T071959Z_2248e970.csv",
+        "sha256": "5ad1548e6f2b22257d22a490511626c4c86d437826f6cf998f2023efa59e632d"
+      }
+    },
+    {
+      "candidate_pool": {
+        "path": "data/manifests/rpc-candidate-pool-20261101T072917Z_2248e970.jsonl",
+        "sha256": "2e297f60d31fb05a2f8e8286bd219a7d985ad5d952c815c91ed5bda752575c24"
+      },
+      "candidate_rows": 340,
+      "excluded_scan_manifest_count": 2,
+      "logs": 1744,
+      "path": "data/manifests/rpc-candidate-run-20261101T072917Z_2248e970.json",
+      "raw_data_path": "data\\raw\\20261101T072636Z_public_rpc_v2_2248e970",
+      "rpc_calls": 6009,
+      "run_id": "20261101T072636Z_public_rpc_v2_2248e970",
+      "sampling": {
+        "cohort": "pre_london_exploratory",
+        "lower_block": 10000835,
+        "upper_block_exclusive": 12965000,
+        "window_count": 5000,
+        "window_size": 1
+      },
+      "scope_gate_executed": false,
+      "seed": 20261128,
+      "sha256": "e265b9467d9b8ffd5c6c5ba3a596d852a13312c8ae852263d811330235581b2a",
+      "strata": {
+        "adjacent": 2,
+        "background_same_pool_swap": 304,
+        "disagreement_revert_ambiguous": 34
+      },
+      "strata_file": {
+        "path": "data/manifests/rpc-candidate-strata-20261101T072917Z_2248e970.csv",
+        "sha256": "867beb0c692047ba7d6baf913d4170e5efffb444616a35635e44ce86541e2db3"
+      }
+    },
+    {
+      "candidate_pool": {
+        "path": "data/manifests/rpc-candidate-pool-20261101T073329Z_2248e970.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "candidate_rows": 0,
+      "excluded_scan_manifest_count": 3,
+      "logs": 59,
+      "path": "data/manifests/rpc-candidate-run-20261101T073329Z_2248e970.json",
+      "raw_data_path": "data\\raw\\20261101T073107Z_public_rpc_v2_2248e970",
+      "rpc_calls": 5846,
+      "run_id": "20261101T073107Z_public_rpc_v2_2248e970",
+      "sampling": {
+        "cohort": "pre_london_exploratory",
+        "lower_block": 10000835,
+        "upper_block_exclusive": 12965000,
+        "window_count": 5000,
+        "window_size": 1
+      },
+      "scope_gate_executed": false,
+      "seed": 20261129,
+      "sha256": "bd96d41414b3af9c3ac3ca6271785b47abb8b2e95b3679ed8eec3a684dc50e6b",
+      "strata": {},
+      "strata_file": {
+        "path": "data/manifests/rpc-candidate-strata-20261101T073329Z_2248e970.csv",
+        "sha256": "a514b48732c2b5c2f83975a23915059be22bbdc2067d959f629136581f61acc2"
+      }
+    },
+    {
+      "candidate_pool": {
+        "path": "data/manifests/rpc-candidate-pool-20261101T073620Z_2248e970.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "candidate_rows": 0,
+      "excluded_scan_manifest_count": 1,
+      "logs": 47,
+      "path": "data/manifests/rpc-candidate-run-20261101T073620Z_2248e970.json",
+      "raw_data_path": "data\\raw\\20261101T073359Z_public_rpc_v2_2248e970",
+      "rpc_calls": 5871,
+      "run_id": "20261101T073359Z_public_rpc_v2_2248e970",
+      "sampling": {
+        "cohort": "pre_london_exploratory",
+        "lower_block": 10000835,
+        "upper_block_exclusive": 12965000,
+        "window_count": 5000,
+        "window_size": 1
+      },
+      "scope_gate_executed": false,
+      "seed": 20261130,
+      "sha256": "9345a4f0fc7a154a4b3a1e5453ad92a00d77141c51defe91ded90102085d4660",
+      "strata": {},
+      "strata_file": {
+        "path": "data/manifests/rpc-candidate-strata-20261101T073620Z_2248e970.csv",
+        "sha256": "a514b48732c2b5c2f83975a23915059be22bbdc2067d959f629136581f61acc2"
+      }
+    },
+    {
+      "candidate_pool": {
+        "path": "data/manifests/rpc-candidate-pool-20261101T073857Z_2248e970.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "candidate_rows": 0,
+      "excluded_scan_manifest_count": 1,
+      "logs": 65,
+      "path": "data/manifests/rpc-candidate-run-20261101T073857Z_2248e970.json",
+      "raw_data_path": "data\\raw\\20261101T073634Z_public_rpc_v2_2248e970",
+      "rpc_calls": 5806,
+      "run_id": "20261101T073634Z_public_rpc_v2_2248e970",
+      "sampling": {
+        "cohort": "pre_london_exploratory",
+        "lower_block": 10000835,
+        "upper_block_exclusive": 12965000,
+        "window_count": 5000,
+        "window_size": 1
+      },
+      "scope_gate_executed": false,
+      "seed": 20261201,
+      "sha256": "b5cbdcb47da485d3dcaa5a1ee7cc67fa077da8ca896b94f6d46b8dc3dc31a9d0",
+      "strata": {},
+      "strata_file": {
+        "path": "data/manifests/rpc-candidate-strata-20261101T073857Z_2248e970.csv",
+        "sha256": "a514b48732c2b5c2f83975a23915059be22bbdc2067d959f629136581f61acc2"
+      }
+    },
+    {
+      "candidate_pool": {
+        "path": "data/manifests/rpc-candidate-pool-20261101T074131Z_2248e970.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "candidate_rows": 0,
+      "excluded_scan_manifest_count": 1,
+      "logs": 72,
+      "path": "data/manifests/rpc-candidate-run-20261101T074131Z_2248e970.json",
+      "raw_data_path": "data\\raw\\20261101T073912Z_public_rpc_v2_2248e970",
+      "rpc_calls": 5726,
+      "run_id": "20261101T073912Z_public_rpc_v2_2248e970",
+      "sampling": {
+        "cohort": "pre_london_exploratory",
+        "lower_block": 10000835,
+        "upper_block_exclusive": 12965000,
+        "window_count": 5000,
+        "window_size": 1
+      },
+      "scope_gate_executed": false,
+      "seed": 20261202,
+      "sha256": "660c68163f4ea28ff3d72e4e97647822f3cdde38d758c8de6e8341efbc05b057",
+      "strata": {},
+      "strata_file": {
+        "path": "data/manifests/rpc-candidate-strata-20261101T074131Z_2248e970.csv",
+        "sha256": "a514b48732c2b5c2f83975a23915059be22bbdc2067d959f629136581f61acc2"
+      }
+    }
+  ],
+  "sampling_totals": {
+    "candidate_rows": 688,
+    "candidate_strata": {
+      "adjacent": 2,
+      "background_same_pool_swap": 619,
+      "disagreement_revert_ambiguous": 67
+    },
+    "rpc_calls": 35401,
+    "sampled_distinct_block_positions": 30000,
+    "swap_logs": 3745
+  },
+  "schema_version": "prelondon-residual-candidate-screen-v1",
+  "status": "EXPLORATORY_SCREEN_COMPLETE_NO_SCOPE_ELIGIBLE_COMPONENT"
+}

@@ -24,6 +24,10 @@ data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261103.json
 data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261104.json
 data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261105.json
 data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261106.json
+# Large residual-scan indexes are kept locally; their exact gzip copies are committed.
+data/manifests/rpc-candidate-run-20261101T07*.json
+data/manifests/rpc-prelondon-prior-window-union-20261101.json
+data/manifests/rpc-prelondon-window-union-20261101*.json
 data/derived/*
 !data/derived/.gitkeep
 artifacts/runs/*
