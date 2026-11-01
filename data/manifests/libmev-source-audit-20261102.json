@@ -1,0 +1,49 @@
+{
+  "schema_version": "candidate-source-audit-v1",
+  "reviewed_at": "2026-11-02",
+  "source_name": "libMEV Ethereum MEV bundle dataset",
+  "source_urls": [
+    "https://arxiv.org/abs/2603.16333",
+    "https://ethresear.ch/t/open-vs-sealed-auction-format-choice-for-maximal-extractable-value/24454",
+    "https://libmev.com/"
+  ],
+  "reported_period": "2024-09 through 2025-08",
+  "reported_total_transactions": 2216621,
+  "reported_sandwich_transaction_rows": 890967,
+  "reported_fields": [
+    "transaction_hash",
+    "block_number",
+    "mev_type",
+    "proposer_tip",
+    "searcher_retained_profit"
+  ],
+  "compatibility": {
+    "ethereum_mainnet": true,
+    "pre_merge": false,
+    "current_backend_supported": false,
+    "victim_role_hash_documented": false,
+    "pinned_bulk_row_export_found": false
+  },
+  "disposition": "EXCLUDED_POST_MERGE_NO_PINNED_BULK_EXPORT_OR_ROLE_LABELS",
+  "counts_added": {
+    "acquired_rows": 0,
+    "candidate_cases": 0,
+    "scope_passed": 0,
+    "original_replays": 0,
+    "counterfactuals": 0,
+    "holdout_cases": 0,
+    "human_labels": 0
+  },
+  "actions": {
+    "bulk_download": false,
+    "authenticated_access": false,
+    "paid_access": false,
+    "scope_or_replay": false
+  },
+  "limitations": [
+    "The reported sandwich count is transaction rows, not independent events or eligible Router02 victim cases.",
+    "No exhaustive search for an author-held bulk export was performed.",
+    "Dataset/provider classifications are not independent human ground truth."
+  ],
+  "report_path": "docs/libmev-candidate-source-audit-2026-11-02.md"
+}
