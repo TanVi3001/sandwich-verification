@@ -1,0 +1,46 @@
+{
+  "schema_version": "candidate-source-audit-v1",
+  "observed_at_utc": "2026-11-01T22:46:01Z",
+  "source": {
+    "title": "Can Smaller Attacks Be More Effective? Understanding Probabilistic Sandwich Attack Strategies in Decentralized Exchanges",
+    "authors": ["Bumho Son", "Yunyong Lee", "Huisu Jang"],
+    "paper_status_as_stated": "Preprint submitted to Elsevier; listed in 2025 Korean Joint Academic Conference program",
+    "paper_url": "https://iksa.or.kr/file/download/7230",
+    "conference_listing_url": "https://iksa.or.kr/homepage/custom/announce1",
+    "data_collection_period_as_reported": "November 2022",
+    "collection_method_as_reported": "Ethereum Erigon archive node"
+  },
+  "reported_data": {
+    "uniswap_v2_frontrun_transactions": 1263,
+    "uniswap_v2_victim_transactions": 1089,
+    "uniswap_v2_backrun_transactions": 1263,
+    "aggregate_counts_are_row_level_export": false,
+    "example_block": 16009112
+  },
+  "access_review": {
+    "public_row_level_transaction_hash_export_found": false,
+    "public_candidate_manifest_found": false,
+    "public_code_or_data_supplement_linked_from_reviewed_pdf": false,
+    "candidate_roles_reproducible_from_public_artifact": false
+  },
+  "cohort_check": {
+    "merge_block": 15537394,
+    "reported_period_is_post_merge": true,
+    "example_is_post_merge": true,
+    "compatible_with_current_pre_merge_backend": false
+  },
+  "disposition": "EXCLUDED_POST_MERGE_NO_PUBLIC_ROW_LEVEL_EXPORT",
+  "pipeline_effect": {
+    "candidates_acquired": 0,
+    "scope_runs": 0,
+    "original_replays": 0,
+    "counterfactuals": 0,
+    "comparisons": 0,
+    "human_labels": 0
+  },
+  "limitations": [
+    "This is a bounded review of the linked paper PDF and conference listing, not proof that data cannot be obtained directly from the authors.",
+    "No transaction hashes were inferred from figures or aggregate statistics.",
+    "Source-reported attack roles and measurements are not independent human adjudications for this project."
+  ]
+}
