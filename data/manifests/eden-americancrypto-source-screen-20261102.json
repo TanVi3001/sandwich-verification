@@ -1,0 +1,76 @@
+{
+  "schema_version": "candidate-source-screen-v1",
+  "reviewed_at": "2026-11-02",
+  "frozen_cohort": {
+    "chain": "Ethereum mainnet",
+    "protocol": "canonical Uniswap V2",
+    "first_factory_block": 10000835,
+    "last_block_exclusive": 15537394,
+    "backend": "pre-Merge EVM",
+    "candidate_rule": "same-block structural candidate; one-hop exact-input victim; ordinary-transfer token source/runtime review"
+  },
+  "sources": [
+    {
+      "name": "Eden Network 2021 sandwich review",
+      "url": "https://medium.com/edennetwork/so-youve-been-sandwiched-24ea7b689c9f",
+      "source_claim": "Aggregate review based on BigQuery public Ethereum data; restrictive three-transaction/shared-pool/WETH/profitable predicate",
+      "linked_dashboard_url": "https://datastudio.google.com/u/0/reporting/70542f61-bd69-4f77-b908-3b5d983aef0c/page/p_hhtdstybqc",
+      "dashboard_access_observation": "Redirected to Google account login in web fetch; no pinned bulk export or query snapshot found on reviewed article",
+      "disposition": "NOT_A_REPRODUCIBLE_FULL_CANDIDATE_POOL"
+    },
+    {
+      "name": "j2abro UniswapV2_sandwich.csv gist",
+      "url": "https://gist.github.com/j2abro/5e2570952b051e4058ff4d23f248a7bb",
+      "gist_api_url": "https://api.github.com/gists/5e2570952b051e4058ff4d23f248a7bb",
+      "raw_url": "https://gist.githubusercontent.com/j2abro/5e2570952b051e4058ff4d23f248a7bb/raw/6220a7dd863433b3e16c3fde17361a6a2d3ae305/UniswapV2_sandwich.csv",
+      "http_status": 200,
+      "file_bytes": 549,
+      "sha256": "dcb401997cc46aa3168b49cca31e943871c7347e8131000f80553e65d74860e4",
+      "data_rows": 3,
+      "roles_and_positions": [
+        {"role": "attacker_frontrun", "block": 11908528, "transaction_index": 2, "tx_hash": "0x699de2603b40fea219afeccf388ea6c66b36758d89ab1eebb3324239ee442378"},
+        {"role": "victim", "block": 11908528, "transaction_index": 62, "tx_hash": "0xd82a86f8324fba7e0d374b461d6faf0c39a0d53fde06505d6c2cb8447609c617"},
+        {"role": "attacker_backrun", "block": 11908530, "transaction_index": 56, "tx_hash": "0x62fedc4df9aebe7cdf7965fe1e35de7d657c94db2c55551c1954eb823a0351b6"}
+      ],
+      "license_spdx": null,
+      "last_updated": "2022-04-08T23:07:24Z",
+      "coverage_union_path": "data/manifests/rpc-prelondon-window-union-20261101-post-seed24.json.gz",
+      "coverage_union_sha256": "1736ad17b9d63359075dd847cc17de97ba0d7ded7b6b0c3fee95c846956130b7",
+      "covered_study_interval": [10000835, 12965000],
+      "example_block_is_previously_scanned": true,
+      "backrun_delta_blocks_from_front": 2,
+      "disposition": "EXCLUDED_SINGLE_EXAMPLE_AND_PRIOR_BLOCK_OVERLAP"
+    },
+    {
+      "name": "AmericanCrypto MEV Events API",
+      "documentation_url": "https://www.americancrypto.net/docs",
+      "public_demo_url": "https://www.americancrypto.net/sandwich/0xea60f52a454a0bf19b164c5b0cb4a85ef27dacb54baaaf1e87a4418113682adf?id=17786567",
+      "api_openapi_url": "https://api.americancrypto.net/api/openapi.json",
+      "api_metadata_url": "https://api.americancrypto.net/api/v1/meta",
+      "openapi_public": true,
+      "unauthenticated_metadata_http_status": 401,
+      "documentation_requires_api_key_and_paid_plan": true,
+      "public_demo_block": 26303754,
+      "public_demo_is_post_merge": true,
+      "bulk_historical_range_verified": false,
+      "data_acquired": false,
+      "disposition": "EXCLUDED_ACCESS_RESTRICTED_AND_COHORT_UNVERIFIED"
+    }
+  ],
+  "counts_added": {
+    "reproducible_independent_candidate_rows": 0,
+    "independent_block_disjoint_cases": 0,
+    "scope_passed": 0,
+    "matched_original_replays": 0,
+    "counterfactuals": 0,
+    "holdout_cases": 0,
+    "human_labels": 0
+  },
+  "actions": {
+    "bulk_downloads": 0,
+    "authenticated_access": 0,
+    "paid_access": 0,
+    "scope_or_replay": 0
+  },
+  "report_path": "docs/eden-americancrypto-source-screen-2026-11-02.md"
+}
