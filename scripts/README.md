@@ -87,6 +87,14 @@ The first exploratory attempt's saved logs are under `data/raw/`; its partial
 attempt note and one scope-verified case are documented in the candidate-pool
 report. Future invocations write a timestamped run manifest.
 
+The scanner also supports the distinct pre-London interval
+`[10,000,835, 12,965,000)`. Its cohort is marked
+`pre_london_exploratory` and cannot cross the London boundary. See the
+[extension plan](../docs/pre-london-extension-2026-10.md) for the seeded sample
+design. For a new arm, pass `--no-scope`, build the block/signer/pool/transaction
+leakage frame, then reprocess its raw directory with `--scope-case-ids`; do not
+scope cases before component leakage checks.
+
 `build_evm_fixture.py` creates the SYNTHETIC_EVM bundle with signed transactions
 and parent-root proofs. Expected gas, status, logs and account observations are
 hand-derived, not taken from engine output. It never saves a signing key and
@@ -221,3 +229,14 @@ To make blind packets for a named eligible case, pass its JSON manifest with `--
 
 
 `prove_v2_parent_reserves.py --witness <matched-original>/state-witness.json` reuses a recorded EIP-1186 witness for the pair code and reserve slot when available; the verifier still checks the proof against the supplied parent hash/state root and canonical pair code hash. The generated slot-8 proof can be copied into a tracked manifest location for portable comparator evidence. The pool-event comparator now records repository-relative proof paths when the proof is inside the repository.
+
+## One-case RPC replay after screening
+
+`audit_rpc_holdout_direct_overlap.py` checks exact block, pair, signer, and transaction identities against archived holdout JSONL files and writes a checksummed-input audit. Use it as a supplement to `prepare_rpc_holdout_frame.py`; it does not replace the pilot/component audit. `replay_scoped_rpc_candidate.py` requires a `SCOPE_VERIFIED` record and a checksum-matched witness, collects the complete block, runs original EVM replay, and opens `remove-suspects-v1` only if that original matches. Its default witness budget is 5,000 RPC requests; `--no-counterfactual` stops after the original.
+
+```powershell
+uv run python scripts/audit_rpc_holdout_direct_overlap.py --candidate-frame data/manifests/<selection>.jsonl --exclude-prefix <selection-prefix> --output data/manifests/<selection>-direct-overlap-audit.json
+uv run python scripts/replay_scoped_rpc_candidate.py --pool data/manifests/<pool>.jsonl --scope data/manifests/<scope>.jsonl --case-id <case-id> --max-transactions 1000 --max-rpc-calls 5000
+```
+
+Do not interpret a successful replay or output difference as an attacker label, economic loss, or intent. Run the separate victim-boundary economics pass and record its independent limitations. Post-hoc cases must be excluded from confirmatory denominators.

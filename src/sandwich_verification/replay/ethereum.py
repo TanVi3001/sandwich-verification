@@ -36,6 +36,11 @@ def vm_class(block_number):
     return MainnetChain.get_vm_class_for_block_number(block_number)
 
 
+def fork_name(block_number):
+    """Return the configured Ethereum fork name for a supported block."""
+    return vm_class(block_number).__name__.removesuffix("VM")
+
+
 def transaction_from_rpc(data, builder):
     kind = quantity(data.get("type", "0x0"))
     common = dict(nonce=quantity(data["nonce"]), gas=quantity(data["gas"]),

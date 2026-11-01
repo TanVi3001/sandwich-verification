@@ -25,6 +25,7 @@ sys.path.insert(0, str(REPO / "src"))
 
 from sandwich_verification.ingest.manifest import digest, write_json
 from sandwich_verification.ingest.rpc import RpcClient, RpcError, RpcPool
+from sandwich_verification.replay.ethereum import fork_name
 from sandwich_verification.replay.witness import ReplayError, Witness, unhex
 from sandwich_verification.schemas import SeedCase
 
@@ -40,12 +41,30 @@ DAI = "0x6b175474e89094c44da98b954eedeac495271d0f"
 UNI = "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984"
 WBTC = "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
 FIRST_POS_BLOCK = 15_537_394
+LONDON_FORK_BLOCK = 12_965_000
+UNISWAP_V2_FACTORY_DEPLOYMENT_BLOCK = 10_000_835
 USDC_IMPLEMENTATION_SLOT = "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3"
 USDC_PROXY_CODE_HASH = "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505"
 USDC_IMPLEMENTATION = "0xb7277a6e95992041568d9391d09d0122023778a2"
 USDC_IMPLEMENTATION_CODE_HASH = "0x6585b3e681cfbce2d13afdb0454af969e56e1bcc874f5445defd939a81d578d3"
 PAIR_CODE_HASH_REFERENCE = "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5"
 TOKEN_SCOPE_REGISTRY_PATH = REPO / "data" / "manifests" / "token-scope-registry.json"
+
+
+def sampling_cohort_for(lower_block: int, upper_block_exclusive: int) -> str:
+    """Validate a V2-era pre-Merge interval and identify its fork cohort."""
+    if (lower_block < UNISWAP_V2_FACTORY_DEPLOYMENT_BLOCK
+            or upper_block_exclusive > FIRST_POS_BLOCK
+            or lower_block >= upper_block_exclusive):
+        raise ValueError(
+            "The selected interval must start at/after the Uniswap V2 mainnet factory "
+            "deployment and end before the first post-Merge block"
+        )
+    if lower_block < LONDON_FORK_BLOCK < upper_block_exclusive:
+        raise ValueError("Keep pre-London and post-London scans in separate sampling cohorts")
+    return "pre_london_exploratory" if lower_block < LONDON_FORK_BLOCK else "post_london"
+
+
 def load_token_registry() -> dict[str, dict]:
     value = json.loads(TOKEN_SCOPE_REGISTRY_PATH.read_text(encoding="utf-8"))
     tokens = value.get("tokens")
@@ -342,14 +361,15 @@ def candidates_from_block(block_no: int, pools: list, block: dict | None, exclus
                 chain_id=1,
                 candidate_source="Ethereum mainnet execution-layer Swap logs via public read-only JSON-RPC",
                 source_commit=f"scanner_sha256:{source_hash}",
-                sampling_group="outside_detector",
+                sampling_group=("pre_london_exploratory"
+                                if block_no < LONDON_FORK_BLOCK else "outside_detector"),
                 intervention_spec_version="remove-suspects-v1",
                 victim_tx=tx_hash,
                 suspected_attacker_txs=[front["tx_hash"], back["tx_hash"]],
                 block_hash=block_hash,
                 block_number=block_no,
                 parent_hash=parent_hash,
-                hardfork="London pre-Merge (block below 15,537,394)",
+                hardfork=f"{fork_name(block_no)} pre-Merge",
                 scope_verified=False,
                 note=(f"Primary stratum {stratum} ({subtype}); candidate generated from three or more "+
                       "same-pair Swap events and a successful Uniswap V2 Router02 one-hop exact-input call. "+
@@ -590,8 +610,8 @@ def main():
     parser.add_argument("--window-size", type=int, default=1000)
     parser.add_argument("--log-chunk-size", type=int, default=10,
                         help="blocks per eth_getLogs request (1-1000); recorded in the manifest")
-    parser.add_argument("--rpc-batch-size", type=int, default=20,
-                        help="read-only JSON-RPC requests per batch (1-100); failed batches fall back to individual calls")
+    parser.add_argument("--rpc-batch-size", type=int,
+                        help="read-only JSON-RPC requests per batch (1-100); on resume, overrides the saved size")
     parser.add_argument("--lower-block", type=int, default=14_000_000)
     parser.add_argument("--upper-block-exclusive", type=int, default=15_500_000)
     parser.add_argument("--scope-per-stratum", type=int, default=10)
@@ -607,12 +627,18 @@ def main():
                         help="prior candidate-run manifest whose sampled block windows must be avoided; repeatable")
     parser.add_argument("--no-scope", action="store_true")
     args = parser.parse_args()
+    requested_rpc_batch_size = args.rpc_batch_size
+    if args.rpc_batch_size is None:
+        args.rpc_batch_size = 20
+    rpc_batch_size_history = [args.rpc_batch_size]
     if args.from_raw and args.resume_raw:
         raise SystemExit("Use only one of --from-raw or --resume-raw")
     if args.no_scope and args.scope_case_ids:
         raise SystemExit("--no-scope cannot be combined with --scope-case-ids")
-    if args.lower_block < 12_965_000 or args.upper_block_exclusive > 15_537_394:
-        raise SystemExit("The selected interval must be post-London and strictly pre-Merge")
+    try:
+        sampling_cohort = sampling_cohort_for(args.lower_block, args.upper_block_exclusive)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     if not 1 <= args.log_chunk_size <= 1000:
         raise SystemExit("--log-chunk-size must be between 1 and 1000")
     if not 1 <= args.rpc_batch_size <= 100:
@@ -709,15 +735,18 @@ def main():
 
     def write_raw_checkpoint(records: list[dict], status: str = "RAW_SCAN_IN_PROGRESS") -> None:
         checkpoint_path = raw_dir / "checkpoint.json"
+        current_sampling_cohort = sampling_cohort_for(args.lower_block, args.upper_block_exclusive)
         checkpoint_path.write_text(json.dumps(dict(
             status=status, run_id=run_id,
             block_window_sampling=dict(seed=args.seed, lower_block=args.lower_block,
                 upper_block_exclusive=args.upper_block_exclusive, window_count=args.windows,
-                window_size=args.window_size, windows=[dict(from_block=a, to_block=b) for a, b in windows]),
+                window_size=args.window_size, sampling_cohort=current_sampling_cohort,
+                windows=[dict(from_block=a, to_block=b) for a, b in windows]),
             excluded_scan_manifests=excluded_scan_inputs,
             log_filter=dict(topic0=SWAP_TOPIC, addresses=current_fetch_address_filter,
                 requested_chunk_size_blocks=args.log_chunk_size,
                 rpc_batch_size=args.rpc_batch_size,
+                rpc_batch_size_history=rpc_batch_size_history,
                 actual_chunk_sizes_blocks=sorted({item["fetch_chunk_size_blocks"] for item in records
                                                   if item.get("fetch_chunk_size_blocks") is not None})),
             raw_dir=str(raw_dir.relative_to(REPO)), raw_window_files=records,
@@ -744,12 +773,19 @@ def main():
                     args.seed = int(sampling["seed"])
                     args.lower_block = int(sampling["lower_block"])
                     args.upper_block_exclusive = int(sampling["upper_block_exclusive"])
+                    sampling_cohort = sampling_cohort_for(args.lower_block, args.upper_block_exclusive)
                     args.windows = int(sampling.get("window_count", len(saved_windows)))
                     args.window_size = sampling.get("window_size")
                     excluded_scan_inputs = prior_raw.get("excluded_scan_manifests", [])
                 prior_chunk_size = (prior_raw.get("log_filter", {}).get("chunk_size_blocks")
                                     or prior_raw.get("log_filter", {}).get("requested_chunk_size_blocks"))
-                args.rpc_batch_size = int(prior_raw.get("log_filter", {}).get("rpc_batch_size", 1))
+                saved_batch_size = int(prior_raw.get("log_filter", {}).get("rpc_batch_size", 1))
+                if requested_rpc_batch_size is None:
+                    args.rpc_batch_size = saved_batch_size
+                rpc_batch_size_history = list(prior_raw.get("log_filter", {}).get(
+                    "rpc_batch_size_history", [saved_batch_size]))
+                if not rpc_batch_size_history or rpc_batch_size_history[-1] != args.rpc_batch_size:
+                    rpc_batch_size_history.append(args.rpc_batch_size)
                 prior_window_filters.update({item["raw_file"]: item.get("fetch_address_filter", "all")
                     for item in prior_raw.get("raw_window_files", []) if item.get("raw_file")})
             except (OSError, json.JSONDecodeError):
@@ -802,13 +838,20 @@ def main():
                 args.seed = int(sampling["seed"])
                 args.lower_block = int(sampling["lower_block"])
                 args.upper_block_exclusive = int(sampling["upper_block_exclusive"])
+                sampling_cohort = sampling_cohort_for(args.lower_block, args.upper_block_exclusive)
                 args.windows = len(windows)
                 widths = {end - start + 1 for start, end in windows}
                 args.window_size = next(iter(widths)) if len(widths) == 1 else None
                 excluded_scan_inputs = prior_manifest.get("excluded_scan_manifests", [])
                 prior_chunk_size = (prior_manifest.get("log_filter", {}).get("chunk_size_blocks")
                                     or prior_manifest.get("log_filter", {}).get("requested_chunk_size_blocks"))
-                args.rpc_batch_size = int(prior_manifest.get("log_filter", {}).get("rpc_batch_size", 1))
+                saved_batch_size = int(prior_manifest.get("log_filter", {}).get("rpc_batch_size", 1))
+                if requested_rpc_batch_size is None:
+                    args.rpc_batch_size = saved_batch_size
+                rpc_batch_size_history = list(prior_manifest.get("log_filter", {}).get(
+                    "rpc_batch_size_history", [saved_batch_size]))
+                if not rpc_batch_size_history or rpc_batch_size_history[-1] != args.rpc_batch_size:
+                    rpc_batch_size_history.append(args.rpc_batch_size)
                 prior_filter = prior_manifest.get("log_filter", {}).get("addresses", "all")
                 if prior_filter != current_fetch_address_filter:
                     raise SystemExit("Resume pool/address filter differs from the saved raw checkpoint")
@@ -971,6 +1014,7 @@ def main():
     for item in scope_rows:
         scope_counts[item["gate_status"]] += 1
     token_registry_document = json.loads(TOKEN_SCOPE_REGISTRY_PATH.read_text(encoding="utf-8"))
+    sampling_cohort = sampling_cohort_for(args.lower_block, args.upper_block_exclusive)
     manifest = dict(
         run_id=run_id,
         source="Ethereum mainnet public execution-layer JSON-RPC eth_getLogs, eth_getBlockByNumber, eth_getTransactionReceipt",
@@ -985,12 +1029,14 @@ def main():
             token_count=len(TOKEN_REGISTRY)),
         block_window_sampling=dict(seed=args.seed, lower_block=args.lower_block,
             upper_block_exclusive=args.upper_block_exclusive, window_count=args.windows,
-            window_size=args.window_size, windows=[dict(from_block=a, to_block=b) for a,b in windows]),
+            window_size=args.window_size, sampling_cohort=sampling_cohort,
+            windows=[dict(from_block=a, to_block=b) for a,b in windows]),
         excluded_scan_manifests=excluded_scan_inputs,
         log_filter=dict(topic0=SWAP_TOPIC, addresses=current_fetch_address_filter,
                         address_filter_applies_to="newly fetched windows; each raw_window_files entry records its actual filter",
                         requested_chunk_size_blocks=args.log_chunk_size,
             rpc_batch_size=args.rpc_batch_size,
+            rpc_batch_size_history=rpc_batch_size_history,
                         actual_chunk_sizes_blocks=sorted({item["fetch_chunk_size_blocks"] for item in window_records
                                                           if item.get("fetch_chunk_size_blocks") is not None})),
         pair_prefilter=dict(factory=FACTORY, method="getPair(address,address) at latest state",

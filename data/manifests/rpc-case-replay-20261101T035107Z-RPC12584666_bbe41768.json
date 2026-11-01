@@ -1,0 +1,44 @@
+{
+  "bundle": "data/raw/20261101T034149224519Z_RPC12584666_bbe41768_6888ed9b",
+  "case_id": "RPC12584666_bbe41768",
+  "collection_issues": [],
+  "collection_status": "PARTIAL",
+  "counterfactual_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "counterfactual_replay_status": "COUNTERFACTUAL_REPLAYED",
+  "counterfactual_report_sha256": "9b024bbf4288ed94e37220cd61f6f50cb413c3f211d5201b1bc18a299b56f3d1",
+  "counterfactual_run": "artifacts/runs/20261101T035055687757Z_evm_remove_suspects_fa7b1032",
+  "counterfactual_victim_output_comparison": {
+    "actual_output_raw": 8510630,
+    "basis": "matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+    "comparable": true,
+    "counterfactual_output_raw": 8765947,
+    "delta_output_raw": 255317,
+    "full_block_execution_complete": true,
+    "horizon_kind": "FULL_RESOLVED_PREFIX",
+    "token": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "token_balances_independently_checked": false
+  },
+  "created_at_utc": "2026-11-01T03:51:07.168652+00:00",
+  "full_block_requested": true,
+  "original_compared_transactions": 491,
+  "original_comparison": true,
+  "original_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_report_sha256": "48004c9e791eb2a85216b6678df78913e5869b5facf704cefcb7939237dd8e9c",
+  "original_run": "artifacts/runs/20261101T034159435595Z_evm_original_fc312c2b",
+  "pool_path": "data/manifests/rpc-candidate-pool-20261101T033650Z_5fcf5c8e.jsonl",
+  "pool_sha256": "b91f6682841129e57b780c1987b396a7b7d8cc36ca099e288d832cc6f297957c",
+  "rpc_calls_after_collection": 13,
+  "rpc_calls_after_original": 1120,
+  "rpc_calls_total": 1120,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_path": "data/manifests/rpc-candidate-scope-20261101T034040Z_5fcf5c8e.jsonl",
+  "scope_sha256": "2c0a2377b86662f93a501f5fa704319c6d45a0481f14db359846cd22883dd1bd",
+  "scope_sidecar": "data/manifests/RPC12584666_bbe41768.scope.json",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "ORIGINAL_REPLAY_FINISHED"
+}

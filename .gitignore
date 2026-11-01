@@ -11,6 +11,11 @@ dist/
 !.env.example
 data/raw/*
 !data/raw/.gitkeep
+# Uncompressed scan indexes remain local; compressed copies and the scan bundle are committed.
+data/manifests/rpc-candidate-run-20261030T021941Z_5fcf5c8e.json
+data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261030.json
+data/manifests/rpc-candidate-run-20261101T033650Z_5fcf5c8e.json
+data/manifests/rpc-candidate-run-20261101T034040Z_5fcf5c8e.json
 data/derived/*
 !data/derived/.gitkeep
 artifacts/runs/*

@@ -124,7 +124,10 @@ class SeedCase(Model):
     chain_id: Literal[1]
     candidate_source: str
     source_commit: str
-    sampling_group: Literal["published_seed", "detector_agreement", "detector_disagreement", "outside_detector"]
+    sampling_group: Literal[
+        "published_seed", "detector_agreement", "detector_disagreement", "outside_detector",
+        "pre_london_exploratory",
+    ]
     intervention_spec_version: Literal["remove-suspects-v1"]
     victim_tx: Hash
     suspected_attacker_txs: list[Hash] = Field(min_length=1)

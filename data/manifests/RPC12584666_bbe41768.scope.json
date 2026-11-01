@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0x5fe741d0f19635b25fbd9a05d31dbc0f1f9337fd382973f23fab240ea464f67d",
+  "case_id": "RPC12584666_bbe41768",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0x231b7589426ffe1b75405526fc32ac09d44364c4",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "pair_token1": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "parent_state_root": "0xeeba3623575f39d2bb6842fc0861b2854bb930de984d4177af1814f2fff7cf0f",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": {
+          "expected_runtime_code_hash": "0x131ff5c755b710d543ea70fede2eb38e5d15b1456df0ae932ba12e2786f7e5df",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Reviewed WBTC transfer implementation; exact amount movement, no transfer fee."
+        },
+        "0x6b175474e89094c44da98b954eedeac495271d0f": {
+          "expected_runtime_code_hash": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7",
+          "source_snapshot_sha256": "8cc21db50eabda67f1469db0f40102fb559fa83247890dfe2436d70e0c5c69b0",
+          "transfer_review": "Sourcify-verified Dai transfer calls transferFrom; it checks balance/allowance, subtracts the exact wad from src, adds the same wad to dst, emits Transfer(src,dst,wad), and returns true. No transfer fee, pause, or blacklist branch. Authorized mint and allowance-governed burn are separate operations."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": "0x131ff5c755b710d543ea70fede2eb38e5d15b1456df0ae932ba12e2786f7e5df",
+        "0x6b175474e89094c44da98b954eedeac495271d0f": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7"
+      },
+      "token_source_references": {
+        "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": "https://etherscan.io/address/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599#code",
+        "0x6b175474e89094c44da98b954eedeac495271d0f": "https://etherscan.io/address/0x6b175474e89094c44da98b954eedeac495271d0f#code"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "erc20_transfer",
+      "victim_output_raw": "8510630",
+      "victim_receipt_status": 1,
+      "witness_path": "data\\raw\\20261101T033600Z_public_rpc_v2_5fcf5c8e\\RPC12584666_bbe41768.witness.json",
+      "witness_sha256": "a2abfec1172ab0053ad2081a0b4d2b713e4e4ebf449723d95e88c72f983a443c"
+    },
+    "scope_result_path": "data/manifests/rpc-candidate-scope-20261101T034040Z_5fcf5c8e.jsonl",
+    "scope_result_sha256": "2c0a2377b86662f93a501f5fa704319c6d45a0481f14db359846cd22883dd1bd"
+  },
+  "parent_hash": "0x7b0bd8754370eb8443155d8990a52d0b75ab6e19f94dcd76fe7fdc15501793c5",
+  "parent_state_root": "0xeeba3623575f39d2bb6842fc0861b2854bb930de984d4177af1814f2fff7cf0f",
+  "qualification": "Source/runtime transfer review plus parent-root code proof and observed victim Transfer output; suspect hashes remain analyst hypotheses.",
+  "scope_verified": true
+}

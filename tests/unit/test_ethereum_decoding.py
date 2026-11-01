@@ -4,7 +4,7 @@ import unittest
 from eth.vm.forks.london.transactions import LondonTransactionBuilder
 from eth_keys import keys
 
-from sandwich_verification.replay.ethereum import transaction_from_rpc, vm_class
+from sandwich_verification.replay.ethereum import fork_name, transaction_from_rpc, vm_class
 from sandwich_verification.replay.witness import ReplayError
 
 
@@ -33,6 +33,8 @@ class EthereumDecodingTests(unittest.TestCase):
     def test_hardfork_is_selected_from_pinned_block_number(self):
         self.assertEqual(vm_class(13_503_172).fork,"london")
         self.assertEqual(vm_class(12_500_000).fork,"berlin")
+        self.assertEqual(fork_name(13_503_172), "London")
+        self.assertEqual(fork_name(12_500_000), "Berlin")
         with self.assertRaises(ReplayError):
             vm_class(15_537_394)
         with self.assertRaises(ReplayError):

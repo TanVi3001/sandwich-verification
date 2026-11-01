@@ -1,0 +1,80 @@
+# Pre-London exploratory acquisition extension — 2026-10-30
+
+Status: **ONE EXPLORATORY CASE COMPLETED THROUGH ORIGINAL, COUNTERFACTUAL, ECONOMICS, AND COMPARATOR REPLAY.** This extension covers a historical interval omitted from the project's existing public-RPC scan manifests. It is a separate exploratory source arm; it does not modify the frozen holdout protocol or its denominators.
+
+## Why this interval is eligible
+
+The 101 existing `rpc-candidate-run-*.json` manifests all have `lower_block >= 12,965,000`. Their sampled-window union therefore contains no pre-London blocks. The pre-Merge EVM backend supports Byzantium through the last pre-Merge block, and its fork selection is pinned to the target block. Canonical Uniswap V2 mainnet factory deployment is listed in the [official Uniswap V2 deployments](https://developers.uniswap.org/docs/protocols/v2/deployments). Wang et al. (CHI '22) independently state that their Uniswap V2 analysis begins at block 10,000,835, the deployment block ([paper](https://tik-db.ee.ethz.ch/file/9308558067fe94695d8d96da65a56a25/)).
+
+The eligible interval is `[10,000,835, 12,965,000)`: from the V2 factory deployment through the block immediately before London. The scanner labels this arm `pre_london_exploratory`; it must not mix a sampled window across the London boundary.
+
+## Candidate-source check
+
+The [Trading Strategy DEX trade dataset](https://tradingstrategy.ai/blog/announcing-uniswap-dex-trade-datasets) is a possible lead, not an admitted source. Its trade records are event-derived and cross-reference transactions, but the backtesting download requires an API key and the published artifact is very large. It does not itself provide complete signed blocks, receipts, or parent-state proofs for this replay backend. No data was downloaded. The selected source for this extension remains read-only public Ethereum JSON-RPC, which can provide raw `Swap` logs and later block/replay inputs, subject to endpoint availability.
+
+## Frozen exploratory scan plan
+
+- Universe: every block number in `[10,000,835, 12,965,000)`.
+- Sample: 20,000 distinct block numbers drawn uniformly without replacement by the scanner's seeded single-block sampler.
+- Seed: `20261030`.
+- Candidate rule: current pinned scanner snapshot; source-reviewed token/pair registry; exclude the v7 pilot-pool list before fetching block data.
+- Prior-scan leakage: pass all existing scanner manifests. Their windows lie at/after London, so they exclude zero blocks in this interval; the manifest should record this.
+- Scope: first create the raw candidate frame with scope disabled. Run `prepare_rpc_holdout_frame.py` next to exclude overlap by pilot block, signer, pool, and role transaction; only then scope-gate selected non-overlapping components.
+- Replay: collect full block and run original replay only for scope-passed, leakage-cleared cases. Counterfactual is permitted only after that case's original replay matches.
+- Interpretation: exploratory only. Do not add records to the 385 primary, 291 external, or 169 effective-comparator targets; do not use any scanner hypothesis as a human label or sandwich verdict.
+
+## Reproduction commands
+
+```powershell
+$scanArgs = @(
+  '--seed', '20261030', '--windows', '20000', '--window-size', '1',
+  '--lower-block', '10000835', '--upper-block-exclusive', '12965000',
+  '--exclude-pools-file', 'data/manifests/rpc-pilot-primary-external-seed101-pool-exclusions-20261030-v7.json',
+  '--no-scope'
+)
+Get-ChildItem data/manifests/rpc-candidate-run-*.json | ForEach-Object {
+  $scanArgs += @('--exclude-scan-manifest', $_.FullName)
+}
+uv run python scripts/screen_public_rpc_candidates.py @scanArgs
+```
+
+Then run the leakage frame on the generated pool/strata/scan manifest. Use the generated selection JSONL as `--scope-case-ids` when reprocessing the same raw directory with `--from-raw`; do not run scope before the frame audit.
+
+## Disjoint follow-up acquisition plan — seed 20261031
+
+Because the first sample yielded no candidate, a second exploratory batch is specified as a separate source arm before collection: 1,000 non-overlapping windows of 100 blocks (100,000 sampled blocks total), seed `20261031`, from the same pre-London universe. Pass every prior scan manifest, including seed 20261030, so selected windows avoid the prior 20,000 sampled blocks. Keep the same reviewed token registry and v7 pilot-pool exclusion. Do not count this post-hoc extension toward confirmatory holdout or pool-event targets. Scope remains disabled until block/signer/pool/transaction component deduplication completes.
+
+```powershell
+$scanArgs = @(
+  '--seed', '20261031', '--windows', '1000', '--window-size', '100',
+  '--lower-block', '10000835', '--upper-block-exclusive', '12965000',
+  '--log-chunk-size', '100', '--rpc-batch-size', '100',
+  '--exclude-pools-file', 'data/manifests/rpc-pilot-primary-external-seed101-pool-exclusions-20261030-v7.json',
+  '--no-scope'
+)
+Get-ChildItem data/manifests/rpc-candidate-run-*.json | ForEach-Object {
+  $scanArgs += @('--exclude-scan-manifest', $_.FullName)
+}
+uv run python scripts/screen_public_rpc_candidates.py @scanArgs
+```
+
+## Result — 2026-10-30
+
+The seeded collection completed 20,000 unique one-block windows and 327 registry-filtered `Swap` logs. It emitted **zero structural candidates**. After 5,280 windows, the run was checkpointed and resumed with RPC batch size 100; the run manifest records the batch-size history `[20, 100]`. The completed invocation recorded 16,522 RPC calls across the public BlastAPI and MEV Blocker endpoints; this field does not include the earlier pre-resume invocation. Scope was disabled. The empty candidate/strata artifacts were saved, and no case advanced to the leakage frame, scope gate, or replay.
+
+The independent audit passed all checks: raw file hashes/counts, raw manifest consistency, 20,000-window count, within-sample disjointness, all 101 prior-manifest checksums, no cross-scan overlap, scanner snapshot, token registry, pool-exclusion manifest, and empty candidate/strata artifacts. None of the 101 prior windows intersected this pre-London interval (`prior_windows_checked=0`). The run manifest and audit are committed as gzip files to keep the repository compact; their compressed SHA-256 hashes are recorded below. See the [compressed run manifest](../data/manifests/rpc-candidate-run-20261030T021941Z_5fcf5c8e.json.gz) and [compressed window audit](../data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261030.json.gz).
+
+| Compressed artifact | SHA-256 |
+|---|---|
+| Run manifest | `70b3e4fd2fae7674507d7dc432213cfad9ca7fac8350190b5d324086a1f4502b` |
+| Window audit | `cfc4ae00e75836135f56f2008e7aa44004c68a2bad5ef3283e3352e8ac46b307` |
+
+The complete raw checkpoint, 20,000 per-block log files, raw manifest, run manifest, and audit are also packaged in a 2.76 MB compressed [reproduction bundle](../data/manifests/rpc-candidate-prelondon-seed20261030-bundle.tar.gz) (SHA-256 `d259492a12b565e9befcf7a28690fb4f1808ce4b5bf51a699a432d1a7315648f`). Extract it from the repository root with `tar -xzf data/manifests/rpc-candidate-prelondon-seed20261030-bundle.tar.gz -C .` to restore the ignored raw files and uncompressed indexes. This is one exploratory 20,000-block sample from a 2,964,165-block interval. The zero-candidate finding applies only to the sampled blocks, reviewed token/pair registry, and frozen scanner rule. It is not an estimate of attack prevalence, detector recall, or precision. It adds no case to any holdout target and supplies no labels. Scope failure, missing historical state, replay mismatch, nonce dependency, and human label absence remain separate pipeline outcomes.
+
+## Seed 20261031 result and complete case pipeline — 2026-11-01
+
+The disjoint follow-up sampled 1,000 x 100-block windows (100,000 blocks) and excluded all 102 prior candidate-run manifests. It produced one `adjacent` candidate. The frame audit found one eligible component of size one, no pilot overlap, and no overlap with the 29 cases in the 14 supplied prior audited selections. A supplemental direct scan checked 57 archived holdout JSONL files (308 rows) and found no exact block/pool/signer/transaction overlap. See the [scope-qualified case report](pre-london-case-20261101.md), [frame audit](../data/manifests/rpc-holdout-prelondon-seed20261031-scoped-audit.jsonl), and [direct-overlap audit](../data/manifests/rpc-holdout-prelondon-seed20261031-direct-overlap-audit.json).
+
+`RPC12584666_bbe41768` passed the canonical Uniswap V2 / one-hop exact-input / ordinary-transfer scope gate. Its complete 491-transaction Berlin block replay matched all 491 original receipts. Only after that match, the removal branch deleted the two registered hashes, preserved the victim and all other signed transactions, and completed the full block. The victim output difference was `+255,317` raw WBTC (`+0.00255317 WBTC`). A separate proof-backed victim-boundary replay reconciled DAI input, WBTC output, and gas on both branches. A verified parent slot-8 proof let `pool-event-v1` reproduce the EVM output exactly; that comparison is explicitly exploratory and excluded from confirmation.
+
+These results do not establish actor linkage, intent, attacker profit, victim loss, or a sandwich label. The case is post-hoc and adds nothing to the registered holdout/comparator targets. The 385-primary, 291-external, and 169-effective-comparator targets and two-independent-reviewer label gate remain unmet. Phase 3 and Phase 4 remain **NO-GO**. The source scan, complete block/replay evidence, proof, and economics checkpoint are bundled at [rpc-case-prelondon-seed20261031-RPC12584666-bundle.tar.gz](../data/manifests/rpc-case-prelondon-seed20261031-RPC12584666-bundle.tar.gz).

@@ -1,0 +1,22 @@
+{
+  "block_hash": "0x5fe741d0f19635b25fbd9a05d31dbc0f1f9337fd382973f23fab240ea464f67d",
+  "block_number": 12584666,
+  "case_id": "RPC12584666_bbe41768",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "run": "artifacts/runs/20261101T035055687757Z_evm_remove_suspects_fa7b1032",
+    "victim_output_comparable": true
+  },
+  "parent_hash": "0x7b0bd8754370eb8443155d8990a52d0b75ab6e19f94dcd76fe7fdc15501793c5",
+  "parent_state_root": "0xeeba3623575f39d2bb6842fc0861b2854bb930de984d4177af1814f2fff7cf0f",
+  "pool": "0x231b7589426ffe1b75405526fc32ac09d44364c4",
+  "scope": {
+    "status": "SCOPE_VERIFIED"
+  },
+  "suspect_role_hashes_unlabeled": [
+    "0xbbe417686250e9ab53b63df00ba7ec83f04e6a394bfca210dfd0d2e2c78519b7",
+    "0xc927ab39f978dee7f90d30e43c2d2bb7f1adf22e06c412fd1bae0060998addf5",
+    "0x915c1721e7c83eb0b1d819b8883d548621795c0e6a9c1e198dc5fed94a2cf1fd"
+  ],
+  "victim_tx": "0xbbe417686250e9ab53b63df00ba7ec83f04e6a394bfca210dfd0d2e2c78519b7"
+}
