@@ -34,6 +34,10 @@ Neither case passed scope. **Original replay: 0. Counterfactual: 0.** No sandwic
 
 The records are the [initial BlastAPI scope attempt](../data/manifests/breaking-ptxs-sample-scope-20261101T151505Z.json), the [PublicNode historical-data retry](../data/manifests/breaking-ptxs-sample-scope-20261101T151602Z.json), and the [final focused scope gate](../data/manifests/breaking-ptxs-sample-scope-20261101T151832Z.json).
 
+## Singleton component follow-up
+
+The source graph's one-row identity component was checked separately after the fixed feasibility sample. It nominates block 14,712,893 with front/victim/back hashes `0x9a5bf9b4514f7d040bc53e7981a866654c3ae1ca23e96ee4e4955a6dc1adf29d`, `0x2593e6c332bbce99d80bbf7ffd7103483f1d5d5a9b9c58a209ec6405f7a98489`, and `0x98aa3d6970ae745f3dc62082c477bd7614bad199fb1bd9b014bc34e2b3ceac0e`. The first endpoint (`ethereum.publicnode.com`) returned no historical transaction; retrying on `rpc.mevblocker.io` retrieved enough evidence for the scope gate, which rejected the row as `ROUTER02_PATH_RECHECK_MISMATCH`. The two attempts are recorded in [the PublicNode manifest](../data/manifests/breaking-ptxs-sample-scope-20261101T224244Z.json) and [the retry manifest](../data/manifests/breaking-ptxs-sample-scope-20261101T224257Z.json). Neither attempt ran original replay or counterfactual. This singleton is therefore not a new in-scope case, and the source still supplies no independent holdout or human label.
+
 ## Reproduction
 
 The source files are not tracked and must already exist in ignored local storage. Run:
