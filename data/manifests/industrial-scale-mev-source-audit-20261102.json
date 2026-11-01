@@ -56,8 +56,30 @@
     "hash_identities": 52321,
     "exact_block_identities": 9124,
     "merged_block_window_intervals": 1,
+    "merged_block_window_inclusive": {
+      "from_block": 10000835,
+      "to_block": 15537393
+    },
     "manifest_file_list_sha256": "8298a0007a7f44930a7bb637050dd6dbd5a89dfcb3fe83d720fa463017796f11",
     "method": "Conservative local JSON/JSONL manifest scan; exact block numbers and declared block windows were checked before actor/hash checks."
+  },
+  "verification_rerun": {
+    "eligible_pairs": 1455181,
+    "excluded_by_prior_block_or_window": 1455181,
+    "remaining": 0,
+    "manifest_paths": 1249,
+    "manifest_rows": 56133,
+    "address_identities": 25621,
+    "hash_identities": 52321,
+    "exact_block_identities": 9124,
+    "merged_block_window_intervals_inclusive": [
+      {
+        "from_block": 10000835,
+        "to_block": 15537393
+      }
+    ],
+    "manifest_file_list_sha256": "968b9ae98f4eb830815a2e9e05eadd69b4f458013f9debabd468d0247c35d781",
+    "screen_summary_sha256": "351cdf7923556b478cc20a2ba6a74cf5eb0cb27a873b5afff389a5eb3a83fafb"
   },
   "artifact_sha256": {
     "data/raw/industrial-scale-mev-ase2025/processed/source-audit-summary.json": "0b2986445f135cd88fb680ca0242fd6781f6cfc71de0907f80c3a2a5af9f294f",
@@ -66,7 +88,8 @@
     "data/raw/industrial-scale-mev-ase2025/processed/source-pair-screen-sample.jsonl": "b60905e10b4b9d28c80d2c5ce985870d211de8bd96356b140c54a7dae9e2a814",
     "data/raw/industrial-scale-mev-ase2025/processed/rpc-pair-screen-summary.json": "e6388f7a849b3375053d431392502cf383737b615218c8c021c7a357fb0a2cb3",
     "data/raw/industrial-scale-mev-ase2025/processed/rpc-pair-screen-results.jsonl": "38723c96d4dc08200b92a40aef1b563f58e8d0098c8568b28f6d2da14ab5e6e1",
-    "data/raw/industrial-scale-mev-ase2025/processed/unseen-screen/source-pair-screen-summary.json": "d65235e98e40fc11d52dca40bc0e44df7af404025b2ae667c3d6619dc8058683"
+    "data/raw/industrial-scale-mev-ase2025/processed/unseen-screen/source-pair-screen-summary.json": "351cdf7923556b478cc20a2ba6a74cf5eb0cb27a873b5afff389a5eb3a83fafb",
+    "data/raw/industrial-scale-mev-ase2025/processed/unseen-screen/source-pair-screen-sample.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "conclusion": "External reproducible detector source; zero independent holdout cases under existing block/window leakage rule. Derived triads are nominations, not ground truth. No scope, replay, counterfactual, or reviewer label was added.",
   "reviewer_gate": "PENDING_TWO_INDEPENDENT_HUMAN_REVIEWERS",

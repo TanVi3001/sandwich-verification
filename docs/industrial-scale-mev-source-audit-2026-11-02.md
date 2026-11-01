@@ -31,6 +31,8 @@ All 11 triads failed the local independence audit before scope:
 
 A frame-wide prefilter applied the same local manifest history before resampling. It found 1,455,181/1,455,181 eligible detector pairs inside prior block numbers or declared scan windows, leaving zero pairs for a new independent block sample. The prefilter read 1,248 JSON/JSONL manifest paths (56,132 records) and collected 9,124 exact block identities, 25,621 address identities, 52,321 hash identities, and one merged block-window interval. This is a conservative local-history exclusion; the row-level candidate source itself is not ground truth.
 
+I reran the complete frame screen after adding the audit artifacts, now using 1,249 manifest paths and 56,133 records. The result again excluded all 1,455,181 pairs. The merged inclusive scan window is exactly `[10,000,835, 15,537,393]`, which covers the complete study range `[10,000,835, 15,537,394)`. This confirms that the zero-new-block result follows from recorded scan coverage, not merely from the 36-block reservoir sample. The rerun summary is stored in ignored raw data and its checksum is recorded in the aggregate manifest.
+
 The sampled triad paths all contained WETH and a token outside the frozen reviewed-token registry. Since no triad passed independence, no parent-state scope proof was attempted. No original replay or counterfactual ran, and no case was added to either holdout.
 
 ## Decision

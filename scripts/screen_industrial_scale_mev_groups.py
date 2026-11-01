@@ -288,6 +288,12 @@ def main() -> int:
             "hash_identity_count": len(history["hashes"]),
             "exact_block_count": len(history["blocks"]),
             "merged_block_window_count": len(history["intervals"]),
+            "merged_block_window_intervals_inclusive": [
+                {"from_block": start, "to_block": end}
+                for start, end in history["intervals"]
+            ],
+            "exact_block_min": min(history["blocks"]) if history["blocks"] else None,
+            "exact_block_max": max(history["blocks"]) if history["blocks"] else None,
             "manifest_file_list_sha256": hashlib.sha256(
                 json.dumps(history["files"], sort_keys=True, separators=(",", ":")).encode()
             ).hexdigest(),
