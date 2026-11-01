@@ -4,7 +4,7 @@
 
 There is a technically plausible, sharply bounded backend extension for Ethereum mainnet's Paris era, from the first proof-of-stake block (15,537,394) through the last pre-Shanghai block (17,034,869). It would be a separately registered exploratory cohort, not an extension of the current pre-Merge estimand. No case is admitted by this audit, and no replay or counterfactual was run.
 
-Data feasibility remains **OPEN / NOT YET DEMONSTRATED**. This environment has no configured RPC-related environment variable. Read-only probes to two public JSON-RPC endpoints returned HTTP 403 from this shell, so archive-state proof availability could not be established here. An archive-capable endpoint and one complete original replay are required before admitting any case.
+Transaction and full-block availability for the sampled ArbiNet interval is demonstrated via public RPC. Archive parent-state proof feasibility remains **OPEN / NOT YET DEMONSTRATED**: no RPC environment variable is configured, and later read-only receipt requests were rate-limited (HTTP 429/403). No EIP-1186 parent proofs or replay were produced for this source. An archive-capable endpoint and one complete original replay are required before admitting any case.
 
 ## Local implementation evidence
 
@@ -23,12 +23,12 @@ Paris also changes header-field semantics. Before any Paris replay is admitted, 
 
 ## Candidate source status
 
-Previously reviewed public sources that are entirely post-Merge do not automatically provide a Paris-era pool. The EigenPhi demo archive is from July 2025, after Paris; the LABPAAD workbook has a partially overlapping Paris-era block range but lacks transaction hashes and pool identities; the inspected ASE source candidates fell within the existing pre-Merge scan-window union. These source audits therefore do not establish an independent Paris candidate pool.
+The pinned public [ArbiNet source](https://github.com/etelpmoc/arbinet) now provides an acquired Paris-era detector nomination pool. A deterministic 500-positive sample resolved to 489 blocks and emitted 439 Router02 position-only leads. A bounded receipt/route prefilter of 32 leads found no shared V2 Swap pair and no fully source/runtime-reviewed route. The other 407 leads remain receipt-unchecked; ArbiNet labels are detector-generated, and no lead is a human-labeled holdout. See the [source audit](arbinet-candidate-source-audit-2026-11-02.md). No case has been admitted from this source; the full frozen scope gate and Paris cohort leakage audit remain NOT RUN.
 
 ## Required gates before a first case
 
 1. Freeze a separate Paris-cohort protocol and seed/window frame. Keep all cases marked exploratory until independent labels and the registered sample design exist.
-2. Obtain a reproducible transaction-level candidate source within blocks 15,537,394–17,034,869, then apply block/signer/pool/transaction/component overlap checks and the current scope gate.
+2. Continue same-pool screening of the ArbiNet position leads (or another reproducible Paris-era source), then apply block/signer/pool/transaction/component overlap checks and the current scope gate.
 3. Add explicit Paris activation and EIP-3675 header-field validation; retain the current fail-closed Shanghai boundary.
 4. Use an archive RPC or local archive node to collect the complete block, receipts, parent header, parent-state proofs, and token code/runtime evidence.
 5. Run original replay first and record every checked/unchecked field. Run remove-suspects only after exact original match and scope approval.

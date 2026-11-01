@@ -141,5 +141,9 @@
     }
   ],
   "exploratory_only": true,
-  "labels_are_independent_human_ground_truth": false
+  "labels_are_independent_human_ground_truth": false,
+  "source_artifact_name": "test_dataset.pt",
+  "source_dataset_url": "https://dl.dropboxusercontent.com/s/to8wfuwc0y8z72d/test_dataset.pt",
+  "source_dataset_folder": "https://drive.google.com/drive/folders/1M36tcAqObNo1gPzJ5_Z_QtNrqprj6V1s?usp=sharing",
+  "source_data_license_status": "REPOSITORY_CODE_LICENSE_DOES_NOT_EXPLICITLY_LICENSE_DATASET"
 }

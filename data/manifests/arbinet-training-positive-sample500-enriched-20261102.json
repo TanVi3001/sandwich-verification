@@ -1,0 +1,1941 @@
+{
+  "schema_version": "arbinet-router-lead-enrichment-v1",
+  "source_repository": "https://github.com/etelpmoc/arbinet",
+  "source_commit": "214e20d396e540fd4295c43c7875afbc3511c120",
+  "dataset_sha256": "4186e11d3808c369621b6ef2c0cc3478a0027ab0b03aea82694a61eb87753569",
+  "selection_seed": "arbinet-paris-probe-v2",
+  "sample_manifest_sha256": "899288936fdb2b6209695e58afaac73e1af9f41023d3a5940f84db275e8e7fae",
+  "block_screen_manifest_sha256": "03003b3ba669d7ae13aa0d7bdc291c9572643c2be66a710048275491960a8f15",
+  "token_registry_path": "data/manifests/token-scope-registry-2026-11-01.4.json",
+  "token_registry_sha256": "04f59dd66c0053adadc91740603fcb39eac41630c544eeb41a69c1be224de8ba",
+  "rpc_endpoint": "https://rpc.mevblocker.io",
+  "block_rpc_endpoint": "https://ethereum.publicnode.com",
+  "position_lead_count": 439,
+  "nearest_same_target_lead_count": 32,
+  "enriched_lead_count": 32,
+  "same_pair_swap_pattern_count": 0,
+  "one_hop_same_pair_swap_pattern_count": 0,
+  "one_hop_same_pair_with_reviewed_tokens_count": 0,
+  "scope_gate_run": false,
+  "scope_gate_pass_count": 0,
+  "original_replay_run": false,
+  "counterfactual_run": false,
+  "human_label_status": "PENDING_TWO_INDEPENDENT_REVIEWERS",
+  "confirmatory_eligible": false,
+  "leads": [
+    {
+      "block_number": 15540167,
+      "block_hash": "0xa95119efbd754b0b359631ea6868bada19a952e3eba62b717f0211bedea73dd3",
+      "source_positive_before": {
+        "tx_hash": "0x57cd6017bffddaa129e2f14904c96b2083e233e75d3d8bad8780d74348883d93",
+        "index": 27,
+        "sender": "0xa701c4f24f73f087b3b5044ba22eb39746881091",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0xe59e5016bcca2abd95a0a59c759c1a47f75a8af0885df489e28a08737e9fbe4a",
+        "index": 31,
+        "sender": "0x4cb6f0ef0eeb503f8065af1a6e6d5dd46197d3d9",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x38ed1739",
+        "route_decoded": true,
+        "path": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0xc55c2175e90a46602fd42e931f62b3acc1a013ca"
+        ],
+        "hop_count": 2,
+        "amount_out_min_raw": 81972594253317710000000
+      },
+      "source_positive_after": {
+        "tx_hash": "0x337e1430c4086ffb928a51010f49226e122803d726f5f16e87706d42a228f76e",
+        "index": 43,
+        "sender": "0xa10571375c543110f75a670b0b810b798cdb0e2b",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x7c6c06d21f46664afd7d12197ce105651d29d1b0",
+            "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x1c9052e823b5f4611ef7d5fb4153995b040ccbf5",
+            "0xb0dc4b36e0b4d2e3566d2328f6806ea0b76b4f13"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0xc55c2175e90a46602fd42e931f62b3acc1a013ca": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15540167,
+      "block_hash": "0xa95119efbd754b0b359631ea6868bada19a952e3eba62b717f0211bedea73dd3",
+      "source_positive_before": {
+        "tx_hash": "0x57cd6017bffddaa129e2f14904c96b2083e233e75d3d8bad8780d74348883d93",
+        "index": 27,
+        "sender": "0xa701c4f24f73f087b3b5044ba22eb39746881091",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0x8d000b4f71743a908764e9e39ad9f990f08dfa4050c7895af5c0174abae525c1",
+        "index": 40,
+        "sender": "0xdec08cb92a506b88411da9ba290f3694be223c26",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0xb6f9de95",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x123c68f31d9fe773e6adc3c0ed8a811a3afdfd97"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 0
+      },
+      "source_positive_after": {
+        "tx_hash": "0x337e1430c4086ffb928a51010f49226e122803d726f5f16e87706d42a228f76e",
+        "index": 43,
+        "sender": "0xa10571375c543110f75a670b0b810b798cdb0e2b",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xdb57e5c7d8bffd0087e856c1e6fa0a59e2881f29"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x1c9052e823b5f4611ef7d5fb4153995b040ccbf5",
+            "0xb0dc4b36e0b4d2e3566d2328f6806ea0b76b4f13"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x123c68f31d9fe773e6adc3c0ed8a811a3afdfd97": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15544968,
+      "block_hash": "0x59fbb12c18841675fb0061179a38ab191f73411f5d4fca4c894800dc50f7d8ae",
+      "source_positive_before": {
+        "tx_hash": "0x36800f2850ec0cce0736f48aa23265ef99f25993c1adf5d5f49bc82a740db086",
+        "index": 37,
+        "sender": "0x7f74aa111ed806e012c80e8d73db2c4e1ef81c87",
+        "to": "0xd7c09e006a2891880331b0f6224071c1e890a98a"
+      },
+      "victim": {
+        "tx_hash": "0x956a97ab25a150e10c4687e43cfad9b4ab6de48464bc8d2c8311756dc7ae9815",
+        "index": 62,
+        "sender": "0x004f74467793797a1eace692b674789f5ff3e4e5",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0x0d93a33cdc22715ad1233d45dbc37a6a3ebee880",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 23865710366681220
+      },
+      "source_positive_after": {
+        "tx_hash": "0xe88a2c3357c1fb965fb25e129b2d96121c2eb9af763ba87e330305c0ccf51f81",
+        "index": 69,
+        "sender": "0x6e38c55127259c7901cc832a562110a87e658483",
+        "to": "0xd7c09e006a2891880331b0f6224071c1e890a98a"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x19b80a02798feeaca61274104fd7047a6e569ba1",
+            "0x3155acd9f75915fcc21d34035f440da7040bd3ba",
+            "0x397ff1542f962076d0bfe58ea045ffa2d347aca0"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xfb2eff546190988e8ca85c18dd341da28e98db09"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x397ff1542f962076d0bfe58ea045ffa2d347aca0",
+            "0x4e9e73c0170f09e709573127c4ab02e57b868178",
+            "0xb473c2606f7ac371518b13d2d097c34c38ca33d5"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x0d93a33cdc22715ad1233d45dbc37a6a3ebee880": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15544968,
+      "block_hash": "0x59fbb12c18841675fb0061179a38ab191f73411f5d4fca4c894800dc50f7d8ae",
+      "source_positive_before": {
+        "tx_hash": "0x36800f2850ec0cce0736f48aa23265ef99f25993c1adf5d5f49bc82a740db086",
+        "index": 37,
+        "sender": "0x7f74aa111ed806e012c80e8d73db2c4e1ef81c87",
+        "to": "0xd7c09e006a2891880331b0f6224071c1e890a98a"
+      },
+      "victim": {
+        "tx_hash": "0xa69e8f33b368651f01f3a55a3def9f4232f3fe015d74c82f329371489df1bf07",
+        "index": 68,
+        "sender": "0x0dd036fa32db13116ec74e2d701a89d648a9acb4",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x38ed1739",
+        "route_decoded": true,
+        "path": [
+          "0x1c9922314ed1415c95b9fd453c3818fd41867d0b",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 506850779061465540
+      },
+      "source_positive_after": {
+        "tx_hash": "0xe88a2c3357c1fb965fb25e129b2d96121c2eb9af763ba87e330305c0ccf51f81",
+        "index": 69,
+        "sender": "0x6e38c55127259c7901cc832a562110a87e658483",
+        "to": "0xd7c09e006a2891880331b0f6224071c1e890a98a"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x19b80a02798feeaca61274104fd7047a6e569ba1",
+            "0x3155acd9f75915fcc21d34035f440da7040bd3ba",
+            "0x397ff1542f962076d0bfe58ea045ffa2d347aca0"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x4e9e73c0170f09e709573127c4ab02e57b868178"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x397ff1542f962076d0bfe58ea045ffa2d347aca0",
+            "0x4e9e73c0170f09e709573127c4ab02e57b868178",
+            "0xb473c2606f7ac371518b13d2d097c34c38ca33d5"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x1c9922314ed1415c95b9fd453c3818fd41867d0b": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15549005,
+      "block_hash": "0x97a15a3566c8e225a94a5d9875ff33f3b8c275a77608e38899e4624a23884f18",
+      "source_positive_before": {
+        "tx_hash": "0x2a67dad4b1b0945e7a8232e5e80eccc0b0f65234122638a8490614afe6fc4b0c",
+        "index": 17,
+        "sender": "0x5174dedc36695f1593c527f7c1b6486b6d6a8120",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "victim": {
+        "tx_hash": "0xbec566aa6aa59ff6f52817586fe5437bf883bd127baf23de83c5bd14af4ca59f",
+        "index": 25,
+        "sender": "0x8e4b8369de52522ee0fb8eb2d6da221368ae6c17",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x7ff36ab5",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x15d97ee1ca67e4def665bb6112f7727c44843a64"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 116645462377070874226816
+      },
+      "source_positive_after": {
+        "tx_hash": "0x9ce95e77bb8a34437f03543cc9544fe5951fd349e5990c57e4e83fea46160b75",
+        "index": 31,
+        "sender": "0xc7052537a8c21d9ba91a572e15d20459666a73c3",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0xefb47fcfcad4f96c83d4ca676842fb03ef20a477"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x868fb3fd3dc2261c24923de8177d0bcc53c40daf"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x43a76c98cd94e309b0ab1757a42a51bcaa334ff5",
+            "0x9b66af1820907c8e87d70dddc31d03c5e8ccf80b",
+            "0xf7d31825946e7fd99ef07212d34b9dad84c396b7"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x15d97ee1ca67e4def665bb6112f7727c44843a64": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15550049,
+      "block_hash": "0x2aac186e662857fc4a437b89e06bf68fd6e02dacfd7cf4184e6b66699c8658fa",
+      "source_positive_before": {
+        "tx_hash": "0x2d283b405f884aeaeabf289e18094f81dfa8859a9a1eca7ea59d60f8acb49aad",
+        "index": 24,
+        "sender": "0x05429d641a61eb2c6093905784d2e8c9b5a193c8",
+        "to": "0x0eae044f00b0af300500f090ea00027097d03000"
+      },
+      "victim": {
+        "tx_hash": "0xb2a386d44be6ec5d29d26aa3b3ae148263a659b350364a8bb220008fd2d32fbc",
+        "index": 40,
+        "sender": "0x711e3f76ac8d11ae09fdb2b98565616532e11947",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0x1b10550865eada71cac3a4917d72f77c485b8f40",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 0
+      },
+      "source_positive_after": {
+        "tx_hash": "0xa5ca7c861063948045c7bfb1aadadeef4082ced6b6f247c488501bb2239acd3c",
+        "index": 143,
+        "sender": "0x74067744295a1b9d440e900e1af660c90150d510",
+        "to": "0x0eae044f00b0af300500f090ea00027097d03000"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0xa73df646512c82550c2b3c0324c4eedee53b400c"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x0f1a4a505c7a26e69da2ef2b41f8c18fd1d4ccf6"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x2b68e9b9984e2f68ffc8fe450b896147dc27206f",
+            "0x3155acd9f75915fcc21d34035f440da7040bd3ba",
+            "0x611cde65dea90918c0078ac0400a72b0d25b9bb1",
+            "0xc5f8cd1c8662461c3732fb83fbe03348ce752711",
+            "0xdbb69ea87507525fffbd1c4f1ad6f7d30a9a402e"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x1b10550865eada71cac3a4917d72f77c485b8f40": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15554565,
+      "block_hash": "0x52019f32f05238bd8d5864bf477b3dfbd3c45bc085639e7d3a9116a43249d4f5",
+      "source_positive_before": {
+        "tx_hash": "0x3cae613f85b6aab467df8b9e6cbbb2d397e011f496d5cc229b412b66387f84ad",
+        "index": 205,
+        "sender": "0xc7052537a8c21d9ba91a572e15d20459666a73c3",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "victim": {
+        "tx_hash": "0xd7d6f8050fa2bc9573c5ddc1e2dade55cc64a171a6d0da30e631c9ffda1fddec",
+        "index": 207,
+        "sender": "0x2750221ab413df4a3999e30c0ebf237cefde4a1b",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0xc68566515583fb02ccedfad50c10715983f5c653",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 31293989095294029
+      },
+      "source_positive_after": {
+        "tx_hash": "0xbe99f57aa8a9084f32f859d3165b43e8a8dba5bad57559b9abd3de61ab278aa1",
+        "index": 214,
+        "sender": "0x63e999c60740547bec18f77ada1d18613080e8ed",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 0,
+          "swap_pairs": []
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0xa5c475167f03b1556c054e0da78192cd2779087f",
+            "0xce7e98d4da6ebda6af474ea618c6b175729cd366"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc68566515583fb02ccedfad50c10715983f5c653": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15554591,
+      "block_hash": "0x3cca9b6559b46978385d380ea0846e3cc2141b37e4d2fa1b5a2cc933c8483ec5",
+      "source_positive_before": {
+        "tx_hash": "0x20fa482301361409863f8ee58c7e4084ada0fb283e8110beab31f71a0b597b3b",
+        "index": 39,
+        "sender": "0x5174dedc36695f1593c527f7c1b6486b6d6a8120",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "victim": {
+        "tx_hash": "0xf56ac53fd2611d3dc148fd4f42f47aa2c6f25d31796f65ef4742aa120066fc1d",
+        "index": 40,
+        "sender": "0x19b9b242672df360ff2bb8cd6c1f05d46b54c02a",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x7ff36ab5",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x5657bbd276361448fe92f6e33f8623d64146e651"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 333597267920835663821532071
+      },
+      "source_positive_after": {
+        "tx_hash": "0x707e1b2b4d87df8fb4205b14b6dafb80231bf183a2925af9994744074b110c6b",
+        "index": 51,
+        "sender": "0x49abd3644e7191f1abc068e73f5af9b5bd71744c",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x004efeca2bdf918e61669d5ca356211463378f81",
+            "0x19b80a02798feeaca61274104fd7047a6e569ba1",
+            "0x4c083084c9d50334b343c44ec97d16011303cc73",
+            "0x7bb13fefaceef093837d504f2e92d7b7dba5aa58"
+          ]
+        },
+        "victim": {
+          "status": 0,
+          "swap_pairs": []
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x18a5c094d811e1ef9116fa0bbc5cd23a70cfcddd",
+            "0x1cd926f3e12f7b6c2833fbe7277ac53d529a794e",
+            "0x92b01d1dda5224cc290f0c3ae356c2096e0c1c0e"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x5657bbd276361448fe92f6e33f8623d64146e651": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15555294,
+      "block_hash": "0x27ce947169c6849260c51e484edd270a96f592ca0fc3b196885778b64e556762",
+      "source_positive_before": {
+        "tx_hash": "0xa6390a8f720006afd9a040f7ab05b8840b0a25a88d3b0ad3bcaf9143dfeed9cb",
+        "index": 28,
+        "sender": "0x05429d641a61eb2c6093905784d2e8c9b5a193c8",
+        "to": "0x0eae044f00b0af300500f090ea00027097d03000"
+      },
+      "victim": {
+        "tx_hash": "0xb4ec8ff8e664c9eb59561215608d9d933d915ddb5d6ba276add41c5365dcd18c",
+        "index": 32,
+        "sender": "0x833e3dd84cffc52fd0a08fb97ccfd50c301241f0",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0xc3ebbd524ec768471aa41f0891eaa7bbaaa4506b",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 0
+      },
+      "source_positive_after": {
+        "tx_hash": "0x29e52c9c0283aad1d230251d393bf2d6c559a48374ec0e4349e3246b4784c68d",
+        "index": 238,
+        "sender": "0x395965137e2bd20228188d8a3dfb2305da8df580",
+        "to": "0x0eae044f00b0af300500f090ea00027097d03000"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0xdb44a4a457c87225b5ba45f27b7828a4cc03c112"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xd9618de6a5b486878034c67388b69f28eac448f5"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x3155acd9f75915fcc21d34035f440da7040bd3ba"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc3ebbd524ec768471aa41f0891eaa7bbaaa4506b": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15559793,
+      "block_hash": "0xd6ffa1c063a3a2e7364c7ff6e02d8b6e499ec349854cfc42cc13ebbf49d6241e",
+      "source_positive_before": {
+        "tx_hash": "0x047290964d80290cbdb9d3a5dedd35ede644292050fc0e9a649e418508b8daa6",
+        "index": 80,
+        "sender": "0x1185be8da26b2ae0a6950f9587589536f9dda9e8",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "victim": {
+        "tx_hash": "0xb475eba376b684ba52a8e2f2e5ca07f003e26b62fe81cf1a5dfda1d19b9a7724",
+        "index": 194,
+        "sender": "0x332e0826d123e19ad2f05131cafb2bb80553196c",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x18cbafe5",
+        "route_decoded": true,
+        "path": [
+          "0x3adca048c5454fcf1411c940ba0ed889ab7d7b2e",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 124813165397409872
+      },
+      "source_positive_after": {
+        "tx_hash": "0x239a19372e298ab9d175037585ede83830662afb0f5b2be341cc1a037efeae26",
+        "index": 195,
+        "sender": "0xc7052537a8c21d9ba91a572e15d20459666a73c3",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x05a4fa8d7672bafc097223ce1188fa8940db2ddf",
+            "0x7bfc76198fa4352d059f0edb9e8f9e0a0b755c09",
+            "0xb473c2606f7ac371518b13d2d097c34c38ca33d5"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x504f4a2ea35b80b02a0c5d0a4384f58f46f3a5bb"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x3aa370aacf4cb08c7e1e7aa8e8ff9418d73c7e0f",
+            "0x4895aa1e134d8cd028d2eceaf12cd0d9a2db1c0f",
+            "0x8ae2135519a691992eeee0c48c08748390e26f57"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x3adca048c5454fcf1411c940ba0ed889ab7d7b2e": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15559967,
+      "block_hash": "0x0f62e21d69815cde6230429d7fd1bd37e4d745f8e26b172e23290fae545b7fa1",
+      "source_positive_before": {
+        "tx_hash": "0x3162c0fb8afad977ab6f4cdc1290170fcd7c82b30d6e0addad0a1bef08948e54",
+        "index": 89,
+        "sender": "0x5174dedc36695f1593c527f7c1b6486b6d6a8120",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "victim": {
+        "tx_hash": "0xc56c266b7def4b014c79b9928b0f3ef2c304ac3e8d9ec39f30be2a6ab24d8e40",
+        "index": 91,
+        "sender": "0xa51a404252f729de5f1cb560311917a0e56ea192",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x5c11d795",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0xdb4d1099d53e92593430e33483db41c63525f55f"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 517177651600043202513
+      },
+      "source_positive_after": {
+        "tx_hash": "0x5a60ddf4ba867d1963f7d3965c05f970d50f5d5f7c9679d5e09b57898e7b0284",
+        "index": 92,
+        "sender": "0xc7052537a8c21d9ba91a572e15d20459666a73c3",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x65f550d18cac8e19a97e73108618b443bf301d20",
+            "0x90e4ccd73bb850754d4324ca65e00753fb41da51"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x0a4ccfdc42013bd01420cc8aa1e34e77ce28c580"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x32937e3e2cd5836b874471638052b9ab953dfeec",
+            "0x6c782082552ddccb98190a4d353e04bdd330a9f8"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0xdb4d1099d53e92593430e33483db41c63525f55f": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15560408,
+      "block_hash": "0x2235a1274a7164e865d7b3112de3b07a05360bfbd94d186eb688d10fda2b3298",
+      "source_positive_before": {
+        "tx_hash": "0xa3141eff2bee1e243096d7b28c5d2fe69d80c11bc8afadda60579b92fd6e297f",
+        "index": 179,
+        "sender": "0x38accdeb1c62dade625bcabdca85701d5f6c8618",
+        "to": "0xed77777586d73c58eb4d6bebdf9c85c2d5f56c2d"
+      },
+      "victim": {
+        "tx_hash": "0x2aa423c03aebd6b4d00fc5d1b0796a08096deaeacda9e3b4632f6a708834c8a0",
+        "index": 196,
+        "sender": "0xb2e398b77ac7a057560e4185a947e939c4e7a20a",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x7ff36ab5",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x06e78090d47befa15cbed2731d68271e6e659a5d"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 1
+      },
+      "source_positive_after": {
+        "tx_hash": "0xa563c08d77789fda2b95b1fa2b80e7482454304e38683ff63188122fb0ab665e",
+        "index": 245,
+        "sender": "0x2f8d8fcab0a04ad2df320f2e7efc9617f2bb74f8",
+        "to": "0xed77777586d73c58eb4d6bebdf9c85c2d5f56c2d"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x14b6154bcbf537368af932901456a7feb57cbe5a",
+            "0x57654ae132413e81459ad2ae70c2570a9b89fb53",
+            "0xab3b031512a08c85d52c6e7c4f50170f01bf19e8",
+            "0xb76bcf6b873cbd749854a90d477e6fe1fcbe86a6",
+            "0xedf1fa564a91a5664f172470c47450af17724757",
+            "0xefb47fcfcad4f96c83d4ca676842fb03ef20a477",
+            "0xf6badfb9b0ab2f8f3fd8225ef1ea12fa689ad1a7"
+          ]
+        },
+        "victim": {
+          "status": 0,
+          "swap_pairs": []
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x0bfcf91f30e0ed718f9be3ea1da6b31c144f49d1",
+            "0x2d9824a63f8f63cf1eee95d957099ba1f78bbbcb",
+            "0xb473c2606f7ac371518b13d2d097c34c38ca33d5"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x06e78090d47befa15cbed2731d68271e6e659a5d": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15561261,
+      "block_hash": "0x5c88046b773a6e9642fcfeaec02a5ff2e45bf9b5aa51b017faed4d9834fcf925",
+      "source_positive_before": {
+        "tx_hash": "0xfba2d402baac1602f39acc61c1ca7e174a23e997f55aaebe850f45a3045f1b88",
+        "index": 0,
+        "sender": "0x003fd5f6030b8c1a4d2503339b14466b9ba6c6cf",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0x56ac44abbec00016ca74c000e569a15b268ee6f207180c76d304c7e3a8b9fdcb",
+        "index": 19,
+        "sender": "0x16c9ebb3d96550e6dbc376f7d89410df93832c99",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x7ff36ab5",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x789f969e02a96d9fdc5b86618d1bc746af0ea8e6"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 2091381634556080
+      },
+      "source_positive_after": {
+        "tx_hash": "0x6da605ce5ba54a9c1eaa2b5ced5d9c75a0533b99e58cd823631ee518d090efb2",
+        "index": 25,
+        "sender": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x85cb2a25f2463ad78098f6607bbb95be2c5b473d",
+            "0xd34d4916440dba56a5719af981e646d69c9cec0d"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xcb91a9121fe7e56c8daa5d2004f70c8a7e10e8c1"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x1da92f6a396eeb104ad13743486b450bd8b96e62"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x789f969e02a96d9fdc5b86618d1bc746af0ea8e6": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15561261,
+      "block_hash": "0x5c88046b773a6e9642fcfeaec02a5ff2e45bf9b5aa51b017faed4d9834fcf925",
+      "source_positive_before": {
+        "tx_hash": "0xfba2d402baac1602f39acc61c1ca7e174a23e997f55aaebe850f45a3045f1b88",
+        "index": 0,
+        "sender": "0x003fd5f6030b8c1a4d2503339b14466b9ba6c6cf",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0xa8be2bb9d51a65eb2ee8f44062396c3cb53e61bf2b107b62f17cd34443c9dc08",
+        "index": 23,
+        "sender": "0x96135d562eeacf189d97ea4aae346d5bbc48867a",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x7ff36ab5",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x789f969e02a96d9fdc5b86618d1bc746af0ea8e6"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 96450708268492
+      },
+      "source_positive_after": {
+        "tx_hash": "0x6da605ce5ba54a9c1eaa2b5ced5d9c75a0533b99e58cd823631ee518d090efb2",
+        "index": 25,
+        "sender": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x85cb2a25f2463ad78098f6607bbb95be2c5b473d",
+            "0xd34d4916440dba56a5719af981e646d69c9cec0d"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xcb91a9121fe7e56c8daa5d2004f70c8a7e10e8c1"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x1da92f6a396eeb104ad13743486b450bd8b96e62"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x789f969e02a96d9fdc5b86618d1bc746af0ea8e6": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15561742,
+      "block_hash": "0x022c2dc465b99ff5a9cda63c9b3f682dbed3923c3353a965f7f97af371a91814",
+      "source_positive_before": {
+        "tx_hash": "0xb6ee54106c943052b277d6530fd92a5457f4469f03ea07e129838ec0840c5463",
+        "index": 4,
+        "sender": "0x5e3d1448a0365c3b1cd08908d410bfccca449c45",
+        "to": "0x0000000000a84d1a9b0063a910315c7ffa9cd248"
+      },
+      "victim": {
+        "tx_hash": "0xc4e3a8b51178fb8d33b11489df2b83825fb56c0106be7ec48949ba8b508078c9",
+        "index": 6,
+        "sender": "0x6cbe252febc353d411451ee28525f87cb23cff87",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x5c11d795",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0xd95a7ac2ea387e989edf277ac3b32e4ef1397b34"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 992897919418320587587584
+      },
+      "source_positive_after": {
+        "tx_hash": "0x04ad0f127ec8a9983abe8cb5f27e1932b9539af6a94dc799b7afbdea519f393a",
+        "index": 17,
+        "sender": "0x2ee36e41387f87b7e6f678a86d1e575b23b996f5",
+        "to": "0x0000000000a84d1a9b0063a910315c7ffa9cd248"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0xf49c43ae0faf37217bdcb00df478cf793edd6687"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x9fc0007f8c5986cd5f8b82a0e12690c9b17be92d"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": []
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0xd95a7ac2ea387e989edf277ac3b32e4ef1397b34": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15561742,
+      "block_hash": "0x022c2dc465b99ff5a9cda63c9b3f682dbed3923c3353a965f7f97af371a91814",
+      "source_positive_before": {
+        "tx_hash": "0xb6ee54106c943052b277d6530fd92a5457f4469f03ea07e129838ec0840c5463",
+        "index": 4,
+        "sender": "0x5e3d1448a0365c3b1cd08908d410bfccca449c45",
+        "to": "0x0000000000a84d1a9b0063a910315c7ffa9cd248"
+      },
+      "victim": {
+        "tx_hash": "0x8cb00bb63349ffcc308d4f47449ef135a4d76aa955c065617870d42faadb3807",
+        "index": 15,
+        "sender": "0x104f48929baab4d363ffb76ef777d9a075cc8438",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0xb6f9de95",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x349f7b6c0263e70f7b70f6d8fc29a44be575e488"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 856851028955913
+      },
+      "source_positive_after": {
+        "tx_hash": "0x04ad0f127ec8a9983abe8cb5f27e1932b9539af6a94dc799b7afbdea519f393a",
+        "index": 17,
+        "sender": "0x2ee36e41387f87b7e6f678a86d1e575b23b996f5",
+        "to": "0x0000000000a84d1a9b0063a910315c7ffa9cd248"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0xf49c43ae0faf37217bdcb00df478cf793edd6687"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xbfd0c37a6ff57674956f0cc06a418604384898f9"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": []
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x349f7b6c0263e70f7b70f6d8fc29a44be575e488": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15562665,
+      "block_hash": "0x05e7565d00e06544e3cdae6ea5d1fd89878b0f748b664389f441147beb516519",
+      "source_positive_before": {
+        "tx_hash": "0x34a0961625a3ac38f10149a74d570ad1908781272d6fc2e53c9b3a7777bec57a",
+        "index": 8,
+        "sender": "0x79b7a69d90c82e014bf0315e164208119b510fa0",
+        "to": "0xb9aa14b6774dbc9f84b15e7ff659c0dba0d9ddf5"
+      },
+      "victim": {
+        "tx_hash": "0xc19857f8ee7132b84fc2be30da66b6503c58ceb415103397dd0160f6774cfbc3",
+        "index": 11,
+        "sender": "0xdc957ab7e0033b280e90149c90ec7047403e5ed8",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x38ed1739",
+        "route_decoded": true,
+        "path": [
+          "0x97be09f2523b39b835da9ea3857cfa1d3c660cbb",
+          "0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 95909146935925060000
+      },
+      "source_positive_after": {
+        "tx_hash": "0xd567211f26862a804cdd345ccf7bb633f5ee872615f91db043b2b9b6168c6640",
+        "index": 21,
+        "sender": "0xc4c162e5e2475675cf07f4c851659d0f4266c224",
+        "to": "0xb9aa14b6774dbc9f84b15e7ff659c0dba0d9ddf5"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x18cd890f4e23422dc4aa8c2d6e0bd3f3bd8873d8",
+            "0x295685c8fe08d8192981d21ea1fe856a07443920"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xf848e97469538830b0b147152524184a255b9106"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x3e04863dba602713bb5d0edbf7db7c3a9a2b6027"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x97be09f2523b39b835da9ea3857cfa1d3c660cbb": false,
+        "0x1bbf25e71ec48b84d773809b4ba55b6f4be946fb": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15563025,
+      "block_hash": "0x1811a26d867098fd8d9a56197b480ea91c7e28778eafb190cca190bf7d0609b7",
+      "source_positive_before": {
+        "tx_hash": "0x1102b325223b37d96309719b87b80fd9ead13426416a6848b726fc8077b7e6a6",
+        "index": 35,
+        "sender": "0x003fd5f6030b8c1a4d2503339b14466b9ba6c6cf",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0x44073d422a7c1cdb1976a5b9f2ce857680b69ba584cce62ebf8e7e1afda361f8",
+        "index": 37,
+        "sender": "0x653457a6bb51aa79593bacb8edb5fd4fcc2645e3",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x18cbafe5",
+        "route_decoded": true,
+        "path": [
+          "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 9046838528348517376
+      },
+      "source_positive_after": {
+        "tx_hash": "0xb170d805a53e1079432218a32dc43d6bd34e6bd3392557f04d0671b5f84e6978",
+        "index": 62,
+        "sender": "0x121f8a1fbfebcc7c134dc52abaec73259a593ee2",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0xd3d2e2692501a5c9ca623199d38826e513033a17"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xd3d2e2692501a5c9ca623199d38826e513033a17"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0xceff51756c56ceffca006cd410b03ffc46dd3a58"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15563857,
+      "block_hash": "0x9bfab7cff34a625eb116d9ca0704965b8d3f442b65a8c55c440273dfdb7ec5b4",
+      "source_positive_before": {
+        "tx_hash": "0x3cf276dfa6a05dcb326c1c62a9d637ef2a462e4ad7ca8336f81c699d0749130c",
+        "index": 25,
+        "sender": "0xb6cf207d9e3028e9e11a3da224952f8bc99196b1",
+        "to": "0x0eae044f00b0af300500f090ea00027097d03000"
+      },
+      "victim": {
+        "tx_hash": "0x1fb5534418abfe787d97a299a0dc0d10d9102eba49ee87bd862928a37ef565b9",
+        "index": 161,
+        "sender": "0x406c041689a3d0e64eb77a40ba87899cbc958535",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x38ed1739",
+        "route_decoded": true,
+        "path": [
+          "0xdac17f958d2ee523a2206206994597c13d831ec7",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x7dd9c5cba05e151c895fde1cf355c9a1d5da6429"
+        ],
+        "hop_count": 2,
+        "amount_out_min_raw": 11263186905000000000000
+      },
+      "source_positive_after": {
+        "tx_hash": "0xe6e899c35e99aaa7fc8826ccfe7bf98b5a879ce0a95b19371c921b0761f11f68",
+        "index": 162,
+        "sender": "0x74067744295a1b9d440e900e1af660c90150d510",
+        "to": "0x0eae044f00b0af300500f090ea00027097d03000"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x3155acd9f75915fcc21d34035f440da7040bd3ba",
+            "0xc5f8cd1c8662461c3732fb83fbe03348ce752711",
+            "0xdbb69ea87507525fffbd1c4f1ad6f7d30a9a402e"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+            "0xb5f790a03b7559312d9e738df5056a4b4c8459f4"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0xccd8c402a4b91ab59a50d30dbbdb29f1faec411d"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xdac17f958d2ee523a2206206994597c13d831ec7": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x7dd9c5cba05e151c895fde1cf355c9a1d5da6429": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15570802,
+      "block_hash": "0x2e78c851f76a515381848ac8cea4c01f5ac28931d13248da8a5094561b8983c3",
+      "source_positive_before": {
+        "tx_hash": "0x8ef7a9b0091b7e0a7401c4a575dccb40cf59dc446149d125e5d1e2a84913cd89",
+        "index": 14,
+        "sender": "0x79b7a69d90c82e014bf0315e164208119b510fa0",
+        "to": "0xb9aa14b6774dbc9f84b15e7ff659c0dba0d9ddf5"
+      },
+      "victim": {
+        "tx_hash": "0x854dab28e7402aab2b69a1ee6d521c9105a9b316d7f217cda3301a77e4efd3f8",
+        "index": 15,
+        "sender": "0xbb9edbfc50174e498edc19e7c2793437604b1f2b",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0xa23fac6f63eab44e94b9150071b7ed0b42987764",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 1
+      },
+      "source_positive_after": {
+        "tx_hash": "0x7302ff45d84797c1a0d96c25e6d6147ac5f4918bdfb893e619919012b504acdc",
+        "index": 28,
+        "sender": "0xc4c162e5e2475675cf07f4c851659d0f4266c224",
+        "to": "0xb9aa14b6774dbc9f84b15e7ff659c0dba0d9ddf5"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xdaae3a04c8f80060a365d94a400d07efadb0ea86"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x85cb2a25f2463ad78098f6607bbb95be2c5b473d",
+            "0xd34d4916440dba56a5719af981e646d69c9cec0d"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xa23fac6f63eab44e94b9150071b7ed0b42987764": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15574651,
+      "block_hash": "0x3a44600a8e6401c4da75de98f21f4d161f1b049b40bd57e8426747cbab3c05cd",
+      "source_positive_before": {
+        "tx_hash": "0x19377743fd8f412d04b5078ab157e04abd28145f365dfdf02bfc97b1e79b1142",
+        "index": 96,
+        "sender": "0xb28ebe0ed76e01825483a723d21a6ab29743cddc",
+        "to": "0x30a123cbf79fdb6ac10556b20531545de0da652b"
+      },
+      "victim": {
+        "tx_hash": "0xfe217f6b743fa91603356a88a0f1092569ede9757c62a35269736e3c777dd2ba",
+        "index": 179,
+        "sender": "0x8bba52facd6270fdbc1e7a792d77546240116921",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0xbf2bf8ce56036a474df349245f8876e8dae252de",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 208943919840877304
+      },
+      "source_positive_after": {
+        "tx_hash": "0xd7f8ab33fb648ec0c34c1f194f8ae4b7b2a15472e5a765ae732bcdf91bd1cfe1",
+        "index": 180,
+        "sender": "0xb1ac6f0e091c5cdfb5978f41cb41ea28dc6cb3cf",
+        "to": "0x30a123cbf79fdb6ac10556b20531545de0da652b"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x458ae80894a0924ac763c034977e330c565f1687"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xcfb2cc0160c7af338e7a6a781b3a20f25d728b5b"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x9d45081706102e7aaddd0973268457527722e274",
+            "0xcb0bc7c879bb3e9cfeb9d8efef653f33b3d242e9"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xbf2bf8ce56036a474df349245f8876e8dae252de": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15577487,
+      "block_hash": "0x8e7f35fce0ecc795bd5e2fd6e9f4cd518f380861a285febd243b8f41009d93a8",
+      "source_positive_before": {
+        "tx_hash": "0x4dfccbdd5ed766bd7c2bc094c6ea2f84836b89d623cd1b7b2fd8d2424182514c",
+        "index": 9,
+        "sender": "0x096b907590dce529dfcbafe61d3e6806267666b3",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0xb6cf94c376b73dea5b4d52d86376a442d451386a752c183e1896c1c64ae0348f",
+        "index": 46,
+        "sender": "0x15a15fe79a268668eec2573f81e67bd648b3c1b9",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x18cbafe5",
+        "route_decoded": true,
+        "path": [
+          "0xa888d9616c2222788fa19f05f77221a290eef704",
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 2,
+        "amount_out_min_raw": 62596153362541295
+      },
+      "source_positive_after": {
+        "tx_hash": "0xb4a5a7e0a8ee72983fd45cc59c0c46f7b317582078ad0a3d03599f6f088a36bf",
+        "index": 106,
+        "sender": "0x0593a1447f14c5b8c6b635d40b1cf8a5e1c0f3d1",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+            "0x52127470de72e5ef77ca962d23125cbe096e2d81",
+            "0x700fc86c46299cf2a8fd86edadae3f57014351b0"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x4d42fd2fe2eb1e4c7eec64272a1f715dce0ea535",
+            "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x8ae720a71622e824f576b4a8c03031066548a3b1"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xa888d9616c2222788fa19f05f77221a290eef704": false,
+        "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15577487,
+      "block_hash": "0x8e7f35fce0ecc795bd5e2fd6e9f4cd518f380861a285febd243b8f41009d93a8",
+      "source_positive_before": {
+        "tx_hash": "0x4dfccbdd5ed766bd7c2bc094c6ea2f84836b89d623cd1b7b2fd8d2424182514c",
+        "index": 9,
+        "sender": "0x096b907590dce529dfcbafe61d3e6806267666b3",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0x7dbed5b677ff1fa7e4d3c7d81888468887436f50e2d19bf15e908802f9e7a3f5",
+        "index": 83,
+        "sender": "0xae05fc9fc0172ab1a4ae6540de7da2647a567b99",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0xa0e68221006e9d8e8fd323e96ef18d235dc57373",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 57589498237235766
+      },
+      "source_positive_after": {
+        "tx_hash": "0xb4a5a7e0a8ee72983fd45cc59c0c46f7b317582078ad0a3d03599f6f088a36bf",
+        "index": 106,
+        "sender": "0x0593a1447f14c5b8c6b635d40b1cf8a5e1c0f3d1",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852",
+            "0x52127470de72e5ef77ca962d23125cbe096e2d81",
+            "0x700fc86c46299cf2a8fd86edadae3f57014351b0"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xa20885ccb5618b3c1017aa4ac245394cccabb247"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x8ae720a71622e824f576b4a8c03031066548a3b1"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xa0e68221006e9d8e8fd323e96ef18d235dc57373": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15577688,
+      "block_hash": "0x503fdbd18a4d7661e482e44e889278c02340c997a54457c279d052c32e083d4e",
+      "source_positive_before": {
+        "tx_hash": "0xc77dcd64e92730ee50c2b4c3bcb9141d2ee10691cb2bfaa7a5cf0587814f56fb",
+        "index": 43,
+        "sender": "0x0336e78e4d09b8a6a84d34d0fd103452de57a7a3",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0x4d31574d0a61e67c3dad3c8ac81f94e7591a582ab6e45b09747bff7db10d746d",
+        "index": 56,
+        "sender": "0x6f93649b2a17140b28184edfe8a6d9a62d4ff5b6",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x7ff36ab5",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x1232214674ac3c7a6124f0d7ca76ccd7e19f1ba7"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 0
+      },
+      "source_positive_after": {
+        "tx_hash": "0x00f1c323b2ceb8bbe242d3b46144cec31cafe7b78d6a3558a119fddae80fb2da",
+        "index": 74,
+        "sender": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x61eb53ee427ab4e007d78a9134aacb3101a2dc23"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x2ae9f4ac716512484a3d0d869a85ec016a4d2804"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x54138c3d494ec7ede33ed08ee6e0f7bc6149e2fc",
+            "0xe55c3e83852429334a986b265d03b879a3d188ac"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x1232214674ac3c7a6124f0d7ca76ccd7e19f1ba7": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15578873,
+      "block_hash": "0x8fa261671d6fa209b4490b281a9289e369813c7bdef223611d2237fa376759ea",
+      "source_positive_before": {
+        "tx_hash": "0xaec7f096ad06385ec9b4e9d4685d3a6f0040289912e3c234c94c68a3087fafe1",
+        "index": 35,
+        "sender": "0x49abd3644e7191f1abc068e73f5af9b5bd71744c",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "victim": {
+        "tx_hash": "0x3b6ef0a6088a09794078ad98c307142876c15b68445291e0c8a4bbb7388ae99a",
+        "index": 38,
+        "sender": "0xe7c5de03987777a18ff279a5e8d8a91dd91db688",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0xcdd37a8db353e9d4334ef755b239d2180b974767",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 1
+      },
+      "source_positive_after": {
+        "tx_hash": "0x3239dfd8a7117c5871414ead71e0c50d06201ead63ae6824d91abc1ac22f6447",
+        "index": 41,
+        "sender": "0x1185be8da26b2ae0a6950f9587589536f9dda9e8",
+        "to": "0x0000000000304a767881fdccb30fceb51f6221e2"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x495f8ef80e13e9e1e77d60d2f384bb49694823ef"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xcb0917aaa6e78d8b6b51df9411f1cc455fd3667d"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x05104ebba2b6d3b8254aa41cf6df80462f6160ae",
+            "0x2d22e163ae5fd9c7b529e0864b69c204a895bc30"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xcdd37a8db353e9d4334ef755b239d2180b974767": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15583266,
+      "block_hash": "0x1a351d878f61e717c423a6356a7adfc8a6ef47c2fbda9801a7b9e2dc17f99a7a",
+      "source_positive_before": {
+        "tx_hash": "0xb78002c5d8328b085e145ecba6c0b250f7a87fba07b1e86f4803d2476a445035",
+        "index": 55,
+        "sender": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0x7e5786e6a65efebfe05c096cbfaa7e78993b73827dbd28f35b3e897ea0942a95",
+        "index": 58,
+        "sender": "0xacc471c5c5c769804328c3cd57aaae92e7c5b17f",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0x35b3c4e8c3c03984ddf4ec67195e9cc8183960f2",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 0
+      },
+      "source_positive_after": {
+        "tx_hash": "0xb9de722e152d26a7d1561ab796d38973c011250b11d81504e0fc0c91c8462fc6",
+        "index": 81,
+        "sender": "0x24df3880dde1f005548ba9334547d7f317f13d29",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xbf6529f7661d511c7f009914ec8b48044e7249b7"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": []
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x35b3c4e8c3c03984ddf4ec67195e9cc8183960f2": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15583266,
+      "block_hash": "0x1a351d878f61e717c423a6356a7adfc8a6ef47c2fbda9801a7b9e2dc17f99a7a",
+      "source_positive_before": {
+        "tx_hash": "0xb78002c5d8328b085e145ecba6c0b250f7a87fba07b1e86f4803d2476a445035",
+        "index": 55,
+        "sender": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0xae7abbae971ddc0062b24af3d9bccaa4677e83902e0d7513d2d9f5719f252b48",
+        "index": 64,
+        "sender": "0xf8436f578ae0a2639c16b32f356105e118309c36",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x18cbafe5",
+        "route_decoded": true,
+        "path": [
+          "0x6b175474e89094c44da98b954eedeac495271d0f",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 8734241985276621824
+      },
+      "source_positive_after": {
+        "tx_hash": "0xb9de722e152d26a7d1561ab796d38973c011250b11d81504e0fc0c91c8462fc6",
+        "index": 81,
+        "sender": "0x24df3880dde1f005548ba9334547d7f317f13d29",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 0,
+          "swap_pairs": []
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": []
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0x6b175474e89094c44da98b954eedeac495271d0f": true,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15583266,
+      "block_hash": "0x1a351d878f61e717c423a6356a7adfc8a6ef47c2fbda9801a7b9e2dc17f99a7a",
+      "source_positive_before": {
+        "tx_hash": "0xb78002c5d8328b085e145ecba6c0b250f7a87fba07b1e86f4803d2476a445035",
+        "index": 55,
+        "sender": "0x0197abe48f0a9826d10f44dad7050f26586eb9ba",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "victim": {
+        "tx_hash": "0x3581825218429a3b3b29b6b32107258786b2eea23d119e7b75255c74f7924279",
+        "index": 78,
+        "sender": "0x5630e0ee966251ad0d85eed6c51348812bff2405",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x791ac947",
+        "route_decoded": true,
+        "path": [
+          "0xa0e68221006e9d8e8fd323e96ef18d235dc57373",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 66931968197721501
+      },
+      "source_positive_after": {
+        "tx_hash": "0xb9de722e152d26a7d1561ab796d38973c011250b11d81504e0fc0c91c8462fc6",
+        "index": 81,
+        "sender": "0x24df3880dde1f005548ba9334547d7f317f13d29",
+        "to": "0x0000000000007f150bd6f54c40a34d7c3d5e9f56"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xa20885ccb5618b3c1017aa4ac245394cccabb247"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": []
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xa0e68221006e9d8e8fd323e96ef18d235dc57373": false,
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15583843,
+      "block_hash": "0x53481a2e8271a30388af56b5bf8ccca67769da14f616c92966a86f2cf8950a49",
+      "source_positive_before": {
+        "tx_hash": "0xb75707fe4a511bb6ce9a7c5135b5edec0d0ef7a6eb7e9a2e56f2841d020fe801",
+        "index": 19,
+        "sender": "0x4c08a72a847e5e11ffa6c65cc6932c1cd01b1ab4",
+        "to": "0xd3bd2e8254c7b8d10af3185f41f89b8e43b73b04"
+      },
+      "victim": {
+        "tx_hash": "0x2ae69e55032e279ac769a96bf6367c41dce7134e750c432565bf0f7c62fd824e",
+        "index": 20,
+        "sender": "0x931b23dac01ef88be746d752252d831464a3834c",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x7ff36ab5",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x2559813bbb508c4c79e9ccce4703bcb1f149edd7"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 50052176919766
+      },
+      "source_positive_after": {
+        "tx_hash": "0x849e3ab8548b6c1f1723cc164139dbb0d0ee7729ef7786ad1f2accfa2ebabb2d",
+        "index": 25,
+        "sender": "0xf6d8e1306667a51132bf3b397bebcc7cbb9e28e9",
+        "to": "0xd3bd2e8254c7b8d10af3185f41f89b8e43b73b04"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0x6028eb8adda090cdf08fb5dfbe873081fd736867"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": []
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x2559813bbb508c4c79e9ccce4703bcb1f149edd7": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15584311,
+      "block_hash": "0x8aac90b5ec0768d793152909d539560034bc42ec5da12cb2c18f4f7a98f273a9",
+      "source_positive_before": {
+        "tx_hash": "0xa3967ceceb2d0ea6c3ae2b00fbaf9e1ac7ec75b5d3aefbcf4d550f7dcda80819",
+        "index": 83,
+        "sender": "0xf72a1333958c0a49b792ea5b2fbabb88f0b8f2d2",
+        "to": "0xed77777586d73c58eb4d6bebdf9c85c2d5f56c2d"
+      },
+      "victim": {
+        "tx_hash": "0xde43e4bbd5d3403bf859759953c45501c6b20a310fba0aa80046c2a10c81984b",
+        "index": 91,
+        "sender": "0xed5b573f70ef4a25ec1847ddc56a61dd8cc4e248",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x38ed1739",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x0488401c3f535193fa8df029d9ffe615a06e74e6"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 1619354499246000312268733
+      },
+      "source_positive_after": {
+        "tx_hash": "0xc7399378d15094bd01e0573a5b84894f7b948d55607addf7d1afc495bf63c25b",
+        "index": 96,
+        "sender": "0x433e0bbed0ceeed1d5d8d4cd9d0765b39742fae2",
+        "to": "0xed77777586d73c58eb4d6bebdf9c85c2d5f56c2d"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x55d31f68975e446a40a2d02ffa4b0e1bfb233c2f",
+            "0x7924a818013f39cf800f5589ff1f1f0def54f31f"
+          ]
+        },
+        "victim": {
+          "status": 0,
+          "swap_pairs": []
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x74c99f3f5331676f6aec2756e1f39b4fc029a83e",
+            "0x868d966d6d3d94b115e8b003c443c7a7b04a3359"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x0488401c3f535193fa8df029d9ffe615a06e74e6": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15584311,
+      "block_hash": "0x8aac90b5ec0768d793152909d539560034bc42ec5da12cb2c18f4f7a98f273a9",
+      "source_positive_before": {
+        "tx_hash": "0xa3967ceceb2d0ea6c3ae2b00fbaf9e1ac7ec75b5d3aefbcf4d550f7dcda80819",
+        "index": 83,
+        "sender": "0xf72a1333958c0a49b792ea5b2fbabb88f0b8f2d2",
+        "to": "0xed77777586d73c58eb4d6bebdf9c85c2d5f56c2d"
+      },
+      "victim": {
+        "tx_hash": "0x72d61e6e56063fbed51b2c5c78d4c833101148eadc868a9ba668e48b21858cc1",
+        "index": 92,
+        "sender": "0xed5b573f70ef4a25ec1847ddc56a61dd8cc4e248",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0x38ed1739",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0x5f0e628b693018f639d10e4a4f59bd4d8b2b6b44"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 13051160198999998129
+      },
+      "source_positive_after": {
+        "tx_hash": "0xc7399378d15094bd01e0573a5b84894f7b948d55607addf7d1afc495bf63c25b",
+        "index": 96,
+        "sender": "0x433e0bbed0ceeed1d5d8d4cd9d0765b39742fae2",
+        "to": "0xed77777586d73c58eb4d6bebdf9c85c2d5f56c2d"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": [
+            "0x55d31f68975e446a40a2d02ffa4b0e1bfb233c2f",
+            "0x7924a818013f39cf800f5589ff1f1f0def54f31f"
+          ]
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xa3b79b78678c15eec77389b380988b0229da1876"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x74c99f3f5331676f6aec2756e1f39b4fc029a83e",
+            "0x868d966d6d3d94b115e8b003c443c7a7b04a3359"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0x5f0e628b693018f639d10e4a4f59bd4d8b2b6b44": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    },
+    {
+      "block_number": 15584322,
+      "block_hash": "0x3569768a3e53ec9fdce83207fadfe6d8dced4267b7ea043f2e50fa47a067efec",
+      "source_positive_before": {
+        "tx_hash": "0x2f274b7ec668b676aaadcd3c412cc15d392078734c78cfb4029352d8e5113c14",
+        "index": 22,
+        "sender": "0xb28ebe0ed76e01825483a723d21a6ab29743cddc",
+        "to": "0x30a123cbf79fdb6ac10556b20531545de0da652b"
+      },
+      "victim": {
+        "tx_hash": "0x94965c19ec3d3f2d36a64d2c0a160d7de5e72cbc71d1f3009c401911c07c28ef",
+        "index": 23,
+        "sender": "0x63aac08e966f7cc16e89102b7e882a867492a69f",
+        "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+        "selector": "0xb6f9de95",
+        "route_decoded": true,
+        "path": [
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+          "0xd67c0da0d6b0439473e7e271cec60caeacf35c2a"
+        ],
+        "hop_count": 1,
+        "amount_out_min_raw": 24883382188575
+      },
+      "source_positive_after": {
+        "tx_hash": "0x686e79d0bdf7c288048bd84283fe99e540a6eaa38b35af7ead0b7c9d24404654",
+        "index": 24,
+        "sender": "0xb1ac6f0e091c5cdfb5978f41cb41ea28dc6cb3cf",
+        "to": "0x30a123cbf79fdb6ac10556b20531545de0da652b"
+      },
+      "receipt_observations": {
+        "before": {
+          "status": 1,
+          "swap_pairs": []
+        },
+        "victim": {
+          "status": 1,
+          "swap_pairs": [
+            "0xba8f412cf88ab9f837c196ae94f36c3d64f7c3c7"
+          ]
+        },
+        "after": {
+          "status": 1,
+          "swap_pairs": [
+            "0x2c618ff14c3273236ee441cb24aa6998f266a872"
+          ]
+        }
+      },
+      "same_pair_swap_addresses": [],
+      "route_tokens_source_runtime_reviewed": {
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": false,
+        "0xd67c0da0d6b0439473e7e271cec60caeacf35c2a": false
+      },
+      "all_route_tokens_source_runtime_reviewed": false,
+      "same_pair_swap_pattern": false,
+      "scope_gate_passed": false,
+      "scope_gate_note": "Pair factory/runtime proof and transaction original replay still required."
+    }
+  ],
+  "scope_prefilter_run": true,
+  "scope_gate_note": "No candidate was submitted to the canonical factory/runtime proof gate; no same-pair Swap pattern was found in this 32-lead subset, and none had a route whose tokens were both source/runtime reviewed.",
+  "enrichment_selection_rule": "nearest-same-target",
+  "enrichment_script_sha256": "2b696d4ab46a8de7c6126054ca1b45aa5181968a7220b18d6f47f57b8030f6bc"
+}

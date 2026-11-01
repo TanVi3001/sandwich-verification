@@ -1,5 +1,9 @@
 # Tiến độ có bằng chứng — 28/10/2026
 ## Phase 2 — baseline và pilot: DONE (phạm vi pilot và tái lập baseline liên quan)
+## ArbiNet source audit (2026-11-02): PARTIAL
+
+The pinned external detector dataset was restricted-parsed and a seeded 500-positive sample resolved 500/500 across 489 full blocks. It yielded 439 position-only Router02 leads. Receipt/route enrichment covered a deterministic 32-lead subset: no shared V2 Swap pair, 29 one-hop and 3 two-hop routes, and no fully reviewed token path. The remaining 407 leads were not receipt-enriched; this source contributes zero holdout cases. Its blocks are post-Merge Paris era, which the current historical backend rejects; no replay or counterfactual ran. See [ArbiNet source audit](arbinet-candidate-source-audit-2026-11-02.md). Human double-blind labels remain pending.
+
 
 ### Candidate pool — scope gate ban đầu (đã được lượt mở rộng thay thế)
 

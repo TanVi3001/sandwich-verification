@@ -25,7 +25,10 @@ from pathlib import Path
 
 SOURCE_REPOSITORY = "https://github.com/etelpmoc/arbinet"
 SOURCE_COMMIT = "214e20d396e540fd4295c43c7875afbc3511c120"
+SOURCE_DATASET_FOLDER = "https://drive.google.com/drive/folders/1M36tcAqObNo1gPzJ5_Z_QtNrqprj6V1s?usp=sharing"
+SOURCE_DATASET_URL = "https://dl.dropboxusercontent.com/s/to8wfuwc0y8z72d/test_dataset.pt"
 DEFAULT_BLOCKSCOUT = "https://eth.blockscout.com/api/v2/transactions/"
+DEFAULT_RPC = "https://ethereum.publicnode.com"
 HASH_RE = re.compile(r"^0x[0-9a-fA-F]{64}$")
 
 
@@ -143,6 +146,39 @@ def _blockscout_row(tx_hash: str, base: str):
             time.sleep(attempt + 1)
 
 
+def _rpc_row(tx_hash: str, url: str):
+    payload = json.dumps({"jsonrpc": "2.0", "id": 1,
+                          "method": "eth_getTransactionByHash", "params": [tx_hash]}).encode()
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(
+                url, data=payload,
+                headers={"User-Agent": "research-audit/1.0", "Content-Type": "application/json"},
+            )
+            with urllib.request.urlopen(request, timeout=20) as response:
+                envelope = json.load(response)
+            if envelope.get("error"):
+                raise ValueError(f"RPC error {envelope['error'].get('code')}")
+            record = envelope.get("result")
+            if record is None:
+                return {"tx_hash": tx_hash, "lookup_error": "NOT_FOUND"}
+            return {
+                "tx_hash": tx_hash,
+                "block_number": int(record["blockNumber"], 16),
+                "transaction_index": int(record["transactionIndex"], 16),
+                "sender": record.get("from"),
+                "to": record.get("to"),
+                "status": None,
+                "method": None,
+                "input_selector": (record.get("input") or "")[:10],
+                "timestamp": None,
+            }
+        except (OSError, ValueError, KeyError) as error:
+            if attempt == 2:
+                return {"tx_hash": tx_hash, "lookup_error": type(error).__name__}
+            time.sleep(attempt + 1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", type=Path, help="Locally acquired .pt file")
@@ -152,6 +188,8 @@ def main():
                         help="Maximum concurrent read-only Blockscout lookups")
     parser.add_argument("--seed", default="arbinet-source-audit-v1")
     parser.add_argument("--blockscout-base", default=DEFAULT_BLOCKSCOUT)
+    parser.add_argument("--lookup-source", choices=("blockscout", "rpc"), default="blockscout")
+    parser.add_argument("--rpc-url", default=DEFAULT_RPC)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
@@ -163,8 +201,10 @@ def main():
     positives = [row["tx_hash"] for row in rows if row["source_label"] == 1]
     sample = sorted(positives, key=lambda tx: hashlib.sha256((args.seed + tx).encode()).digest())
     sample = sample[:args.sample_positive]
+    lookup = (_rpc_row if args.lookup_source == "rpc" else _blockscout_row)
+    lookup_url = args.rpc_url if args.lookup_source == "rpc" else args.blockscout_base
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
-        lookups = list(executor.map(lambda tx: _blockscout_row(tx, args.blockscout_base), sample))
+        lookups = list(executor.map(lambda tx: lookup(tx, lookup_url), sample))
     result = {
         "schema_version": "arbinet-tensor-dataset-audit-v1",
         "dataset_path": str(args.dataset),
@@ -172,6 +212,10 @@ def main():
         "archive_root": root_name,
         "source_repository": SOURCE_REPOSITORY,
         "source_commit": SOURCE_COMMIT,
+        "source_artifact_name": "test_dataset.pt",
+        "source_dataset_url": SOURCE_DATASET_URL,
+        "source_dataset_folder": SOURCE_DATASET_FOLDER,
+        "source_data_license_status": "REPOSITORY_CODE_LICENSE_DOES_NOT_EXPLICITLY_LICENSE_DATASET",
         "record_count": len(rows),
         "unique_hash_count": len({row["tx_hash"] for row in rows}),
         "duplicate_hash_count": len(rows) - len({row["tx_hash"] for row in rows}),
@@ -179,6 +223,9 @@ def main():
         "label_storage_types": dict(storage_types),
         "block_number_in_dataset": False,
         "selection_seed": args.seed,
+        "lookup_source": args.lookup_source,
+        "lookup_endpoint": (args.rpc_url if args.lookup_source == "rpc"
+                            else args.blockscout_base),
         "positive_lookup_sample_size": len(sample),
         "positive_lookup_results": lookups,
         "exploratory_only": True,
