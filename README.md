@@ -2,6 +2,8 @@
 
 Current evidence and remaining research gates are summarized in [docs/progress.md](docs/progress.md) and the linked case reports.
 
+**ASE 2025 external-source audit (2026-11-02):** a reproducibly pinned detector dataset yielded 11 canonical triad candidates in a 36-block screen, but all 1,455,181 eligible source pairs fell inside previously scanned blocks/windows. It adds zero independent holdout cases; no candidate passed scope, and no original replay or counterfactual ran. Raw source data remain local because the repository does not state a data license. See the [audit report](docs/industrial-scale-mev-source-audit-2026-11-02.md) and [checksummed manifest](data/manifests/industrial-scale-mev-source-audit-20261102.json).
+
 **BreakingPtxs PoW source audit (2026-11-01):** 120,665 unique pre-Merge nominations were extracted from a pinned source whose README attributes the MEV data to ZeroMEV. A 240-block RPC sample contained 16 Router02 one-hop exact-input victims, but neither reviewed-token candidate passed scope. This adds no independent holdout, original replay, counterfactual, or human label. See the [audit report](docs/breaking-ptxs-pow-source-audit-2026-11-01.md) and [machine manifest](data/manifests/breaking-ptxs-pow-audit-20261101.json).
 
 The two latest A Flashbot feasibility cases, their proof-backed pool-event comparisons, exclusions, and open project gates are consolidated in the [feasibility summary](docs/aflashbot-feasibility-summary-2026-11-01.md) and [machine-readable summary](data/manifests/aflashbot-feasibility-summary-20261101.json). Both remain exploratory; neither adds a holdout or human label.

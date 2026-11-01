@@ -1,0 +1,74 @@
+{
+  "schema_version": "industrial-scale-mev-source-audit-aggregate-v1",
+  "audit_date": "2026-11-02",
+  "source": {
+    "paper": "The Gold Digger in the Dark Forest: Industrial-Scale MEV Analysis in Ethereum",
+    "venue": "ASE 2025 Industry Showcase",
+    "paper_url": "https://conf.researchr.org/details/ase-2025/ase-2025-industry-showcase/49/The-Gold-Digger-in-the-Dark-Forest-Industrial-Scale-MEV-Analysis-in-Ethereum",
+    "repository": "https://github.com/OntheEvolutionOfMEVData/Industrial-Scale-MEV-Detection-and-Analysis-in-Ethereum",
+    "commit": "7488885cdfddf0feaec2f8b8501903a7da22e9a2",
+    "archive_size_bytes": 1988261477,
+    "archive_sha256": "44dd8c74d605c27a17c0ef50618e43a6beeb3cc0450427894ae7f82c7477546c",
+    "license_status": "UNDECLARED_IN_SOURCE_REPOSITORY",
+    "pickle_handling": "pickletools opcode parsing only; no pickle deserialization or upstream code execution"
+  },
+  "preprocessing": {
+    "groups": 2621192,
+    "distinct_member_hashes": 5274269,
+    "group_member_count_histogram": {
+      "2": 2589314,
+      "3": 31871,
+      "4": 7
+    },
+    "hashes_in_study_block_range": 2910599,
+    "hashes_outside_study_block_range": 2363670,
+    "unique_blocks": 1136371,
+    "study_block_range": {
+      "from_inclusive": 10000835,
+      "to_exclusive": 15537394
+    },
+    "eligible_same_block_sender_or_recipient_pair_hypotheses": 1455181,
+    "framewide_local_history_exclusions": 1455181,
+    "remaining_after_block_window_prefilter": 0,
+    "sample_seed": 20261102,
+    "sample_blocks_per_500000_block_stratum": 3,
+    "sampled_unique_blocks": 36
+  },
+  "canonical_rpc_screen": {
+    "rpc_calls": 138,
+    "status_counts": {
+      "TRIAD_CANDIDATE_DERIVED": 11,
+      "NO_UNIQUE_ONEHOP_VICTIM_ON_SHARED_PAIR": 19,
+      "NO_SHARED_PAIR_SWAP_IN_ROLE_RECEIPTS": 6
+    },
+    "derived_triads": 11,
+    "source_metadata_sender_recipient_match": 11,
+    "independence_pass": 0,
+    "scope_gate_run": false,
+    "original_replay_run": false,
+    "counterfactual_run": false,
+    "holdout_cases_added": 0
+  },
+  "local_history_prefilter": {
+    "manifest_paths": 1248,
+    "manifest_rows": 56132,
+    "address_identities": 25621,
+    "hash_identities": 52321,
+    "exact_block_identities": 9124,
+    "merged_block_window_intervals": 1,
+    "manifest_file_list_sha256": "8298a0007a7f44930a7bb637050dd6dbd5a89dfcb3fe83d720fa463017796f11",
+    "method": "Conservative local JSON/JSONL manifest scan; exact block numbers and declared block windows were checked before actor/hash checks."
+  },
+  "artifact_sha256": {
+    "data/raw/industrial-scale-mev-ase2025/processed/source-audit-summary.json": "0b2986445f135cd88fb680ca0242fd6781f6cfc71de0907f80c3a2a5af9f294f",
+    "data/raw/industrial-scale-mev-ase2025/processed/source-group-index-summary.json": "3d7d976e257c9eb4fdb9d4d29d5e55a3825f00df285f465c5d9dbbe9e4941a71",
+    "data/raw/industrial-scale-mev-ase2025/processed/source-pair-screen-summary.json": "6321b8df64b6f1767964e9620e900cd3a598fa33cb5c47620acab14caf3fca49",
+    "data/raw/industrial-scale-mev-ase2025/processed/source-pair-screen-sample.jsonl": "b60905e10b4b9d28c80d2c5ce985870d211de8bd96356b140c54a7dae9e2a814",
+    "data/raw/industrial-scale-mev-ase2025/processed/rpc-pair-screen-summary.json": "e6388f7a849b3375053d431392502cf383737b615218c8c021c7a357fb0a2cb3",
+    "data/raw/industrial-scale-mev-ase2025/processed/rpc-pair-screen-results.jsonl": "38723c96d4dc08200b92a40aef1b563f58e8d0098c8568b28f6d2da14ab5e6e1",
+    "data/raw/industrial-scale-mev-ase2025/processed/unseen-screen/source-pair-screen-summary.json": "d65235e98e40fc11d52dca40bc0e44df7af404025b2ae667c3d6619dc8058683"
+  },
+  "conclusion": "External reproducible detector source; zero independent holdout cases under existing block/window leakage rule. Derived triads are nominations, not ground truth. No scope, replay, counterfactual, or reviewer label was added.",
+  "reviewer_gate": "PENDING_TWO_INDEPENDENT_HUMAN_REVIEWERS",
+  "report": "docs/industrial-scale-mev-source-audit-2026-11-02.md"
+}

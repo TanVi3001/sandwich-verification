@@ -1,5 +1,18 @@
 # Maintainer scripts
 
+## Audit the ASE 2025 Industrial-Scale MEV source
+
+The following scripts safely index source-labeled transaction groups, screen same-block pair hypotheses, prefilter against local block/window history, and validate a deterministic block sample against canonical RPC transactions and receipts:
+
+```powershell
+uv run python scripts/audit_industrial_scale_mev_dataset.py --reuse-index
+uv run python scripts/index_industrial_scale_mev_groups.py
+uv run python scripts/screen_industrial_scale_mev_groups.py --exclude-local-history
+uv run python scripts/verify_industrial_scale_mev_pairs_rpc.py
+```
+
+The source archive is not tracked. Obtain it from the pinned [public repository](https://github.com/OntheEvolutionOfMEVData/Industrial-Scale-MEV-Detection-and-Analysis-in-Ethereum), verify the commit and SHA-256 in the [audit report](../docs/industrial-scale-mev-source-audit-2026-11-02.md), then place it in ignored `data/raw/` as described by each script's `--help`. The repository does not declare a data license. Do not redistribute the archive or derived row-level candidates. These steps only create nominations and canonical triad candidates; they do not establish scope or attack labels. The 2026-11-02 frame-wide prefilter found no blocks outside the prior scan windows, so it added zero independent holdout candidates.
+
 `build_fixtures.py` constructs the synthetic fixtures using a rational-arithmetic
 oracle without importing `sandwich_verification`. It uses exclusive creation;
 running it on the checked-in fixture directory intentionally fails rather than

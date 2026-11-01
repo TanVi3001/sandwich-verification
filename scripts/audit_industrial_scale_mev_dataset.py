@@ -14,6 +14,7 @@ import json
 import pickletools
 import re
 import sqlite3
+import time
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -137,11 +138,14 @@ def attach_transaction_metadata(
     fields: dict[str, object] = {}
     current_category: str | None = None
     is_candidate = False
+    records_seen = 0
+    started_at = time.monotonic()
 
     with zipfile.ZipFile(archive) as zipped, zipped.open("tx_data.pkl") as stream:
         with sqlite3.connect(database_path) as database, output_path.open("w", encoding="utf-8", newline="\n") as output:
             for opcode, value in primitive_pickle_values(stream):
                 if opcode == "SETITEMS" and current_hash is not None:
+                    records_seen += 1
                     block = fields.get("BlockNumber")
                     if is_candidate and isinstance(block, int):
                         if block < UNISWAP_V2_DEPLOYMENT_BLOCK or block >= PREMERGE_BLOCK_EXCLUSIVE:
@@ -166,6 +170,13 @@ def attach_transaction_metadata(
                     current_field = None
                     fields = {}
                     is_candidate = False
+                    if records_seen % 250_000 == 0:
+                        elapsed = time.monotonic() - started_at
+                        print(
+                            f"metadata records={records_seen:,} matched={matched:,} "
+                            f"missing={missing_metadata:,} elapsed_seconds={elapsed:.1f}",
+                            flush=True,
+                        )
                     continue
 
                 if isinstance(value, str) and current_hash is None and TX_HASH.fullmatch(value):
@@ -204,12 +215,25 @@ def _count_sqlite_candidates(database_path: Path) -> int:
         return int(database.execute("SELECT COUNT(*) FROM sandwich_candidates").fetchone()[0])
 
 
+def _count_sqlite_categories(database_path: Path) -> Counter[str]:
+    with sqlite3.connect(database_path) as database:
+        rows = database.execute(
+            "SELECT source_category, COUNT(*) FROM sandwich_candidates GROUP BY source_category"
+        )
+        return Counter({str(category): int(count) for category, count in rows})
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--lfs-oid", required=True)
+    parser.add_argument(
+        "--reuse-index",
+        action="store_true",
+        help="Reuse an existing candidate SQLite index instead of rescanning MEV_transactions.pkl",
+    )
     args = parser.parse_args()
 
     archive = args.archive.resolve()
@@ -220,7 +244,13 @@ def main() -> int:
 
     database_path = out_dir / "sandwich-candidate-index.sqlite"
     candidate_rows_path = out_dir / "sandwich-nominations-premerge.jsonl"
-    counts, sandwich_hash_rows = discover_sandwich_hashes(archive, database_path)
+    if args.reuse_index:
+        if not database_path.is_file():
+            raise SystemExit(f"Candidate index not found: {database_path}")
+        counts = _count_sqlite_categories(database_path)
+        sandwich_hash_rows = sum(counts.values())
+    else:
+        counts, sandwich_hash_rows = discover_sandwich_hashes(archive, database_path)
     metadata = attach_transaction_metadata(archive, database_path, candidate_rows_path)
 
     with zipfile.ZipFile(archive) as zipped:
