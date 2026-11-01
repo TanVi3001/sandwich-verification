@@ -16,6 +16,14 @@ data/manifests/rpc-candidate-run-20261030T021941Z_5fcf5c8e.json
 data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261030.json
 data/manifests/rpc-candidate-run-20261101T033650Z_5fcf5c8e.json
 data/manifests/rpc-candidate-run-20261101T034040Z_5fcf5c8e.json
+data/manifests/rpc-candidate-run-20261101T035903Z_5fcf5c8e.json
+data/manifests/rpc-candidate-run-20261101T040127Z_5fcf5c8e.json
+data/manifests/rpc-candidate-run-20261101T040913Z_5fcf5c8e.json
+data/manifests/rpc-candidate-run-20261101T041509Z_5fcf5c8e.json
+data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261103.json
+data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261104.json
+data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261105.json
+data/manifests/rpc-candidate-window-overlap-audit-prelondon-seed20261106.json
 data/derived/*
 !data/derived/.gitkeep
 artifacts/runs/*

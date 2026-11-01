@@ -1,6 +1,10 @@
 # sandwich-verification
 
-Current evidence and remaining research gates are summarized in the [project status report](docs/project-status-2026-10-30.md).
+Current evidence and remaining research gates are summarized in [docs/progress.md](docs/progress.md) and the linked case reports.
+
+**Latest pre-London screening (seeds 20261103–20261106):** 1,350,000 additional sampled blocks produced 15,791 Swap logs and zero structural candidates. All four independent window audits passed with zero cross-scan overlap. The cumulative pre-London sample is 1,470,000/2,964,165 blocks; these exploratory scans do not add holdout cases. See the [scan report](docs/pre-london-extension-2026-10.md), [seeds 03–05 bundle](data/manifests/rpc-candidate-prelondon-seeds20261103-05-bundle.tar.gz), and [seed 06 bundle](data/manifests/rpc-candidate-prelondon-seed20261106-bundle.tar.gz), SHA-256 `e6b7e1307e1663e2e659438f8f0ea4e01723dac9e27bc73e5d797f8ab812c4fb` for seed 06.
+
+**External dataset review:** the public [SBRC 2024 workbook source](https://github.com/LABPAAD/blockchain_defi) was pinned and audited. Its available rows are post-Merge and contain no transaction hashes, so none were imported into the pre-Merge pipeline. See the [audit](docs/sbrc-2024-dataset-audit-20261101.md).
 
 **Latest residual scan (seed 20261126):** all 14,319 previously unscanned block positions were queried as single-block windows; the scan found 49 Swap logs and zero structural candidates. The audit passed with zero overlap, and the union of the 101 included scan manifests now covers the full 2,572,394-block interval. Historical runs used different scanner/registry snapshots, so this is block-coverage accounting, not a single frozen-registry census. Across successful seeds111-120 and122-126, the incremental scans cover 72,069 blocks and 466 logs. No holdout cases or human labels were added; Phase 4 remains **NO-GO**. See the [seed126 report](docs/seed-20261126-residual-frame-closure.md).
 
