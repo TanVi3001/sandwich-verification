@@ -1,0 +1,54 @@
+{
+  "all_checks_passed": true,
+  "bundle": "data/manifests/rpc-candidate-prelondon-seeds20261109-13-evidence-bundle.tar.gz",
+  "bundle_index": "data/manifests/rpc-candidate-prelondon-seeds20261109-13-evidence-bundle-index.json",
+  "bundle_index_sha256": "96e94b5670e9b9f1b9367cee7e3787ae0ab42dc86c64946c9a56a2b76c9c484d",
+  "bundle_sha256": "1af6c0f5f7538519980c6c868892528cd95b0bd2eceeb6a5ec6cb6ce6e5ce035",
+  "candidate_count": 0,
+  "checks": {
+    "all_five_scan_audits_passed": true,
+    "bundle_member_list_and_hashes_verified": true,
+    "bundle_sha256_matches_index": true,
+    "coverage_matches_latest_audit": true,
+    "no_candidates_and_scope_not_run": true,
+    "prior_manifest_checksums_valid": true,
+    "raw_file_checksums_and_counts": true,
+    "run_totals_match_manifests": true,
+    "zero_cross_scan_overlap": true
+  },
+  "created_at_utc": "2026-11-01T05:33:14Z",
+  "cumulative_coverage": {
+    "covered_blocks": 2420000,
+    "included_window_count": 69500,
+    "remaining_unscanned_blocks": 544165,
+    "total_blocks": 2964165
+  },
+  "holdout_targets_unchanged": {
+    "effective_comparator": 169,
+    "external": 291,
+    "primary": 385,
+    "returned_independent_human_reviewers": 0
+  },
+  "limitations": [
+    "All scans are post-hoc exploratory; not confirmatory and do not estimate prevalence.",
+    "Scope was disabled because no structural candidates were emitted.",
+    "No candidate, scope, replay, economics, or reviewer-label counts were added.",
+    "Window sizes are 50 for seeds 20261109-20261111 and 25 for seeds 20261112-20261113; candidate generation groups Swap events within a block."
+  ],
+  "rpc_calls": 22909,
+  "run_count": 5,
+  "sampled_blocks": 450000,
+  "schema_version": 1,
+  "scope_gates_run": 0,
+  "seeds": [
+    20261109,
+    20261110,
+    20261111,
+    20261112,
+    20261113
+  ],
+  "status": "PASS_EXPLORATORY_BATCH_ZERO_CANDIDATES",
+  "summary": "data/manifests/rpc-prelondon-seeds20261109-13-summary.json",
+  "summary_sha256": "9e530b56190c4faca0cd2ccde437ef8a52cda3e764b214c43c3e3f954eeba63f",
+  "swap_log_count": 5318
+}
