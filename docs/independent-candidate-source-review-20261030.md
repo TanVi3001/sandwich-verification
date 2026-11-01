@@ -28,3 +28,14 @@ The existing 101 scanner manifests cover only blocks at or after the London fork
 ## SBRC 2024 dataset audit — 2026-11-01
 
 The public [LABPAAD/blockchain_defi](https://github.com/LABPAAD/blockchain_defi) repository was pinned to commit `dc0a75502268b6a67fe0f2f7e080b546597e0c83` and its two 2023 result workbooks were inspected read-only. The positive-delta workbook has 4,042 rows and block numbers 16,341,132–18,906,228; the aggregate workbook lists blocks 16,308,191–16,730,069. Both ranges are post-Merge, while the current backend rejects post-Merge history. Neither workbook contains a 32-byte transaction hash; the row-level workbook has no explicit pool-address column. The source is therefore **not admitted** to this pipeline, and no candidate or holdout count changes. Full hashes, schema, and compatibility reasoning are in the [dataset audit](sbrc-2024-dataset-audit-20261101.md).
+
+## Follow-up candidate-source check — 2026-11-01
+
+A recheck of additional public leads found no newly admissible holdout source:
+
+- The [Forta Uniswap V2 detector test vector](https://gist.github.com/j2abro) contains only a few transaction examples. Its FARM sequence places the victim in block 11,908,528 and the listed backrun in block 11,908,530; it does not satisfy the project's same-block scope. The block 14,597,944 vector is already excluded by pilot block leakage. Keep it as illustrative feasibility material only.
+- The [Rolling in the Shadows Zenodo record](https://zenodo.org/records/12786367) publishes a 20.9 GB cross-chain archive. Its current record does not expose a license value or a compact Ethereum pre-Merge case manifest. The existing project artifact remains pinned, but no new rows were extracted or admitted from the large archive in this follow-up.
+- The [Ethereum DEFIER dataset page](https://serea.github.io/dataset/) describes 42 manually reconstructed DApp exploit incidents and 58,555 transactions, but access requires contacting the authors; this is not a directly retrievable sandwich-candidate pool.
+- The pinned [ZeroMEV API audit](external-candidate-source-audit-20261101.md) found the public route unavailable from this environment (HTTP 530 on two historical-block requests). Its classifier output would in any event be only a weak nomination source, not independent truth.
+
+No source in this follow-up was imported. The 385-primary / 291-external holdout counts and independent human-review requirement are unchanged.

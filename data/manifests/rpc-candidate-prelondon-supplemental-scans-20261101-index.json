@@ -1,23 +1,25 @@
 {
   "schema_version": 1,
   "bundle": "data/manifests/rpc-candidate-prelondon-supplemental-scans-20261101.tar.gz",
-  "sha256": "a26b2236ffa976f7c35a8711bcbd2113f084d100308ece7ed97391fb3b7e2733",
-  "compressed_bytes": 11647486,
-  "uncompressed_bytes": 426097410,
-  "member_files": 27644,
+  "sha256": "91a9744955c9c3a24c20cc09fc31e1f4fb6784beacda957df77026c219673b47",
+  "compressed_bytes": 12601168,
+  "uncompressed_bytes": 460734773,
+  "member_files": 32652,
   "run_ids": [
     "20261101T053635Z_public_rpc_v2_2248e970",
     "20261101T054422Z_public_rpc_v2_2248e970",
-    "20261101T055445Z_public_rpc_v2_2248e970"
+    "20261101T055445Z_public_rpc_v2_2248e970",
+    "20261101T055924Z_public_rpc_v2_2248e970"
   ],
-  "excluded_prior_manifest_count": 119,
+  "excluded_prior_manifest_count": 120,
   "audit_files": [
     "data/manifests/rpc-candidate-window-overlap-audit-seed20261114.json",
     "data/manifests/rpc-candidate-window-overlap-audit-seed20261115.json",
-    "data/manifests/rpc-candidate-window-overlap-audit-seed20261116.json"
+    "data/manifests/rpc-candidate-window-overlap-audit-seed20261116.json",
+    "data/manifests/rpc-candidate-window-overlap-audit-seed20261117.json"
   ],
   "all_independent_audits_passed": true,
-  "coverage_after_bundle": "2695000/2964165 pre-London blocks; 269165 unscanned",
-  "note": "Each window and raw-file SHA-256 is recorded by the included audit manifests. The bundle includes all prior scan manifests referenced by the three runs, all raw scan files and checkpoints, scanner snapshots, candidate/strata outputs, and scope registries.",
+  "coverage_after_bundle": "2720000/2964165 pre-London blocks; 244165 unscanned",
+  "note": "Each window and raw-file SHA-256 is recorded by the included audit manifests. The bundle includes all prior scan manifests referenced by the four runs, all raw scan files and checkpoints, scanner snapshots, candidate/strata outputs, scope registries, and source reviews.",
   "restore_command": "tar -xzf data/manifests/rpc-candidate-prelondon-supplemental-scans-20261101.tar.gz -C ."
 }
