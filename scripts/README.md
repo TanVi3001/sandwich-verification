@@ -378,3 +378,18 @@ The receipt audit checks canonical identity/order, success status, the victim's
 registered one-hop route, parent factory pair, and same-pair Swap logs. Neither
 screen runs the scope gate or replay; do not treat positive account labels as
 transaction roles or human ground truth.
+
+## Audit the Geth multi-token detector archive
+
+Download the released Dataverse `go-ethereum-release-1.14.zip` to ignored
+`data/raw` storage and run the streaming auditor. It verifies the pinned
+checksum and counts detector records/block/hash identities in text logs without
+extracting or executing the Geth source or binaries:
+
+```powershell
+uv run python scripts/audit_geth_multitoken_dataverse.py data/raw/geth-multitoken-dataverse-v1-go-ethereum-release-1.14.zip --out data/manifests/geth-multitoken-dataverse-audit-20261102.json
+```
+
+The source output is post-Merge and compared against EigenPhi in the paper, so
+it is not an independent pre-London holdout or ground-truth label set. See the
+[source audit](../docs/geth-multitoken-dataverse-source-audit-2026-11-02.md).
