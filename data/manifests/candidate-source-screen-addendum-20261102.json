@@ -1,0 +1,61 @@
+{
+  "schema_version": "candidate-source-screen-addendum-v1",
+  "reviewed_at": "2026-11-02",
+  "frozen_cohort": {
+    "chain": "Ethereum mainnet",
+    "protocol": "canonical Uniswap V2",
+    "first_factory_block": 10000835,
+    "last_block_exclusive": 15537394,
+    "backend": "pre-Merge EVM"
+  },
+  "sources": [
+    {
+      "name": "Ethereum transaction history, first 10 million blocks",
+      "url": "https://zenodo.org/records/3906690",
+      "reported_blocks": [0, 9999999],
+      "reported_files": 10,
+      "reported_archive_bytes": 27400000000,
+      "disposition": "EXCLUDED_BLOCK_RANGE_PRECEDES_UNISWAP_V2",
+      "data_downloaded": false
+    },
+    {
+      "name": "soundesk/mev-attack-detector generated demo",
+      "url": "https://github.com/soundesk/mev-attack-detector",
+      "reported_blocks": [18908945, 19564022],
+      "reported_period": "2024-01-01 through 2024-03-31",
+      "synthetic": true,
+      "disposition": "EXCLUDED_SYNTHETIC_POST_MERGE",
+      "data_downloaded": false
+    },
+    {
+      "name": "BSC sandwiches attacker details",
+      "url": "https://dune.com/blockspace_forensics_consortium/bsc-sandwiches-attacker-details",
+      "chain": "BNB Smart Chain",
+      "disposition": "EXCLUDED_WRONG_CHAIN",
+      "data_downloaded": false
+    },
+    {
+      "name": "Solana protected-order-flow sandwich dataset",
+      "url": "https://huggingface.co/datasets/Lioba/solana_sandwich_attack_dataset",
+      "chain": "Solana",
+      "disposition": "EXCLUDED_WRONG_CHAIN",
+      "data_downloaded": false
+    }
+  ],
+  "counts_added": {
+    "acquired_rows": 0,
+    "candidate_cases": 0,
+    "scope_passed": 0,
+    "original_replays": 0,
+    "counterfactuals": 0,
+    "holdout_cases": 0,
+    "human_labels": 0
+  },
+  "actions": {
+    "data_downloads": 0,
+    "authenticated_access": 0,
+    "paid_access": 0,
+    "scope_or_replay": 0
+  },
+  "report_path": "docs/candidate-source-screen-addendum-2026-11-02.md"
+}
