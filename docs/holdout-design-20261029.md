@@ -88,6 +88,7 @@ No human annotation has been submitted. Two distinct reviewers must complete and
 - SandWatch repository and dataset links: [official repository](https://github.com/fduwch/SandWatch). Its README identifies its code license as MIT but directs data downloads to external Drive folders and says benchmark data derives from EigenPhi.
 - Industrial-Scale MEV dataset listing: [official repository](https://github.com/OntheEvolutionOfMEVData/Industrial-Scale-MEV-Detection-and-Analysis-in-Ethereum). The dataset archive is a Git LFS pointer to a 1,988,261,477-byte object; the repository metadata reports no license.
 - ZeroMEV detection description: [technical documentation](https://github.com/zeromev/zeromev.github.io/blob/main/technical.md).
+- A later interface and availability check pinned the public API at commit `c929a87d2656267a14f8ec2384685335820a9721`; its documented route returned HTTP 530 for two historical-block probes in this environment. See the [2026-11-01 source audit](external-candidate-source-audit-20261101.md). It remains a possible candidate source only, not independent ground truth.
 
 ## Addendum: source and component audit — 2026-10-29
 

@@ -13,7 +13,7 @@ The refreshed descriptive aggregate covers 12 proof-backed exploratory compariso
 
 ## Data and labeling gates
 
-The pre-London exploratory scan union covers **2,420,000 of 2,964,165 blocks** under the current registry and candidate rule, leaving **544,165** unsampled. Seeds 20261109-20261113 added 450,000 blocks, 5,318 Swap logs, and zero candidates; all five independent audits passed with no cross-scan overlap. This search coverage does not count toward the frozen holdout denominators. See the [latest scan report](pre-london-case-20261109-13-screening-report.md) and [final audit](../data/manifests/rpc-prelondon-seeds20261109-13-final-audit.json).
+The recorded pre-London exploratory scan union covers **2,670,000 of 2,964,165 block positions**, leaving **294,165** unscanned. Two supplemental scans added 250,000 disjoint blocks and 2,830 Swap logs with zero candidates; their independent audits passed all checks and found no overlap. Historical scans used different scanner/registry snapshots, so this is block-coverage accounting rather than a frozen-registry census. This search coverage does not count toward the frozen holdout denominators. See the [supplemental scan report](pre-london-supplemental-scans-20261101.md), [audit 20261114](../data/manifests/rpc-candidate-window-overlap-audit-seed20261114.json), and [audit 20261115](../data/manifests/rpc-candidate-window-overlap-audit-seed20261115.json).
 
 The registered targets remain unmet: 385 primary cases, 291 external-source cases, and 169 effective comparator cases. The project has no returned annotations from two distinct human reviewers. Existing blind packets are prepared but blank. No labels will be inferred from scanner role hypotheses, replay deltas, or economics.
 

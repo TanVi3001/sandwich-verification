@@ -7,6 +7,7 @@ attack roles, ownership, intent, or ground truth.
 from __future__ import annotations
 
 import argparse
+from array import array
 from bisect import bisect_right
 import csv
 import hashlib
@@ -187,42 +188,77 @@ def seeded_windows(seed: int, count: int, width: int, lower: int, upper_exclusiv
             windows.append((block, block))
         return windows
 
+    # A blocked block interval [a,b] forbids every window start in
+    # [a-width+1,b]. Build the initial available-start ranges, then keep their
+    # counts in a segment tree. A random rank selects uniformly among all
+    # currently legal starts; clearing [start-width+1,start+width-1] removes
+    # starts whose windows would overlap the selected one. This is the same
+    # sequential distribution and consumes one rng.randrange draw per window,
+    # while avoiding repeated sorting/merging of every prior interval.
+    invalid_starts = merge_ranges([
+        (max(lower, start - width + 1), min(max_start, end))
+        for start, end in blocked
+        if end >= lower and start <= max_start + width - 1
+    ])
+    allowed_starts: list[tuple[int, int]] = []
+    cursor = lower
+    for start, end in invalid_starts:
+        if cursor < start:
+            allowed_starts.append((cursor, start - 1))
+        cursor = max(cursor, end + 1)
+    if cursor <= max_start:
+        allowed_starts.append((cursor, max_start))
+
+    start_count = max_start - lower + 1
+    tree_size = 1 << (start_count - 1).bit_length()
+    tree = array("I", [0]) * (2 * tree_size)
+    for start, end in allowed_starts:
+        first = tree_size + start - lower
+        last = tree_size + end - lower + 1
+        for leaf in range(first, last):
+            tree[leaf] = 1
+    for node in range(tree_size - 1, 0, -1):
+        tree[node] = tree[node * 2] + tree[node * 2 + 1]
+
+    def clear_start_range(node: int, left: int, right: int, query_left: int,
+                          query_right: int) -> None:
+        if query_right <= left or right <= query_left or tree[node] == 0:
+            return
+        if query_left <= left and right <= query_right:
+            tree[node] = 0
+            return
+        middle = (left + right) // 2
+        clear_start_range(node * 2, left, middle, query_left, query_right)
+        clear_start_range(node * 2 + 1, middle, right, query_left, query_right)
+        tree[node] = tree[node * 2] + tree[node * 2 + 1]
+
+    def select_start(rank: int) -> int:
+        node, left, right = 1, 0, tree_size
+        while right - left > 1:
+            middle = (left + right) // 2
+            left_count = tree[node * 2]
+            if rank < left_count:
+                node, right = node * 2, middle
+            else:
+                rank -= left_count
+                node, left = node * 2 + 1, middle
+        return left
+
     selected: list[tuple[int, int]] = []
-
     for _ in range(count):
-        # A blocked block interval [a,b] forbids every window start in
-        # [a-width+1,b]. Build the remaining integer start ranges directly;
-        # rejection sampling becomes extremely slow when historical scans
-        # have consumed most of the available space.
-        invalid_starts = merge_ranges([
-            (max(lower, start - width + 1), min(max_start, end))
-            for start, end in blocked
-            if end >= lower and start <= max_start + width - 1
-        ])
-        allowed_starts: list[tuple[int, int]] = []
-        cursor = lower
-        for start, end in invalid_starts:
-            if cursor < start:
-                allowed_starts.append((cursor, start - 1))
-            cursor = max(cursor, end + 1)
-        if cursor <= max_start:
-            allowed_starts.append((cursor, max_start))
-
-        available_count = sum(end - start + 1 for start, end in allowed_starts)
+        available_count = tree[1]
         if available_count == 0:
             raise ValueError("Could not draw non-overlapping windows")
-        offset = rng.randrange(available_count)
-        candidate = lower
-        for start, end in allowed_starts:
-            interval_size = end - start + 1
-            if offset < interval_size:
-                candidate = start + offset
-                break
-            offset -= interval_size
-
-        selected_window = (candidate, candidate + width - 1)
-        selected.append(selected_window)
-        blocked = merge_ranges([*blocked, selected_window])
+        start_index = select_start(rng.randrange(available_count))
+        candidate = lower + start_index
+        selected.append((candidate, candidate + width - 1))
+        clear_start_range(
+            1,
+            0,
+            tree_size,
+            max(0, start_index - width + 1),
+            min(start_count, start_index + width),
+        )
 
     return sorted(selected)
 

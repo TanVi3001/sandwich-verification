@@ -1,5 +1,7 @@
 # Seed 20261114 independent screening report
 
+> This report documents the earlier run `20261029T230739Z_5cefbd71` (150 windows x 25 blocks). A separate scan on 2026-11-01 reused RNG seed `20261114` with a later exclusion set and different window design; it is reported separately in [the supplemental scan record](pre-london-supplemental-scans-20261101.md). Neither run overwrites the other.
+
 ## Scan and audit
 
 The no-scope public-RPC scan covered the full pre-Merge block interval using **150 windows x 25 blocks = 3,750 blocks**, collecting **51 Swap logs** in **773 RPC calls**. The structural candidate pool is empty; scope gating was not run and no full-block case was collected. The v6 pilot-pool exclusion list was applied.

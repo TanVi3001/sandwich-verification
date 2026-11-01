@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "bundle": "data/manifests/rpc-candidate-prelondon-supplemental-scans-20261101.tar.gz",
+  "sha256": "b679f6a58b0d65b8048a7c7a9d767a66b26bdecf115d6935cd3dc426fb886b7d",
+  "compressed_bytes": 11083270,
+  "uncompressed_bytes": 408556685,
+  "member_files": 25137,
+  "run_ids": [
+    "20261101T053635Z_public_rpc_v2_2248e970",
+    "20261101T054422Z_public_rpc_v2_2248e970"
+  ],
+  "excluded_prior_manifest_count": 118,
+  "audit_files": [
+    "data/manifests/rpc-candidate-window-overlap-audit-seed20261114.json",
+    "data/manifests/rpc-candidate-window-overlap-audit-seed20261115.json"
+  ],
+  "all_independent_audits_passed": true,
+  "coverage_after_bundle": "2670000/2964165 pre-London blocks; 294165 unscanned",
+  "note": "Each window and raw-file SHA-256 is recorded by the included audit manifests. The bundle includes all prior scan manifests referenced by both runs, both raw scan directories, scanner snapshots, candidate/strata outputs, and source registries.",
+  "restore_command": "tar -xzf data/manifests/rpc-candidate-prelondon-supplemental-scans-20261101.tar.gz -C ."
+}
