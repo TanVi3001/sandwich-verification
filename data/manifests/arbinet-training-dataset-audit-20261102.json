@@ -1,0 +1,145 @@
+{
+  "schema_version": "arbinet-tensor-dataset-audit-v1",
+  "dataset_path": "data\\raw\\external-arbinet-test_dataset.pt",
+  "dataset_sha256": "4186e11d3808c369621b6ef2c0cc3478a0027ab0b03aea82694a61eb87753569",
+  "archive_root": "train_dataset_45000",
+  "source_repository": "https://github.com/etelpmoc/arbinet",
+  "source_commit": "214e20d396e540fd4295c43c7875afbc3511c120",
+  "record_count": 91393,
+  "unique_hash_count": 91393,
+  "duplicate_hash_count": 0,
+  "source_label_counts": {
+    "0": 45689,
+    "1": 45704
+  },
+  "label_storage_types": {
+    "LongStorage": 91393
+  },
+  "block_number_in_dataset": false,
+  "selection_seed": "arbinet-paris-probe-v1",
+  "positive_lookup_sample_size": 12,
+  "positive_lookup_results": [
+    {
+      "tx_hash": "0x6be53530a0af9dcad816a349b92f819103acc6341fa6d933cf62fcbd5224bcbd",
+      "block_number": 15540047,
+      "transaction_index": 24,
+      "sender": "0xB81303C13b348925Dfd8bE7013293D69945C0D99",
+      "to": "0xED77777586D73C58EB4D6BEBDF9c85C2d5F56C2d",
+      "status": "ok",
+      "method": "0x00024f23",
+      "timestamp": "2022-09-15T15:40:47.000000Z"
+    },
+    {
+      "tx_hash": "0x27ad83e5b27ed2e33741ab410cce755ba19b0cc2cfb015d96903b04ebbf44795",
+      "block_number": 15558788,
+      "transaction_index": 12,
+      "sender": "0xB54694DAf0553a58e9dd025DcAd14440d6632845",
+      "to": "0xD7c09E006A2891880331b0F6224071C1e890A98A",
+      "status": "ok",
+      "method": "0xe94ce445",
+      "timestamp": "2022-09-18T06:56:23.000000Z"
+    },
+    {
+      "tx_hash": "0x124ce450db7c3592e6747c5db12653a9b9aacafce7a8f69275a217a868446fdf",
+      "block_number": 15584987,
+      "transaction_index": 72,
+      "sender": "0x47BfF08e143Fb5eB5e401D5Cd41eb99A30Eff6b2",
+      "to": "0xfa6d80aFE0ECf4EA916bBE4871dd6C2A1e1EBF90",
+      "status": "ok",
+      "method": "0x00000000",
+      "timestamp": "2022-09-21T23:22:23.000000Z"
+    },
+    {
+      "tx_hash": "0xcc1ca802d24e098e069bbd67207ed8b990c2d5f9d4f41f886a482533be8b32cd",
+      "block_number": 15562283,
+      "transaction_index": 110,
+      "sender": "0xc4c162e5E2475675cf07f4c851659d0f4266c224",
+      "to": "0xb9aa14b6774dbc9F84B15e7fF659c0dbA0D9ddF5",
+      "status": "ok",
+      "method": "0x3e000000",
+      "timestamp": "2022-09-18T18:41:59.000000Z"
+    },
+    {
+      "tx_hash": "0xf101c91278a7a2b32a123edfcf74c31e8c534ff4ac226b82d1e22cf58ad69430",
+      "block_number": 15545499,
+      "transaction_index": 9,
+      "sender": "0x4F2Cdf8C84571d760519289d6d0714faf1F68f62",
+      "to": "0xD7c09E006A2891880331b0F6224071C1e890A98A",
+      "status": "ok",
+      "method": "0xe94ce445",
+      "timestamp": "2022-09-16T10:10:59.000000Z"
+    },
+    {
+      "tx_hash": "0x842a6f83a1018ed2318bff985791ca5fb904b50d1b6abf68224478d742b14734",
+      "block_number": 15568101,
+      "transaction_index": 9,
+      "sender": "0x5Ebef192e8DC2377361e02f7Df745608c0e52A33",
+      "to": "0xbaDc0dEfAfCF6d4239BDF0b66da4D7Bd36fCF05A",
+      "status": "ok",
+      "method": "IGotRektZ5534023222745275079",
+      "timestamp": "2022-09-19T14:17:35.000000Z"
+    },
+    {
+      "tx_hash": "0xa0ad38aaab661478050d657b7eb4e836b2b7d9961dc0fd74052ab95b7db14190",
+      "block_number": 15566003,
+      "transaction_index": 20,
+      "sender": "0x4425C20D8e84c48AEbEB116cF7b9838D4833f78D",
+      "to": "0xED77777586D73C58EB4D6BEBDF9c85C2d5F56C2d",
+      "status": "ok",
+      "method": "0xb00fb302",
+      "timestamp": "2022-09-19T07:13:11.000000Z"
+    },
+    {
+      "tx_hash": "0xcd32ef4114db97ff199941f3a2c06340dfda784047b40c1e5b3a6538bb2b34a8",
+      "block_number": 15571995,
+      "transaction_index": 126,
+      "sender": "0x8729539b95216E4fdD82957C05766CfeBaf75960",
+      "to": "0x0000000000036414940324055C43E75f56B7d016",
+      "status": "ok",
+      "method": "multicall",
+      "timestamp": "2022-09-20T03:23:59.000000Z"
+    },
+    {
+      "tx_hash": "0x1b1ac37eafa84d2a8bc5ba9b6b5f26c00eb46379bde97a2bc6cc4537427d11fd",
+      "block_number": 15542493,
+      "transaction_index": 128,
+      "sender": "0x0593A1447F14c5b8C6B635d40B1cF8a5e1c0f3d1",
+      "to": "0x0000000000007F150Bd6f54c40A34d7C3d5e9f56",
+      "status": "ok",
+      "method": "0x1002ad27",
+      "timestamp": "2022-09-15T23:57:47.000000Z"
+    },
+    {
+      "tx_hash": "0xe84fc0e5f8c63a8c0178175e4ada637b67ebff6d686b335bdc27e6ad97b31176",
+      "block_number": 15572400,
+      "transaction_index": 267,
+      "sender": "0x49ABd3644e7191F1aBC068e73f5af9b5BD71744c",
+      "to": "0x0000000000304a767881fDcCB30FCEB51f6221e2",
+      "status": "ok",
+      "method": "0x6ce6d6d4",
+      "timestamp": "2022-09-20T04:45:23.000000Z"
+    },
+    {
+      "tx_hash": "0x99739cc26e4106bc54a56f6c79d2dfdaa919c2aeadea0e9a9904d3dea638587b",
+      "block_number": 15544513,
+      "transaction_index": 146,
+      "sender": "0x74067744295a1b9D440E900E1Af660c90150D510",
+      "to": "0x0eae044f00B0aF300500F090eA00027097d03000",
+      "status": "ok",
+      "method": "0x00c101f1",
+      "timestamp": "2022-09-16T06:48:59.000000Z"
+    },
+    {
+      "tx_hash": "0xfef191fb98b01941548ce0bf0caeb4f01c92b8b024e86c39fa1a769c2f4fffef",
+      "block_number": 15563240,
+      "transaction_index": 40,
+      "sender": "0xa0D55532FA467Db182780b6adaf34817EE99054d",
+      "to": "0xD7c09E006A2891880331b0F6224071C1e890A98A",
+      "status": "ok",
+      "method": "0xe94ce445",
+      "timestamp": "2022-09-18T21:55:11.000000Z"
+    }
+  ],
+  "exploratory_only": true,
+  "labels_are_independent_human_ground_truth": false
+}
