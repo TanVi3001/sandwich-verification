@@ -1,0 +1,36 @@
+{
+  "case_id": "RPC14856486_ab75600d",
+  "comparison": {
+    "actual_output_raw": 2372669959104276332,
+    "asset": "ETH",
+    "asset_kind": "NATIVE_ETH",
+    "basis": "Gross native ETH output inferred from canonical Router02: pair Swap output equals pair-to-Router WETH Transfer and subsequent Router WETH Withdrawal; recipient comes from unchanged signed calldata.",
+    "comparable": true,
+    "counterfactual_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "counterfactual_output_raw": 2397842897025639362,
+    "delta_output_percent": "1.06095404566365591334130995993558593932652819581480404685558",
+    "delta_output_raw": 25172937921363030,
+    "independently_checked_balances": false,
+    "original_event_positions": {
+      "swap": 3,
+      "transfer": 1,
+      "withdrawal": 4
+    },
+    "reason_codes": [],
+    "recipient": "0x32cd1f7bdae90b87e9b58d25d2ef7b09f6a9b548",
+    "router_runtime_code_hash": "0xa324bc7db3d091b6f1a2d526e48a9c7039e03b3cc35f7d44b15ac7a1544c11d2"
+  },
+  "inputs_sha256": {
+    "bundle_manifest": "949150b05820613325e2ffa242f0a00e99caabffa9cdf3023de403310dcd0bbd",
+    "case": "42f1b9dee0f885384246875bb008303b8bc0e14528f3a0bf53e4d540c464c57b",
+    "counterfactual_report": "b2f2c20bb46bc24f0bc559fe558364d18538b858f8c6a54de6c5589fdc88bfb2",
+    "original_report": "fc77675ffbcf3ca8977352f8f7b749f91e5d73eafca6d9f233b7d310115be434",
+    "original_witness": "ec455627cdd1d2823142599356002c2f925b7124dd06a2186bef82fb82a3f655",
+    "scope": "b5d1d9a388e1e92d408e96e87e3ea1f90857aa331d9775fc864006ca0a739c07"
+  },
+  "schema_version": 1
+}

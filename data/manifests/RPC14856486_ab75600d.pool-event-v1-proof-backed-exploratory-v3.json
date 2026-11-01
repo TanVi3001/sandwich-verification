@@ -1,0 +1,64 @@
+{
+  "case_id": "RPC14856486_ab75600d",
+  "comparison": {
+    "absolute_method_difference_bps_of_actual_output": 0.0,
+    "actual_output_raw": "2372669959104276332",
+    "amount_out_min_raw": "2372665546606870149",
+    "amount_out_min_status_disagrees": false,
+    "effect_direction_disagrees": false,
+    "full_evm_effect_raw": "25172937921363030",
+    "full_evm_remove_output_raw": "2397842897025639362",
+    "material_disagreement": false,
+    "materiality_threshold_bps": 100,
+    "method_difference_raw": "0",
+    "output_asset": "ETH",
+    "pool_event_effect_raw": "25172937921363030",
+    "pool_event_remove_output_raw": "2397842897025639362"
+  },
+  "confirmatory_eligible": false,
+  "confirmatory_exclusion_reason": "Post-hoc feasibility case; regenerated the missing scoped-output artifact from preserved, checksum-linked replay inputs.",
+  "inputs_sha256": {
+    "case": "42f1b9dee0f885384246875bb008303b8bc0e14528f3a0bf53e4d540c464c57b",
+    "original_report": "fc77675ffbcf3ca8977352f8f7b749f91e5d73eafca6d9f233b7d310115be434",
+    "parent_reserves": "91699b2b6b102ccd4d64000e45ee5bec7f6b6d060eb6983e176fb33398caaa65",
+    "removal_report": "b2f2c20bb46bc24f0bc559fe558364d18538b858f8c6a54de6c5589fdc88bfb2",
+    "scope": "b5d1d9a388e1e92d408e96e87e3ea1f90857aa331d9775fc864006ca0a739c07",
+    "scoped_output": "cb65af61f3b67b8a12828dfad768a868909f7169abc615aaf8509f64773cf61e",
+    "script": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+    "victim_prefix_audit": null
+  },
+  "limitations": [
+    "Pool-only baseline holds observed pair inputs for retained pre-victim swaps fixed.",
+    "No router, callback, token, nonce, funding, gas, or whole-block execution is modeled.",
+    "Do not interpret output disagreement as victim economic loss or sandwich proof."
+  ],
+  "model": "pool-event-v1",
+  "original_replay_check": {
+    "matched_original_required": true,
+    "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+    "reproduced_victim_output_raw": "2372669959104276332",
+    "target_pair_swaps_through_victim": 2
+  },
+  "parent_reserves": {
+    "proof_metadata": {
+      "proof_artifact": "data/raw/20261029T133659Z_RPC14856486_ab75600d_parent_reserves/eth_getProof.json",
+      "proof_sha256": "abb36648acc8818c493436c92d425e18ca6ba443bbb41e5d11e77cf48cfc3002",
+      "proof_verifier": "sandwich_verification.replay.witness.Witness.proof; HexaryTrie EIP-1186 verification",
+      "storage_slot": "0x8"
+    },
+    "proof_verified": true,
+    "reserve0": "301319505841199330484",
+    "reserve1": "435010627317399560244528",
+    "source": "parent-storage-proof"
+  },
+  "parent_state_root": "0xfcabae22b27735a7dd6012b0c0e7b087cabc9361fc9bfdeaff832b1064d2e24e",
+  "pool": "0x3da1313ae46132a397d90d95b1424a9a7e3e0fce",
+  "schema_version": 1,
+  "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+  "victim_horizon": {
+    "comparable": true,
+    "first_invalid_original_index": null,
+    "full_block_branch_valid": true,
+    "horizon": "full_valid_block_victim_step"
+  }
+}
