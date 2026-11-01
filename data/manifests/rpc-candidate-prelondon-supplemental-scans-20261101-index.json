@@ -1,21 +1,23 @@
 {
   "schema_version": 1,
   "bundle": "data/manifests/rpc-candidate-prelondon-supplemental-scans-20261101.tar.gz",
-  "sha256": "b679f6a58b0d65b8048a7c7a9d767a66b26bdecf115d6935cd3dc426fb886b7d",
-  "compressed_bytes": 11083270,
-  "uncompressed_bytes": 408556685,
-  "member_files": 25137,
+  "sha256": "a26b2236ffa976f7c35a8711bcbd2113f084d100308ece7ed97391fb3b7e2733",
+  "compressed_bytes": 11647486,
+  "uncompressed_bytes": 426097410,
+  "member_files": 27644,
   "run_ids": [
     "20261101T053635Z_public_rpc_v2_2248e970",
-    "20261101T054422Z_public_rpc_v2_2248e970"
+    "20261101T054422Z_public_rpc_v2_2248e970",
+    "20261101T055445Z_public_rpc_v2_2248e970"
   ],
-  "excluded_prior_manifest_count": 118,
+  "excluded_prior_manifest_count": 119,
   "audit_files": [
     "data/manifests/rpc-candidate-window-overlap-audit-seed20261114.json",
-    "data/manifests/rpc-candidate-window-overlap-audit-seed20261115.json"
+    "data/manifests/rpc-candidate-window-overlap-audit-seed20261115.json",
+    "data/manifests/rpc-candidate-window-overlap-audit-seed20261116.json"
   ],
   "all_independent_audits_passed": true,
-  "coverage_after_bundle": "2670000/2964165 pre-London blocks; 294165 unscanned",
-  "note": "Each window and raw-file SHA-256 is recorded by the included audit manifests. The bundle includes all prior scan manifests referenced by both runs, both raw scan directories, scanner snapshots, candidate/strata outputs, and source registries.",
+  "coverage_after_bundle": "2695000/2964165 pre-London blocks; 269165 unscanned",
+  "note": "Each window and raw-file SHA-256 is recorded by the included audit manifests. The bundle includes all prior scan manifests referenced by the three runs, all raw scan files and checkpoints, scanner snapshots, candidate/strata outputs, and scope registries.",
   "restore_command": "tar -xzf data/manifests/rpc-candidate-prelondon-supplemental-scans-20261101.tar.gz -C ."
 }
