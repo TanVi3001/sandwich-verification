@@ -1,0 +1,26 @@
+{
+  "block_hash": "0xb19becbc0737199da20cd200b46383fb6f694f6c1b5cf70d1a208f57cfbbf8ec",
+  "block_number": 11594733,
+  "candidate_source": "Ethereum mainnet execution-layer Swap logs via public read-only JSON-RPC",
+  "case_id": "RPC11594733_208ad30e",
+  "case_source_path": "data/manifests/rpc-candidate-pool-20261101T042444Z_5fcf5c8e.jsonl",
+  "case_source_sha256": "77d654e136ed3cad32aa000ec03b3b33904b57be05640378a966dc5a0942436a",
+  "chain_id": 1,
+  "hardfork": "MuirGlacier pre-Merge",
+  "intervention_spec_version": "remove-suspects-v1",
+  "kind": "ETHEREUM_SEED",
+  "note": "Primary stratum background_same_pool_swap (outer_bracket_has_other_pool_swaps); candidate generated from three or more same-pair Swap events and a successful Uniswap V2 Router02 one-hop exact-input call. Front/back are deterministic outer-bracketing hypotheses, not attack labels, ownership, or intent.",
+  "parent_hash": "0xdb9941d3c6f43f443a288441abc1c8f75797a2a95fb297ac73f79b0aee5dd091",
+  "parent_state_root": "0x760f77cd61e457f685328af03760ab283ce077ef09d6082b7488f4b8f7e166d6",
+  "pool": "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+  "sampling_group": "pre_london_exploratory",
+  "scope_path": "data/manifests/RPC11594733_208ad30e.scope.json",
+  "scope_sha256": "522c2d165113e302ef3022e61931675c6cbfb9e2f24b43323a4da9f5af48de48",
+  "scope_verified": false,
+  "source_commit": "scanner_sha256:5fcf5c8e30f9c6b028fedbd5281ff373691d8d363758b5f180dbe60b8eb58d7c",
+  "suspected_attacker_txs": [
+    "0x49d5196b47ed6573c952f2d9e43d917b07bc358a21f57fdd0bfbd668263e3c93",
+    "0x51ed4c1b9151cbd7563cf95aff68b21451c36f836a089a2578fa05ee5666fc5d"
+  ],
+  "victim_tx": "0x208ad30e1248da7433bc1cfca2fe1fcb8b9b46c80b1ef64ca09c8cd04a1757b3"
+}

@@ -1,0 +1,26 @@
+{
+  "block_hash": "0xb19becbc0737199da20cd200b46383fb6f694f6c1b5cf70d1a208f57cfbbf8ec",
+  "block_number": 11594733,
+  "case_id": "RPC11594733_208ad30e",
+  "confirmatory_status": "EXPLORATORY_OUTCOME_SEEN_EXCLUDE_FROM_CONFIRMATORY",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "run": "artifacts/runs/20261101T043701381850Z_evm_remove_suspects_bf1f9765",
+    "victim_output_comparable": true
+  },
+  "parent_hash": "0xdb9941d3c6f43f443a288441abc1c8f75797a2a95fb297ac73f79b0aee5dd091",
+  "parent_state_root": "0x760f77cd61e457f685328af03760ab283ce077ef09d6082b7488f4b8f7e166d6",
+  "pool": "0x3a8efedc16fe1a420fb1792d4392b882993aa3af",
+  "primary_stratum": "background_same_pool_swap",
+  "scope": {
+    "sidecar": "data/manifests/RPC11594733_208ad30e.scope.json",
+    "status": "SCOPE_VERIFIED"
+  },
+  "selection_note": "Feasibility extension after repeated seed scans; outcomes were inspected before comparator and economics. Exclude from confirmatory analyses.",
+  "suspect_role_hashes_unlabeled": [
+    "0x49d5196b47ed6573c952f2d9e43d917b07bc358a21f57fdd0bfbd668263e3c93",
+    "0x208ad30e1248da7433bc1cfca2fe1fcb8b9b46c80b1ef64ca09c8cd04a1757b3",
+    "0x51ed4c1b9151cbd7563cf95aff68b21451c36f836a089a2578fa05ee5666fc5d"
+  ],
+  "victim_tx": "0x208ad30e1248da7433bc1cfca2fe1fcb8b9b46c80b1ef64ca09c8cd04a1757b3"
+}

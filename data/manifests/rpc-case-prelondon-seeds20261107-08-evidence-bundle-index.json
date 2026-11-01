@@ -1,0 +1,17 @@
+{
+  "bundle": "data/manifests/rpc-case-prelondon-seeds20261107-08-evidence-bundle.tar.gz",
+  "case_ids": [
+    "RPC11594733_208ad30e",
+    "RPC11111425_265f9924"
+  ],
+  "compressed_bytes": 43758961,
+  "coverage": "Raw scans, all prior scan manifests named by the seed 20261108 run, selection inputs, direct-overlap sources, scope/replay/economics/proof/comparator artifacts, code snapshots, and checksummed replay reports.",
+  "covered_prior_holdout_jsonl_sources": 64,
+  "covered_scan_exclusion_manifests": 110,
+  "member_files": 10907,
+  "note": "Run the recorded window audits after extraction to verify manifest and raw-file hashes. Post-hoc cases remain excluded from confirmatory analysis.",
+  "restore_command": "tar -xzf data/manifests/rpc-case-prelondon-seeds20261107-08-evidence-bundle.tar.gz -C .",
+  "schema_version": 1,
+  "sha256": "57b935d32791231591bb4fffb4181d935e91a8ba3bfb0972fe8a151f7009eb6d",
+  "uncompressed_bytes": 423501952
+}

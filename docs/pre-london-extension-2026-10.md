@@ -1,6 +1,6 @@
 # Pre-London exploratory acquisition extension — 2026-10-30
 
-Status: **ONE EXPLORATORY CASE COMPLETED THROUGH ORIGINAL, COUNTERFACTUAL, ECONOMICS, AND COMPARATOR REPLAY.** This extension covers a historical interval omitted from the project's existing public-RPC scan manifests. It is a separate exploratory source arm; it does not modify the frozen holdout protocol or its denominators.
+Status: **THREE EXPLORATORY CASES HAVE COMPLETED THE AVAILABLE SCOPE/REPLAY PIPELINE.** This extension covers a historical interval omitted from the project's existing public-RPC scan manifests. It is a separate exploratory source arm; it does not modify the frozen holdout protocol or its denominators.
 
 ## Why this interval is eligible
 
@@ -91,4 +91,16 @@ The run manifests, raw logs, audits, scanner snapshots, and pool exclusions are 
 
 Seed `20261106` sampled 5,000 more disjoint 100-block windows (500,000 blocks), collected 5,808 Swap logs, and used 7,903 RPC calls. It produced zero structural candidates. The independent audit passed all checks, verified 30,500 prior windows, and found zero cross-scan overlap. Scope remained disabled; there was no case to scope-gate or replay.
 
-The pre-London sample union now covers **1,470,000 of 2,964,165 blocks**, with 1,494,165 unsampled. This total is search coverage under the current registry and structural rule, not a prevalence estimate. The [seed 20261106 evidence bundle](../data/manifests/rpc-candidate-prelondon-seed20261106-bundle.tar.gz) has 5,011 members and SHA-256 `e6b7e1307e1663e2e659438f8f0ea4e01723dac9e27bc73e5d797f8ab812c4fb`.
+The pre-London sample union then covered **1,470,000 of 2,964,165 blocks**, with 1,494,165 unsampled. This was search coverage under the current registry and structural rule, not a prevalence estimate. The [seed 20261106 evidence bundle](../data/manifests/rpc-candidate-prelondon-seed20261106-bundle.tar.gz) has 5,011 members and SHA-256 `e6b7e1307e1663e2e659438f8f0ea4e01723dac9e27bc73e5d797f8ab812c4fb`.
+
+## Independent scan and two replayed cases - seeds 20261107-20261108
+
+Seeds `20261107` and `20261108` each sampled 5,000 disjoint 50-block windows (250,000 blocks). Seed 20261107 collected 2,933 `Swap` logs and one `background_same_pool_swap` candidate; its window audit passed against 35,500 prior windows. The frame selected one component; the direct overlap check found no exact block/pool/signer/transaction identity in 62 other archived holdout JSONL files (313 rows). Its scope gate passed.
+
+`RPC11594733_208ad30e` matched the complete original replay (214/214) before its valid full-block remove-suspects branch ran. Victim-boundary balances and gas reconciled. Parent slot-8 proof verified the pool reserves. The scoped victim output increased by 6.7032% raw units in the removal branch. The proof-backed pool-event model estimated a 3,419.62 bps different effect; both methods agreed on effect direction and `amountOutMin` outcome. The difference is exploratory evidence about the narrow fixed-input model, not a conclusion about harm or attack attribution. See the [case report](pre-london-case-20261107.md).
+
+Seed 20261108 collected 2,919 `Swap` logs and one `disagreement_revert_ambiguous` candidate. The window audit passed against 45,500 prior windows. One component remained after the frame and prior-selection filters; a direct overlap check over 64 other holdout JSONL files (315 rows) found zero exact identity overlap. Scope passed for canonical V2 and a one-hop exact-input UNI/LINK victim.
+
+`RPC11111425_265f9924` matched the complete original block (385/385) before a valid full-block removal branch ran. Victim-boundary balances and gas reconciled. The victim output increased by 1.9818% raw LINK units; the proof-backed pool-event model matched the EVM output and effect exactly (0 bps). This post-hoc match does not establish model equivalence. See the [case report](pre-london-case-20261108.md).
+
+The cumulative pre-London sample now covers **1,970,000 of 2,964,165 block positions** (994,165 unsampled). The updated [12-case descriptive aggregate](../data/manifests/pool-event-v1-feasibility-aggregate-refresh-20261101.json) contains 10 exact matches, 2 nonzero differences, one above the 100 bps threshold, one direction disagreement, no `amountOutMin` status disagreements, and zero confirmatory effective cases. Both new cases are post-hoc and explicitly excluded from confirmation. The 385-primary, 291-external, and 169-effective-comparator goals and the two-reviewer blind-label requirement remain unmet. The full [seed 20261107-08 evidence bundle](../data/manifests/rpc-case-prelondon-seeds20261107-08-evidence-bundle.tar.gz) has 10,907 members and SHA-256 `57b935d32791231591bb4fffb4181d935e91a8ba3bfb0972fe8a151f7009eb6d`; see its [index](../data/manifests/rpc-case-prelondon-seeds20261107-08-evidence-bundle-index.json) and [final automated audit](../data/manifests/rpc-prelondon-seeds20261107-08-final-audit.json). See the [current status](project-status-2026-11-01.md).

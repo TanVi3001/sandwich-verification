@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0x7814978a2c5ce2222d135444434f9fa953a0ff90fb8e76945f3443e59e70ac46",
+  "case_id": "RPC11111425_265f9924",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0x9b2662dc8b80b0fe79310ad316b943cb5bb15e8b",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "pair_token1": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "parent_state_root": "0x8958e2108c10ace66226d83a85fc09f9a957f3ea6013bc38fa874b8f38c689fe",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984": {
+          "expected_runtime_code_hash": "0xdeba17f16fdba566b45d8019575e068625403cc6986fa17ceadd6edf08aa0868",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Reviewed standard UNI transfer implementation; exact amount movement, no transfer fee."
+        },
+        "0x514910771af9ca656af840dff83e8264ecf986ca": {
+          "expected_runtime_code_hash": "0x77c633ba07c8cb94cd4864092fd8b31e31cf9d065f6fb6acf617298bc0008785",
+          "source_snapshot_sha256": "10e5c795ad273055b32b38c4ebd1c7b889d25d42201fa090e00e4b73184ae4d2",
+          "transfer_review": "LINK transfer applies validRecipient checks (zero/self), then inherited BasicToken balance subtraction/addition and Transfer event. No fee or callback on ordinary transfer; transferAndCall is a separate selector not used by Router02 exact-input calls."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984": "0xdeba17f16fdba566b45d8019575e068625403cc6986fa17ceadd6edf08aa0868",
+        "0x514910771af9ca656af840dff83e8264ecf986ca": "0x77c633ba07c8cb94cd4864092fd8b31e31cf9d065f6fb6acf617298bc0008785"
+      },
+      "token_source_references": {
+        "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984": "https://etherscan.io/address/0x1f9840a85d5af5bf1d1762f925bdaddc4201f984#code",
+        "0x514910771af9ca656af840dff83e8264ecf986ca": "https://sourcify.dev/server/v2/contract/1/0x514910771af9ca656af840dff83e8264ecf986ca?fields=all"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "erc20_transfer",
+      "victim_output_raw": "131119889960354559570",
+      "victim_receipt_status": 1,
+      "witness_path": "data\\raw\\20261101T044507Z_public_rpc_v2_5fcf5c8e\\RPC11111425_265f9924.witness.json",
+      "witness_sha256": "37676e10b1769bdc71ec4527bebc14a969a9acfddeb6c0a0590cd64884da4472"
+    },
+    "scope_result_path": "data/manifests/rpc-candidate-scope-20261101T044808Z_5fcf5c8e.jsonl",
+    "scope_result_sha256": "ea3a5492a29d278cd12816ad6d6c370924caa58e6345dc5fac7aa18dbfc36deb"
+  },
+  "parent_hash": "0x9d5184f3f9adb1448922ed085360d898d568f7e76d94abe90c7ecebd8d9ca45d",
+  "parent_state_root": "0x8958e2108c10ace66226d83a85fc09f9a957f3ea6013bc38fa874b8f38c689fe",
+  "qualification": "Source/runtime transfer review plus parent-root code proof and observed victim Transfer output; suspect hashes remain analyst hypotheses.",
+  "scope_verified": true
+}
