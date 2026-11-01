@@ -46,6 +46,12 @@ The corrected evidence is in the [scope run manifest](../data/manifests/rolling-
 
 Fifteen additional canonical token contracts were collected from Sourcify API v2 and archived with complete source files, compiler metadata, on-chain runtime snapshots, Keccak runtime hashes, and per-file SHA-256 values. Source/runtime identity was confirmed against the public BlastAPI Ethereum endpoint during collection. The archived contract manifests are under `data/research/token-sources/sourcify-*/`; the full decision/hash index is the [batch source/runtime review manifest](../data/manifests/token-source-runtime-review-expansion-20261029.json), and the allowlist additions are recorded in registry version `2026-10-29.5`.
 
+## SHIB/USDT follow-up — 2026-11-01
+
+SHIB was reviewed for the pinned Rolling in the Shadows shard 3 screen and added to registry version `2026-11-01.1` after the archived source and runtime matched and the ordinary transfer path was checked. The full evidence is in the [source/runtime index](../data/manifests/token-source-runtime-review-20261101T061025Z.json) and [screening disposition](../data/manifests/token-source-runtime-screening-shard3-20261101.json). This is a token-level allowlist decision; every candidate still needs parent-state code proofs and scope verification.
+
+USDT was also reviewed and remains excluded: its source includes configurable transfer fees, pause/blacklist controls, and a replaceable transfer path, which violates the frozen ordinary-transfer rule. Its source and runtime snapshots are archived beside SHIB. These reviews did not produce a newly eligible shard 3 case after component leakage checks.
+
 Four tokens qualified for candidate generation after transfer-path inspection:
 
 | Token | Decision and transfer-path evidence |

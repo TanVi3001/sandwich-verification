@@ -1,0 +1,29 @@
+{
+  "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+  "compiler": "0.4.18+commit.9cf6e910",
+  "contract": "TetherToken.sol:TetherToken",
+  "metadata_path": "data/research/token-sources/sourcify-usdt-20261101T061025Z/metadata.json",
+  "metadata_sha256": "1899a5dcb8a6d2728cb9ec5486eae08244cf004b4d13bae34c5553faaf8bbd56",
+  "name": "Tether USD (USDT)",
+  "runtime_code_hash": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-usdt-20261101T061025Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "8e84588800acb45616ec10a449adac402233867474a1fe779239f4ddfcd1856f",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 11032,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 14888,
+      "original_name": "TetherToken.sol",
+      "path": "data/research/token-sources/sourcify-usdt-20261101T061025Z/sources/TetherToken.sol",
+      "sha256": "36bf0b5747dfe7f79a03c9bc09af63e93e352d3c61199fbf025fd2c962b485f8"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xdac17f958d2ee523a2206206994597c13d831ec7?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T13:56:23Z"
+}

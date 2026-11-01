@@ -1,0 +1,34 @@
+{
+  "bundle": "data/raw/20261101T061218409473Z_RIS_0cb170020b04_4f97f0e4_f78b6448",
+  "case_id": "RIS_0cb170020b04_4f97f0e4",
+  "collection_issues": [],
+  "collection_status": "PARTIAL",
+  "counterfactual_reason_codes": [
+    "PROTOCOL_INVALID"
+  ],
+  "counterfactual_replay_status": "INCONCLUSIVE",
+  "counterfactual_report_sha256": "93823fc82d180c8726dfedc8cf5d742e3442e88a2dd1ab49d37abb9d41f56a91",
+  "counterfactual_run": "artifacts/runs/20261101T062317145150Z_evm_remove_suspects_8549c9c9",
+  "counterfactual_victim_output_comparison": null,
+  "created_at_utc": "2026-11-01T06:23:22.698782+00:00",
+  "full_block_requested": true,
+  "original_compared_transactions": 230,
+  "original_comparison": true,
+  "original_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_report_sha256": "f740ea834af233f049f2aca6c02f6771bcfd3699c8cd192412021975f0fa75ab",
+  "original_run": "artifacts/runs/20261101T061226804272Z_evm_original_f3bdf76a",
+  "pool_path": "data/manifests/holdout-external-shard3-20261101-20261101T061149Z-pool.jsonl",
+  "pool_sha256": "eb6a54b092cb4eb6a4c45b1d72633ff335a24f37961ce77c97a97e76cc2e51e3",
+  "rpc_calls_after_collection": 13,
+  "rpc_calls_after_original": 1265,
+  "rpc_calls_total": 1266,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_path": "data/manifests/holdout-external-shard3-20261101-20261101T061149Z-scope.jsonl",
+  "scope_sha256": "fdb503259a9c47bfe2723061d53e8c1d310978b08281f88d78315d5b6e120a39",
+  "scope_sidecar": "data/manifests/RIS_0cb170020b04_4f97f0e4.scope.json",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "ORIGINAL_REPLAY_FINISHED"
+}

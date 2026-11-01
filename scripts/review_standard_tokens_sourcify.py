@@ -42,6 +42,8 @@ TOKENS = {
     "crv": ("0xd533a949740bb3306d119cc777fa900ba034cd52", "Curve DAO Token (CRV)"),
     "zrx": ("0xe41d2489571d322189246dafa5ebde1f4699f498", "0x Protocol Token (ZRX)"),
     "bat": ("0x0d8775f648430679a709e98d2b0cb6250d2887ef", "Basic Attention Token (BAT)"),
+    "shib": ("0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce", "Shiba Inu (SHIB)"),
+    "usdt": ("0xdac17f958d2ee523a2206206994597c13d831ec7", "Tether USD (USDT)"),
 }
 
 

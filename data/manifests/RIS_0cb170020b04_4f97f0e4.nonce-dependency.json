@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "bundle": "data\\raw\\20261101T061218409473Z_RIS_0cb170020b04_4f97f0e4_f78b6448",
+    "counterfactual_report_sha256": "93823fc82d180c8726dfedc8cf5d742e3442e88a2dd1ab49d37abb9d41f56a91",
+    "counterfactual_run": "artifacts\\runs\\20261101T062317145150Z_evm_remove_suspects_8549c9c9",
+    "original_report_sha256": "f740ea834af233f049f2aca6c02f6771bcfd3699c8cd192412021975f0fa75ab",
+    "original_run": "artifacts\\runs\\20261101T061226804272Z_evm_original_f3bdf76a",
+    "scope_results": "data\\manifests\\holdout-external-shard3-20261101-20261101T061149Z-scope.jsonl",
+    "scope_results_sha256": "fdb503259a9c47bfe2723061d53e8c1d310978b08281f88d78315d5b6e120a39",
+    "witness_sha256": "f89587c415056b9d4976b8b6c440cf2c94aeeb7a994a6aa58631e0e3c21cc05d"
+  },
+  "case_id": "RIS_0cb170020b04_4f97f0e4",
+  "counterfactual_full_block_status": "INCONCLUSIVE",
+  "limitations": [
+    "One exploratory case is not a rate estimate or powered stratum result.",
+    "A nonce gap after a successful victim invalidates the full-block branch but leaves only a prefix comparison.",
+    "The output delta is log-derived gross routed asset output (native ETH is inferred from Router02 WETH Withdrawal), not total economic harm or a sandwich label."
+  ],
+  "nonce_dependency": {
+    "accepted_same_sender_transactions": 0,
+    "dependency": true,
+    "executed_prefix_transactions": 109,
+    "expected_nonce": 96353,
+    "failing_original_index": 111,
+    "failing_tx_hash": "0x8f6b7a174cf7098f735b67c17aacd849ea27fd08d0540e348854c34ee0e99770",
+    "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+    "missing_nonce_values": [],
+    "parent_nonce": 96353,
+    "parent_state_root": "0x04b29ba2caede0273c191dcac9c4e3a15fee9eab1cff2d11b6cfcd1e0dcda589",
+    "removed_same_sender": [
+      {
+        "index": 8,
+        "nonce": 96353,
+        "tx_hash": "0xfcbad129a297c0bfcbd07901830cc4ae3fc60ae77515ba8c35a5f940264fd9d0"
+      }
+    ],
+    "sender": "0xdd07249e403979bd79848c27aa5454c7e66bdee7",
+    "signed_nonce": 96354
+  },
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "scope_status": "SCOPE_VERIFIED",
+  "source_arm": "external_candidate",
+  "stratum": "background_same_pool_swap",
+  "victim_horizon": {
+    "comparable": false,
+    "reason": "VICTIM_NOT_PRESENT_OR_SUCCESSFUL_ON_BOTH_PREFIXES"
+  }
+}

@@ -174,7 +174,7 @@ The completed-case target, exact power calculation, annotation protocol, and cur
 
 ## External-shard screening and nonce dependency
 
-`screen_external_rolling_shard.py` verifies a pinned candidate shard, excludes pilot-linked blocks/accounts/pools/hashes, forms connected components, samples within registry-eligible components with a fixed seed, and applies the parent-state scope gate. It writes separate source-keyed selection and scope manifests. Example for the second pinned Rolling-in-the-Shadows shard:
+`screen_external_rolling_shard.py` verifies a pinned candidate shard, excludes pilot-linked blocks/accounts/pools/hashes, and accepts repeated `--prior-selection` inputs plus a pool-exclusion JSON via `--exclude-pools`. It expands matching `<stem>-audit.jsonl` component files; for earlier Rolling selections lacking those audits, it reconstructs selected external components from pinned shards 1 and 2. It then forms connected components, samples within registry-eligible components with a fixed seed, and applies the parent-state scope gate. The summary records every source hash, overlap count, missing audit, and reconstruction limitation. It writes separate source-keyed selection and scope manifests. Example for the second pinned Rolling-in-the-Shadows shard:
 
 ```powershell
 uv run python scripts/screen_external_rolling_shard.py `
@@ -183,6 +183,8 @@ uv run python scripts/screen_external_rolling_shard.py `
   --seed 20261029 `
   --prefix holdout-external-shard2-20261029
 ```
+
+For later shards, pass every prior selection manifest and the frozen pool exclusion list; repeat `--prior-selection` once per file. A completed run with this stricter leakage frame is documented in [`rolling-in-the-shadows-shard3-screening-20261101.md`](../docs/rolling-in-the-shadows-shard3-screening-20261101.md) and its final summary. A selection generated without all earlier components is exploratory and must not be counted as an independent holdout.
 
 After a scope pass and matched original replay, run the remove-suspects branch; only then audit nonce dependency. A scope pass or an original replay failure alone never authorizes the counterfactual.
 

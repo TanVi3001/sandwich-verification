@@ -1,0 +1,23 @@
+{
+  "case_id": "RIS_0cb170020b04_4f97f0e4",
+  "comparison": {
+    "actual_output_raw": null,
+    "comparable": false,
+    "counterfactual_output_raw": null,
+    "delta_output_raw": null,
+    "detail": "A checksummed post-victim nonce-gap audit is required",
+    "independently_checked_balances": false,
+    "reason_codes": [
+      "INVALID_PREFIX_AUDIT"
+    ]
+  },
+  "inputs_sha256": {
+    "bundle_manifest": "65220075b2fef646bb73bbdd975ab03b54ced94501efff50139b64e4eb1fa418",
+    "counterfactual_report": "93823fc82d180c8726dfedc8cf5d742e3442e88a2dd1ab49d37abb9d41f56a91",
+    "nonce_audit": "81b22d8496cf3cca657c0834876aea5be7390819f358ea6a8604e7b73f556663",
+    "original_report": "f740ea834af233f049f2aca6c02f6771bcfd3699c8cd192412021975f0fa75ab",
+    "original_witness": "f89587c415056b9d4976b8b6c440cf2c94aeeb7a994a6aa58631e0e3c21cc05d",
+    "scope": "362a9d832bc97cc72b8aa9905af76c254423f03151a740cb1cbd1e70ea284d35"
+  },
+  "schema_version": 1
+}

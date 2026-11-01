@@ -1,0 +1,71 @@
+{
+  "chain_id": 1,
+  "created_at_utc": "2026-11-01T06:10:28.444603+00:00",
+  "review_limitation": "Source semantics were manually reviewed; each research candidate still needs parent-state code proof and protocol scope review.",
+  "runtime_rpc": "https://eth-mainnet.public.blastapi.io",
+  "source": "Sourcify API v2 full contract response",
+  "tokens": [
+    {
+      "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "compiler": "0.5.0+commit.1d4f565a",
+      "contract": "TokenMintERC20Token.sol:TokenMintERC20Token",
+      "manifest_path": "data/research/token-sources/sourcify-shib-20261101T061025Z/manifest.json",
+      "manifest_sha256": "6685312bd2be1cf33e53d59d3b0b9e8047c2556e01a2b683061a94a6d9bdcfdf",
+      "metadata_path": "data/research/token-sources/sourcify-shib-20261101T061025Z/metadata.json",
+      "metadata_sha256": "639ed1c28d5c862e64026f428aa753bfc2ceac1f18b17e479a3e6225121bedf0",
+      "name": "Shiba Inu (SHIB)",
+      "runtime_code_hash": "0xd0caa0f9bc744c523933d44e6d8d07f868803d10bf16c8129e12f670296175ad",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-shib-20261101T061025Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "537f84a0acca3f0a1c66b87135b57bf3427808466abdd3dc2e8fef5453ee8a77",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4809,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 16712,
+          "original_name": "TokenMintERC20Token.sol",
+          "path": "data/research/token-sources/sourcify-shib-20261101T061025Z/sources/TokenMintERC20Token.sol",
+          "sha256": "bbb4839ed97ca7189f416fab4f05f258e6caba4adc0a6487f19af6662288e9d4"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2025-06-23T09:01:15Z"
+    },
+    {
+      "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "compiler": "0.4.18+commit.9cf6e910",
+      "contract": "TetherToken.sol:TetherToken",
+      "manifest_path": "data/research/token-sources/sourcify-usdt-20261101T061025Z/manifest.json",
+      "manifest_sha256": "51022ee0ba2c0080cfb25dd17ba045c4194f144aa96958a429ce31b78fc79adc",
+      "metadata_path": "data/research/token-sources/sourcify-usdt-20261101T061025Z/metadata.json",
+      "metadata_sha256": "1899a5dcb8a6d2728cb9ec5486eae08244cf004b4d13bae34c5553faaf8bbd56",
+      "name": "Tether USD (USDT)",
+      "runtime_code_hash": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-usdt-20261101T061025Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "8e84588800acb45616ec10a449adac402233867474a1fe779239f4ddfcd1856f",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 11032,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 14888,
+          "original_name": "TetherToken.sol",
+          "path": "data/research/token-sources/sourcify-usdt-20261101T061025Z/sources/TetherToken.sol",
+          "sha256": "36bf0b5747dfe7f79a03c9bc09af63e93e352d3c61199fbf025fd2c962b485f8"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xdac17f958d2ee523a2206206994597c13d831ec7?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T13:56:23Z"
+    }
+  ]
+}

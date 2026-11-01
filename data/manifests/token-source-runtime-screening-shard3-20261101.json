@@ -1,0 +1,39 @@
+{
+  "added_to_registry": [
+    {
+      "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "name": "Shiba Inu (SHIB)",
+      "runtime_code_hash": "0xd0caa0f9bc744c523933d44e6d8d07f868803d10bf16c8129e12f670296175ad",
+      "source_manifest": "data/research/token-sources/sourcify-shib-20261101T061025Z/manifest.json",
+      "source_manifest_sha256": "6685312bd2be1cf33e53d59d3b0b9e8047c2556e01a2b683061a94a6d9bdcfdf",
+      "symbol": "SHIB",
+      "transfer_review": "Ordinary transfer and transferFrom move the exact amount; no fee, pause, blacklist, or transfer hook."
+    }
+  ],
+  "created_at_utc": "2026-11-01T06:10:28Z",
+  "registry_version": "2026-11-01.1",
+  "status": "SCREENED_WITH_REGISTRY_UPDATE",
+  "token_scope_registry_path": "data/manifests/token-scope-registry.json",
+  "token_scope_registry_sha256": "2f9a615c1f609cbd2bc4797679906bf6ac53e9def2e94e68dab25859fcf8ae4a",
+  "tokens": [
+    {
+      "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      "name": "Tether USD (USDT)",
+      "reason": "Verified TetherToken source computes transfer fee from owner-set basisPointsRate and maximumFee, gates transfer/transferFrom on pause and blacklist state, and can forward calls to an upgraded token. This violates the frozen ordinary-transfer rule even though the initial fee variables are zero.",
+      "reason_codes": [
+        "DYNAMIC_TRANSFER_FEE",
+        "ADMIN_PAUSE",
+        "BLACKLIST",
+        "UPGRADEABLE_TRANSFER_PATH"
+      ],
+      "runtime_code_hash": "0xb44fb4e949d0f78f87f79ee46428f23a2a5713ce6fc6e0beb3dda78c2ac1ea55",
+      "source_manifest": "data/research/token-sources/sourcify-usdt-20261101T061025Z/manifest.json",
+      "source_manifest_sha256": "51022ee0ba2c0080cfb25dd17ba045c4194f144aa96958a429ce31b78fc79adc",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xdac17f958d2ee523a2206206994597c13d831ec7?fields=all",
+      "source_verified_at": "2024-08-08T13:56:23Z",
+      "symbol": "USDT"
+    }
+  ],
+  "token_scope_registry_sha256_at_screen": "6c40ec1840d0af32e6260a8b244bd2163d635f4058f57b7cb38694efa5bc5887",
+  "registry_bytes_updated_after_screen_note": "The reviewed registry values are unchanged; the checked-in file was reserialized with CRLF to preserve repository line-ending policy. token_scope_registry_sha256_at_screen records the exact bytes used during screening."
+}
