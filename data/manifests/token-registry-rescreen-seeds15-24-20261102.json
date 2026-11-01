@@ -1,0 +1,1273 @@
+{
+  "schema_version": "token-registry-rescreen-seeds15-24-v1",
+  "created_at_utc": "2026-11-01T21:47:40.532359+00:00",
+  "classification": "POST_HOC_RESCREEN_OF_PREVIOUSLY_INSPECTED_BLOCKS_NOT_HOLDOUT",
+  "registry_old": {
+    "version": "2026-11-01.3",
+    "sha256": "72f80bbfad371d6f46fb426c2375dc63c2e4f1d4c2856a560947391f08b7059a",
+    "token_count": 29
+  },
+  "registry_new": {
+    "version": "2026-11-01.4",
+    "sha256": "04f59dd66c0053adadc91740603fcb39eac41630c544eeb41a69c1be224de8ba",
+    "token_count": 38
+  },
+  "scanner_sha256": "2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13",
+  "totals": {
+    "positions_rescreened": 94165,
+    "old_candidates": 11552,
+    "new_candidates": 11613,
+    "old_case_ids_retained": 11552,
+    "old_only": 0,
+    "new_only": 61,
+    "independent_holdout_cases": 0
+  },
+  "per_seed": [
+    {
+      "seed": 20261215,
+      "old_count": 1147,
+      "new_count": 1155,
+      "old_case_ids_retained": 1147,
+      "old_only": 0,
+      "new_only": 8,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T134712Z_2248e970.json",
+      "old_manifest_sha256": "36cb8f4963e70444020326593c4dcfc9aaac3fc25a3b86ef57b746261b290889",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T134712Z_2248e970.jsonl",
+      "old_pool_sha256": "89d72b04f4f61fcd77906940687bc06143f1396a4cc701023ebaa93307b48a4b",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T212536Z_2248e970.json",
+      "new_manifest_sha256": "5c784f008f4dfa4f62b5f7986cf248f829dd60c96cce3aea610e84c64d6eca70",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T212536Z_2248e970.jsonl",
+      "new_pool_sha256": "44a21521d92529e599a973aa908659342ff58e82bd4df9279c0a27a15b8341d1"
+    },
+    {
+      "seed": 20261216,
+      "old_count": 1239,
+      "new_count": 1251,
+      "old_case_ids_retained": 1239,
+      "old_only": 0,
+      "new_only": 12,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T135346Z_2248e970.json",
+      "old_manifest_sha256": "d95f4dba02d6f8c6bc6defa137d9bc2a32e8d2cded72ad21813b0d4fbf4dcb0a",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T135346Z_2248e970.jsonl",
+      "old_pool_sha256": "adc84783c0a6c5cea0ab0911eff48cb1120baf954a7df95b76396a023aa9b6ac",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T212839Z_2248e970.json",
+      "new_manifest_sha256": "63ff872a587f217f032a714578661121a1b2953a99de2a13b6012d2d577705ab",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T212839Z_2248e970.jsonl",
+      "new_pool_sha256": "7adb785e3366ecd468e6d6bf4b9ae4f8a2b95f5b4dd57d46eef32319644611e9"
+    },
+    {
+      "seed": 20261217,
+      "old_count": 1103,
+      "new_count": 1108,
+      "old_case_ids_retained": 1103,
+      "old_only": 0,
+      "new_only": 5,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T135928Z_2248e970.json",
+      "old_manifest_sha256": "6ebd1fc8f98dd89235b5a21fc0f5c9f6a4dd19401080fe25dacfa3ebf2f3d5ff",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T135928Z_2248e970.jsonl",
+      "old_pool_sha256": "f2b5f5f01a2beac3b8690ce9c9ee3e9cb145230f4ad4160e6da34daa7280427e",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T213108Z_2248e970.json",
+      "new_manifest_sha256": "448ebd02857df1d803ff9a506618270539590045e3c4811f785f95715ba97477",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T213108Z_2248e970.jsonl",
+      "new_pool_sha256": "ab620c130d392c3a3d1282402fcf29ad851579708cdcbe426e6a8430df7ea32a"
+    },
+    {
+      "seed": 20261218,
+      "old_count": 1302,
+      "new_count": 1309,
+      "old_case_ids_retained": 1302,
+      "old_only": 0,
+      "new_only": 7,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T140603Z_2248e970.json",
+      "old_manifest_sha256": "85f3c64e1999c6ecf82c6aafe0524bfbd999d8ab1fcd8255c257b25ef821df73",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T140603Z_2248e970.jsonl",
+      "old_pool_sha256": "1fedb1ffd11b1282e22147f1c8e3f714427fd55443b47b3eb4fe727946595023",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T213338Z_2248e970.json",
+      "new_manifest_sha256": "8fb67405a38e4783bebeef5accb09a66a59b7d88c58833e1a3aff9c558260089",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T213338Z_2248e970.jsonl",
+      "new_pool_sha256": "71eb793890e61103ee1d23b2209f3f641b9a81e295009e0cba65e94026b95643"
+    },
+    {
+      "seed": 20261219,
+      "old_count": 1266,
+      "new_count": 1273,
+      "old_case_ids_retained": 1266,
+      "old_only": 0,
+      "new_only": 7,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T141332Z_2248e970.json",
+      "old_manifest_sha256": "26f54ff77bbc8a678f2dd594e87b110ab97fd58b9aad22ce863e0ae1d9697152",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T141332Z_2248e970.jsonl",
+      "old_pool_sha256": "b60bdfc8ea009e0fa0922be2a7ea9463517ec4ceab2f1f79e0e081eed7b57e31",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T213608Z_2248e970.json",
+      "new_manifest_sha256": "20edf9fb7597c32bc18b63d494caeb2fccefc655d99edebd8cc8ef2fa08cbf83",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T213608Z_2248e970.jsonl",
+      "new_pool_sha256": "bf93fbfa5da868c23faedc0c512023bd029a0f36bff06fa593f6121b46d6f35b"
+    },
+    {
+      "seed": 20261220,
+      "old_count": 1221,
+      "new_count": 1223,
+      "old_case_ids_retained": 1221,
+      "old_only": 0,
+      "new_only": 2,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T141944Z_2248e970.json",
+      "old_manifest_sha256": "304d38d15a284397d9b656f5ad916622648375b12d8d42f13320349c2589259b",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T141944Z_2248e970.jsonl",
+      "old_pool_sha256": "b6ff021ad2c5c76aa5fd676d48dc0dce6aa67c1af1eeaf1bb28b620c52326eba",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T213836Z_2248e970.json",
+      "new_manifest_sha256": "00ae23a650c06e4899fda8292ede15d49a41c68a701bed7eef7cfbeb7daeefd2",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T213836Z_2248e970.jsonl",
+      "new_pool_sha256": "3a952136a0dee0b10c1584811fc468aea64a9a2d6d333315061289227767e5be"
+    },
+    {
+      "seed": 20261221,
+      "old_count": 1141,
+      "new_count": 1146,
+      "old_case_ids_retained": 1141,
+      "old_only": 0,
+      "new_only": 5,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T142551Z_2248e970.json",
+      "old_manifest_sha256": "04088500970100d23b8093601459cfccf892d372ebbeb14d470bd09577f1749a",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T142551Z_2248e970.jsonl",
+      "old_pool_sha256": "5fe2b82185a1179c08a337f2b1136b88f6ab9d7978e7f691aa76852de605020b",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T214104Z_2248e970.json",
+      "new_manifest_sha256": "8017c50762a41c31cba585bc6625d5341ce21129a518f25c39fce38b9531e853",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T214104Z_2248e970.jsonl",
+      "new_pool_sha256": "2dc46a5a4211e0b277f1aafa33ecec855eb0d26617dfd003b140e7929474a678"
+    },
+    {
+      "seed": 20261222,
+      "old_count": 1216,
+      "new_count": 1221,
+      "old_case_ids_retained": 1216,
+      "old_only": 0,
+      "new_only": 5,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T143141Z_2248e970.json",
+      "old_manifest_sha256": "379e72ebc1ff3375706d84f88d6224e18a52085b47b562dd55a4f8f698a60c27",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T143141Z_2248e970.jsonl",
+      "old_pool_sha256": "3c88ea9de11e676503a41d8ecb1530da9e9a30128dc9b74179ecb3b1222a738f",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T214331Z_2248e970.json",
+      "new_manifest_sha256": "67b7cae6a28d41f8315015ab6ed5f2b83358ed49625821d49f2a90de1fd13b6e",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T214331Z_2248e970.jsonl",
+      "new_pool_sha256": "4c6826488ed7e631a2985537fe986c12a3783a62caa6d98f0e09ede46d2f8fc6"
+    },
+    {
+      "seed": 20261223,
+      "old_count": 1365,
+      "new_count": 1372,
+      "old_case_ids_retained": 1365,
+      "old_only": 0,
+      "new_only": 7,
+      "raw_windows": 10000,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T143735Z_2248e970.json",
+      "old_manifest_sha256": "786190c2fb166c9e563c90799c7a81b1af8c3fa0be5b96f1c80d8ea17023fcf6",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T143735Z_2248e970.jsonl",
+      "old_pool_sha256": "f8b8a1812bb20b55367af10469a9aa2c65368f334e4f90357da862bfde893618",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T214604Z_2248e970.json",
+      "new_manifest_sha256": "d5b2b3ab6f9b801fa803734050cdeacc3be172c42b1b371b6d83ec2de9f1e2de",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T214604Z_2248e970.jsonl",
+      "new_pool_sha256": "21974e9e63070340099e50c1b9b3fa48c42b376156522076f0e09b210a7d8cce"
+    },
+    {
+      "seed": 20261224,
+      "old_count": 552,
+      "new_count": 555,
+      "old_case_ids_retained": 552,
+      "old_only": 0,
+      "new_only": 3,
+      "raw_windows": 4165,
+      "raw_sha256_maps_exact": true,
+      "old_manifest": "data/manifests/rpc-candidate-run-20261101T144054Z_2248e970.json",
+      "old_manifest_sha256": "9d68118e14a118ee56d63ad8b9db50aae623eb269c8628034d7a919efda61354",
+      "old_pool": "data\\manifests\\rpc-candidate-pool-20261101T144054Z_2248e970.jsonl",
+      "old_pool_sha256": "a8e17311b57d4cd4bdaf937492852538654af5893d1583df14e4acfb6630908a",
+      "new_manifest": "data/manifests/rpc-candidate-run-20261101T212201Z_2248e970.json",
+      "new_manifest_sha256": "1429c2cdd451b371f5cd6c235d76469bfadf9d21efc32c3d7e477012db564f96",
+      "new_pool": "data\\manifests\\rpc-candidate-pool-20261101T212201Z_2248e970.jsonl",
+      "new_pool_sha256": "2f7d8a96b50c6a8d2b48e086e2541d24a60ccae583e1f54f06e642a5ae74e257"
+    }
+  ],
+  "new_cases": [
+    {
+      "seed": 20261215,
+      "case_id": "RPC12706973_40870165",
+      "block_number": 12706973,
+      "victim_tx": "0x40870165102f52a31ad243744f1ebf521fec7548ab0df4d69c893a850e4293ef",
+      "suspected_attacker_txs": [
+        "0xd91f5ab6ee46b1b6449dfde706386f7fdd3f5fd6af67e45c4dc3119e036e431f",
+        "0xf24f3b3db6cd593ca755440542f86d590ea961a81b41590a278dbe0e095082b4"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261215,
+      "case_id": "RPC12287594_378e82ed",
+      "block_number": 12287594,
+      "victim_tx": "0x378e82ed023947e72ff0fab7d97b355415daab36cf59fffeb12f1f2a4e424f87",
+      "suspected_attacker_txs": [
+        "0x9929b389157915514240e4a6792b79a0c1d9046b3b3dc47915fb9724774422d2",
+        "0x138498634dc49fb6653070660e93f5f1fc2722960375645ba3de35111c823fc5"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261215,
+      "case_id": "RPC12287594_885b5523",
+      "block_number": 12287594,
+      "victim_tx": "0x885b55233377e833e5374f812e6d4bc1182cd24de64f10a2635212500b42f885",
+      "suspected_attacker_txs": [
+        "0x9929b389157915514240e4a6792b79a0c1d9046b3b3dc47915fb9724774422d2",
+        "0x138498634dc49fb6653070660e93f5f1fc2722960375645ba3de35111c823fc5"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261215,
+      "case_id": "RPC12290415_13ac24c9",
+      "block_number": 12290415,
+      "victim_tx": "0x13ac24c9d8f1d2a8640a3176bcb5cb4187e11a69cdca0cb3c744bc245b889e68",
+      "suspected_attacker_txs": [
+        "0x238a7b1cb6877ca69b2a94649d3191d69b6587c371f147229cae93ac6597b27c",
+        "0x60c0abfae998f8d8a5a95ffda76974e46f712d00890e1238888e1e2d00482e51"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261215,
+      "case_id": "RPC12290415_d64d7cca",
+      "block_number": 12290415,
+      "victim_tx": "0xd64d7cca88b00d6cc3207a46d5250958585a5dd5d130dd3a8355ee7fbd0b1618",
+      "suspected_attacker_txs": [
+        "0x238a7b1cb6877ca69b2a94649d3191d69b6587c371f147229cae93ac6597b27c",
+        "0x60c0abfae998f8d8a5a95ffda76974e46f712d00890e1238888e1e2d00482e51"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261215,
+      "case_id": "RPC12290415_d8b9a631",
+      "block_number": 12290415,
+      "victim_tx": "0xd8b9a631284ec1c08ba3e93c8808aa48620fcf87aa9fdd72dc0120c5d8efcfff",
+      "suspected_attacker_txs": [
+        "0x238a7b1cb6877ca69b2a94649d3191d69b6587c371f147229cae93ac6597b27c",
+        "0x60c0abfae998f8d8a5a95ffda76974e46f712d00890e1238888e1e2d00482e51"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261215,
+      "case_id": "RPC12290415_f9dfca44",
+      "block_number": 12290415,
+      "victim_tx": "0xf9dfca449b427ad3c7faefe908d7bc7a4e3ed131ac960393181ca23e2916bbd3",
+      "suspected_attacker_txs": [
+        "0x238a7b1cb6877ca69b2a94649d3191d69b6587c371f147229cae93ac6597b27c",
+        "0x60c0abfae998f8d8a5a95ffda76974e46f712d00890e1238888e1e2d00482e51"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261215,
+      "case_id": "RPC10670232_bdf2a504",
+      "block_number": 10670232,
+      "victim_tx": "0xbdf2a504d7bc004f17e02ed5f710c5e9d257fa309121e14a9a4e8d09380cebdb",
+      "suspected_attacker_txs": [
+        "0x86c9f4a09524ee081964d05a3f2bb5dda428cd02c27db4f86bf568478f47760d",
+        "0x248c7fec496255a7f681c6d6dd8d0ebe823af57941e26a9661c1a32c8d40dd43"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC10726639_7f52b080",
+      "block_number": 10726639,
+      "victim_tx": "0x7f52b0800e1fe9e9952e13139b9fa11794686f922ae6f7d07fe705df43a1e004",
+      "suspected_attacker_txs": [
+        "0x1077dddefa7ce41f3fbedcbd16746d3edf91a8a076dd24856a57dbd52252056c",
+        "0x058e3d32ddc39c574aae31e085d7f457f79ca5d94e094df00c58ff6cad9be4dd"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC11484004_2048d014",
+      "block_number": 11484004,
+      "victim_tx": "0x2048d0140949bc54059fb552a42f313da39746a644154865f6bd4d09848bbbc7",
+      "suspected_attacker_txs": [
+        "0x0337a8d015ad662a2b73f1278178fca44decfc0f8bf7388799a60826dc41d7ac",
+        "0x2fb8913dd438a7978faecc99c38c97339b81ee306253c006c745df21316400e2"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12378702_b9d0d210",
+      "block_number": 12378702,
+      "victim_tx": "0xb9d0d2107a65fd375102ac379d0d77fabf69636736bee9ecf6f56215a300f4d2",
+      "suspected_attacker_txs": [
+        "0x2503da98b96d69dfc60b3c3c995ac40be2afcd8de042b11d556c5b185ea2a8de",
+        "0xd05177d7c0d6c1ad0dc284f0828c8f60987a44918f34b8e34eb5f6ac67e0f2b9"
+      ],
+      "pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12715446_1177eb74",
+      "block_number": 12715446,
+      "victim_tx": "0x1177eb74440562d65570b189d9e025dca2986f133e348e9f32dd748b7887e3d5",
+      "suspected_attacker_txs": [
+        "0x387c693b02614c82f40ee726dde2596a3173b3d753d593ffdee1298f6ce457b8",
+        "0xa2b235caa3a371b9e01d6daed377c10b33b57bbcc4b2ac7ec4694e3428b171dd"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC10360473_1daffce6",
+      "block_number": 10360473,
+      "victim_tx": "0x1daffce63dca15fc4e7808d68f275cfe163c98bd77cb808ac64da3f6c2ecbb83",
+      "suspected_attacker_txs": [
+        "0x73f9c6753ee1a44a56f65e7b2c22b966c5bbe7b6bbd1a89bae984112674e4986",
+        "0xd81116e91471e42d1af7573d4a354d63f661475e76a71de43385efd4a480656c"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12290209_45615160",
+      "block_number": 12290209,
+      "victim_tx": "0x45615160a0a0d96fd95dca655e69f3a6314eff9f1dca63b1d132674b8232e2ca",
+      "suspected_attacker_txs": [
+        "0xfa7675ba78cc8a232f1b8582a5166a7aee55c56735d9f97b49c6e9045fe08aa1",
+        "0xbdad647212c595ab1b45e826819ece2cc7f6aed1fb7d14e5889df13eda9b3b3b"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12290209_93eda972",
+      "block_number": 12290209,
+      "victim_tx": "0x93eda9722059da1e2938269ee2af11d892f68fab1d760dac9fd1bd29b1e0b4a1",
+      "suspected_attacker_txs": [
+        "0xfa7675ba78cc8a232f1b8582a5166a7aee55c56735d9f97b49c6e9045fe08aa1",
+        "0xbdad647212c595ab1b45e826819ece2cc7f6aed1fb7d14e5889df13eda9b3b3b"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12290209_a7535f2a",
+      "block_number": 12290209,
+      "victim_tx": "0xa7535f2a6c3e543e9e5bbb63e2aaf7dc90499e1e88a2edad04961d31bf1e9980",
+      "suspected_attacker_txs": [
+        "0xfa7675ba78cc8a232f1b8582a5166a7aee55c56735d9f97b49c6e9045fe08aa1",
+        "0xbdad647212c595ab1b45e826819ece2cc7f6aed1fb7d14e5889df13eda9b3b3b"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12290209_b8360175",
+      "block_number": 12290209,
+      "victim_tx": "0xb836017512e17601027362615e342e231cdd02ae70354c96c63a599d76b10e1e",
+      "suspected_attacker_txs": [
+        "0xfa7675ba78cc8a232f1b8582a5166a7aee55c56735d9f97b49c6e9045fe08aa1",
+        "0xbdad647212c595ab1b45e826819ece2cc7f6aed1fb7d14e5889df13eda9b3b3b"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC10751718_fc1261e4",
+      "block_number": 10751718,
+      "victim_tx": "0xfc1261e44442120ba52e2e63eaa5043407de9b0290010eb688ede53b1689afb2",
+      "suspected_attacker_txs": [
+        "0xa4100d9792161ea6408a7c961a58513280b2c3012ff14bec94c766097b60ed39",
+        "0x0236257e3a360137c59d2b423c081f2bd68d8750cabc5f83ffbe8f2f6221423a"
+      ],
+      "pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12285152_c0bbce6e",
+      "block_number": 12285152,
+      "victim_tx": "0xc0bbce6ef2b255a5fd5adf8f9ee6b814dee2c7235f59e9fdc22552dadcd98838",
+      "suspected_attacker_txs": [
+        "0x64c15ad57a2983da4238b4962b5b76a120c7a1533b3e28fd936a8ce4f5e5b0ae",
+        "0x88c5eeeefe8bf1e21390bba0f4b963214738c9a97119982222e4b9f7d4aa4d11"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0x77fba179c79de5b7653f68b5039af940ada60ce0->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261216,
+      "case_id": "RPC12603469_4cfaadcf",
+      "block_number": 12603469,
+      "victim_tx": "0x4cfaadcf9c964ae707016f9b466748ade999cbc869db6685c6096ed8953f2e6c",
+      "suspected_attacker_txs": [
+        "0x4748b70d335b6d4c1b242e0fcbeafb397d488689b782b1bc0f5cfc406e6af233",
+        "0x40be3d21b45e96578901a786c87b241efe231742d77bc8a7dfc866d6efb866ce"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261217,
+      "case_id": "RPC12716937_ebd4b02b",
+      "block_number": 12716937,
+      "victim_tx": "0xebd4b02bbcb164cda359c0824e0fc0d0d32e11068bd9c454dc2586274b5f8ba4",
+      "suspected_attacker_txs": [
+        "0x2a499e69f4a2c02e0d555d77f0f238b6e465fd944e2c44221edf61feece52b9e",
+        "0x6104b959d8f82f17782f6697ead166deda7d2d424aa84633d16a804e8475339a"
+      ],
+      "pair": "0x3f2eea452d4717dea05dbe55e1bfaf020294dd97",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+      "pair_tokens": [
+        "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261217,
+      "case_id": "RPC10499468_ff874379",
+      "block_number": 10499468,
+      "victim_tx": "0xff874379f928be903b318d667d920783a91173d52b2d3d81fe7b2e8aa00f58c0",
+      "suspected_attacker_txs": [
+        "0x3c8e0167684c927a122798576bf5d254533ab36c4dd76d805849ed2c75875476",
+        "0xc03e6fbde16e63c9d9f795433e86bdf147b660cb6868ba2bd9d5dfab14f76cbb"
+      ],
+      "pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae"
+      ]
+    },
+    {
+      "seed": 20261217,
+      "case_id": "RPC10729583_78008473",
+      "block_number": 10729583,
+      "victim_tx": "0x780084738958c92d4db5ea3f208937fc00a0cd667459a6b2103969b0a3b4200c",
+      "suspected_attacker_txs": [
+        "0x27daca5344a4a393a21aaa9afc1325fbf6973f81a2fce6793d5cdbe41748e239",
+        "0x627a7428bc1bfd8c32d67bd8352aca4a971d1e34ea140721801b9646bf2b479b"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261217,
+      "case_id": "RPC10702287_8e3f9c71",
+      "block_number": 10702287,
+      "victim_tx": "0x8e3f9c71fd3161c668c3c61d64d647d307b967cbea845b8c5ec39629e0e6b496",
+      "suspected_attacker_txs": [
+        "0xde2c3269f5f88a613f570d840c60a3828f5f11139211940162d7894863582dbf",
+        "0x774b1c35c870a72fe22b97be1be45d180d9ce555ac04825f4be1b13e7105903e"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261217,
+      "case_id": "RPC11311607_85c67a02",
+      "block_number": 11311607,
+      "victim_tx": "0x85c67a02efc518f6836a3b062165937a434f315ff7ba742e5f207061f5f5f691",
+      "suspected_attacker_txs": [
+        "0xc652937b486c6a575ba31f2c089d3120677cd9012328c8a42bc2dd7395a9eb58",
+        "0xeca805b8f869651e0b06d8dfd5fed1f679bedbe683c6c743b8c20b1c564d9d3c"
+      ],
+      "pair": "0xcceb09c6d9bb5e9eaed77475b610e6019af05cde",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261218,
+      "case_id": "RPC12293637_f68eb940",
+      "block_number": 12293637,
+      "victim_tx": "0xf68eb940ba15cd0df32ea86f127dced6ac7849de84f9510ec4587c9e405545d9",
+      "suspected_attacker_txs": [
+        "0xabecd36efccfb0f251d0e206ed4b08477116e4fe67080494037da9544f55efbc",
+        "0x90afc68ef9d921c0ca14fe66779c59aa811893e4cf08e0eeb66fca922ccb12a1"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261218,
+      "case_id": "RPC12285835_2f042167",
+      "block_number": 12285835,
+      "victim_tx": "0x2f042167579ad2f00bd013e7e56d9c63a04202ed665652c989df837a2b7e8798",
+      "suspected_attacker_txs": [
+        "0x20e9110cfb622ee5d7daaf5b95aae7eb0d251a8cfb0091b85000b4099b447b07",
+        "0x6caf3ab0a6a6fdcc02c7b8309138e8a205bd8755d4488eb2e90bd8665c616f75"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0x77fba179c79de5b7653f68b5039af940ada60ce0->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261218,
+      "case_id": "RPC12290448_882cea40",
+      "block_number": 12290448,
+      "victim_tx": "0x882cea409029af578ff8b59ec82722d2790ac5728fb9854106ca8f670b1a62a9",
+      "suspected_attacker_txs": [
+        "0x3904b0cfb97fcd46186f049330c411c2557cd8466b42b0ecbb05a2a505b4e008",
+        "0x3d149cf99a0682da3ee9fd9ed84a7e2a4d7506ce0ae36f626445df00232d093c"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261218,
+      "case_id": "RPC12290448_bb406f02",
+      "block_number": 12290448,
+      "victim_tx": "0xbb406f026ccae21abe7a20507a792bfac21e91781460deb452f7591ef15fdc0a",
+      "suspected_attacker_txs": [
+        "0x3904b0cfb97fcd46186f049330c411c2557cd8466b42b0ecbb05a2a505b4e008",
+        "0x3d149cf99a0682da3ee9fd9ed84a7e2a4d7506ce0ae36f626445df00232d093c"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261218,
+      "case_id": "RPC10641529_fdd83c40",
+      "block_number": 10641529,
+      "victim_tx": "0xfdd83c40f0c398ce735f209b0c732324713396da2a862c409e4cc43004fc890c",
+      "suspected_attacker_txs": [
+        "0xb1588f276d2fe38a169630d639493901b1c5ae8fac3cfdb41d68b0a1726f6298",
+        "0x54e11e761c50cca920568810a5fcd57f5d294ef326b08f16c80d48caac478458"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261218,
+      "case_id": "RPC10731531_6f0470e3",
+      "block_number": 10731531,
+      "victim_tx": "0x6f0470e363c5ded686d37b6548f9e83a9e12c3221d2adf725bf01eb673de3bc1",
+      "suspected_attacker_txs": [
+        "0x93a59566173bbece333b1f2301ebb6ba9fedd020ded233fe3cb8d731cf403075",
+        "0x46f7f9d8615bdf78a4c56b2bdfd9e97570bbb0c6fbc68beac10d494685ee9091"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261218,
+      "case_id": "RPC11773242_689483c5",
+      "block_number": 11773242,
+      "victim_tx": "0x689483c5666c2c2a5789e3c2aebcd4458e50bb3fc049eab32147837f03541d6f",
+      "suspected_attacker_txs": [
+        "0x11ddfb7565f93b368d22e98ef96923dc435d1aa90cbde2a00da651b202b69f8d",
+        "0x57fb9f6a01ac8aba5bc2583dba9c248c226f7f22812ba2f01cf2fa9d7bb1a62c"
+      ],
+      "pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae"
+      ]
+    },
+    {
+      "seed": 20261219,
+      "case_id": "RPC11774846_04f4da07",
+      "block_number": 11774846,
+      "victim_tx": "0x04f4da0758366b59e050f79d44b0f46ac009487458166e03d38b9199f37ac5cf",
+      "suspected_attacker_txs": [
+        "0xe63c57ca42f70ea10fbbee85ac75085eae7f64659416eec68ea768cba2d5fc54",
+        "0xefe64284ce45f5ded066632e92c17faafa890fe0eb79a820cf8a7c0fd87e89c3"
+      ],
+      "pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae"
+      ]
+    },
+    {
+      "seed": 20261219,
+      "case_id": "RPC12288721_480ee28a",
+      "block_number": 12288721,
+      "victim_tx": "0x480ee28a3b76cf1875ca0a767504f8419194f0b7acca684b59a83ba207abdf0e",
+      "suspected_attacker_txs": [
+        "0xbd7a1825fc499b6fa6016e177da2dce22e4b4e8852d7aa753f8b05464c6ba054",
+        "0xf058d80346f2d0f2604671b4770fbb93abde6b05ebe3e5ec8282321f1ebd9a40"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261219,
+      "case_id": "RPC11673776_3cc5e768",
+      "block_number": 11673776,
+      "victim_tx": "0x3cc5e768ceae4d65827baa9fb7491ce4e5b1e91cda0b7af70f5e58cf7ddd8029",
+      "suspected_attacker_txs": [
+        "0xba41acf4eb705dc85796477ee2e19f8923d4bc12b3d18ee03a03ff2a52973c77",
+        "0x90c73d4906f16d717027f2eaf4af3cf6fb875f7a60ccdf30a0b6c2338665924e"
+      ],
+      "pair": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+      "pair_tokens": [
+        "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261219,
+      "case_id": "RPC11752054_3b80943d",
+      "block_number": 11752054,
+      "victim_tx": "0x3b80943da35bd97c1f515f47656c7e3d85be62c09f9aeca3d18ec7b3f8965113",
+      "suspected_attacker_txs": [
+        "0x635ea32feda2e858c676f095f4af0c17612949e59b2971364e48486a33496c4a",
+        "0xc291aabadf04cd5bd3cb08c26a720f4a329df61502ff6251c0408f80716bec47"
+      ],
+      "pair": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xbbff34e47e559ef680067a6b1c980639eeb64d24->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261219,
+      "case_id": "RPC11752054_a320a4d5",
+      "block_number": 11752054,
+      "victim_tx": "0xa320a4d5d0167dce5c4809ca866f3573edfba4780c0db182b4fd9b7c2004bb5d",
+      "suspected_attacker_txs": [
+        "0x635ea32feda2e858c676f095f4af0c17612949e59b2971364e48486a33496c4a",
+        "0xc291aabadf04cd5bd3cb08c26a720f4a329df61502ff6251c0408f80716bec47"
+      ],
+      "pair": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xbbff34e47e559ef680067a6b1c980639eeb64d24->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261219,
+      "case_id": "RPC12285965_4edcbcbc",
+      "block_number": 12285965,
+      "victim_tx": "0x4edcbcbc999aba5efd5454db4882c3ed9db43e4ad9c6b8b54c9b190bf95e389f",
+      "suspected_attacker_txs": [
+        "0xb25e9562767afb22e86d983bdefb8dff8655e1f6c8dc041491dbb43bfd37f8ef",
+        "0x2c6b3654fa256ba6849fad34a825df589943dec5e5a295d6bf74c64e37348505"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261219,
+      "case_id": "RPC10651465_234b6ff2",
+      "block_number": 10651465,
+      "victim_tx": "0x234b6ff2576ee1dbcfd85e6e9c4d43421759b2e2573c5bd91a011cc412d87d04",
+      "suspected_attacker_txs": [
+        "0x304ecb655fd33bb31e86743cdd15c4dc0055637f4d56be3c6832e2177be31521",
+        "0xa777007c5bd50da801f9d7bc4bf909eec6db00368f0a13f21eb6f1da0b6db667"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261220,
+      "case_id": "RPC11674862_527454fe",
+      "block_number": 11674862,
+      "victim_tx": "0x527454fed42064f33212940940399b60bcec11d341e401d401d6c4ddc9274ac8",
+      "suspected_attacker_txs": [
+        "0xe3e5b4e904c9338cda68f4b22e2be06fb14271acba9b91692e10d72446c3e644",
+        "0xbf6daf73bf353146af8e2475c0d52cdd25d8c8b54ab2a1ac287e9e5a21603570"
+      ],
+      "pair": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+      "pair_tokens": [
+        "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261220,
+      "case_id": "RPC11519572_4425308c",
+      "block_number": 11519572,
+      "victim_tx": "0x4425308c4950dc7d4ebb980e888b5044c3f8b75747b8d214d523b8a1d2e5846b",
+      "suspected_attacker_txs": [
+        "0xab325005d94936484659f387970996e9a728de4796ad10470bce6ac165c2f6b7",
+        "0xcbe00d17823ca1f02631b8b3e87ced081986c91f3992b7fc554abdf448452f08"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261221,
+      "case_id": "RPC11499729_d4e068be",
+      "block_number": 11499729,
+      "victim_tx": "0xd4e068be1837c996b78095fb93e30c8dceceab1216b5d3f393508cd783d1de8f",
+      "suspected_attacker_txs": [
+        "0xac14d7fe2085bc8c874b27013154e8ad5b08a5373c0d4acdd32c706578b6724a",
+        "0xa6bdacfade226388a6de9f6bc2456e71fe0f2bd39a2e5094cb7b75e64ccb0cbd"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261221,
+      "case_id": "RPC10640733_a9dc2176",
+      "block_number": 10640733,
+      "victim_tx": "0xa9dc2176714a668ba0f9762f3b950794c09611c9bebd93a4f419c9c938bd3525",
+      "suspected_attacker_txs": [
+        "0x4ff60be1a57513858b73fc00eca89779d6530f898c3fb74b9e7c95247dc3e9df",
+        "0xc11c15abf832566d5d3262c70e44d35e46c0ed6292d59c31da6eee0d7c3e3c6e"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261221,
+      "case_id": "RPC10729960_ae4e17f9",
+      "block_number": 10729960,
+      "victim_tx": "0xae4e17f97bf6bf248dd8202f740dfd4da0ae063386a88cefb6eafc5e657467a0",
+      "suspected_attacker_txs": [
+        "0xe1c84804f862ba31284d46522d68527539c51cd247c202a7da5db4146b0815b4",
+        "0xc48bdcbc672488d09931fb18f09bfb3ef0e2ac0d3b0cdbc7056e6d14b83c6625"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261221,
+      "case_id": "RPC12290332_73940f82",
+      "block_number": 12290332,
+      "victim_tx": "0x73940f82085c01edb3edc304d987d75d9fea8b299e30131436991ffcf077e025",
+      "suspected_attacker_txs": [
+        "0xc19579ec8be930cb8e0ac2a83a8e8a4a3a6fb9604cda1a96c0972fd6b4a96a03",
+        "0xae021854bc2d374d8d16f1cafbf7fd2479e735d45aff61b89398b39f4c2cd7d0"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261221,
+      "case_id": "RPC12294834_f81aa78e",
+      "block_number": 12294834,
+      "victim_tx": "0xf81aa78e7e407bae708c40a0f8d6bcd9f1344c87ae47adcd14492b9a37729de3",
+      "suspected_attacker_txs": [
+        "0xe207662cc2c5b8d2cd21a8c8ca4d75c9165236f33e0ce7462282a35dd46e8794",
+        "0x9621fd7078695701a1438571c1cdfd1b309bc32363e867260814b42d944d1862"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261222,
+      "case_id": "RPC12312566_e6ffbead",
+      "block_number": 12312566,
+      "victim_tx": "0xe6ffbead070a812793c945a8fd47f563f180c794ab45fe5adc03fa7c62c31569",
+      "suspected_attacker_txs": [
+        "0x60a4c60a7919ab913845a34ff6af9c85fe6781079e245e4abdc900c2a41712f8",
+        "0xdf757a381336202edfbc2273ed11bc978c1ea9a2ea1dc020a93c43837aefa56f"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261222,
+      "case_id": "RPC11302220_38e5ba7d",
+      "block_number": 11302220,
+      "victim_tx": "0x38e5ba7df90408efbfb3e64d7e28b91ed2dbd046f2a9b70a2bdd6a20cf99ab39",
+      "suspected_attacker_txs": [
+        "0xcf2b01d51b937820bc9b329bd7f8eae8dcd0d56818cc152c284ac0ae591d91d2",
+        "0x8aa157870504c1bfa501a99367345df0976058d4bca36b461a2f353a880670cb"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261222,
+      "case_id": "RPC11590985_fae0b8dd",
+      "block_number": 11590985,
+      "victim_tx": "0xfae0b8ddb3445439a35b20d4b1798c01f705151ae31bade7746fa95e5774aed0",
+      "suspected_attacker_txs": [
+        "0xfa596da760c0b97af0d7faac5f10a72ec44848fcbc7507dbb7cd4f5dd3dc9250",
+        "0x011610bebad520ebf42f01468dd9bfd1cd94a2595f77494c82162c1d3b4d7b44"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261222,
+      "case_id": "RPC11751943_94de37e5",
+      "block_number": 11751943,
+      "victim_tx": "0x94de37e5e0306f10e460dd58f02b90b5f7066634ff9cb763800ec8e8bb7d96c5",
+      "suspected_attacker_txs": [
+        "0x0f8a2daebc89e5b8755994dc4aca5d314c05ab7b3376f0ee504a1cf508b25fa4",
+        "0xdc2670efdb59792f802d8898b659a7f279c5d9210d367ade8e92f24d64ac4987"
+      ],
+      "pair": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+      "pair_tokens": [
+        "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261222,
+      "case_id": "RPC12058921_ae70c6ca",
+      "block_number": 12058921,
+      "victim_tx": "0xae70c6ca5ff7fc8ae9ceb94867958206b3762d25a55b1f6348ec01578e9af52e",
+      "suspected_attacker_txs": [
+        "0x7a13fb97aa9a885cdaef72f2a6964a711168a4cb1b1c6c87e4cfb78a884f0dda",
+        "0x970cf0a64ae920db2485040737eb328df424c4944824a59772ed906152ad7253"
+      ],
+      "pair": "0xcceb09c6d9bb5e9eaed77475b610e6019af05cde",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+      "pair_tokens": [
+        "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261223,
+      "case_id": "RPC12693431_5beb7ac7",
+      "block_number": 12693431,
+      "victim_tx": "0x5beb7ac7164ecf37ae0b8fecb394c0ceb25f02cfa4252a6563982babe607745b",
+      "suspected_attacker_txs": [
+        "0x70f58a696cda3498b968e16bcbcd1fe381447c54e403681ec2f8b3b6e71ce15e",
+        "0x828757f6a1db47cfada32c5b3483a4a153dfc1c09d95d33618fc48cae71d45d3"
+      ],
+      "pair": "0xcceb09c6d9bb5e9eaed77475b610e6019af05cde",
+      "primary_stratum": "adjacent",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+      "pair_tokens": [
+        "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261223,
+      "case_id": "RPC11519239_4ca6577d",
+      "block_number": 11519239,
+      "victim_tx": "0x4ca6577d1033b25e7ec323d1c6ca467e5fbffb5c53f7e96f6925d9ddfc04f864",
+      "suspected_attacker_txs": [
+        "0x330b0c6b05a69a9e91e86a3563f0c276c7b84f03caa005e4daf79cec86fa0a9e",
+        "0x6b44cb1ca2df3e89aa4267944c0a7521300a0b30e321ca99d4dbdecf5126a2fd"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261223,
+      "case_id": "RPC11693761_06abcc78",
+      "block_number": 11693761,
+      "victim_tx": "0x06abcc780310ee38e04f7ef3bb1d38d1f4700069c32eaf076f9acf85a86cd187",
+      "suspected_attacker_txs": [
+        "0xbd24ed8a06e14c9c4b34d710061ad5241dd886e0219fcd6647dcbd4b23f9dcb7",
+        "0x1f0605a10729b372846979f4d7658ce9aee1ff3e71c226ec6d26bcdefe1faae2"
+      ],
+      "pair": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+      "pair_tokens": [
+        "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261223,
+      "case_id": "RPC12290329_78f25aa1",
+      "block_number": 12290329,
+      "victim_tx": "0x78f25aa1f327fafca9f81d8aafd53d4ac6d61a544fe76c8dfc235cfb302fc5e5",
+      "suspected_attacker_txs": [
+        "0x4b4e02ea60d457258ac08d3056633659d244b59f5177210f7d6d587b3fb7023c",
+        "0x539ac0dc02c114ecd8310b9080f2b883fa079d3d4add1727c95c0cc288aa7ff6"
+      ],
+      "pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_tokens": [
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261223,
+      "case_id": "RPC12290329_8a2c4632",
+      "block_number": 12290329,
+      "victim_tx": "0x8a2c46322db7bf41fe0494711b41f7626a9fdfb2805bd058dc906f7a9e3660dc",
+      "suspected_attacker_txs": [
+        "0xf64a6bc4c56431931c70006d03bf411197b7b280dada315e95a604806cbdeb88",
+        "0x6098db2276904b901fadb170ca56bf392af449187cb0da52fe87812f6b8bfff2"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261223,
+      "case_id": "RPC10642854_951aa889",
+      "block_number": 10642854,
+      "victim_tx": "0x951aa889fbef2f62879485ec7672d21ec3e09bc698bce4c210daf03913c96ea7",
+      "suspected_attacker_txs": [
+        "0x1cf5b2c7cd3e7df720c0ca00ac8af2574ad7654d9fb4ff389f7c00050e9016ff",
+        "0xb0a9d0622c2941ca3bfccda3923eb1c3eff91404510bf92df347c5d958127ef6"
+      ],
+      "pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_tokens": [
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    },
+    {
+      "seed": 20261223,
+      "case_id": "RPC11218107_e44b57bf",
+      "block_number": 11218107,
+      "victim_tx": "0xe44b57bf70010264be5d51f7ae30a6231a142bc27ce34d2498144233628c37ed",
+      "suspected_attacker_txs": [
+        "0x866a9ce4d3a7d453474640015d0759dd1542cc0a16ec77c7e1f7f1653be868c1",
+        "0x91d28a9d8cbf379fb7f3339034bfa8497a05e828bc326613bdd031a1e0c72380"
+      ],
+      "pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae"
+      ]
+    },
+    {
+      "seed": 20261224,
+      "case_id": "RPC12290334_92560b22",
+      "block_number": 12290334,
+      "victim_tx": "0x92560b221f18cda9588e4966ca81d5310e74a62831092f9ff051c9aa4a1b8018",
+      "suspected_attacker_txs": [
+        "0x260be0c822d768041309634729110eef8098010bffdbb4117699bbeca56e1b90",
+        "0xea201947621332a1187906e76f8605758aeda4c5365d744575532b210b1d41ff"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261224,
+      "case_id": "RPC12290334_d1f6ef80",
+      "block_number": 12290334,
+      "victim_tx": "0xd1f6ef80f8b5778438d69c62bc58f56927f4276851e826d5403118b3862af3e4",
+      "suspected_attacker_txs": [
+        "0x260be0c822d768041309634729110eef8098010bffdbb4117699bbeca56e1b90",
+        "0xea201947621332a1187906e76f8605758aeda4c5365d744575532b210b1d41ff"
+      ],
+      "pair": "0x8223fbf5b8ba6ca616256359c78a57895781c66d",
+      "primary_stratum": "background_same_pool_swap",
+      "path": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892->0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xed0889f7e1c7c7267407222be277e1f1ef4d4892"
+      ]
+    },
+    {
+      "seed": 20261224,
+      "case_id": "RPC11087901_389ea4aa",
+      "block_number": 11087901,
+      "victim_tx": "0x389ea4aafa138b10f0977e67bf7d57d07e7d4786b5826bd9c8639ec10052d89a",
+      "suspected_attacker_txs": [
+        "0x94bcde557e885714cb6e19013b168c3c097082131cb4b2e7e1ecd52dfacb37c0",
+        "0x1ef6d05c1c62048884986a0a0c71947bce7be9b3c976be66a46ad8564ff03ed8"
+      ],
+      "pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+      "primary_stratum": "disagreement_revert_ambiguous",
+      "path": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2->0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "pair_tokens": [
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae"
+      ]
+    }
+  ],
+  "gate_disposition": {
+    "leakage": "EXCLUDED_BEFORE_SCOPE",
+    "reason": "All nominations were re-derived from the exact same 94,165 previously inspected block positions. This post-hoc registry expansion is discovery evidence only, not an independent holdout.",
+    "scope_gate": "NOT_RUN",
+    "original_replay": "NOT_RUN",
+    "counterfactual": "NOT_RUN",
+    "economics": "NOT_RUN"
+  },
+  "new_cases_by_added_token": {
+    "ChiToken (CHI)": 18,
+    "DexKit (KIT)": 3,
+    "E-RADIX (eXRD)": 1,
+    "Forth (FORTH)": 10,
+    "Leverj Gluon (L2)": 6,
+    "PowerfulERC20": 16,
+    "onG": 7
+  },
+  "new_case_strata_counts": {
+    "adjacent": 11,
+    "background_same_pool_swap": 28,
+    "disagreement_revert_ambiguous": 22
+  },
+  "new_case_summary": {
+    "unique_blocks": 50,
+    "unique_pools": 7,
+    "unique_block_pool_pairs": 51
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "token-registry-rescreen-evidence-bundle-v1",
+  "bundle": "data/manifests/token-registry-rescreen-seeds15-24-evidence-20261102.tar.gz",
+  "sha256": "d308651d29376257ccb26daa5121c086fcb8efaf478bf714fa47b5f5321b2766",
+  "compressed_bytes": 15467481,
+  "uncompressed_bytes": 110186084,
+  "member_files": 86,
+  "rescreened_positions": 94165,
+  "candidate_outputs_and_manifests_included": true,
+  "raw_window_logs_included": false,
+  "raw_window_logs_note": "The 94,165 public mainnet Swap-log windows are not duplicated in this output bundle. Each run manifest stores per-window SHA-256 and window coordinates; the logs can be re-fetched from Ethereum mainnet RPC. On the current machine, the rescreen used hardlinked copies of the historical raw log files and verified exact SHA-256 map equality.",
+  "scope_or_replay_artifacts_created": false,
+  "restore_command": "tar -xzf data/manifests/token-registry-rescreen-seeds15-24-evidence-20261102.tar.gz -C .",
+  "reproduce_note": "Restore the bundle, reconstruct each run raw directory from its included run manifest, fetch the listed Swap-log windows from public Ethereum mainnet RPC, verify window hashes, then rerun screen_public_rpc_candidates.py with --resume-raw and --no-scope."
+}

@@ -88,7 +88,11 @@ The ASE 2025 Industrial-Scale MEV dataset yielded 11 canonical triad candidates 
 
 A newly rechecked Harvard Dataverse archive for a 2025 Geth-based multi-token sandwich detector contains 67,091 detector log records (63,579 distinct exact event keys) across post-Merge blocks 21,300,001-21,842,977. The paper compares its output with EigenPhi, and the release does not provide an independent adjudicated label set. It is therefore not an independent holdout and its reported detector agreement is not a baseline for the project's remove-suspects/full-EVM victim-horizon estimand. See the [source audit](geth-multitoken-dataverse-source-audit-2026-11-02.md).
 
-### 3.9 Labels and power
+### 3.9 Current-registry residual rescreen
+
+The final 94,165-position pre-London residual sample was reprocessed with the same scanner source and saved Swap logs under the current 38-token registry .4, rather than the 29-token registry .3 used in the original run. Nominations rose from 11,552 to 11,613; all previous candidate IDs remained, and 61 new rows involved seven newly registered tokens across 50 blocks and seven pools. This is a post-hoc rescreen of the same inspected sampling frame. It contributes zero independent holdout cases and was excluded before scope selection; no replay or counterfactual was run. The exact per-seed manifests, pool checksums, and new rows are in the [rescreen report](token-registry-rescreen-seeds15-24-2026-11-02.md) and [machine-readable comparison](../data/manifests/token-registry-rescreen-seeds15-24-20261102.json).
+
+### 3.10 Labels and power
 
 There are currently zero returned independent human labels. Separate blind packet folders and blank forms are prepared, but no two reviewer identities or completed forms are available. Consequently there is no inter-rater agreement, adjudicated ground truth, detector precision/recall, or population nonce-dependency estimate. The registered sample targets of 385 primary cases, 291 external cases, and 169 effective paired-comparator cases remain unmet.
 

@@ -1,5 +1,7 @@
 # Pre-London residual discovery results: seeds 20261215-20261224
 
+**Follow-up:** this historical registry .3 result was reprocessed against current registry .4 on the same saved windows. It yielded 61 additional exploratory nominations and zero independent holdout cases; see the [rescreen report](token-registry-rescreen-seeds15-24-2026-11-02.md) and [comparison manifest](../data/manifests/token-registry-rescreen-seeds15-24-20261102.json).
+
 ## Design and scope
 
 These ten sequential, preregistered discovery batches covered **94,165** positions that remained after seed14: nine 10,000-position uniform-without-replacement draws from the then-current residual, followed by a census of the last 4,165 positions. Every batch used scanner SHA-256 `2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13` and token-registry SHA-256 `72f80bbfad371d6f46fb426c2375dc63c2e4f1d4c2856a560947391f08b7059a`; each batch pinned its own prior-coverage union and seed. The block interval is the exploratory pre-London frame `[10,000,835, 12,965,000)`. This is residual-frame closure, not a full-chain same-version census, powered holdout, or prevalence sample.
