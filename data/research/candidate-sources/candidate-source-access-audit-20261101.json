@@ -63,7 +63,7 @@
       "google_drive": "https://drive.google.com/drive/folders/1uj2pM5KwT7Fqls_xPDB73apkvnMR7J-W?usp=sharing",
       "onedrive": "https://1drv.ms/f/c/cdc0f83bf736d892/Er8gDXKbH7NMhO0HN_FTqOgBIDN4kyWxiVZItxCHMIdj-w"
     },
-    "disposition": "SOURCE_LEAD_ONLY_NOT_IMPORTED",
+    "disposition": "PUBLIC_SMALL_ARCHIVE_INSPECTED_EXCLUDED_POST_MERGE",
     "google_drive_contains_repo_dataset_names": false,
     "google_drive_final_url": "https://drive.google.com/drive/folders/1uj2pM5KwT7Fqls_xPDB73apkvnMR7J-W?usp=sharing",
     "google_drive_html_sha256": "e4335fdfee85e3f0682161f74e1c692dcd8633d05a1b2b384472ad38b2b29241",
@@ -75,8 +75,42 @@
     "readme_sha256": "42c58ab489dabc857d9b63ddbd85c10cd75f9a1566110536a6a81322e953ac80",
     "readme_url": "https://raw.githubusercontent.com/fduwch/SandWatch/b63c9a4c41f4d5e2f7f0d4e264c9b2ed631ad1b5/README.md",
     "repository": "https://github.com/fduwch/SandWatch",
-    "repository_commit": "b63c9a4c41f4d5e2f7f0d4e264c9b2ed631ad1b5"
+    "repository_commit": "b63c9a4c41f4d5e2f7f0d4e264c9b2ed631ad1b5",
+    "recheck_2026_11_01": {
+      "google_drive_public_listing_retrieved": true,
+      "drive_folder_id": "1uj2pM5KwT7Fqls_xPDB73apkvnMR7J-W",
+      "small_archive": {
+        "file_name": "Dataset 1.tar.gz",
+        "drive_file_id": "12FWjPfBQjfenPAIM_flIC2cUhphTfnQx",
+        "bytes": 20420551,
+        "sha256": "cbc91e10a25b823dbd701ac547a8d9a42fe87ba25807f7a4a9de274cef76ee02",
+        "raw_path": "data/raw/sandwatch-review-20261101/Dataset-1.tar.gz",
+        "archive_member_count": 5,
+        "files": [
+          {
+            "name": "Dataset 1/18970000_18980000_train.dgl",
+            "uncompressed_bytes": 73813865
+          },
+          {
+            "name": "Dataset 1/19020000_19030000_test.dgl",
+            "uncompressed_bytes": 98807600
+          },
+          {
+            "name": "Dataset 1/18980000_18990000_train.dgl",
+            "uncompressed_bytes": 73704102
+          },
+          {
+            "name": "Dataset 1/19030000_19040000_test.dgl",
+            "uncompressed_bytes": 89397520
+          }
+        ],
+        "extracted": false
+      },
+      "disposition": "EXCLUDED_POST_MERGE_NOT_IMPORTED",
+      "reason": "Every listed block window is above the Merge block 15537394; archive contains DGL graph files rather than the transaction/block/receipt/witness bundle required by the project replay pipeline.",
+      "scope_or_replay_performed": false
+    }
   },
   "schema_version": "candidate-source-access-audit-v1",
-  "scope_note": "No source data files were downloaded or imported. Project inclusion remains limited to verified, backend-compatible pre-London cases with all required canonical evidence."
+  "scope_note": "SandWatch Dataset 1 archive was downloaded to ignored raw storage and inspected without extraction; its four block windows are post-Merge and it is excluded. No new candidate entered scope or replay. Current inclusion remains limited to independently sourced, verified, backend-compatible pre-Merge cases with canonical evidence."
 }

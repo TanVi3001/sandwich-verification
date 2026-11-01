@@ -1,0 +1,19 @@
+{
+  "block_hash": "0xf90f1de7ebe171e84b70af4df53b3e2964afafc2a6280da3f25a14ec72d5339b",
+  "case_id": "RIS_a4fc21bf53ca_7a1750ab",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "run": "artifacts/runs/20261101T160938288614Z_evm_remove_suspects_2b64c427",
+    "victim_output_comparable": true
+  },
+  "parent_state_root": "0xf301f72671a966d57da865df3d06bbcef7130985037ede06afd2ad9ced143d9b",
+  "pool": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+  "scope": {
+    "status": "SCOPE_VERIFIED"
+  },
+  "suspect_role_hashes_unlabeled": [
+    "0x1759de98ff6b51bcacf2e9048a0c93cbb6b16f7d03f3c71dbcbc72286aae24a0",
+    "0x7a1750ab30464d85f42147bfa31e69979d6b22b9090fbacb769686b6accaf8c4",
+    "0x2c85d684f6983688b33a4345ab16ee232f7c9af92f42b8cbf7a7da3ec7616d48"
+  ]
+}

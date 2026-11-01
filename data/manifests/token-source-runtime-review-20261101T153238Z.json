@@ -1,0 +1,509 @@
+{
+  "chain_id": 1,
+  "created_at_utc": "2026-11-01T15:32:46.664839+00:00",
+  "review_limitation": "Source semantics were manually reviewed; each research candidate still needs parent-state code proof and protocol scope review.",
+  "runtime_rpc": "https://ethereum-rpc.publicnode.com",
+  "source": "Sourcify API v2 full contract response",
+  "tokens": [
+    {
+      "address": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "compiler": "0.7.6+commit.7338295f",
+      "contract": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol:PowerfulERC20",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/manifest.json",
+      "manifest_sha256": "c616b7ceee71225653b9f66ce44e9a4dbed473a886e12f0ec4bdc728d3558f0b",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/metadata.json",
+      "metadata_sha256": "e38db90a5f40cc7361739822afc4475c6231f454fe58017025adb1c6fd16152d",
+      "name": "External candidate 0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "runtime_code_hash": "0xdaeb772532ef0aa2c9dff22049c7cba1158f9dd52efcafd9102fac9cf8771bc8",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "63cf9c7b4673a7cd2454239a237e6466346ba7f46a23c94f01c10b0087e5436c",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "source_files": [
+        {
+          "bytes": 493,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/access/Roles.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/access/Roles.sol",
+          "sha256": "21695acc25007e98d672217d34a317f5f369eba79df61e66e6879b674e6ee0cf"
+        },
+        {
+          "bytes": 403,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/service/ServicePayer.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/service/ServicePayer.sol",
+          "sha256": "b9a97a6730afd69f751ce162980c8bc6c4655c7744832ba3dfdb4cf33102b667"
+        },
+        {
+          "bytes": 1959,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol",
+          "sha256": "4ed5c872e3c59caa143184d99f47a353819ba7938b65c829e7ab00ba92a82206"
+        },
+        {
+          "bytes": 1662,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/behaviours/ERC20Mintable.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/behaviours/ERC20Mintable.sol",
+          "sha256": "72fe7f39bf54df7f1c0b092fc879eedd10d87e9e2b532e5c85d225358f758fc4"
+        },
+        {
+          "bytes": 7398,
+          "original_name": "@openzeppelin/contracts/access/AccessControl.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/access/AccessControl.sol",
+          "sha256": "35b726a11b0fcbbd0e0ae9b31fa75a717f6ef4128e7b504dfb0bd5730e1e9a8c"
+        },
+        {
+          "bytes": 2237,
+          "original_name": "@openzeppelin/contracts/access/Ownable.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/access/Ownable.sol",
+          "sha256": "35815368d0ade6f5a14e0b40b393dd816e26a2cb2ea76c1611f20952656f1e1d"
+        },
+        {
+          "bytes": 1691,
+          "original_name": "@openzeppelin/contracts/introspection/ERC165.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/introspection/ERC165.sol",
+          "sha256": "5dab7b13fa3361b146d34e5997d34de1393d508b69d9d1788ef74334ccb6c348"
+        },
+        {
+          "bytes": 5583,
+          "original_name": "@openzeppelin/contracts/introspection/ERC165Checker.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/introspection/ERC165Checker.sol",
+          "sha256": "6eb652db6530f6c8f840da355c29a593cd64a1ceb7f56e558f3d8644b068130e"
+        },
+        {
+          "bytes": 786,
+          "original_name": "@openzeppelin/contracts/introspection/IERC165.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/introspection/IERC165.sol",
+          "sha256": "5d049456c48ad13cbb65120872b419403d2884ab6f3324e35d5aec2bef7f30be"
+        },
+        {
+          "bytes": 7217,
+          "original_name": "@openzeppelin/contracts/math/SafeMath.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/math/SafeMath.sol",
+          "sha256": "60e99c951790aa056fe6f7f887780fc8a34783859bc420aad188e1abae116fdf"
+        },
+        {
+          "bytes": 10781,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "sha256": "6ffee9468057eaa137f1768ad603dca458a3979e775e360d74a665da0199dafb"
+        },
+        {
+          "bytes": 1204,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "sha256": "704be5b8ae21a33e26e06401e650c5ba569fa52bda07bbea366ca3e423b27072"
+        },
+        {
+          "bytes": 1159,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Capped.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Capped.sol",
+          "sha256": "fa816a093dae0a9242c5b0a40646846a5d8a12fadc9322218da3378ca9cff57a"
+        },
+        {
+          "bytes": 2696,
+          "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "sha256": "663bde8def619689c9f219a5774486f1770f3be73411f1fe3ad9071c098c76a4"
+        },
+        {
+          "bytes": 7811,
+          "original_name": "@openzeppelin/contracts/utils/Address.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/utils/Address.sol",
+          "sha256": "dfd9d78ab99420ee118a9732e7759e96ce41e6362d1430547e3e36d5c011006d"
+        },
+        {
+          "bytes": 941,
+          "original_name": "@openzeppelin/contracts/utils/Context.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/utils/Context.sol",
+          "sha256": "9a3d1e5be0f0ace13e2d9aa1d0a1c3a6574983983ad5de94fc412f878bf7fe89"
+        },
+        {
+          "bytes": 9380,
+          "original_name": "@openzeppelin/contracts/utils/EnumerableSet.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/utils/EnumerableSet.sol",
+          "sha256": "eebcb2f6efbad8c0a81b9b70e7cdb5bf319452cfd81b6a5c64483f06fcae0170"
+        },
+        {
+          "bytes": 7558,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/ERC1363.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/ERC1363.sol",
+          "sha256": "5084e99d77bb03772ddc7eb41611dbddd600c9b15ae6d18e5d498b00cb8354b7"
+        },
+        {
+          "bytes": 4757,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363.sol",
+          "sha256": "e4736db87c968322dcce73e4736ac53818ed361398c36371f22de9668fe3f2e4"
+        },
+        {
+          "bytes": 1526,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363Receiver.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363Receiver.sol",
+          "sha256": "fed05e42df380dcc6859ac76ee3d59ef9dcfd13243a9cab5a0e31b7e495e9354"
+        },
+        {
+          "bytes": 1345,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363Spender.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363Spender.sol",
+          "sha256": "a162eec231ad02a64f6961277b7c645f886205738720a9ee1e82fc763d4ee3bc"
+        },
+        {
+          "bytes": 763,
+          "original_name": "eth-token-recover/contracts/TokenRecover.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/eth-token-recover/contracts/TokenRecover.sol",
+          "sha256": "b98aec693e110f8a760b31e9b6709a18a28372cc3b565f69548fed465f11d271"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xed0889f7e1c7c7267407222be277e1f1ef4d4892?fields=all",
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "sourcify_verified_at": "2024-08-08T14:38:42Z"
+    },
+    {
+      "address": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+      "compiler": "0.6.12+commit.27d51765",
+      "contract": "L2.sol:L2",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/manifest.json",
+      "manifest_sha256": "40e04083f795eb93d058569d6a33696430c4a119f11e18ef016231b9f8cdbdfe",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/metadata.json",
+      "metadata_sha256": "8082401db770a62ad191f202424d17868759b21837f08f7ee0e1960cf7f917f6",
+      "name": "External candidate 0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+      "runtime_code_hash": "0xe0ed033fd3acf53cd8ab042f94e07f098dd7b834a72db2a5de2a7e194089e7d5",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "209c9c0dae012ffb44e5c9aefcd4ce8e26dd95dc9c6315bf1ca3e04a5fe73869",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4033,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 31723,
+          "original_name": "L2.sol",
+          "path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/sources/L2.sol",
+          "sha256": "353a5d5299d8a4eafcfc6aabe274dfcc2d7a6c3828a1b0aaeb6756d4931edae2"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xbbff34e47e559ef680067a6b1c980639eeb64d24?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T15:48:47Z"
+    },
+    {
+      "address": "0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c",
+      "compiler": "0.8.4+commit.c7e474f2",
+      "contract": "contracts/benny.sol:BABYUFO",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/manifest.json",
+      "manifest_sha256": "49d693377a3c3ec70a06fe7dcb7a52d7fce7e6e8a67867f632b9aea66fd2560b",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/metadata.json",
+      "metadata_sha256": "5292a69fcc497a90de93bee5603bd5c17d64f61aec4ed88b163cfb053834387a",
+      "name": "External candidate 0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c",
+      "runtime_code_hash": "0x9a4bd8eedcb80a289462728fa32c52bd36485831807a529ebbc54f1af6260a82",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "4f64ebf5c5527f8df8db2925b26b6662bec5967378adbf4e427b436001ab1578",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "source_files": [
+        {
+          "bytes": 17920,
+          "original_name": "contracts/benny.sol",
+          "path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/sources/contracts/benny.sol",
+          "sha256": "e132aa04e7174f023e840de90bfdceb32f7e11a3c5aa688df3526db093f2d8eb"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c?fields=all",
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "sourcify_verified_at": "2024-08-08T11:13:51Z"
+    },
+    {
+      "address": "0xc719d010b63e5bbf2c0551872cd5316ed26acd83",
+      "compiler": "0.4.24+commit.e67f0147",
+      "contract": "DipToken.sol:DipToken",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-c719d010-20261101T153238Z/manifest.json",
+      "manifest_sha256": "c6b7caa4e4552353605d5df71cc0fa37eda349ecffef017310dd2b0de4fbaf25",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-c719d010-20261101T153238Z/metadata.json",
+      "metadata_sha256": "08e56c64a21043cc7ec20426fc0a950c2514db2ac6c83e3ac4bbb1ba03ab19ae",
+      "name": "External candidate 0xc719d010b63e5bbf2c0551872cd5316ed26acd83",
+      "runtime_code_hash": "0xa9e134ce12915ff824a90bcfed751dc49e6b7c32a08bf3b9f631a3c7fa3486ee",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-c719d010-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "fd38956365fe243574f7be1ad94b5c78f61543c62cf68c3d8adeb75a0bf65b76",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4155,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 13142,
+          "original_name": "DipToken.sol",
+          "path": "data/research/token-sources/sourcify-candidate-c719d010-20261101T153238Z/sources/DipToken.sol",
+          "sha256": "770bcde377c5b357585a4ea135eae6cec1f270fdce1bb91a1bddfe2874a4a016"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xc719d010b63e5bbf2c0551872cd5316ed26acd83?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2025-07-04T17:05:18Z"
+    },
+    {
+      "address": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+      "compiler": "0.6.6+commit.6c089d02",
+      "contract": "DexKit.sol:DexKit",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/manifest.json",
+      "manifest_sha256": "6c7270723e051afeeafb6e9ba9a826adcfa7d5577d14a1ebc3ea12bc1153b514",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/metadata.json",
+      "metadata_sha256": "0c868d7c7229fc931576acb770e1394ad17227eeae7626ad00e7e508e434ed1e",
+      "name": "External candidate 0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+      "runtime_code_hash": "0x29e253708980b3538da3af88ae24c994aa4c189c66493b0170fbb17fc95dda8c",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "8fc18693323caff807def03f0eb6931b1160e9a2b57062bc6a674124a28f8864",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6386,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 40283,
+          "original_name": "DexKit.sol",
+          "path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/sources/DexKit.sol",
+          "sha256": "2b7c638e0ff04006d14563d8deeca9454852114d1db9958e9e6d66ee5af9bd70"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T12:56:03Z"
+    },
+    {
+      "address": "0x25e1474170c4c0aa64fa98123bdc8db49d7802fa",
+      "compiler": "0.6.6+commit.6c089d02",
+      "contract": "ERC677Token.sol:ERC677Token",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-25e14741-20261101T153238Z/manifest.json",
+      "manifest_sha256": "13ba211f195809a90f8c6fe18be93bdf5f4e0ea35d165dd57ba21ce415ad6859",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-25e14741-20261101T153238Z/metadata.json",
+      "metadata_sha256": "5727edbebd52176780095da37fbb86cf71a046fbd7ca26c9d620b1455f9136f5",
+      "name": "External candidate 0x25e1474170c4c0aa64fa98123bdc8db49d7802fa",
+      "runtime_code_hash": "0x8ed5976eb3d37dbf268812627805798a48efe08f5820cb4320731cd7353edb4a",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-25e14741-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "8dac3c90cc560e2fe6f5d142748b6d0e32b7460d42cdb6a154271002e824f34a",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 5502,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 29452,
+          "original_name": "ERC677Token.sol",
+          "path": "data/research/token-sources/sourcify-candidate-25e14741-20261101T153238Z/sources/ERC677Token.sol",
+          "sha256": "e64becdea1c5c035121c751b336ce68095e050cf1dc2b70ba8021ee0777c174b"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x25e1474170c4c0aa64fa98123bdc8db49d7802fa?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T14:56:55Z"
+    },
+    {
+      "address": "0xf961a1fa7c781ecd23689fe1d0b7f3b6cbb2f972",
+      "compiler": "0.6.6+commit.6c089d02",
+      "contract": "BeaconProxy.sol:BeaconProxy",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-f961a1fa-20261101T153238Z/manifest.json",
+      "manifest_sha256": "efb86ea3a99e989297e3b49e0a8a4564960fa48cf9965993c9de933de42c2075",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-f961a1fa-20261101T153238Z/metadata.json",
+      "metadata_sha256": "17723d840299d62f358304f68b3419d535fde4f55e8ddb246714d3ce3404d2da",
+      "name": "External candidate 0xf961a1fa7c781ecd23689fe1d0b7f3b6cbb2f972",
+      "runtime_code_hash": "0xd1ede2a18409a0855212fe7d0710ab5a36055d79291cf6dfe424fb1a43d72077",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-f961a1fa-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "5dfccafb230dbaebebe367b4493f91aa9cc9e197804ae21ce885203fc8e3e090",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 852,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 14502,
+          "original_name": "BeaconProxy.sol",
+          "path": "data/research/token-sources/sourcify-candidate-f961a1fa-20261101T153238Z/sources/BeaconProxy.sol",
+          "sha256": "abdfaae1ac03ee12a94e62adfd0cfbfe3f671dcdc4ef714366c0487ec868e118"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xf961a1fa7c781ecd23689fe1d0b7f3b6cbb2f972?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2025-07-27T14:01:01Z"
+    },
+    {
+      "address": "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+      "compiler": "0.6.8+commit.0bbfe453",
+      "contract": "eXRD.sol:eXRD",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/manifest.json",
+      "manifest_sha256": "8028626cbecfa9b75050123f9c20e2bd3767b7bcd962678d2230b09c78731b15",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/metadata.json",
+      "metadata_sha256": "8fd095c5c5e65f0bc20c8b0cdce8b1862e6d107b66c7921f0823238537adbe3b",
+      "name": "External candidate 0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+      "runtime_code_hash": "0x464091534ec545c17de0202829d37e0799cd634ec959ec1d380bd9a396142ad9",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "bc6f1067fd745b3eed30cf50ea90c6d90f8f91d3ba9f51ba33a2a05ff6985fd6",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 9562,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 33602,
+          "original_name": "eXRD.sol",
+          "path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/sources/eXRD.sol",
+          "sha256": "b6f8d02c7d4fcbb8dbebcf156a09dd3dc4f11015890685b80f7278e54feebaa6"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x6468e79a80c0eab0f9a2b574c8d5bc374af59414?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T15:20:53Z"
+    },
+    {
+      "address": "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "compiler": "0.4.18+commit.9cf6e910",
+      "contract": "onG.sol:onG",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/manifest.json",
+      "manifest_sha256": "60c05e8f77f9164351c0e64915a5d545c4a1d40578c4535d3c868cbcb15c1d0f",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/metadata.json",
+      "metadata_sha256": "a4a588f5e475652fe9e079f5ac701f06f4a13bb895e02b1ee40a4247b7b522c0",
+      "name": "External candidate 0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "runtime_code_hash": "0xb357a7e2f463c453659d3ba4578488a2a9ac5aa7117a750fa41446a12762475b",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "f4cfd47fd5a8bc87be3186ae12c31badf7a70c77095a102920b7b86d72d3ce9e",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 5650,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 8361,
+          "original_name": "onG.sol",
+          "path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/sources/onG.sol",
+          "sha256": "196494b58cfd2e394486b0730671bd887ded541598faac207597c563ee152dde"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xd341d1680eeee3255b8c4c75bcce7eb57f144dae?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2025-07-04T19:26:00Z"
+    },
+    {
+      "address": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "compiler": "0.6.11+commit.5ef660b1",
+      "contract": "Forth.sol:Forth",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/manifest.json",
+      "manifest_sha256": "6d1ec30d1e5cdf170a78b88baf4b0a88b28ade354937b8491baa984db04f6d71",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/metadata.json",
+      "metadata_sha256": "5e9197ce328777f83f57e7aafa95026a6260c512ce2af7d51c62c6d47a41f7e8",
+      "name": "External candidate 0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "runtime_code_hash": "0x95e095df98c01c4a4b4bd60ae6da8c1a38c8fada6d48321d1853610e3a843974",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "b2a969fa77db2ee7d656fd86290d213d5207829b43e39a31f97f5ba1fcb538e6",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 12983,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 18846,
+          "original_name": "Forth.sol",
+          "path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/sources/Forth.sol",
+          "sha256": "ccac54d5cbe4ff0ceceabf211ad38389faba1fd672675c5c1d7370ae626a2ee7"
+        },
+        {
+          "bytes": 7225,
+          "original_name": "SafeMath.sol",
+          "path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/sources/SafeMath.sol",
+          "sha256": "4a04d0a20a19e3ef1dcabae9cad9ba006430a4e7eec4d9b519db87999722c98a"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x77fba179c79de5b7653f68b5039af940ada60ce0?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T15:28:18Z"
+    },
+    {
+      "address": "0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28",
+      "compiler": "0.5.0+commit.1d4f565a",
+      "contract": "TokenMintERC20Token.sol:TokenMintERC20Token",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/manifest.json",
+      "manifest_sha256": "315b3a07cdc41bca83e60f0fcba58c000e9e5c71eb8ab11cf7de80e9d04245a0",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/metadata.json",
+      "metadata_sha256": "b00cad83f70a29ee1218fe1f9278ec048b56694d5546bf2894712fa96f34ec29",
+      "name": "External candidate 0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28",
+      "runtime_code_hash": "0xa9edc64432f76b49512c7f1dc9c543abd935a15d9b59c412e14a498102a8545d",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "4be28498f232806762fb2f4445ce72a1f6a8cad4b4ffc88209b27fdb8618e7a9",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4809,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 16643,
+          "original_name": "TokenMintERC20Token.sol",
+          "path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/sources/TokenMintERC20Token.sol",
+          "sha256": "471be56a119dd21b263063ba21524c05e43211f88f91facaeb552822dbf612cc"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2025-06-22T17:54:51Z"
+    },
+    {
+      "address": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "compiler": "0.6.8+commit.0bbfe453",
+      "contract": "ChiToken.sol:ChiToken",
+      "manifest_path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/manifest.json",
+      "manifest_sha256": "423b340d375cec1aa43f2c14314ee613461b27faa3f0a451b36df4342ead819b",
+      "metadata_path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/metadata.json",
+      "metadata_sha256": "d97a8b569a4c23c760c3033032cd98cadea80ed7a1228eed32e0663c03c27cde",
+      "name": "External candidate 0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "runtime_code_hash": "0x494bb541422149e2150e67f301ce8847c07ab6649e8e399e20646b89bbb3f6e1",
+      "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/runtime-bytecode.json",
+      "runtime_snapshot_sha256": "70685cc4ae74b47e6a25da14deb9c9979ffbf441377fe0761072f49d49ccc95e",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3287,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_files": [
+        {
+          "bytes": 32014,
+          "original_name": "ChiToken.sol",
+          "path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/sources/ChiToken.sol",
+          "sha256": "5ed7e98f315ffc706d28f1578ff28b22a77a56be9c3123d3a9d7ea5014b87285"
+        }
+      ],
+      "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x0000000000004946c0e9f43f4dee607b0ef1fa1c?fields=all",
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "sourcify_verified_at": "2024-08-08T11:25:59Z"
+    }
+  ]
+}

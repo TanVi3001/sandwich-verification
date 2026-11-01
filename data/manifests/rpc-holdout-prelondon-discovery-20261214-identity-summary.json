@@ -1,0 +1,29 @@
+{
+  "candidate_count": 1163,
+  "candidate_pool_path": "data/manifests/rpc-candidate-pool-20261101T134057Z_2248e970.jsonl",
+  "candidate_pool_sha256": "33c2f39ca8d7e3d94aea25b0bdad367955f0420a79ba73c07b754657181bc2a8",
+  "canonical_identity_status_counts": {
+    "CANONICAL_ROLE_IDENTITIES_MATCHED": 1163
+  },
+  "created_at_utc": "2026-11-01T13:41:36.171609+00:00",
+  "identity_frame_path": "data/manifests/rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+  "identity_frame_sha256": "ee34f7ecd47b955b8dbc6f73043593d4f884c499bebacd66c34eb9ef531769d1",
+  "pilot_entities": {
+    "blocks": 30,
+    "pools": 10,
+    "role_hashes": 90,
+    "signers": 44,
+    "unmapped_pilot_case_ids": []
+  },
+  "pilot_overlap_nonexclusive": {
+    "pilot_pool": 295,
+    "pilot_signer": 21
+  },
+  "rpc_calls": 2531,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "schema_version": "rpc-candidate-signer-audit-v1",
+  "strata_path": "data/manifests/rpc-candidate-strata-20261101T134057Z_2248e970.csv",
+  "strata_sha256": "b61516083bd06a2ccc2f9912854d081e167c1fcca505402a1056c03145eb7d6a",
+  "unique_role_transaction_hashes": 2231,
+  "warning": "This attaches canonical senders to structurally generated candidate rows. It does not label attacks or complete component selection, scope verification, or replay."
+}

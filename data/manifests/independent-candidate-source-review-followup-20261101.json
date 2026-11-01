@@ -1,0 +1,76 @@
+{
+  "schema_version": "independent-candidate-source-review-followup-v1",
+  "reviewed_at": "2026-11-01",
+  "scope": "bounded public-source discovery for pre-Merge Ethereum sandwich candidate pools",
+  "result": "NO_ADMISSIBLE_NEW_CANDIDATE_SOURCE_ACQUIRED",
+  "leads": [
+    {
+      "source": "Eden Network ? So You?ve Been Sandwiched (2021 review)",
+      "url": "https://medium.com/edennetwork/so-youve-been-sandwiched-24ea7b689c9f",
+      "data_period": "2021 Ethereum",
+      "availability": "Article says output came from public BigQuery Ethereum dataset and links a Looker Studio dashboard; dashboard retrieval redirected to Google sign-in in this environment.",
+      "reproducibility": "The article describes three consecutive transactions, same front/back from/to, victim different sender, WETH endpoint, profitable attack, followed by common-pool and transfer-flow parsing. It does not provide a pinned SQL query or an accessible row-level snapshot in the reviewed link.",
+      "scope_fit": "Potential independent candidate list for one-hop WETH cases, but methodology filters to profitable and single-pool cases; it is not independent gold truth and does not cover all project scope.",
+      "decision": "NOT_ACQUIRED_NO_REPRODUCIBLE_ROW_EXPORT"
+    },
+    {
+      "source": "Bitquery Ethereum Historical Dataset",
+      "url": "https://bitquery.io/datastore/datasets/ethereum",
+      "data_period": "Genesis through 2026-10-22 as advertised at review time",
+      "availability": "Schema and sample files are public; full-history tier shown at USD 36,000. Delivery is paid.",
+      "reproducibility": "Parquet transactions/events/transfers/traces/DEX trades can support reconstruction, but the product is raw chain data rather than an independent sandwich label pool.",
+      "scope_fit": "Technically compatible source of raw evidence but not an affordable independent candidate/label dataset for this project. No purchase or order was made.",
+      "decision": "EXCLUDED_COST_AND_NO_LABELS"
+    },
+    {
+      "source": "Chainticks mev-tape Hugging Face dataset",
+      "url": "https://huggingface.co/datasets/Chainticks/mev-tape",
+      "data_period": "Visible examples block 25.1M?26.2M; Merge-era/post-Merge",
+      "availability": "Public dataset card reports CC-BY-4.0 and about 16k rows.",
+      "reproducibility": "Rows are relay/builder MEV tape with transaction hashes and block metadata; no sandwich victim/front/back role label was established from the reviewed schema.",
+      "scope_fit": "Post-Merge and wrong label unit for a pre-Merge candidate pool.",
+      "decision": "EXCLUDED_TIME_PERIOD_AND_LABEL_SCHEMA"
+    },
+    {
+      "source": "Remeasuring the Arbitrage and Sandwich Attacks of MEV in Ethereum",
+      "url": "https://arxiv.org/abs/2405.17944",
+      "data_period": "Paper reports chain-derived data through block 18,000,000 (2015?2023)",
+      "availability": "Paper describes large derived dataset and comparisons to ZeroMEV/Weintraub; no public row-level download or code artifact was found from the reviewed paper page.",
+      "reproducibility": "Detection uses token balance changes, 44 DEX event patterns, and generalized multi-layer/conjoined sandwich logic; not directly aligned with this project?s narrow canonical V2 one-hop scope.",
+      "scope_fit": "Important prior work to compare in related work, but no admissible candidate export acquired.",
+      "decision": "NOT_ACQUIRED_NO_PUBLIC_ARTIFACT_FOUND"
+    },
+    {
+      "source": "MEV Recon detector repository",
+      "url": "https://github.com/koriyoshi2041/mev-recon",
+      "data_period": "Live/current Ethereum blocks; observed examples are post-Merge",
+      "availability": "Public source code and live capture format.",
+      "reproducibility": "Repository describes heuristic same-sender ordering and receipt verification; stored data accrues during a live run rather than a frozen pre-Merge sample.",
+      "scope_fit": "Useful implementation reference, no compatible historical candidate frame.",
+      "decision": "EXCLUDED_NO_HISTORICAL_FRAME"
+    },
+    {
+      "source": "ZeroMEV public `/v1/mevBlock` API (re-probe)",
+      "url": "https://data.zeromev.org/v1/mevBlock?block_number=12584666&count=1",
+      "data_period": "Historical API; target pre-Merge block 12,584,666",
+      "availability": "Re-probed read-only via HTTPS on 2026-11-01; HTTP 530 from Cloudflare, no API body returned. Prior pinned route audit also records the schema and two HTTP 530 examples.",
+      "reproducibility": "Pinned interface has block number/index and MEV type but no transaction hash; joining by block tx_index and verifying full block/receipts would be required. Sandwich method is modified from mev-inspect-py, so labels would be weak references, not independent ground truth.",
+      "scope_fit": "Potential candidate nomination only if the service becomes available; current request produced no rows.",
+      "decision": "UNAVAILABLE_HTTP_530_NO_ROWS"
+    }
+  ],
+  "actions_taken": {
+    "purchases": 0,
+    "authenticated_signins": 0,
+    "rows_imported": 0,
+    "scope_runs": 0,
+    "replays": 0,
+    "zero_mev_reprobe_http_530": 1
+  },
+  "limitations": [
+    "This is a bounded search, not evidence that no usable source exists.",
+    "Candidate-source labels are not treated as independent gold truth without provenance and adjudication.",
+    "Human double-blind review remains pending."
+  ],
+  "report_path": "docs/independent-candidate-source-review-followup-2026-11-01.md"
+}

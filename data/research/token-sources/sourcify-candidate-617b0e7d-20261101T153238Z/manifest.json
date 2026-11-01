@@ -1,0 +1,29 @@
+{
+  "address": "0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28",
+  "compiler": "0.5.0+commit.1d4f565a",
+  "contract": "TokenMintERC20Token.sol:TokenMintERC20Token",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/metadata.json",
+  "metadata_sha256": "b00cad83f70a29ee1218fe1f9278ec048b56694d5546bf2894712fa96f34ec29",
+  "name": "External candidate 0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28",
+  "runtime_code_hash": "0xa9edc64432f76b49512c7f1dc9c543abd935a15d9b59c412e14a498102a8545d",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "4be28498f232806762fb2f4445ce72a1f6a8cad4b4ffc88209b27fdb8618e7a9",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 4809,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 16643,
+      "original_name": "TokenMintERC20Token.sol",
+      "path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/sources/TokenMintERC20Token.sol",
+      "sha256": "471be56a119dd21b263063ba21524c05e43211f88f91facaeb552822dbf612cc"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-06-22T17:54:51Z"
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "source": "A Flashbot in the Pan (ACM IMC 2022) external feasibility extension",
+  "classification": "POST_HOC_FEASIBILITY_ONLY",
+  "candidate_count": 2,
+  "scope_pass_count": 2,
+  "original_replay_matched_count": 2,
+  "counterfactual_completed_count": 2,
+  "proof_backed_pool_event_comparator_count": 2,
+  "confirmatory_count": 0,
+  "holdout_admitted_count": 0,
+  "independent_double_blind_labels_received": 0,
+  "cases": [
+    {
+      "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+      "independence_gate_passed": false,
+      "independence_failure": "front signer overlaps prior selected case RPC14098872_fdf474cb",
+      "scope_status": "SCOPE_VERIFIED",
+      "original_status": "ORIGINAL_REPLAY_MATCHED",
+      "original_compared": 375,
+      "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+      "counterfactual_retained": 373,
+      "counterfactual_delta_raw": "2485560745943725879672464970",
+      "pool_event_status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "pool_event_difference_bps": 0.0,
+      "pool_event_direction_disagrees": false,
+      "confirmatory_eligible": false
+    },
+    {
+      "case_id": "AF_IMC22_API3_11548270_1d2a5d32",
+      "independence_gate_passed": true,
+      "independence_failure": null,
+      "scope_status": "SCOPE_VERIFIED",
+      "original_status": "ORIGINAL_REPLAY_MATCHED",
+      "original_compared": 245,
+      "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+      "counterfactual_retained": 243,
+      "counterfactual_delta_raw": "-51058219198783972",
+      "pool_event_status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "pool_event_difference_bps": 49.95669159988235,
+      "pool_event_direction_disagrees": true,
+      "confirmatory_eligible": false
+    }
+  ],
+  "limits": [
+    "The nominations derive from a published detector using heuristics related to prior work; source roles are hypotheses.",
+    "One case fails signer independence due to overlap with prior case RPC14098872_fdf474cb.",
+    "The API3 case passes only the bounded local identity audit and remains post-hoc, one pool-connected component, and not a random holdout.",
+    "Both pool-event comparisons are excluded from confirmatory analysis.",
+    "No independent token-balance economics, ownership, intent, attacker profit, victim loss, or sandwich labels are established.",
+    "Two-reviewer blind labeling and planned sample targets remain unmet."
+  ],
+  "source_artifacts": {
+    "data\\manifests\\aflashbot-api3-feasibility-20261101.json": {
+      "sha256": "118530390164328cd5c084a449684b3b60970915ee813aca5bd2ef00ba191762",
+      "bytes": 8832
+    },
+    "data\\manifests\\aflashbot-starlink-feasibility-20261101.json": {
+      "sha256": "dde43e0d4ecb08f02826af70576704a5dc296fbfd708e7884a88a699b0d5164c",
+      "bytes": 8712
+    },
+    "data/manifests/aflashbot-starlink-pool-event-comparison-20261101.json": {
+      "sha256": "25444fb930c801e652f94efafe20ebb0bdb13f710e009d46794bf193014f9e83",
+      "bytes": 3210
+    },
+    "data/manifests/aflashbot-api3-pool-event-comparison-20261101.json": {
+      "sha256": "b0da66b7f56eea12b4904cb2d4a4bbdf5c2bab947de90301ebfb2ba9352f5c45",
+      "bytes": 3186
+    },
+    "docs/aflashbot-feasibility-summary-2026-11-01.md": {
+      "sha256": "37063d0f04a001dd07ad3826d76de3cfbea0819fe9f2a635fc9c413d27851add",
+      "bytes": 3070
+    }
+  },
+  "created_at_utc": "2026-11-01T12:52:33.944651+00:00"
+}

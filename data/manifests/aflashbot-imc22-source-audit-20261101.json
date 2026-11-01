@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_AUDITED_NO_HOLDOUT_CASE_ADMITTED",
+  "created_at_utc": "2026-11-01T11:57:34.335405+00:00",
+  "source": {
+    "paper": "A Flash(bot) in the Pan: Measuring Maximal Extractable Value in Private Pools (ACM IMC 2022)",
+    "repository": "https://github.com/a-flashbot-in-the-pan/a-flashbot-in-the-pan",
+    "commit": "c94ac4b70c5e2cc0683dee31062cb0468810898a",
+    "artifact": "sandwich_results.zip -> sandwich_results.json (JSON Lines)",
+    "google_drive_file_id": "1K5kB5PlZ55EzGwNHlSRNVuQhWSp2CWPY",
+    "license": "No repository-level license declaration observed; redistribution not authorized by this audit.",
+    "method_relation": "The paper states its sandwich detector applies heuristics from Torres et al. (2021); treat rows as detector-derived nominations, not independent labels.",
+    "role_semantics": "Upstream role names are hypotheses; no intent, ownership, or victim-loss label is adopted."
+  },
+  "inputs": {
+    "data/raw/a-flashbot-in-the-pan-imc22/sandwich_results.zip": {
+      "sha256": "6df936b9853b5c4e63de61910a03c5dae0311f43cfe3731f4af6666f69c9f5c0",
+      "bytes": 835757517
+    },
+    "data/manifests/rpc-prelondon-window-union-20261101-post-90k.json.gz": {
+      "sha256": "e17ab99c2988abe98e21be95ae1352239f144958b65f922b8a7feb18205eba6a",
+      "bytes": 935487
+    },
+    "data/manifests/rpc-candidate-window-overlap-audit-seed126.json": {
+      "sha256": "e1c75b40ec3e9ef2bef141988a520d8eb06bf309462c5e338f12cc0f9457b290",
+      "bytes": 3806402
+    },
+    "data/manifests/rpc-prelondon-exploratory-pool-exclusions-20261101.json": {
+      "sha256": "4d7f4dd61ee5acb07114c481cf11967ca230a0c9f5986d3e6e110c2536b1c726",
+      "bytes": 18758
+    },
+    "data/manifests/token-scope-registry.json": {
+      "sha256": "2f9a615c1f609cbd2bc4797679906bf6ac53e9def2e94e68dab25859fcf8ae4a",
+      "bytes": 60660
+    },
+    "data/manifests/rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": {
+      "sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+      "bytes": 206896
+    },
+    "data/manifests/rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": {
+      "sha256": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+      "bytes": 2137272
+    },
+    "data/raw/rolling-shadows-79d31e0a/mev_sandwich_results_1.json": {
+      "sha256": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b",
+      "bytes": 17466993
+    },
+    "data/raw/frontrunner-jones-84e98dae/insertion_results.json": {
+      "sha256": "41582a332f54a28a1bfe1bc5cd5ad4f05ec796a6fc3cce919b7ee482666b735d",
+      "bytes": 575231549
+    }
+  },
+  "frame": {
+    "target_block_range": [
+      10000835,
+      15537394
+    ],
+    "pre_london_scan_window_union": "data/manifests/rpc-prelondon-window-union-20261101-post-90k.json.gz",
+    "post_london_coverage_audit": "data/manifests/rpc-candidate-window-overlap-audit-seed126.json",
+    "prior_pool_exclusions": "data/manifests/rpc-prelondon-exploratory-pool-exclusions-20261101.json",
+    "frozen_token_registry": {
+      "path": "data/manifests/token-scope-registry.json",
+      "registry_version": "2026-11-01.1",
+      "eligible_token_count": 26
+    }
+  },
+  "counts": {
+    "all_rows": 1020044,
+    "uniswap_v2_rows": 864274,
+    "premerge_uniswap_v2_rows": 864274,
+    "router02_victim_rows": 709075,
+    "router02_onehop_rows": 440162,
+    "registry_onehop_rows": 10304,
+    "in_prior_scan_windows": 9897,
+    "outside_prior_scan_windows": 407,
+    "observed_block_range": [
+      10000071,
+      14444710
+    ],
+    "uniswap_v2_block_range": [
+      10103460,
+      14444667
+    ],
+    "exchange_name_counts_top12": {
+      "Uniswap V2": 864274,
+      "SushiSwap": 65780,
+      "Uniswap V1": 5170,
+      "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640": 4621,
+      "ShibaSwap LP Token": 4064,
+      "0x60594a405d53811d3BC4766596EFD80fd545A270": 2922,
+      "0x11b815efB8f581194ae79006d24E0d814B7697F6": 2581,
+      "Uniswap V3": 2030,
+      "0x1c98562A2FaB5aF19D8Fb3291a36AC3C618835D9": 1999,
+      "0xf8a95b2409C27678A6d18D950c5d913D5C38aB03": 1884,
+      "0x4585FE77225b41b697C938B018E2Ac67Ac5a20c0": 1589,
+      "0x9ac681F68a589cc3763Bad9CE43Be3380696B136": 1536
+    },
+    "post_london_blocks_in_complete_prior_union": true,
+    "pilot_mapped_cases": 30,
+    "pilot_unmapped_case_ids": [],
+    "unique_candidates_outside_prior_scan_windows": 402,
+    "duplicate_nomination_rows_removed": 5,
+    "pilot_overlap_candidates_nonexclusive": {
+      "pool": 207,
+      "signer": 97
+    },
+    "pilot_independent_candidates": 163,
+    "prior_pool_overlap_candidates_before_pilot_filter": 402,
+    "prior_pool_overlap_candidates_after_pilot_filter": 163,
+    "exact_victim_hash_overlap_with_frontrunner_jones": 81,
+    "eligible_after_identity_exclusions": 0,
+    "components_before_identity_exclusions": 1,
+    "components_after_pilot_exclusion": 1,
+    "components_after_pilot_and_pool_exclusion": 0,
+    "scope_gate_cases": 0,
+    "original_replay_cases": 0,
+    "counterfactual_cases": 0
+  },
+  "disposition": [
+    "After frozen Router02, one-hop, token-registry, and prior scan-window rules, 402 unique nominations remained outside prior sampled blocks.",
+    "Every remaining nomination overlaps a previously excluded pool identity; none survives the block/signer/pool/transaction independence gate.",
+    "The source also contains 81 exact victim-hash overlaps with the separately audited Frontrunner-Jones artifact.",
+    "No row entered scope gate, original replay, or counterfactual; holdout counts are unchanged.",
+    "The source archive remains local under ignored data/raw; no raw rows are redistributed."
+  ],
+  "limitations": [
+    "The dataset is detector-selected and its sandwich heuristic is methodologically related to Frontrunner-Jones.",
+    "The aggregate audit does not independently confirm every upstream role against canonical receipts.",
+    "This external candidate source cannot supply primary random-block precision, recall, or prevalence estimates.",
+    "Two independent human reviewers remain necessary for blinded labels."
+  ]
+}

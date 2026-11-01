@@ -1,0 +1,19 @@
+{
+  "bundle": "data/raw/20261101T153706519930Z_RIS_7f8c7ce61bbe_9ad4977c_d8bb1617",
+  "case_id": "RIS_7f8c7ce61bbe_9ad4977c",
+  "collection_issues": [
+    "RPC returned no result for eth_getTransactionByHash"
+  ],
+  "collection_status": "BLOCKED",
+  "created_at_utc": "2026-11-01T15:37:07.543447+00:00",
+  "full_block_requested": true,
+  "pool_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-pool.jsonl",
+  "pool_sha256": "e8ffcf689bd6d350a5bc5ff14afedba44ad051668755df8ecfcd936343aa84b2",
+  "rpc_calls_after_collection": 3,
+  "rpc_calls_total": 3,
+  "rpc_source": "https://ethereum-rpc.publicnode.com",
+  "scope_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-scope.jsonl",
+  "scope_sha256": "30d39059a19bc0b4670b005aaff79564151d21bf7bf608937ae88c255e65d0eb",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "COLLECTION_BLOCKED"
+}

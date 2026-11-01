@@ -1,0 +1,29 @@
+{
+  "address": "0xc719d010b63e5bbf2c0551872cd5316ed26acd83",
+  "compiler": "0.4.24+commit.e67f0147",
+  "contract": "DipToken.sol:DipToken",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-c719d010-20261101T153238Z/metadata.json",
+  "metadata_sha256": "08e56c64a21043cc7ec20426fc0a950c2514db2ac6c83e3ac4bbb1ba03ab19ae",
+  "name": "External candidate 0xc719d010b63e5bbf2c0551872cd5316ed26acd83",
+  "runtime_code_hash": "0xa9e134ce12915ff824a90bcfed751dc49e6b7c32a08bf3b9f631a3c7fa3486ee",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-c719d010-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "fd38956365fe243574f7be1ad94b5c78f61543c62cf68c3d8adeb75a0bf65b76",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 4155,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 13142,
+      "original_name": "DipToken.sol",
+      "path": "data/research/token-sources/sourcify-candidate-c719d010-20261101T153238Z/sources/DipToken.sol",
+      "sha256": "770bcde377c5b357585a4ea135eae6cec1f270fdce1bb91a1bddfe2874a4a016"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xc719d010b63e5bbf2c0551872cd5316ed26acd83?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-07-04T17:05:18Z"
+}

@@ -1,0 +1,7 @@
+# Pre-London residual discovery screen ? seed 20261214
+
+Seed `20261214` sampled 10,000 distinct blocks from the 104,165 positions remaining after seed 20261213, uniformly without replacement and without a pool-exclusion filter. It collected 206,684 V2 `Swap` logs using 12,614 RPC calls and emitted 1,163 nominations: 16 adjacent, 998 background-same-pool-swap, and 149 ambiguous/revert. See the [preregistration](../data/manifests/preregistered-prelondon-residual-discovery-20261214.json).
+
+Canonical role identity matched 1,163/1,163; the exact overlap audit checked 88 archived selection files and found 10,172 overlap records. Four connected components (sizes 1,157, 3, 2, 1) were formed. All four were tainted by prior/pilot identity overlap. Zero rows entered scope; original replay, counterfactual, economics, and comparator did not run. This adds no holdout case or label.
+
+The updated [coverage union](../data/manifests/rpc-prelondon-window-union-20261101-post-seed14.json.gz) covers 2,870,000/2,964,165 positions, leaving 94,165 across 67,587 intervals. Coverage combines historical scanner/registry versions; this is a conditional discovery sample, not a full-chain random holdout or prevalence estimate. See the [machine summary](../data/manifests/prelondon-residual-discovery-20261214-summary.json), [identity summary](../data/manifests/rpc-holdout-prelondon-discovery-20261214-identity-summary.json), and [component audit](../data/manifests/rpc-holdout-prelondon-discovery-20261214-summary.json).

@@ -1,0 +1,33 @@
+{
+  "address": "0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
+  "compiler": "0.8.4+commit.c7e474f2",
+  "contract": "contracts/StarLink.sol:StarLink",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-8e6cd950-20261101T120315Z/metadata.json",
+  "metadata_sha256": "e5da4ed64c860127917eb09ef22bf9a9e8bb83ae2a2a5f2c94f3eecc7cec9ffb",
+  "name": "External candidate 0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
+  "runtime_code_hash": "0x576a27e817960897670108ca686de7a699ac2138544f4e8f6cce8819d9719230",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-8e6cd950-20261101T120315Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "69ba250919ad99b075fb4b51641c086f7bc62d8f11fea148f15a3a8b739ccb28",
+  "runtime_transformation": {
+    "references": [
+      {
+        "id": "632",
+        "length": 32,
+        "offset": 1077
+      }
+    ],
+    "type": "verified_immutable_replacements"
+  },
+  "source_files": [
+    {
+      "bytes": 15624,
+      "original_name": "contracts/StarLink.sol",
+      "path": "data/research/token-sources/sourcify-candidate-8e6cd950-20261101T120315Z/sources/contracts/StarLink.sol",
+      "sha256": "5b0918f4180604e09f00da5607af3f244ca9fb011eca8ab9998499d2b7c65a07"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24?fields=all",
+  "sourcify_match": "exact_match",
+  "sourcify_runtime_match": "exact_match",
+  "sourcify_verified_at": "2024-08-08T11:03:55Z"
+}

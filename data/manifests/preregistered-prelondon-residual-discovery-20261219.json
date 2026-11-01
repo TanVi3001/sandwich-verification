@@ -1,0 +1,45 @@
+{
+  "schema_version": "preregistered-prelondon-residual-discovery-v1",
+  "status": "FROZEN_BEFORE_SEED19_SCAN_OUTCOME__DISCOVERY_ONLY_NOT_CONFIRMATORY",
+  "created_at_utc": "2026-11-01T14:07:14.946612+00:00",
+  "population": {
+    "chain_id": 1,
+    "from_block": 10000835,
+    "to_block_exclusive": 12965000,
+    "sampling_cohort": "pre_london_exploratory",
+    "prior_coverage_union": "data/manifests/rpc-prelondon-window-union-20261101-post-seed18.json",
+    "prior_coverage_union_sha256": "7983e983051e8d255658e24b972826652bb29bfce16b6db13c7e1731a36b5dd4",
+    "previously_covered_block_positions": 2910000,
+    "eligible_unscanned_block_positions": 54165
+  },
+  "sampling": {
+    "seed": 20261219,
+    "sampled_positions": 10000,
+    "window_size_blocks": 1,
+    "replacement": false,
+    "sampling_algorithm": "screen_public_rpc_candidates.seeded_windows; uniform without replacement across remaining integer block offsets"
+  },
+  "candidate_generation": {
+    "scanner": "scripts/screen_public_rpc_candidates.py",
+    "scanner_sha256": "2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13",
+    "token_registry": "data/manifests/token-scope-registry.json",
+    "token_registry_sha256": "72f80bbfad371d6f46fb426c2375dc63c2e4f1d4c2856a560947391f08b7059a",
+    "pool_exclusion": null,
+    "scope_during_scan": false,
+    "candidate_rule": "canonical Uniswap V2 Swap logs and registered token-path nominations; nominations are not labels"
+  },
+  "gates": [
+    "Preserve checkpoint and source hashes; only resume exact checkpoint.",
+    "Canonical sender and role identity checks for all nominations.",
+    "Direct prior block/signer/pool/transaction overlap audit.",
+    "Connected-component taint propagation before scope.",
+    "Scope only for independent candidates with parent proof/source runtime evidence.",
+    "Original replay must match before remove-suspects counterfactual.",
+    "Do not repair nonce gaps or alter transaction order/funding/calldata.",
+    "Exploratory only; never add to confirmatory denominator."
+  ],
+  "limitations": [
+    "Conditional residual discovery, not a full-chain holdout or prevalence estimate.",
+    "No independent human labels are available."
+  ]
+}

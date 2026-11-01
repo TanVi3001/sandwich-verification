@@ -1,0 +1,54 @@
+{
+  "conclusion": "Scope feasibility only. No original replay or counterfactual was run by this script.",
+  "created_at_utc": "2026-11-01T15:15:14.167054+00:00",
+  "gate_counts": {
+    "REJECTED": 1,
+    "SCOPE_UNVERIFIED": 1
+  },
+  "limitations": [
+    "Upstream candidates are ZeroMEV-derived, not independent ground truth.",
+    "This is an outcome-agnostic feasibility sample but not a preregistered holdout draw.",
+    "No role intent, common ownership, victim loss, or attacker profit is inferred."
+  ],
+  "raw_evidence_directory": "data/raw/breaking-ptxs-scope-20261101T151505Z",
+  "results": [
+    {
+      "case_id": "BPX14794648_5ddb626b",
+      "evidence": {
+        "excluded_tokens": [
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        ],
+        "exclusion_reasons": {
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "TOKEN_HAS_ADMIN_PAUSE_AND_BLACKLIST_CONTROLS"
+        }
+      },
+      "gate_status": "REJECTED",
+      "primary_stratum": "external_source_nomination",
+      "reason_codes": [
+        "TOKEN_OUTSIDE_FROZEN_SCOPE"
+      ]
+    },
+    {
+      "case_id": "BPX14982694_1611f90d",
+      "detail": "RPC rejected eth_call (code -32003)",
+      "evidence": {
+        "partial_witness_path": "data\\raw\\breaking-ptxs-scope-20261101T151505Z\\BPX14982694_1611f90d.witness.partial.json",
+        "partial_witness_sha256": "97d103736310e49aee5f6fce3f81d281870946764dd367412f5d4751b83d03c4"
+      },
+      "gate_status": "SCOPE_UNVERIFIED",
+      "primary_stratum": "external_source_nomination",
+      "reason_codes": [
+        "SCOPE_EVIDENCE_INCOMPLETE"
+      ]
+    }
+  ],
+  "rpc_calls": 21,
+  "rpc_hosts": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "schema_version": "breaking-ptxs-sample-scope-v1",
+  "scope_results": "data/manifests/breaking-ptxs-sample-scope-20261101T151505Z.jsonl",
+  "scope_results_sha256": "1c8d8ef23a6ce5d2aa9f5bb82971c97bd9fc3d8ee05d10dbfccc8e1811ad53f8",
+  "selected_count": 2,
+  "selection": "registered-token rows in the frozen deterministic 240-block feasibility sample; not a random holdout",
+  "source_audit": "data/manifests/breaking-ptxs-pow-audit-20261101.json",
+  "source_audit_sha256": "1b70cbbdf8c1e26bcc4ca083c0a7a4c1d24c3e52a80de9caed0492d43e179f9b"
+}

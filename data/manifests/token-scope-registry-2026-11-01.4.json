@@ -1,0 +1,1502 @@
+{
+  "chain_id": 1,
+  "dai_address_correction": {
+    "canonical_address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "previous_address_typo": "0x6b1754740e89094c44da98b954eedeac495271d0f",
+    "source_runtime_manifest": "data/research/token-sources/sourcify-dai-20261029T141000Z/manifest.json"
+  },
+  "qualification_rule": "Only reviewed standard exact-amount transfer behavior with verified source/runtime identity is allowed. Conditional pause/freeze/allowlist tokens, fees/reflections, unverified source/runtime, and unresolved proxies are excluded.",
+  "registry_version": "2026-11-01.4",
+  "reviewed_at_utc": "2026-11-01T15:34:00Z",
+  "scope": "Canonical Uniswap V2 Router02 one-hop exact-input candidates; token code and transfer semantics",
+  "token_source_expansion": {
+    "added_tokens": [
+      "BABYUFO (BUFO)",
+      "ChiToken (CHI)",
+      "DexKit (KIT)",
+      "E-RADIX (eXRD)",
+      "Forth (FORTH)",
+      "GNO",
+      "GRT",
+      "LRC",
+      "Leverj Gluon (L2)",
+      "PowerfulERC20",
+      "RPL",
+      "TokenMintERC20Token",
+      "onG"
+    ],
+    "selection_note": "Added nine source/runtime-reviewed ordinary-transfer tokens after shard-4 candidate nominations survived the frozen block/signer/pool/transaction leakage screen. DipToken was excluded because it is pausable; BeaconProxy was excluded as unresolved implementation; ERC677Token was excluded because a master role can arbitrarily set balances. Candidate-specific parent code and canonical Uniswap V2 scope still require proof.",
+    "source_review_archive": "data/manifests/token-source-runtime-review-20261101T153238Z.json",
+    "source_selection_basis": "Rolling in the Shadows shard 4, source commit 79d31e0a07b702b5eabb849ac5d513863cad8bb3; deterministic candidate import and leakage screen only."
+  },
+  "tokens": [
+    {
+      "address": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "name": "ChiToken (CHI)",
+      "expected_runtime_code_hash": "0x494bb541422149e2150e67f301ce8847c07ab6649e8e399e20646b89bbb3f6e1",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "exact_match": false,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x0000000000004946c0e9f43f4dee607b0ef1fa1c?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "423b340d375cec1aa43f2c14314ee613461b27faa3f0a451b36df4342ead819b",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3287,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 32014,
+          "original_name": "ChiToken.sol",
+          "path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/sources/ChiToken.sol",
+          "sha256": "5ed7e98f315ffc706d28f1578ff28b22a77a56be9c3123d3a9d7ea5014b87285"
+        }
+      ],
+      "source_snapshot_sha256": "423b340d375cec1aa43f2c14314ee613461b27faa3f0a451b36df4342ead819b",
+      "transfer_review": "The verified source transfer/transferFrom subtract the exact requested amount, add it to the recipient, and emit Transfer. Mint/burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+    },
+    {
+      "address": "0x0b38210ea11411557c13457d4da7dc6ea731b88a",
+      "expected_runtime_code_hash": "0x56112270fbacead5b802fd6851819f743230fa3140464d8bfdf1b79cf6a9d284",
+      "name": "API3",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-0b38210e-20261101T123045Z/manifest.json",
+      "review_manifest_sha256": "8ed0ca8af40e27a4b6769c68f8370085e134aca9fe12ed09969e77815fd54a2d",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4978,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source and runtime matches; standard OpenZeppelin ERC20 transfer path manually reviewed.",
+      "source_files": [
+        {
+          "bytes": 33856,
+          "original_name": "Api3Token.sol",
+          "path": "data/research/token-sources/sourcify-candidate-0b38210e-20261101T123045Z/sources/Api3Token.sol",
+          "sha256": "59349c46a889e7a98dfc304ce7274bcde1c149cd0dde6f016b183ce7841423b9"
+        }
+      ],
+      "source_snapshot_sha256": "8ed0ca8af40e27a4b6769c68f8370085e134aca9fe12ed09969e77815fd54a2d",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x0b38210ea11411557c13457d4da7dc6ea731b88a?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "Api3Token inherits OpenZeppelin ERC20 without overriding transfer, transferFrom, _transfer, or _beforeTokenTransfer. The inherited transfer path subtracts and adds the exact amount and emits Transfer. DAO-gated minting and caller-authorized burning are separate methods; no fee, pause, blacklist, or conditional ordinary-transfer hook was found."
+    },
+    {
+      "address": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0x042014159da09b02fb69cd3e5d771a9255e3a8c35c06db788ebc0d03f33dde26",
+      "name": "yearn.finance (YFI)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-yfi-20261029T085955Z/manifest.json",
+      "review_manifest_sha256": "b389ffbe6730bc1b89972383b6b34d35f201c447262681d79c4e7dcbc1d07cc2",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6367,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify API v2 verified source/runtime match; runtime equals current eth_getCode, and compiled runtime differs from on-chain bytes only in CBOR metadata auxdata. See source/runtime review manifest.",
+      "source_files": [
+        {
+          "bytes": 8522,
+          "original_name": "YFI.sol",
+          "path": "data/research/token-sources/sourcify-yfi-20261029T085955Z/sources/YFI.sol",
+          "sha256": "68dbd5c0c2d0318aa1a3946fd9308b2c6f479d2db220a881fc8582b0f77b5c4a"
+        }
+      ],
+      "source_page_sha256": "9122dba24138cba0d3064263d36e50c5720fe84abee7c1e2d2af2cff0bfbd919",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "YFI transfer reaches _transfer, subtracts the exact amount, adds the exact amount, and emits Transfer. No transfer fee, pause, blacklist, or transfer hook found in verified source."
+    },
+    {
+      "address": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0xd85707ff81f83e028799db12d6a9bd6c975e383dce9dd40db3b57a53e9cd94be",
+      "name": "Basic Attention Token (BAT)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-bat-20261029T090621Z/manifest.json",
+      "review_manifest_sha256": "4dfcee438a77c7fe1f09ac3738ae42e8c91471bdde59ac3391ccc471df99cf6c",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3241,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify API v2 verified source/runtime match; runtime equals current eth_getCode. Recompiled runtime differs only by CBOR metadata when the manifest records that transformation; CRV is byte-for-byte equal. See source/runtime review manifest.",
+      "source_files": [
+        {
+          "bytes": 6902,
+          "original_name": "BAToken.sol",
+          "path": "data/research/token-sources/sourcify-bat-20261029T090621Z/sources/BAToken.sol",
+          "sha256": "de0a7bf40bbb55ba3059c1218afdf9415644ec1247f54660a619edf014725d37"
+        }
+      ],
+      "source_page_sha256": "c0df4dccc201be5e7f42d3f91e25dbf65c45a6dfa16d6eb2ffcecba3ea9bcc72",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x0d8775f648430679a709e98d2b0cb6250d2887ef?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "BAT transfer requires a positive amount, subtracts and adds the same value, and emits Transfer. Crowdsale time gates affect issuance/finalization, not ordinary transfer amounts."
+    },
+    {
+      "address": "0x0f51bb10119727a7e5ea3538074fb341f56b09ad",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0x8b70bed7e30d03369d16fffb9de94dce902f032b16c79f72bd98c69f2902533f",
+      "name": "DAO Maker DAO",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 20197,
+          "original_name": "Token.sol",
+          "path": "data/research/token-sources/0f51bb10119727a7e5ea3538074fb341f56b09ad/000_000_Token.sol",
+          "sha256": "6215b7ab08da3e104a7b1daf7e095677396fd99a4631dc0478509ba1c0c0478a"
+        }
+      ],
+      "source_page_sha256": "9c1d6628d29b4e3ef381eee7ea318e4e0920955a8d3b97fd231354bb046cc4f6",
+      "source_url": "https://etherscan.io/address/0x0f51bb10119727a7e5ea3538074fb341f56b09ad#code",
+      "source_verified": true,
+      "transfer_review": "Verified _transfer performs ordinary balance subtraction/addition and emits Transfer; no fee."
+    },
+    {
+      "address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "expected_runtime_code_hash": "0xdeba17f16fdba566b45d8019575e068625403cc6986fa17ceadd6edf08aa0868",
+      "name": "UNI",
+      "source_evidence": "existing reviewed core-token source registry and parent-state code proofs",
+      "source_url": "https://etherscan.io/address/0x1f9840a85d5af5bf1d1762f925bdaddc4201f984#code",
+      "transfer_review": "Reviewed standard UNI transfer implementation; exact amount movement, no transfer fee."
+    },
+    {
+      "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+      "expected_runtime_code_hash": "0x131ff5c755b710d543ea70fede2eb38e5d15b1456df0ae932ba12e2786f7e5df",
+      "name": "WBTC",
+      "source_evidence": "existing reviewed core-token source registry and parent-state code proofs",
+      "source_url": "https://etherscan.io/address/0x2260fac5e5542a773aa44fbcfedf7c193bc2c599#code",
+      "transfer_review": "Reviewed WBTC transfer implementation; exact amount movement, no transfer fee."
+    },
+    {
+      "address": "0x31d457e7bcff5bc9a5ef86e6a5ea1db5b5c3bfb0",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0xa57bda9e06a2ff1d379dfbf3df742cc1a8f4256d6ae7e1e14ed6ef17ae1673f0",
+      "name": "Star Foxx",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 17906,
+          "original_name": "BurnableERC20.sol",
+          "path": "data/research/token-sources/31d457e7bcff5bc9a5ef86e6a5ea1db5b5c3bfb0/000_000_BurnableERC20.sol",
+          "sha256": "0dac2e9b4b10c870c66889065fe2664460cf1aafb0d4587cf20d3b934667a851"
+        }
+      ],
+      "source_page_sha256": "39c1223a907c2ae65140617b2f9b0afd629ac29b6e666f3ce9ee5f7a26f90341",
+      "source_url": "https://etherscan.io/address/0x31d457e7bcff5bc9a5ef86e6a5ea1db5b5c3bfb0#code",
+      "source_verified": true,
+      "transfer_review": "OpenZeppelin ERC20Burnable; inherited _transfer only checks addresses/balance, moves the requested amount, and emits Transfer."
+    },
+    {
+      "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0x77c633ba07c8cb94cd4864092fd8b31e31cf9d065f6fb6acf617298bc0008785",
+      "name": "Chainlink Token (LINK)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-link-20261029T085955Z/manifest.json",
+      "review_manifest_sha256": "2dd85e9397b82ca83a4bde114108fab892f604a5088e44fb9a40d7be17e17634",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3110,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify API v2 verified source/runtime match; runtime equals current eth_getCode, and compiled runtime differs from on-chain bytes only in CBOR metadata auxdata. See source/runtime review manifest.",
+      "source_files": [
+        {
+          "bytes": 9102,
+          "original_name": "LinkToken.sol",
+          "path": "data/research/token-sources/sourcify-link-20261029T085955Z/sources/LinkToken.sol",
+          "sha256": "18d961958d71cf5c7f70d2892d80bf6011f5920a498bf269a3707cf4acde2b0e"
+        }
+      ],
+      "source_page_sha256": "10e5c795ad273055b32b38c4ebd1c7b889d25d42201fa090e00e4b73184ae4d2",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x514910771af9ca656af840dff83e8264ecf986ca?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "LINK transfer applies validRecipient checks (zero/self), then inherited BasicToken balance subtraction/addition and Transfer event. No fee or callback on ordinary transfer; transferAndCall is a separate selector not used by Router02 exact-input calls."
+    },
+    {
+      "address": "0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28",
+      "name": "TokenMintERC20Token",
+      "expected_runtime_code_hash": "0xa9edc64432f76b49512c7f1dc9c543abd935a15d9b59c412e14a498102a8545d",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "exact_match": false,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x617b0e7d37b5cd55ad584c7e806a71c64ecc2a28?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "315b3a07cdc41bca83e60f0fcba58c000e9e5c71eb8ab11cf7de80e9d04245a0",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4809,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 16643,
+          "original_name": "TokenMintERC20Token.sol",
+          "path": "data/research/token-sources/sourcify-candidate-617b0e7d-20261101T153238Z/sources/TokenMintERC20Token.sol",
+          "sha256": "471be56a119dd21b263063ba21524c05e43211f88f91facaeb552822dbf612cc"
+        }
+      ],
+      "source_snapshot_sha256": "315b3a07cdc41bca83e60f0fcba58c000e9e5c71eb8ab11cf7de80e9d04245a0",
+      "transfer_review": "The verified source transfer/transferFrom route through _transfer, which subtracts and adds the exact amount and emits Transfer. Deployment-service fees are paid only in the constructor and do not alter ERC20 transfers. No fee, pause, blacklist, or transfer hook was found."
+    },
+    {
+      "address": "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+      "name": "E-RADIX (eXRD)",
+      "expected_runtime_code_hash": "0x464091534ec545c17de0202829d37e0799cd634ec959ec1d380bd9a396142ad9",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "exact_match": false,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x6468e79a80c0eab0f9a2b574c8d5bc374af59414?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "8028626cbecfa9b75050123f9c20e2bd3767b7bcd962678d2230b09c78731b15",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 9562,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 33602,
+          "original_name": "eXRD.sol",
+          "path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/sources/eXRD.sol",
+          "sha256": "b6f8d02c7d4fcbb8dbebcf156a09dd3dc4f11015890685b80f7278e54feebaa6"
+        }
+      ],
+      "source_snapshot_sha256": "8028626cbecfa9b75050123f9c20e2bd3767b7bcd962678d2230b09c78731b15",
+      "transfer_review": "The verified eXRD contract inherits standard OpenZeppelin ERC20Burnable/ERC20Mintable without overriding the ordinary transfer path. Mint and burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+    },
+    {
+      "address": "0x6810e776880c02933d47db1b9fc05908e5386b96",
+      "expected_runtime_code_hash": "0xe648613a94b5db10fc0bb665e7e9961440a9d75876ddc9b3dbec1f9e0e2dc43a",
+      "name": "Gnosis Token (GNO)",
+      "review_manifest": "data/research/token-sources/sourcify-gno-20261029T161258Z/manifest.json",
+      "review_manifest_sha256": "6bd095e50dc765ab91f042b801ba31b736b449f08132f845df0037998e929810",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 2556,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 verified source/runtime match; complete source, metadata, and runtime snapshot archived locally.",
+      "source_files": [
+        {
+          "bytes": 5303,
+          "original_name": "GnosisToken.sol",
+          "path": "data/research/token-sources/sourcify-gno-20261029T161258Z/sources/GnosisToken.sol",
+          "sha256": "aaad1e0f962d499015236cd24ed0df5640f3455d9a524585f96550dda8c7627b"
+        }
+      ],
+      "source_snapshot_sha256": "6bd095e50dc765ab91f042b801ba31b736b449f08132f845df0037998e929810",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x6810e776880c02933d47db1b9fc05908e5386b96?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "GNO direct transfer and transferFrom subtract the exact amount, add the same amount, and emit Transfer; no fee, pause, allowlist, or custom hook in the ordinary path."
+    },
+    {
+      "address": "0x6af24f5336350f1d5589fd5d2116ef22ca1a2e39",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0xe6a0f002fef9a1cc8259cb2428453e61f252721c755547006a5ab9dbde814aca",
+      "name": "BabyStarLink",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 17668,
+          "original_name": "BabyStarLink.sol",
+          "path": "data/research/token-sources/6af24f5336350f1d5589fd5d2116ef22ca1a2e39/000_000_BabyStarLink.sol",
+          "sha256": "3f778f23cb92290e0f1949df9330a0d37a75da02812cb63b039f5952fd131b5e"
+        }
+      ],
+      "source_page_sha256": "1426ec1ba962d1766e5398b5172a4131fc44571b2ed7da49c8ba0768488dbe07",
+      "source_url": "https://etherscan.io/address/0x6af24f5336350f1d5589fd5d2116ef22ca1a2e39#code",
+      "source_verified": true,
+      "transfer_review": "OpenZeppelin ERC20Burnable; inherited _transfer only checks addresses/balance, moves the requested amount, and emits Transfer."
+    },
+    {
+      "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+      "expected_runtime_code_hash": "0x4e36f96ee1667a663dfaac57c4d185a0e369a3a217e0079d49620f34f85d1ac7",
+      "name": "Dai Stablecoin (DAI)",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Sourcify v2 exact source and exact runtime match, archived locally; runtime code hash also checked against public RPC eth_getCode at historical block 13,171,667. Canonical address cross-checked against Etherscan token contract.",
+      "source_files": [
+        {
+          "bytes": 5650,
+          "original_name": "/nix/store/w5qm70gq7qwa3087hknnddpy3acn8fnp-dss/dapp/dss/src/dai.sol",
+          "path": "data/research/token-sources/sourcify-dai-20261029T141000Z/sources/dapp/dss/src/dai.sol",
+          "sha256": "abd0be4568fef540f914bb91f679f614652eb733c01e399ebbc4755428c3eb4d"
+        },
+        {
+          "bytes": 1834,
+          "original_name": "/nix/store/w5qm70gq7qwa3087hknnddpy3acn8fnp-dss/dapp/dss/src/lib.sol",
+          "path": "data/research/token-sources/sourcify-dai-20261029T141000Z/sources/dapp/dss/src/lib.sol",
+          "sha256": "b61d213bdfa2bc483d2d12937ea2c1272c40b3086774e82429916bcaf3b45909"
+        }
+      ],
+      "source_page_sha256": "8cc21db50eabda67f1469db0f40102fb559fa83247890dfe2436d70e0c5c69b0",
+      "source_snapshot_sha256": "bc2d25e77c38fd441154594b30da41f164cf6c893a98451b5e4ffc1c39999cd3",
+      "source_url": "https://etherscan.io/address/0x6b175474e89094c44da98b954eedeac495271d0f#code",
+      "source_verified": true,
+      "transfer_review": "Sourcify-verified Dai transfer calls transferFrom; it checks balance/allowance, subtracts the exact wad from src, adds the same wad to dst, emits Transfer(src,dst,wad), and returns true. No transfer fee, pause, or blacklist branch. Authorized mint and allowance-governed burn are separate operations."
+    },
+    {
+      "address": "0x6b3595068778dd592e39a122f4f5a5cf09c90fe2",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0xe1f33fa2d48d368ec7cebe1d131dad69a0028ce9b186fa3d779e6d0fb28868c4",
+      "name": "SushiToken (SUSHI)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-sushi-20261029T085955Z/manifest.json",
+      "review_manifest_sha256": "4a38d9af48f3b2d404423a27dd67dedb435aa62e6e6c2e5a53464e88a76613dd",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6844,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify API v2 verified source/runtime match; runtime equals current eth_getCode, and compiled runtime differs from on-chain bytes only in CBOR metadata auxdata. See source/runtime review manifest.",
+      "source_files": [
+        {
+          "bytes": 37741,
+          "original_name": "SushiToken.sol",
+          "path": "data/research/token-sources/sourcify-sushi-20261029T085955Z/sources/SushiToken.sol",
+          "sha256": "9469fd05dfa54d91ee07bc44a2c1e421338be6fbbdf2542c9a77eebff647c458"
+        }
+      ],
+      "source_page_sha256": "54ecb9a947bdc2399f4d2253d1b6671bcc6ae74b9174ee3da07c981cc5b14f12",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x6b3595068778dd592e39a122f4f5a5cf09c90fe2?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "SUSHI transfer reaches ERC20 _transfer, subtracts amount from sender, adds the same amount to recipient, emits Transfer. _beforeTokenTransfer is empty and has no override; owner mint is a separate operation."
+    },
+    {
+      "address": "0x6c5ba91642f10282b576d91922ae6448c9d52f4e",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0x01213f51fb70686a31064ce4699c620a4ebda9bf05e99972cbf2cfa0bad72efc",
+      "name": "PHA",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 22781,
+          "original_name": "PHAToken.sol",
+          "path": "data/research/token-sources/6c5ba91642f10282b576d91922ae6448c9d52f4e/000_000_PHAToken.sol",
+          "sha256": "69b528fbbfc0d06e8896e88cb3bd5e35b0cd5b5af527438da9622a7ce0d801f9"
+        }
+      ],
+      "source_page_sha256": "019c33e72f8e5eb77ae702921f9456b007944560821256b2b41aa440ef17b507",
+      "source_url": "https://etherscan.io/address/0x6c5ba91642f10282b576d91922ae6448c9d52f4e#code",
+      "source_verified": true,
+      "transfer_review": "Verified PHAToken _transfer performs ordinary balance subtraction/addition and emits Transfer; no transfer fee."
+    },
+    {
+      "address": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "name": "Forth (FORTH)",
+      "expected_runtime_code_hash": "0x95e095df98c01c4a4b4bd60ae6da8c1a38c8fada6d48321d1853610e3a843974",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "exact_match": false,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x77fba179c79de5b7653f68b5039af940ada60ce0?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "6d1ec30d1e5cdf170a78b88baf4b0a88b28ade354937b8491baa984db04f6d71",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 12983,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 18846,
+          "original_name": "Forth.sol",
+          "path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/sources/Forth.sol",
+          "sha256": "ccac54d5cbe4ff0ceceabf211ad38389faba1fd672675c5c1d7370ae626a2ee7"
+        },
+        {
+          "bytes": 7225,
+          "original_name": "SafeMath.sol",
+          "path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/sources/SafeMath.sol",
+          "sha256": "4a04d0a20a19e3ef1dcabae9cad9ba006430a4e7eec4d9b519db87999722c98a"
+        }
+      ],
+      "source_snapshot_sha256": "6d1ec30d1e5cdf170a78b88baf4b0a88b28ade354937b8491baa984db04f6d71",
+      "transfer_review": "The verified source transfer routes through _transferTokens, subtracts and adds the same uint96 amount, and emits Transfer. Vote delegation bookkeeping is updated separately after the balance move. No fee, pause, blacklist, or transfer hook was found."
+    },
+    {
+      "address": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+      "name": "DexKit (KIT)",
+      "expected_runtime_code_hash": "0x29e253708980b3538da3af88ae24c994aa4c189c66493b0170fbb17fc95dda8c",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "exact_match": false,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "6c7270723e051afeeafb6e9ba9a826adcfa7d5577d14a1ebc3ea12bc1153b514",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6386,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 40283,
+          "original_name": "DexKit.sol",
+          "path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/sources/DexKit.sol",
+          "sha256": "2b7c638e0ff04006d14563d8deeca9454852114d1db9958e9e6d66ee5af9bd70"
+        }
+      ],
+      "source_snapshot_sha256": "6c7270723e051afeeafb6e9ba9a826adcfa7d5577d14a1ebc3ea12bc1153b514",
+      "transfer_review": "The verified source inherits OpenZeppelin ERC20Snapshot. Its snapshot override records historical values then calls the standard exact-amount transfer; no amount is diverted. Snapshot state bookkeeping is the only transfer extension found. No fee, pause, blacklist, or conditional transfer restriction was found."
+    },
+    {
+      "address": "0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
+      "expected_runtime_code_hash": "0x576a27e817960897670108ca686de7a699ac2138544f4e8f6cce8819d9719230",
+      "name": "StarLink",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-8e6cd950-20261101T120315Z/manifest.json",
+      "review_manifest_sha256": "4e1c5bfbc71e410e050b903fb00d7a60e7baa1d133ca3137b442d78d8523cc14",
+      "runtime_transformation": {
+        "references": [
+          {
+            "id": "632",
+            "length": 32,
+            "offset": 1077
+          }
+        ],
+        "type": "verified_immutable_replacements"
+      },
+      "source_evidence": "Sourcify exact_match and runtimeMatch; recompiled runtime differs only at the verified immutable-reference position. Source reviewed for exact-amount ERC20 transfer behavior. Historical candidates still require a parent-state code proof.",
+      "source_files": [
+        {
+          "bytes": 15624,
+          "original_name": "contracts/StarLink.sol",
+          "path": "data/research/token-sources/sourcify-candidate-8e6cd950-20261101T120315Z/sources/contracts/StarLink.sol",
+          "sha256": "5b0918f4180604e09f00da5607af3f244ca9fb011eca8ab9998499d2b7c65a07"
+        }
+      ],
+      "source_snapshot_sha256": "4e1c5bfbc71e410e050b903fb00d7a60e7baa1d133ca3137b442d78d8523cc14",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24?fields=all",
+      "source_verified": true,
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "transfer_review": "StarLink inherits OpenZeppelin ERC20. transfer and transferFrom call _transfer, which subtracts and adds the same amount and emits Transfer; _beforeTokenTransfer is empty. No fee, pause, blacklist, or conditional transfer hook was found in the reviewed source."
+    },
+    {
+      "address": "0x95a8a98727272ed6ee7b7834c081e55801dcd9e5",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0xa70c5554093dc033d570ce987bdef68b959479fff3c95965cf92beb5f71053cb",
+      "name": "MuskCoin",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 325,
+          "original_name": "contracts/MuskCoin.sol",
+          "path": "data/research/token-sources/95a8a98727272ed6ee7b7834c081e55801dcd9e5/000_000_contracts_MuskCoin.sol",
+          "sha256": "7a4383355390db291451b71dce068c8f3036e1d9080019be3dae38b61c3b4d2b"
+        },
+        {
+          "bytes": 10518,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "path": "data/research/token-sources/95a8a98727272ed6ee7b7834c081e55801dcd9e5/001_001__openzeppelin_contracts_token_ERC20_ERC20.sol",
+          "sha256": "ec5fc414e1e0bfdbf6ac510d75dcdcef25dd5da440fef0be67cfd7b9fe038611"
+        },
+        {
+          "bytes": 2696,
+          "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "path": "data/research/token-sources/95a8a98727272ed6ee7b7834c081e55801dcd9e5/002_002__openzeppelin_contracts_token_ERC20_IERC20.sol",
+          "sha256": "5f4e89bc7ee8aeb26b724218151ebe2b5787f2c73b084d3e2b54ef5716223b18"
+        },
+        {
+          "bytes": 923,
+          "original_name": "@openzeppelin/contracts/utils/Context.sol",
+          "path": "data/research/token-sources/95a8a98727272ed6ee7b7834c081e55801dcd9e5/003_003__openzeppelin_contracts_utils_Context.sol",
+          "sha256": "543c46d0f81fd4e5d9d6a92beef3d2be18badb483b0b4718c819fe3dbbc37587"
+        },
+        {
+          "bytes": 133,
+          "original_name": "settings.json",
+          "path": "data/research/token-sources/95a8a98727272ed6ee7b7834c081e55801dcd9e5/004_004_settings.json",
+          "sha256": "d595cc2326aeca0a83844e184268d460b698cef982f43843346611437ef25c6e"
+        }
+      ],
+      "source_page_sha256": "346e1588f924ee04ea6c70197db08064496512f8fd1c0450c3fc314c87b7de51",
+      "source_url": "https://etherscan.io/address/0x95a8a98727272ed6ee7b7834c081e55801dcd9e5#code",
+      "source_verified": true,
+      "transfer_review": "Verified implementation inherits OpenZeppelin ERC20; ordinary _transfer, no custom transfer hook."
+    },
+    {
+      "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0xd0caa0f9bc744c523933d44e6d8d07f868803d10bf16c8129e12f670296175ad",
+      "name": "Shiba Inu (SHIB)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-shib-20261101T061025Z/manifest.json",
+      "review_manifest_sha256": "6685312bd2be1cf33e53d59d3b0b9e8047c2556e01a2b683061a94a6d9bdcfdf",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4809,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify API v2 reports a verified source/runtime match; the collector confirmed the reported deployed runtime equals current eth_getCode and the recompiled runtime differs only by CBOR metadata. See the archived manifest and files.",
+      "source_files": [
+        {
+          "bytes": 16712,
+          "original_name": "TokenMintERC20Token.sol",
+          "path": "data/research/token-sources/sourcify-shib-20261101T061025Z/sources/TokenMintERC20Token.sol",
+          "sha256": "bbb4839ed97ca7189f416fab4f05f258e6caba4adc0a6487f19af6662288e9d4"
+        }
+      ],
+      "source_snapshot_sha256": "bbb4839ed97ca7189f416fab4f05f258e6caba4adc0a6487f19af6662288e9d4",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "The verified TokenMintERC20Token source routes transfer and transferFrom through _transfer; _transfer subtracts the exact amount from the sender, adds the same amount to the recipient, and emits Transfer. It has no fee, pause, blacklist, or transfer hook. Public burn is separate and does not alter ordinary transfer semantics."
+    },
+    {
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "expected_runtime_code_hash": "0xd80d4b7c890cb9d6a4893e6b52bc34b56b25335cb13716e0d1d31383e6b41505",
+      "name": "USDC",
+      "source_evidence": "existing reviewed core-token source registry and parent-state code proofs",
+      "source_url": "https://github.com/circlefin/stablecoin-evm/blob/master/contracts/v2/FiatTokenV2.sol",
+      "transfer_review": "FiatTokenV2 proxy; parent-state EIP-1967 slot and implementation code hash are separately verified by the scope gate."
+    },
+    {
+      "address": "0xa7ed29b253d8b4e3109ce07c80fc570f81b63696",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0x80f8ddaaf73108edd75629600a339c4241f79ad42422114290d317886605a78a",
+      "name": "Basis Cash BAS",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 5393,
+          "original_name": "contracts/Boardroom.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/000_000_contracts_Boardroom.sol",
+          "sha256": "b87e80b96554dbc614275e64cc9a21074ad6ac177a67acd7c0141c64164e3699"
+        },
+        {
+          "bytes": 2696,
+          "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/001_001__openzeppelin_contracts_token_ERC20_IERC20.sol",
+          "sha256": "331d81d1058f809dc5b3cbae3438ed4e38cd1117778ca2ef2d207a8c46b4085c"
+        },
+        {
+          "bytes": 3713,
+          "original_name": "@openzeppelin/contracts/token/ERC20/SafeERC20.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/002_002__openzeppelin_contracts_token_ERC20_SafeERC20.sol",
+          "sha256": "305ffee5fb590e99c62b777087253ddeb22eaf0d20c6e8075178210ab3eff73f"
+        },
+        {
+          "bytes": 1588,
+          "original_name": "contracts/lib/Safe112.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/003_003_contracts_lib_Safe112.sol",
+          "sha256": "f1908c79afd3666da1c5ba128d13a1227402127185ab2fd6380b18a49fe929b8"
+        },
+        {
+          "bytes": 1215,
+          "original_name": "contracts/owner/Operator.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/004_004_contracts_owner_Operator.sol",
+          "sha256": "5a04e0f009ca1e399454362fcdc889decaa1356f35712816fc56f55f57ba4c29"
+        },
+        {
+          "bytes": 346,
+          "original_name": "contracts/utils/ContractGuard.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/005_005_contracts_utils_ContractGuard.sol",
+          "sha256": "8f4d0a53b253b35a8ea2d522595edb80345e2ec0049aff9b154b612107f54197"
+        },
+        {
+          "bytes": 347,
+          "original_name": "contracts/interfaces/IBasisAsset.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/006_006_contracts_interfaces_IBasisAsset.sol",
+          "sha256": "4681e714be191ba9926de6f820083c72d8437f63c854da5889f974b9a384914b"
+        },
+        {
+          "bytes": 5201,
+          "original_name": "@openzeppelin/contracts/math/SafeMath.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/007_007__openzeppelin_contracts_math_SafeMath.sol",
+          "sha256": "aa64549e1edf3bd55b4a5f7404edfae8ef704f3fbd0735cdd330b380c118e067"
+        },
+        {
+          "bytes": 5881,
+          "original_name": "@openzeppelin/contracts/utils/Address.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/008_008__openzeppelin_contracts_utils_Address.sol",
+          "sha256": "7907ff6c000f46187e2c0798c54de8bcfca4049cfc47435771c8ad1e6e267db6"
+        },
+        {
+          "bytes": 933,
+          "original_name": "@openzeppelin/contracts/GSN/Context.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/009_009__openzeppelin_contracts_GSN_Context.sol",
+          "sha256": "d20a5ae07bc58a546d5cc13db982d76bec82900ce99c2fbe8f01d4a710509f0a"
+        },
+        {
+          "bytes": 2226,
+          "original_name": "@openzeppelin/contracts/access/Ownable.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/010_010__openzeppelin_contracts_access_Ownable.sol",
+          "sha256": "60878710dde1910d1070ed77351c73420257aa40f01887d67233956fab208fb9"
+        },
+        {
+          "bytes": 922,
+          "original_name": "contracts/test/Tester.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/011_011_contracts_test_Tester.sol",
+          "sha256": "bd2f1f70890d538cf65a19cb190c46ce6b5f519415d913bcfa9ae95428a6a9f8"
+        },
+        {
+          "bytes": 7574,
+          "original_name": "contracts/Treasury.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/012_012_contracts_Treasury.sol",
+          "sha256": "51c45503f3ab1615620e6a9b1e6d763d62fed76c823bce6f962d5c607e015189"
+        },
+        {
+          "bytes": 2595,
+          "original_name": "@openzeppelin/contracts/utils/ReentrancyGuard.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/013_013__openzeppelin_contracts_utils_ReentrancyGuard.sol",
+          "sha256": "e26e58bbece7dbf7be4dd9717e6b725baf6375383a11ceded27002968607ce45"
+        },
+        {
+          "bytes": 376,
+          "original_name": "contracts/lib/Babylonian.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/014_014_contracts_lib_Babylonian.sol",
+          "sha256": "360779e8d87d550c95cd01104be44ec0d8008ecf346dc8e5af089aa23adb12a8"
+        },
+        {
+          "bytes": 2969,
+          "original_name": "contracts/lib/FixedPoint.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/015_015_contracts_lib_FixedPoint.sol",
+          "sha256": "610b97955dcdfc0fd08ff20f576876fbb4652439c14d8da48945f7cb568302e7"
+        },
+        {
+          "bytes": 314,
+          "original_name": "contracts/interfaces/IOracle.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/016_016_contracts_interfaces_IOracle.sol",
+          "sha256": "98b527ab7ab9fe044a83761d826009f375e98fe1932ae9d98849c06806229cf1"
+        },
+        {
+          "bytes": 109,
+          "original_name": "contracts/interfaces/IBoardroom.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/017_017_contracts_interfaces_IBoardroom.sol",
+          "sha256": "e08ef031a9184cc1217ccb03fca5175216b9649f48ccfaa0b4d4f8e0a8ee3272"
+        },
+        {
+          "bytes": 3660,
+          "original_name": "contracts/Oracle.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/018_018_contracts_Oracle.sol",
+          "sha256": "ac8b25efcc1f45fc42c911fc6152046fc6219d3e0b31fec6880b80f60dceb6ed"
+        },
+        {
+          "bytes": 5239,
+          "original_name": "contracts/lib/UniswapV2Library.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/019_019_contracts_lib_UniswapV2Library.sol",
+          "sha256": "4233e4ca2b99f35bd8f10432b6963fff14b54305775ce6f2f76ecb8cb2541fb6"
+        },
+        {
+          "bytes": 1813,
+          "original_name": "contracts/lib/UniswapV2OracleLibrary.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/020_020_contracts_lib_UniswapV2OracleLibrary.sol",
+          "sha256": "0590dd2a397fe18fb2a96f9adcf900a9f582a2dd32b9af674dfce1810edf3dd2"
+        },
+        {
+          "bytes": 2835,
+          "original_name": "contracts/interfaces/IUniswapV2Pair.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/021_021_contracts_interfaces_IUniswapV2Pair.sol",
+          "sha256": "5ff671ff910d1ac143e5f5d3c1a37489ebeafee2b27c1e5ca60023f24d480edc"
+        },
+        {
+          "bytes": 661,
+          "original_name": "contracts/interfaces/IUniswapV2Factory.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/022_022_contracts_interfaces_IUniswapV2Factory.sol",
+          "sha256": "ce40ee41ce72459e1a223eb793b4d65350103e2ee38cc75b16abfb5d84e41156"
+        },
+        {
+          "bytes": 7262,
+          "original_name": "contracts/Timelock.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/023_023_contracts_Timelock.sol",
+          "sha256": "4e69629977ae5379cc29e7271ce297fb06d51c8fbe1797705522508b64b69f9c"
+        },
+        {
+          "bytes": 1676,
+          "original_name": "contracts/distributor/InitialShareDistributor.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/024_024_contracts_distributor_InitialShareDistributor.sol",
+          "sha256": "5733a7bfac329329e581347f8c9021472e5b7abe276a4f314f66292d1e5ac617"
+        },
+        {
+          "bytes": 88,
+          "original_name": "contracts/interfaces/IDistributor.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/025_025_contracts_interfaces_IDistributor.sol",
+          "sha256": "6f8ec6af1781f0e38d4fb720a4bb321716c29bfd349275933ed9eaacfef0ca9c"
+        },
+        {
+          "bytes": 607,
+          "original_name": "contracts/interfaces/IRewardDistributionRecipient.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/026_026_contracts_interfaces_IRewardDistributionRecipient.sol",
+          "sha256": "5c4cf87791e22739ec580be3befee93a480d2bfc7b60310d99e28a558216ab72"
+        },
+        {
+          "bytes": 6290,
+          "original_name": "contracts/distribution/DAIBASLPTokenSharePool.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/027_027_contracts_distribution_DAIBASLPTokenSharePool.sol",
+          "sha256": "15bcd7356545c550ae2137b85d3b7ed427dc9857f6feb37a01600f7334e15463"
+        },
+        {
+          "bytes": 801,
+          "original_name": "@openzeppelin/contracts/math/Math.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/028_028__openzeppelin_contracts_math_Math.sol",
+          "sha256": "a4e62f337ecc2ce658fb9773ea918996d86b6dbef4efe90a6709079e71a1bdf4"
+        },
+        {
+          "bytes": 1070,
+          "original_name": "contracts/token/LPTokenWrapper.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/029_029_contracts_token_LPTokenWrapper.sol",
+          "sha256": "d4238bf7a738f08f09c1a473f36452b01a04a977b99d11e771918764c473ae85"
+        },
+        {
+          "bytes": 6643,
+          "original_name": "contracts/distribution/DAIBACLPTokenSharePool.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/030_030_contracts_distribution_DAIBACLPTokenSharePool.sol",
+          "sha256": "72700a2cbd98ac602c3147cb1e57cf2fd053559023c83671a8ae0c59b442b64f"
+        },
+        {
+          "bytes": 7390,
+          "original_name": "contracts/distribution/BACyCRVPool.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/031_031_contracts_distribution_BACyCRVPool.sol",
+          "sha256": "a4430dd84cdc7dd7fcdb8fd91af5fc711db509ba7f4c553b60c6ca4488f6a77b"
+        },
+        {
+          "bytes": 1373,
+          "original_name": "contracts/distributor/InitialCashDistributor.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/032_032_contracts_distributor_InitialCashDistributor.sol",
+          "sha256": "94f93db87a3e35c6964de4df2cd321d5cf25f3b6545c9117b91ca14d0f7dcffc"
+        },
+        {
+          "bytes": 7361,
+          "original_name": "contracts/distribution/BACDAIPool.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/033_033_contracts_distribution_BACDAIPool.sol",
+          "sha256": "0f8bc2dbbf13215d50e88b9b6b30db3dd556ac6438b8c55c3c60732f7d5a177d"
+        },
+        {
+          "bytes": 7374,
+          "original_name": "contracts/distribution/BACSUSDPool.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/034_034_contracts_distribution_BACSUSDPool.sol",
+          "sha256": "df765e1b328c29cf1466ba99fcf2da36e5bf0dc5af9843a2561b1942fdb472fc"
+        },
+        {
+          "bytes": 7373,
+          "original_name": "contracts/distribution/BACUSDCPool.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/035_035_contracts_distribution_BACUSDCPool.sol",
+          "sha256": "39ef3754837eb9504a5a84d530be8c6ed1e51f22d7ab44555d3ddb92c04ae8c3"
+        },
+        {
+          "bytes": 7373,
+          "original_name": "contracts/distribution/BACUSDTPool.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/036_036_contracts_distribution_BACUSDTPool.sol",
+          "sha256": "6aaca6105beeb778571995378966fa75ef1e587883ecc41b9443d07f94140155"
+        },
+        {
+          "bytes": 392,
+          "original_name": "contracts/Distributor.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/037_037_contracts_Distributor.sol",
+          "sha256": "5c8b87f520ae2438ab33f59a8b871d1924521178b67a95b41e56f56a291bf170"
+        },
+        {
+          "bytes": 10790,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/038_038__openzeppelin_contracts_token_ERC20_ERC20.sol",
+          "sha256": "2b0b5475bde67a01c220913293be429dc086c802cce317c5272553a6bb0fc5e7"
+        },
+        {
+          "bytes": 1169,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/039_039__openzeppelin_contracts_token_ERC20_ERC20Burnable.sol",
+          "sha256": "e7c17538f1a6ec6af985bd3f6d6c2e31dbb6385fc754b895b19f90b2c391a6ef"
+        },
+        {
+          "bytes": 885,
+          "original_name": "contracts/test/MockDai.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/040_040_contracts_test_MockDai.sol",
+          "sha256": "598aeafbd03653ff6fd15f702ca12b410af7a6d59a78521701baa31e6fce76ba"
+        },
+        {
+          "bytes": 1159,
+          "original_name": "contracts/Share.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/041_041_contracts_Share.sol",
+          "sha256": "6331983dec7b076a0aa766b9bd3644d51fdab34b201bb3b894070ea65a031abc"
+        },
+        {
+          "bytes": 1610,
+          "original_name": "contracts/Cash.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/042_042_contracts_Cash.sol",
+          "sha256": "ed9c624fd59b256c191248fdc446e2b87a507197ff9b1769cfe75cc8e2b3f86b"
+        },
+        {
+          "bytes": 1108,
+          "original_name": "contracts/Bond.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/043_043_contracts_Bond.sol",
+          "sha256": "d9d0b6096bed8e37226d1760e091dfddcf0c8d6c85246206f0fafc8dd204355a"
+        },
+        {
+          "bytes": 202,
+          "original_name": "contracts/interfaces/IUniswapV2Callee.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/044_044_contracts_interfaces_IUniswapV2Callee.sol",
+          "sha256": "36677ff2da9560a16b564d468f188d7e50cf49eafcda8ae2d5326b96fb47ade3"
+        },
+        {
+          "bytes": 1335,
+          "original_name": "contracts/interfaces/IUniswapV2ERC20.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/045_045_contracts_interfaces_IUniswapV2ERC20.sol",
+          "sha256": "a5ec629338573df68e4b669107d70d8cdfdb42bcc823d251e382675f7f896044"
+        },
+        {
+          "bytes": 412,
+          "original_name": "contracts/Migrations.sol",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/046_046_contracts_Migrations.sol",
+          "sha256": "fca176538dd0cfc42cd33e554ff658118183c1cebe87da17000b1271ab8a65cc"
+        },
+        {
+          "bytes": 133,
+          "original_name": "settings.json",
+          "path": "data/research/token-sources/a7ed29b253d8b4e3109ce07c80fc570f81b63696/047_047_settings.json",
+          "sha256": "d595cc2326aeca0a83844e184268d460b698cef982f43843346611437ef25c6e"
+        }
+      ],
+      "source_page_sha256": "eb8b8cdd6f5b635bfa790a60a7547e9ed180f409738e2de25cb02dc58ff4a95a",
+      "source_url": "https://etherscan.io/address/0xa7ed29b253d8b4e3109ce07c80fc570f81b63696#code",
+      "source_verified": true,
+      "transfer_review": "Cash inherits OpenZeppelin ERC20. Transfer hook shown in Cash.sol is commented out; inherited _transfer performs ordinary balance movement."
+    },
+    {
+      "address": "0xaec7e1f531bb09115103c53ba76829910ec48966",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0xeca0c0d6d8ef276ce002b80ee6b348d9fde7f76c58b64c78d918385f9f24165a",
+      "name": "Blank Token",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 5114,
+          "original_name": "BlankToken.sol",
+          "path": "data/research/token-sources/aec7e1f531bb09115103c53ba76829910ec48966/000_000_BlankToken.sol",
+          "sha256": "27d7a4cb5502fd8ddb7e2bfe7079a488b6dc62da3c56e9288f986822c1b2ef6c"
+        }
+      ],
+      "source_page_sha256": "b23b6f69da7d81edc72a3197f6d21d80dd4cafe8b5a544e2c79b62f1642274f7",
+      "source_url": "https://etherscan.io/address/0xaec7e1f531bb09115103c53ba76829910ec48966#code",
+      "source_verified": true,
+      "transfer_review": "Verified _transfer performs ordinary balance movement and emits Transfer; no fee hook."
+    },
+    {
+      "address": "0xbbbbca6a901c926f240b89eacb641d8aec7aeafd",
+      "expected_runtime_code_hash": "0xa923edf1972a1586fea1e8dddeda8499ba562865ad24eab8ec8b5afab364939c",
+      "name": "Loopring Coin V2 (LRC)",
+      "review_manifest": "data/research/token-sources/sourcify-lrc-20261029T161258Z/manifest.json",
+      "review_manifest_sha256": "95a0e3821bd0431e3527d0f957721e6beba1ceb0f8076e110682781c578b15ba",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 3553,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 verified source/runtime match; complete source, metadata, and runtime snapshot archived locally.",
+      "source_files": [
+        {
+          "bytes": 10347,
+          "original_name": "LRC_v2.sol",
+          "path": "data/research/token-sources/sourcify-lrc-20261029T161258Z/sources/LRC_v2.sol",
+          "sha256": "cb29b024c985d96161ad26fb610ef966f6d657c9c95ed1811d26c007e0f4cf34"
+        }
+      ],
+      "source_snapshot_sha256": "95a0e3821bd0431e3527d0f957721e6beba1ceb0f8076e110682781c578b15ba",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xbbbbca6a901c926f240b89eacb641d8aec7aeafd?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "LRC_v2 transfer and transferFrom move the exact amount and emit Transfer for nonzero recipients. Transfer to address(0) intentionally burns, but the screened Router02 pair path has nonzero token addresses."
+    },
+    {
+      "address": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+      "name": "Leverj Gluon (L2)",
+      "expected_runtime_code_hash": "0xe0ed033fd3acf53cd8ab042f94e07f098dd7b834a72db2a5de2a7e194089e7d5",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "exact_match": false,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xbbff34e47e559ef680067a6b1c980639eeb64d24?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "40e04083f795eb93d058569d6a33696430c4a119f11e18ef016231b9f8cdbdfe",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 4033,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 31723,
+          "original_name": "L2.sol",
+          "path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/sources/L2.sol",
+          "sha256": "353a5d5299d8a4eafcfc6aabe274dfcc2d7a6c3828a1b0aaeb6756d4931edae2"
+        }
+      ],
+      "source_snapshot_sha256": "40e04083f795eb93d058569d6a33696430c4a119f11e18ef016231b9f8cdbdfe",
+      "transfer_review": "The verified L2 token inherits standard OpenZeppelin ERC20Burnable. Ordinary transfer moves exactly the requested amount; transferFrom only adds infinite-allowance handling. migrate/migrateAll and burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+    },
+    {
+      "address": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0x9398f9b1f117941e8e25a4aff4d11754f48933cc3c08101975e3306e98d88c2a",
+      "name": "Compound (COMP)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-comp-20261029T090621Z/manifest.json",
+      "review_manifest_sha256": "da8037d467125756aacec92a1fd04862ea2d5986d0d61756ebf040aa57d7766a",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6729,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify API v2 verified source/runtime match; runtime equals current eth_getCode. Recompiled runtime differs only by CBOR metadata when the manifest records that transformation; CRV is byte-for-byte equal. See source/runtime review manifest.",
+      "source_files": [
+        {
+          "bytes": 12596,
+          "original_name": "Comp.sol",
+          "path": "data/research/token-sources/sourcify-comp-20261029T090621Z/sources/Comp.sol",
+          "sha256": "874013f6c87f2b0bf0a5d81a57fdd298ec191686cb6eed4c8498f402ef3597e6"
+        }
+      ],
+      "source_page_sha256": "d883baf36e2e8825bfbc90caa9b43b7352e6764ce339d3677084994142f76fd8",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xc00e94cb662c3520282e6f5717214004a7f26888?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "COMP transfer and transferFrom call _transferTokens, which subtracts and adds the same uint96 amount and emits Transfer. It separately updates delegate vote checkpoints; no fee or pause path is present."
+    },
+    {
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+      "name": "WETH",
+      "source_evidence": "existing reviewed core-token source registry and parent-state code proofs",
+      "source_url": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code",
+      "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+    },
+    {
+      "address": "0xc944e90c64b2c07662a292be6244bdf05cda44a7",
+      "expected_runtime_code_hash": "0xb964f76194a04272e7582382a4d6bd6271bbb90deb5c1fd3ae3913504ea3a830",
+      "name": "The Graph Token (GRT)",
+      "review_manifest": "data/research/token-sources/sourcify-grt-20261029T161258Z/manifest.json",
+      "review_manifest_sha256": "f3ed649893efe1314d7b750454db5aca41733177f2c93508307d52f2f2665da1",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 6029,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 verified source/runtime match; complete source, metadata, and runtime snapshot archived locally.",
+      "source_files": [
+        {
+          "bytes": 33336,
+          "original_name": "GraphToken.sol",
+          "path": "data/research/token-sources/sourcify-grt-20261029T161258Z/sources/GraphToken.sol",
+          "sha256": "81d76b86b7aa1540eba4449fecd14a3d28529e7aab148319a7719754c5bcf479"
+        }
+      ],
+      "source_snapshot_sha256": "f3ed649893efe1314d7b750454db5aca41733177f2c93508307d52f2f2665da1",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xc944e90c64b2c07662a292be6244bdf05cda44a7?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "GraphToken inherits OpenZeppelin ERC20; _transfer moves the exact amount and its inherited _beforeTokenTransfer hook is empty. Governance-only minting is a separate operation."
+    },
+    {
+      "address": "0xd0f57b427971ea60909a28648987141a81f8dc03",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0x6f1ff711db00d69f4fca8eacff8ca58c0a728707d036051996582b2941f19fd1",
+      "name": "Super Heavy Booster 4",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 15984,
+          "original_name": "SuperHeavyBooster4.sol",
+          "path": "data/research/token-sources/d0f57b427971ea60909a28648987141a81f8dc03/000_000_SuperHeavyBooster4.sol",
+          "sha256": "6c3dcd6d02c184febb74e4891ac4a1e9417b41d7ceb2addb464ba55fa656f385"
+        }
+      ],
+      "source_page_sha256": "1dea4345dba50bddccbf01032007be4f821d453656162838bf5df3e929ddd7ae",
+      "source_url": "https://etherscan.io/address/0xd0f57b427971ea60909a28648987141a81f8dc03#code",
+      "source_verified": true,
+      "transfer_review": "Verified ERC20 _transfer performs ordinary balance movement and emits Transfer; no fee hook."
+    },
+    {
+      "address": "0xd2dda223b2617cb616c1580db421e4cfae6a8a85",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0xa26f1a4da317993ac45eff5e5e877d0a5eb323376a7c828d0e74482c229e29e3",
+      "name": "BONDLY",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 861,
+          "original_name": "/mnt/c/xampp/htdocs/bondly/BOND/contracts/BondlyToken.sol",
+          "path": "data/research/token-sources/d2dda223b2617cb616c1580db421e4cfae6a8a85/000_000__mnt_c_xampp_htdocs_bondly_BOND_contracts_BondlyToken.sol",
+          "sha256": "eecbcb4b6c78674a529c9ae870cdfbeb913d940b102b066b3ede5f58f275c438"
+        },
+        {
+          "bytes": 941,
+          "original_name": "/mnt/c/xampp/htdocs/bondly/BOND/node_modules/@openzeppelin/contracts/GSN/Context.sol",
+          "path": "data/research/token-sources/d2dda223b2617cb616c1580db421e4cfae6a8a85/001_001__mnt_c_xampp_htdocs_bondly_BOND_node_modules_openzeppelin_contracts_GSN_Context.sol",
+          "sha256": "9a3d1e5be0f0ace13e2d9aa1d0a1c3a6574983983ad5de94fc412f878bf7fe89"
+        },
+        {
+          "bytes": 2243,
+          "original_name": "/mnt/c/xampp/htdocs/bondly/BOND/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+          "path": "data/research/token-sources/d2dda223b2617cb616c1580db421e4cfae6a8a85/002_002__mnt_c_xampp_htdocs_bondly_BOND_node_modules_openzeppelin_contracts_access_Ownable.sol",
+          "sha256": "871544f2a2afa21f1d57dcdfcf5a60a7715c8afc47804f47d1c886dcf9726242"
+        },
+        {
+          "bytes": 5209,
+          "original_name": "/mnt/c/xampp/htdocs/bondly/BOND/node_modules/@openzeppelin/contracts/math/SafeMath.sol",
+          "path": "data/research/token-sources/d2dda223b2617cb616c1580db421e4cfae6a8a85/003_003__mnt_c_xampp_htdocs_bondly_BOND_node_modules_openzeppelin_contracts_math_SafeMath.sol",
+          "sha256": "38e47d1b5299ce0d5e48db837ed9248449043c50d90ffa0ee2ceb58ffde942c2"
+        },
+        {
+          "bytes": 10746,
+          "original_name": "/mnt/c/xampp/htdocs/bondly/BOND/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "path": "data/research/token-sources/d2dda223b2617cb616c1580db421e4cfae6a8a85/004_004__mnt_c_xampp_htdocs_bondly_BOND_node_modules_openzeppelin_contracts_token_ERC20_ERC20.sol",
+          "sha256": "33f1fbb12096f5baf658a3c956bbd2ce0be7297b72422607f81517bb40a01e28"
+        },
+        {
+          "bytes": 2704,
+          "original_name": "/mnt/c/xampp/htdocs/bondly/BOND/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "path": "data/research/token-sources/d2dda223b2617cb616c1580db421e4cfae6a8a85/005_005__mnt_c_xampp_htdocs_bondly_BOND_node_modules_openzeppelin_contracts_token_ERC20_IERC20.sol",
+          "sha256": "0573c2961569aa4906845d0cd428b5b7394956170054ceeaa8f8af96cd44875c"
+        },
+        {
+          "bytes": 179,
+          "original_name": "settings.json",
+          "path": "data/research/token-sources/d2dda223b2617cb616c1580db421e4cfae6a8a85/006_006_settings.json",
+          "sha256": "715d942e186ebf5e06f37ee9237c608eb01646d60f747aa1b399e74a543830a2"
+        }
+      ],
+      "source_page_sha256": "f81650f95be880573033674a250fe3122fce5deeb38823a34a3e7f9cb9d40b0d",
+      "source_url": "https://etherscan.io/address/0xd2dda223b2617cb616c1580db421e4cfae6a8a85#code",
+      "source_verified": true,
+      "transfer_review": "Verified implementation inherits OpenZeppelin ERC20; ordinary _transfer, no custom transfer hook."
+    },
+    {
+      "address": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f",
+      "expected_runtime_code_hash": "0xa3c3e92284a218a1ba6cd7bac933958415544aa62e5ff948adc6275eb8635cae",
+      "name": "Rocket Pool Protocol (RPL)",
+      "review_manifest": "data/research/token-sources/sourcify-rpl-20261029T161344Z/manifest.json",
+      "review_manifest_sha256": "3ef2506bb1e400a5e2d7f62968994bbf6eba05fad845e4b0b244b2bcb4c49144",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 7677,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 verified source/runtime match; complete source, metadata, and runtime snapshot archived locally.",
+      "source_files": [
+        {
+          "bytes": 8203,
+          "original_name": "/contracts/contract/RocketBase.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/contract/RocketBase.sol",
+          "sha256": "a09ec704d3c98bf9cb8165cf1c67c534086e4ec1b3eba11a23e05e627859326a"
+        },
+        {
+          "bytes": 11000,
+          "original_name": "/contracts/contract/token/RocketTokenRPL.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/contract/token/RocketTokenRPL.sol",
+          "sha256": "525a55ef0c683fb4378c2d8c00aea43279e51bd6079904d3583e41c91dbabd8a"
+        },
+        {
+          "bytes": 3167,
+          "original_name": "/contracts/interface/RocketStorageInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/RocketStorageInterface.sol",
+          "sha256": "5f7083a8d994f48917794de2257314e36e9c4d458b9845e9531000d2c64c5f06"
+        },
+        {
+          "bytes": 1883,
+          "original_name": "/contracts/interface/RocketVaultInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/RocketVaultInterface.sol",
+          "sha256": "8d1a6fa00a28ff56a70132841d05fbfe8157e27ce7716939297899775be2f267"
+        },
+        {
+          "bytes": 1219,
+          "original_name": "/contracts/interface/dao/protocol/settings/RocketDAOProtocolSettingsInflationInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/dao/protocol/settings/RocketDAOProtocolSettingsInflationInterface.sol",
+          "sha256": "175fd79b28b51604b1f5178d2bab2808eddaeaa24f30e30445291ec27e9268eb"
+        },
+        {
+          "bytes": 1743,
+          "original_name": "/contracts/interface/token/RocketTokenRPLInterface.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/contracts/interface/token/RocketTokenRPLInterface.sol",
+          "sha256": "f403c6237f923667f9302a48d84560de1f6e45e2c0feb826aefced33005c3717"
+        },
+        {
+          "bytes": 7225,
+          "original_name": "@openzeppelin/contracts/math/SafeMath.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/math/SafeMath.sol",
+          "sha256": "4a04d0a20a19e3ef1dcabae9cad9ba006430a4e7eec4d9b519db87999722c98a"
+        },
+        {
+          "bytes": 10796,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "sha256": "eff65ebfa1cad6260b4916ce5293ed6c7231a34d2899c04227578c172990a1f8"
+        },
+        {
+          "bytes": 1212,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "sha256": "4eb365f96d91303d60ed4af72310093106ce8f650498f0dc39c5e33df2f00eac"
+        },
+        {
+          "bytes": 2704,
+          "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "sha256": "0573c2961569aa4906845d0cd428b5b7394956170054ceeaa8f8af96cd44875c"
+        },
+        {
+          "bytes": 941,
+          "original_name": "@openzeppelin/contracts/utils/Context.sol",
+          "path": "data/research/token-sources/sourcify-rpl-20261029T161344Z/sources/@openzeppelin/contracts/utils/Context.sol",
+          "sha256": "9a3d1e5be0f0ace13e2d9aa1d0a1c3a6574983983ad5de94fc412f878bf7fe89"
+        }
+      ],
+      "source_snapshot_sha256": "3ef2506bb1e400a5e2d7f62968994bbf6eba05fad845e4b0b244b2bcb4c49144",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xd33526068d116ce69f19a9ee46f0bd304f21a51f?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "RocketTokenRPL inherits OpenZeppelin ERC20Burnable without overriding the ordinary transfer path or transfer hook; transfer moves the exact amount and emits Transfer. Inflation and legacy-token migration are separate operations."
+    },
+    {
+      "address": "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+      "name": "onG",
+      "expected_runtime_code_hash": "0xb357a7e2f463c453659d3ba4578488a2a9ac5aa7117a750fa41446a12762475b",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "exact_match": false,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xd341d1680eeee3255b8c4c75bcce7eb57f144dae?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "60c05e8f77f9164351c0e64915a5d545c4a1d40578c4535d3c868cbcb15c1d0f",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 5650,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 8361,
+          "original_name": "onG.sol",
+          "path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/sources/onG.sol",
+          "sha256": "196494b58cfd2e394486b0730671bd887ded541598faac207597c563ee152dde"
+        }
+      ],
+      "source_snapshot_sha256": "60c05e8f77f9164351c0e64915a5d545c4a1d40578c4535d3c868cbcb15c1d0f",
+      "transfer_review": "The verified source transfer and transferFrom subtract the exact requested amount from the sender, add that amount to the recipient, and emit Transfer. No fee, pause, blacklist, or hook was found."
+    },
+    {
+      "address": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0xb76a9f27b7c56b437bd85288ec0b47df9b0dcbc0e8893940e7e1cb7fef862eef",
+      "name": "Curve DAO Token (CRV)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-crv-20261029T090621Z/manifest.json",
+      "review_manifest_sha256": "f9c61711882f5473930b9ff7a235d6151e6603a7755c434fc88eacb70e56bf6c",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "source_evidence": "Sourcify API v2 verified source/runtime match; runtime equals current eth_getCode. Recompiled runtime differs only by CBOR metadata when the manifest records that transformation; CRV is byte-for-byte equal. See source/runtime review manifest.",
+      "source_files": [
+        {
+          "bytes": 11511,
+          "original_name": "Vyper_contract.vy",
+          "path": "data/research/token-sources/sourcify-crv-20261029T090621Z/sources/Vyper_contract.vy",
+          "sha256": "e839dda455f472f547aeb23da3db6b87c86dd8a72b301ee4ef98daac2e5188ed"
+        }
+      ],
+      "source_page_sha256": "abdfbffecbe18ed94df9829819e596ee285b52a94aa108514452a9121721c789",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xd533a949740bb3306d119cc777fa900ba034cd52?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "CRV Vyper transfer subtracts _value from sender, adds the same value to recipient, emits Transfer, and returns true. Inflation/mint methods are separate from ordinary transfers."
+    },
+    {
+      "address": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+      "exact_match": false,
+      "expected_runtime_code_hash": "0x44d31e602fd21d6ca2e92923b0a6626c47c1986a92e1abc87bea9ae71e553229",
+      "name": "0x Protocol Token (ZRX)",
+      "parent_latest_runtime_matches": true,
+      "review_manifest": "data/research/token-sources/sourcify-zrx-20261029T090621Z/manifest.json",
+      "review_manifest_sha256": "9ba18e24938341624a89dcf4314e5541bff8eb7c02843d929b6817beaf284184",
+      "runtime_transformation": {
+        "id": "1",
+        "offset": 2903,
+        "reason": "cborAuxdata",
+        "type": "replace"
+      },
+      "source_evidence": "Sourcify API v2 verified source/runtime match; runtime equals current eth_getCode. Recompiled runtime differs only by CBOR metadata when the manifest records that transformation; CRV is byte-for-byte equal. See source/runtime review manifest.",
+      "source_files": [
+        {
+          "bytes": 5364,
+          "original_name": "ZRXToken.sol",
+          "path": "data/research/token-sources/sourcify-zrx-20261029T090621Z/sources/ZRXToken.sol",
+          "sha256": "1d3ff7bfabb1823a6ae89c0f928fd4579a4d3321fd89ebfdab2b6c30cc85269c"
+        }
+      ],
+      "source_page_sha256": "bd6f982067240ef4f3218b7890170a7d13aa9996a64fd6c9d5e9ed833b4a0b80",
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xe41d2489571d322189246dafa5ebde1f4699f498?fields=all",
+      "source_verified": true,
+      "sourcify_match": "match",
+      "sourcify_runtime_match": "match",
+      "transfer_review": "ZRX StandardToken transfer subtracts and adds the requested amount and emits Transfer; transferFrom additionally consumes allowance. No fee or transfer restriction is present in the reviewed path."
+    },
+    {
+      "address": "0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c",
+      "name": "BABYUFO (BUFO)",
+      "expected_runtime_code_hash": "0x9a4bd8eedcb80a289462728fa32c52bd36485831807a529ebbc54f1af6260a82",
+      "source_verified": true,
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "exact_match": true,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "49d693377a3c3ec70a06fe7dcb7a52d7fce7e6e8a67867f632b9aea66fd2560b",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 17920,
+          "original_name": "contracts/benny.sol",
+          "path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/sources/contracts/benny.sol",
+          "sha256": "e132aa04e7174f023e840de90bfdceb32f7e11a3c5aa688df3526db093f2d8eb"
+        }
+      ],
+      "source_snapshot_sha256": "49d693377a3c3ec70a06fe7dcb7a52d7fce7e6e8a67867f632b9aea66fd2560b",
+      "transfer_review": "The verified BABYUFO contract inherits OpenZeppelin ERC20; its transfer/transferFrom are inherited exact-amount functions. Owner mint is capped and separate. The private _enable map is written by list() but is not read by transfer logic. No fee, pause, blacklist, or transfer hook was found."
+    },
+    {
+      "address": "0xea6412fb370e8d1605e6aeeaa21ad07c3c7e9f24",
+      "exact_match": true,
+      "expected_runtime_code_hash": "0xe4d128ef4f030c6645e73911b962db0ee71e1a7c031ec8d1733f98ae18ac630d",
+      "name": "MUSH",
+      "parent_latest_runtime_matches": true,
+      "source_evidence": "Etherscan verified source, exact-match marker, source/runtime code hash equal to parent-proof code hash",
+      "source_files": [
+        {
+          "bytes": 20601,
+          "original_name": "MUSHToken.sol",
+          "path": "data/research/token-sources/ea6412fb370e8d1605e6aeeaa21ad07c3c7e9f24/000_000_MUSHToken.sol",
+          "sha256": "873ad3f1a3e20feed44b0796a8dc05cca906fc649759527f1cbd77d24c63c48c"
+        }
+      ],
+      "source_page_sha256": "ded167748a10a32a3d43514b6ffa72aff642fd710b46dd518f187dbe555d277b",
+      "source_url": "https://etherscan.io/address/0xea6412fb370e8d1605e6aeeaa21ad07c3c7e9f24#code",
+      "source_verified": true,
+      "transfer_review": "MUSHToken inherits OpenZeppelin ERC20; empty _beforeTokenTransfer hook and ordinary _transfer."
+    },
+    {
+      "address": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+      "name": "PowerfulERC20",
+      "expected_runtime_code_hash": "0xdaeb772532ef0aa2c9dff22049c7cba1158f9dd52efcafd9102fac9cf8771bc8",
+      "source_verified": true,
+      "sourcify_match": "exact_match",
+      "sourcify_runtime_match": "exact_match",
+      "exact_match": true,
+      "parent_latest_runtime_matches": true,
+      "source_url": "https://sourcify.dev/server/v2/contract/1/0xed0889f7e1c7c7267407222be277e1f1ef4d4892?fields=all",
+      "review_manifest": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/manifest.json",
+      "review_manifest_sha256": "c616b7ceee71225653b9f66ce44e9a4dbed473a886e12f0ec4bdc728d3558f0b",
+      "runtime_transformation": {
+        "reason": "byte_for_byte_equal",
+        "type": "none"
+      },
+      "source_evidence": "Sourcify v2 source/runtime match; collector confirmed onchain runtime equals current public RPC eth_getCode. Source files and runtime snapshot are checksummed in the linked review manifest.",
+      "source_files": [
+        {
+          "bytes": 493,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/access/Roles.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/access/Roles.sol",
+          "sha256": "21695acc25007e98d672217d34a317f5f369eba79df61e66e6879b674e6ee0cf"
+        },
+        {
+          "bytes": 403,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/service/ServicePayer.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/service/ServicePayer.sol",
+          "sha256": "b9a97a6730afd69f751ce162980c8bc6c4655c7744832ba3dfdb4cf33102b667"
+        },
+        {
+          "bytes": 1959,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol",
+          "sha256": "4ed5c872e3c59caa143184d99f47a353819ba7938b65c829e7ab00ba92a82206"
+        },
+        {
+          "bytes": 1662,
+          "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/behaviours/ERC20Mintable.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/behaviours/ERC20Mintable.sol",
+          "sha256": "72fe7f39bf54df7f1c0b092fc879eedd10d87e9e2b532e5c85d225358f758fc4"
+        },
+        {
+          "bytes": 7398,
+          "original_name": "@openzeppelin/contracts/access/AccessControl.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/access/AccessControl.sol",
+          "sha256": "35b726a11b0fcbbd0e0ae9b31fa75a717f6ef4128e7b504dfb0bd5730e1e9a8c"
+        },
+        {
+          "bytes": 2237,
+          "original_name": "@openzeppelin/contracts/access/Ownable.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/access/Ownable.sol",
+          "sha256": "35815368d0ade6f5a14e0b40b393dd816e26a2cb2ea76c1611f20952656f1e1d"
+        },
+        {
+          "bytes": 1691,
+          "original_name": "@openzeppelin/contracts/introspection/ERC165.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/introspection/ERC165.sol",
+          "sha256": "5dab7b13fa3361b146d34e5997d34de1393d508b69d9d1788ef74334ccb6c348"
+        },
+        {
+          "bytes": 5583,
+          "original_name": "@openzeppelin/contracts/introspection/ERC165Checker.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/introspection/ERC165Checker.sol",
+          "sha256": "6eb652db6530f6c8f840da355c29a593cd64a1ceb7f56e558f3d8644b068130e"
+        },
+        {
+          "bytes": 786,
+          "original_name": "@openzeppelin/contracts/introspection/IERC165.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/introspection/IERC165.sol",
+          "sha256": "5d049456c48ad13cbb65120872b419403d2884ab6f3324e35d5aec2bef7f30be"
+        },
+        {
+          "bytes": 7217,
+          "original_name": "@openzeppelin/contracts/math/SafeMath.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/math/SafeMath.sol",
+          "sha256": "60e99c951790aa056fe6f7f887780fc8a34783859bc420aad188e1abae116fdf"
+        },
+        {
+          "bytes": 10781,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+          "sha256": "6ffee9468057eaa137f1768ad603dca458a3979e775e360d74a665da0199dafb"
+        },
+        {
+          "bytes": 1204,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+          "sha256": "704be5b8ae21a33e26e06401e650c5ba569fa52bda07bbea366ca3e423b27072"
+        },
+        {
+          "bytes": 1159,
+          "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Capped.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Capped.sol",
+          "sha256": "fa816a093dae0a9242c5b0a40646846a5d8a12fadc9322218da3378ca9cff57a"
+        },
+        {
+          "bytes": 2696,
+          "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+          "sha256": "663bde8def619689c9f219a5774486f1770f3be73411f1fe3ad9071c098c76a4"
+        },
+        {
+          "bytes": 7811,
+          "original_name": "@openzeppelin/contracts/utils/Address.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/utils/Address.sol",
+          "sha256": "dfd9d78ab99420ee118a9732e7759e96ce41e6362d1430547e3e36d5c011006d"
+        },
+        {
+          "bytes": 941,
+          "original_name": "@openzeppelin/contracts/utils/Context.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/utils/Context.sol",
+          "sha256": "9a3d1e5be0f0ace13e2d9aa1d0a1c3a6574983983ad5de94fc412f878bf7fe89"
+        },
+        {
+          "bytes": 9380,
+          "original_name": "@openzeppelin/contracts/utils/EnumerableSet.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/@openzeppelin/contracts/utils/EnumerableSet.sol",
+          "sha256": "eebcb2f6efbad8c0a81b9b70e7cdb5bf319452cfd81b6a5c64483f06fcae0170"
+        },
+        {
+          "bytes": 7558,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/ERC1363.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/ERC1363.sol",
+          "sha256": "5084e99d77bb03772ddc7eb41611dbddd600c9b15ae6d18e5d498b00cb8354b7"
+        },
+        {
+          "bytes": 4757,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363.sol",
+          "sha256": "e4736db87c968322dcce73e4736ac53818ed361398c36371f22de9668fe3f2e4"
+        },
+        {
+          "bytes": 1526,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363Receiver.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363Receiver.sol",
+          "sha256": "fed05e42df380dcc6859ac76ee3d59ef9dcfd13243a9cab5a0e31b7e495e9354"
+        },
+        {
+          "bytes": 1345,
+          "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363Spender.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363Spender.sol",
+          "sha256": "a162eec231ad02a64f6961277b7c645f886205738720a9ee1e82fc763d4ee3bc"
+        },
+        {
+          "bytes": 763,
+          "original_name": "eth-token-recover/contracts/TokenRecover.sol",
+          "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153238Z/sources/eth-token-recover/contracts/TokenRecover.sol",
+          "sha256": "b98aec693e110f8a760b31e9b6709a18a28372cc3b565f69548fed465f11d271"
+        }
+      ],
+      "source_snapshot_sha256": "c616b7ceee71225653b9f66ce44e9a4dbed473a886e12f0ec4bdc728d3558f0b",
+      "transfer_review": "The verified source inherits OpenZeppelin ERC20 and ERC20Capped. transfer/transferFrom use the exact-amount ERC20 path; the cap applies to minting only, and the ERC1363 callback is a separate method. No fee, pause, blacklist, or ordinary-transfer hook was found."
+    }
+  ]
+}

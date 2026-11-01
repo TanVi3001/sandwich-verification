@@ -1,0 +1,21 @@
+{
+  "bundle_manifest_path": "data/raw/20261101T153702660481Z_RIS_30f5ab0aba70_d34ccde0_8e5933fc/manifest.json",
+  "bundle_manifest_sha256": "9aa02da6ace663613640198aff0b34baad93a6f18e2b6c7c7bf4db968eb747b7",
+  "case_id": "RIS_30f5ab0aba70_d34ccde0",
+  "counterfactual_policy": "Run only after ORIGINAL_REPLAY_MATCHED and matched scope evidence.",
+  "counterfactual_report_sha256": null,
+  "counterfactual_run": null,
+  "max_rpc_calls": 5000,
+  "max_transactions": 1000,
+  "original_report_sha256": null,
+  "original_run": null,
+  "pool_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-pool.jsonl",
+  "pool_sha256": "e8ffcf689bd6d350a5bc5ff14afedba44ad051668755df8ecfcd936343aa84b2",
+  "result_path": "data/manifests/rpc-case-replay-20261101T153703Z-RIS_30f5ab0aba70_d34ccde0.json",
+  "result_sha256": "767bd0bcdb29f4a469504471d2b2edd3981b7b7c9c5186a0f2d7ea68a31c0bbf",
+  "rpc_calls": 3,
+  "rpc_source": "https://ethereum-rpc.publicnode.com",
+  "schema_version": 1,
+  "scope_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-scope.jsonl",
+  "scope_sha256": "30d39059a19bc0b4670b005aaff79564151d21bf7bf608937ae88c255e65d0eb"
+}

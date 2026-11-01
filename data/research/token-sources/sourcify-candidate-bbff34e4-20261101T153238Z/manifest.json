@@ -1,0 +1,29 @@
+{
+  "address": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+  "compiler": "0.6.12+commit.27d51765",
+  "contract": "L2.sol:L2",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/metadata.json",
+  "metadata_sha256": "8082401db770a62ad191f202424d17868759b21837f08f7ee0e1960cf7f917f6",
+  "name": "External candidate 0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+  "runtime_code_hash": "0xe0ed033fd3acf53cd8ab042f94e07f098dd7b834a72db2a5de2a7e194089e7d5",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "209c9c0dae012ffb44e5c9aefcd4ce8e26dd95dc9c6315bf1ca3e04a5fe73869",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 4033,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 31723,
+      "original_name": "L2.sol",
+      "path": "data/research/token-sources/sourcify-candidate-bbff34e4-20261101T153238Z/sources/L2.sol",
+      "sha256": "353a5d5299d8a4eafcfc6aabe274dfcc2d7a6c3828a1b0aaeb6756d4931edae2"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xbbff34e47e559ef680067a6b1c980639eeb64d24?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T15:48:47Z"
+}

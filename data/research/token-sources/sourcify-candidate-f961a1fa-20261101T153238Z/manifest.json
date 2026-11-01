@@ -1,0 +1,29 @@
+{
+  "address": "0xf961a1fa7c781ecd23689fe1d0b7f3b6cbb2f972",
+  "compiler": "0.6.6+commit.6c089d02",
+  "contract": "BeaconProxy.sol:BeaconProxy",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-f961a1fa-20261101T153238Z/metadata.json",
+  "metadata_sha256": "17723d840299d62f358304f68b3419d535fde4f55e8ddb246714d3ce3404d2da",
+  "name": "External candidate 0xf961a1fa7c781ecd23689fe1d0b7f3b6cbb2f972",
+  "runtime_code_hash": "0xd1ede2a18409a0855212fe7d0710ab5a36055d79291cf6dfe424fb1a43d72077",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-f961a1fa-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "5dfccafb230dbaebebe367b4493f91aa9cc9e197804ae21ce885203fc8e3e090",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 852,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 14502,
+      "original_name": "BeaconProxy.sol",
+      "path": "data/research/token-sources/sourcify-candidate-f961a1fa-20261101T153238Z/sources/BeaconProxy.sol",
+      "sha256": "abdfaae1ac03ee12a94e62adfd0cfbfe3f671dcdc4ef714366c0487ec868e118"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xf961a1fa7c781ecd23689fe1d0b7f3b6cbb2f972?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-07-27T14:01:01Z"
+}

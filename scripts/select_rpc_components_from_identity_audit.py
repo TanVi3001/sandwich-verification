@@ -51,6 +51,10 @@ def main() -> int:
     parser.add_argument("--direct-overlap", type=Path, required=True)
     parser.add_argument("--scan-manifest", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument(
+        "--allow-unfiltered-scan", action="store_true",
+        help="accept a scan with no pilot-pool prefilter; pilot taint must still be established by identity audits",
+    )
     parser.add_argument("--selection", type=Path, required=True)
     parser.add_argument("--audit", type=Path, required=True)
     parser.add_argument("--summary", type=Path, required=True)
@@ -78,16 +82,28 @@ def main() -> int:
         raise SystemExit("direct-overlap count does not match its recorded match rows")
     if not scan.get("block_window_sampling", {}).get("windows"):
         raise SystemExit("scanner manifest does not contain sampled windows")
-    if not scan.get("pilot_pool_exclusion", {}).get("sha256"):
-        raise SystemExit("scanner manifest does not pin its pilot pool exclusion file")
+    pilot_pool_exclusion_record = scan.get("pilot_pool_exclusion")
+    if (isinstance(pilot_pool_exclusion_record, dict)
+            and not pilot_pool_exclusion_record.get("path")
+            and not pilot_pool_exclusion_record.get("sha256")
+            and int(pilot_pool_exclusion_record.get("requested_pool_count", 0)) == 0):
+        pilot_pool_exclusion_record = None
+    pilot_pool_exclusion = pilot_pool_exclusion_record
+    if not pilot_pool_exclusion and not args.allow_unfiltered_scan:
+        raise SystemExit(
+            "scanner manifest has no pilot pool prefilter; pass --allow-unfiltered-scan only when "
+            "the identity frame contains canonical pilot-overlap checks"
+        )
+    if pilot_pool_exclusion and not pilot_pool_exclusion.get("sha256"):
+        raise SystemExit("scanner manifest has an invalid pilot pool exclusion record")
     for source in overlap.get("sources", []):
         source_path = ROOT / source["path"]
         if not source_path.is_file() or sha256(source_path) != source["sha256"]:
             raise SystemExit(f"prior manifest missing or changed since overlap audit: {source['path']}")
-    exclusion = scan["pilot_pool_exclusion"]
-    exclusion_path = ROOT / Path(str(exclusion["path"]).replace("\\", "/"))
-    if not exclusion_path.is_file() or sha256(exclusion_path) != exclusion["sha256"]:
-        raise SystemExit("scanner's frozen pilot-pool exclusion input is missing or changed")
+    if pilot_pool_exclusion:
+        exclusion_path = ROOT / Path(str(pilot_pool_exclusion["path"]).replace("\\", "/"))
+        if not exclusion_path.is_file() or sha256(exclusion_path) != pilot_pool_exclusion["sha256"]:
+            raise SystemExit("scanner's frozen pilot-pool exclusion input is missing or changed")
 
     prior = {"pool": set(), "signer": set(), "transaction": set(), "block": set()}
     for match in overlap.get("matches", []):
@@ -203,7 +219,8 @@ def main() -> int:
             "direct_overlap": {"path": args.direct_overlap.relative_to(ROOT).as_posix(), "sha256": sha256(args.direct_overlap)},
             "scan_manifest": {"path": args.scan_manifest.relative_to(ROOT).as_posix(), "sha256": sha256(args.scan_manifest)},
             "prior_manifest_sources": overlap.get("sources", []),
-            "pilot_pool_exclusion": scan["pilot_pool_exclusion"],
+            "pilot_pool_exclusion": pilot_pool_exclusion,
+            "pilot_pool_prefilter_applied": bool(pilot_pool_exclusion),
         },
         "frame": {
             "candidate_rows": len(rows),
@@ -223,6 +240,7 @@ def main() -> int:
         "audit_path": args.audit.relative_to(ROOT).as_posix(),
         "limitations": [
             "Connected components are formed before pilot/prior-overlap taint propagation; a whole component is excluded if any member touches a pilot or prior holdout identity.",
+            "When pilot_pool_prefilter_applied is false, pilot-linked candidates are still excluded by canonical identity and archived direct-overlap audits; no pool-based filtering occurred during scanning.",
             "The candidate sample is exploratory and is not prevalence, precision, recall, or a confirmatory holdout.",
             "A selected case must still pass canonical scope and complete original replay before any counterfactual.",
         ],

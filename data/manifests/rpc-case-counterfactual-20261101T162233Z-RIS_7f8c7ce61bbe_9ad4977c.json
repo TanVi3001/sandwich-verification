@@ -1,0 +1,34 @@
+{
+  "bundle": "data/raw/20261101T160917873332Z_RIS_7f8c7ce61bbe_9ad4977c_f01d32dd",
+  "bundle_manifest_sha256": "c925d81317744ddccd484a8e2c4801881400601e2679040cea721c0df45dff0c",
+  "case_id": "RIS_7f8c7ce61bbe_9ad4977c",
+  "counterfactual_policy": "Exact remove-suspects-v1; no nonce repair, funding, calldata edit, or reorder.",
+  "counterfactual_replay_status": "COUNTERFACTUAL_REPLAYED",
+  "counterfactual_report_sha256": "9543fcfc257ebc9db204aa9689b85585e74522ab8da9430d97918473de738f0c",
+  "counterfactual_run": "artifacts/runs/20261101T162220865151Z_evm_remove_suspects_12beb6c3",
+  "created_at_utc": "2026-11-01T16:22:33.793613+00:00",
+  "max_rpc_calls": 3552,
+  "original_report_sha256": "0874ff9cf51381217b645e552750901d1ac35b27afcbd8e364b99f948a4c4d30",
+  "original_run": "artifacts/runs/20261101T160926867051Z_evm_original_4ebb5296",
+  "reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "rpc_calls": 0,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-scope.jsonl",
+  "scope_sha256": "30d39059a19bc0b4670b005aaff79564151d21bf7bf608937ae88c255e65d0eb",
+  "source_replay_result": "data/manifests/rpc-case-replay-20261101T162156Z-RIS_7f8c7ce61bbe_9ad4977c.json",
+  "source_replay_result_sha256": "22e872fe5700b1a739e14aa85be19a8630bf03381425c41f6c3abb60ced56dd0",
+  "status": "COUNTERFACTUAL_FINISHED",
+  "victim_output_comparison": {
+    "actual_output_raw": 27443662535704068830481,
+    "basis": "matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+    "comparable": true,
+    "counterfactual_output_raw": 28318985626323313594712,
+    "delta_output_raw": 875323090619244764231,
+    "full_block_execution_complete": true,
+    "horizon_kind": "FULL_RESOLVED_PREFIX",
+    "token": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+    "token_balances_independently_checked": false
+  }
+}

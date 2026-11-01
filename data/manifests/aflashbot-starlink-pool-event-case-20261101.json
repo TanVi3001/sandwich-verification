@@ -1,0 +1,22 @@
+{
+  "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+  "pool": "0xa5e9c917b4b821e4e0a5bbefce078ab6540d6b5e",
+  "block_hash": "0xc4fc6ea525676b817c86683bd123d27b98e0d5c54b20a6c17eaa6aeb88819d0c",
+  "block_number": 12739371,
+  "parent_hash": "0x5eaba717e5118b676118bcbffad16a30a3f0607a2ab5fb4f095f181ed740b006",
+  "parent_state_root": "0x8eed873fbf656848dafa3f2e1a826c139cfda660ab92f13bfac4c27f91921f80",
+  "suspect_role_hashes_unlabeled": [
+    "0x1e3d68d47b288c6dcadb80e82d518a88526b749cdfcac93038fd63b6ebb9a851",
+    "0x896f7fc6b16fe82e514549e524fbdfc6cebea8e35d40adf85bf1b97ea9a8dd53",
+    "0x3f32e2c9a6ec050c4adaa0c7a9b7e674c513e2279f318b128a5b4ca26c10ded0"
+  ],
+  "scope": {
+    "status": "SCOPE_VERIFIED"
+  },
+  "counterfactual": {
+    "run": "artifacts/runs/20261101T122230061653Z_evm_remove_suspects_b34d2e1a",
+    "victim_output_comparable": true,
+    "full_block_execution_complete": true
+  },
+  "provenance": "Post-hoc feasibility case with front signer overlap; excluded from independence and confirmatory analyses."
+}

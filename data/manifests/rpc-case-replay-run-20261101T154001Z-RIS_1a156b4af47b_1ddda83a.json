@@ -1,0 +1,21 @@
+{
+  "bundle_manifest_path": "data/raw/20261101T153745468054Z_RIS_1a156b4af47b_1ddda83a_9ded6b68/manifest.json",
+  "bundle_manifest_sha256": "5675ec9a842f64bcba61033a2db74f0ca719eff1d29afb2332e6ee9ee240876e",
+  "case_id": "RIS_1a156b4af47b_1ddda83a",
+  "counterfactual_policy": "Run only after ORIGINAL_REPLAY_MATCHED and matched scope evidence.",
+  "counterfactual_report_sha256": null,
+  "counterfactual_run": null,
+  "max_rpc_calls": 5000,
+  "max_transactions": 1000,
+  "original_report_sha256": "859fa92b663b9536a22697c631b83f466523bd58a043e263d3e370f85ee10572",
+  "original_run": "artifacts/runs/20261101T153957867697Z_evm_original_66c173d5",
+  "pool_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-pool.jsonl",
+  "pool_sha256": "e8ffcf689bd6d350a5bc5ff14afedba44ad051668755df8ecfcd936343aa84b2",
+  "result_path": "data/manifests/rpc-case-replay-20261101T154001Z-RIS_1a156b4af47b_1ddda83a.json",
+  "result_sha256": "13949bc21981e87babc4fb966aecb48d62be2a1a2d87dc74723db5ca29760244",
+  "rpc_calls": 200,
+  "rpc_source": "https://cloudflare-eth.com",
+  "schema_version": 1,
+  "scope_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-scope.jsonl",
+  "scope_sha256": "30d39059a19bc0b4670b005aaff79564151d21bf7bf608937ae88c255e65d0eb"
+}

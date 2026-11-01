@@ -1,0 +1,27 @@
+{
+  "address": "0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c",
+  "compiler": "0.8.4+commit.c7e474f2",
+  "contract": "contracts/benny.sol:BABYUFO",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/metadata.json",
+  "metadata_sha256": "5292a69fcc497a90de93bee5603bd5c17d64f61aec4ed88b163cfb053834387a",
+  "name": "External candidate 0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c",
+  "runtime_code_hash": "0x9a4bd8eedcb80a289462728fa32c52bd36485831807a529ebbc54f1af6260a82",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "4f64ebf5c5527f8df8db2925b26b6662bec5967378adbf4e427b436001ab1578",
+  "runtime_transformation": {
+    "reason": "byte_for_byte_equal",
+    "type": "none"
+  },
+  "source_files": [
+    {
+      "bytes": 17920,
+      "original_name": "contracts/benny.sol",
+      "path": "data/research/token-sources/sourcify-candidate-e5982aa0-20261101T153238Z/sources/contracts/benny.sol",
+      "sha256": "e132aa04e7174f023e840de90bfdceb32f7e11a3c5aa688df3526db093f2d8eb"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xe5982aa08cc113e58c47de7a1d2927cfd1efc17c?fields=all",
+  "sourcify_match": "exact_match",
+  "sourcify_runtime_match": "exact_match",
+  "sourcify_verified_at": "2024-08-08T11:13:51Z"
+}

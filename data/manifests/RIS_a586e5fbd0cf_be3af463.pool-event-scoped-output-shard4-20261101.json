@@ -1,0 +1,13 @@
+{
+  "case_id": "RIS_a586e5fbd0cf_be3af463",
+  "comparison": {
+    "actual_output_raw": "1544768717114413070445",
+    "asset": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+    "comparable": true,
+    "counterfactual_output_raw": "1670014076775646937871",
+    "delta_output_raw": "125245359661233867426",
+    "horizon_kind": "FULL_RESOLVED_PREFIX",
+    "reason_codes": [],
+    "recipient": null
+  }
+}

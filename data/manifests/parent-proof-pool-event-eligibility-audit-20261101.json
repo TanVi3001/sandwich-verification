@@ -1,0 +1,588 @@
+{
+  "schema_version": "1.0",
+  "audit_date": "2026-11-01",
+  "purpose": "Inventory verified parent-reserve proof cases and determine whether another supported pool-event comparison can be run without violating existing confirmatory exclusions.",
+  "case_count": 9,
+  "proof_checksum_verified_count": 9,
+  "cases": [
+    {
+      "case_id": "RPC12993417_0be89a58",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\raw\\20261029T174720Z_RPC12993417_0be89a58_parent_reserves\\eth_getProof.json",
+      "proof_expected_sha256": "22a3ad48584e34ae4f96902fcb1060ac66ccd8af9ce8accd21195c474b15f2a4",
+      "proof_actual_sha256": "22a3ad48584e34ae4f96902fcb1060ac66ccd8af9ce8accd21195c474b15f2a4",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [
+        {
+          "artifact": "data/manifests/RPC12993417_0be89a58.pool-event-v1-proof-backed-exploratory.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "Post-hoc feasibility sample; outcomes were inspected during pipeline development, so this comparison is excluded from confirmatory analysis.",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "3735755999727208770",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        }
+      ],
+      "replay_sidecars": [
+        {
+          "artifact": "data/manifests/RPC12993417_0be89a58.nonce-dependency.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "INCONCLUSIVE",
+          "victim_horizon": {
+            "actual_output_raw": 3735755999727208770,
+            "asset": "ETH",
+            "asset_kind": "NATIVE_ETH",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 4,
+              "transfer": 2,
+              "withdrawal": 5
+            },
+            "counterfactual_output_raw": 3922376073938178496,
+            "delta_output_percent": "4.99551025882303447762165246538660931031505954331340076288272",
+            "delta_output_raw": 186620074210969726,
+            "full_block_branch_valid": false,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 4,
+              "transfer": 2,
+              "withdrawal": 5
+            },
+            "recipient": "0x221856c687333a29bbf5c8f29e7e0247436ccf7d"
+          },
+          "nonce_dependency": {
+            "accepted_same_sender_transactions": 0,
+            "dependency": true,
+            "executed_prefix_transactions": 5,
+            "expected_nonce": 2030,
+            "failing_original_index": 6,
+            "failing_tx_hash": "0xf49ce04a7a364e4378b1db04b821d4e20c4788279b4c520b8199c12a176b190b",
+            "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+            "missing_nonce_values": [],
+            "parent_nonce": 2030,
+            "parent_state_root": "0x90f83b89a21ca518a8fbc83cd77864e389698a1006754a681614963d4374ab11",
+            "removed_same_sender": [
+              {
+                "index": 4,
+                "nonce": 2030,
+                "tx_hash": "0x355878bcab2629a9fa69402363556b237d5893f8eeb17ead369e8d976a58b9e2"
+              }
+            ],
+            "sender": "0x4f80b2cd1f550f81581c15f690bdd623f3824c86",
+            "signed_nonce": 2031
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "RPC12996087_215240f9",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\raw\\20261029T175731Z_RPC12996087_215240f9_parent_reserves\\eth_getProof.json",
+      "proof_expected_sha256": "f3d849c5b6c2149fc255093aeb92d72d023f8bb424f0c337f242577488bbdaa9",
+      "proof_actual_sha256": "f3d849c5b6c2149fc255093aeb92d72d023f8bb424f0c337f242577488bbdaa9",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [
+        {
+          "artifact": "data/manifests/RPC12996087_215240f9.pool-event-v1-proof-backed-exploratory.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "Post-hoc feasibility sample; outcomes were inspected during pipeline development, so this comparison is excluded from confirmatory analysis.",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "1571207496028007269",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        }
+      ],
+      "replay_sidecars": []
+    },
+    {
+      "case_id": "RPC13124205_09fe49b9",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\raw\\20261029T174012Z_RPC13124205_09fe49b9_parent_reserves\\eth_getProof.json",
+      "proof_expected_sha256": "0f5d5f8a72697eac0e961ea02c06d190d78bf81e00a70c29920660a38199210d",
+      "proof_actual_sha256": "0f5d5f8a72697eac0e961ea02c06d190d78bf81e00a70c29920660a38199210d",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [],
+      "replay_sidecars": [
+        {
+          "artifact": "data/manifests/RPC13124205_09fe49b9.nonce-dependency.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "INCONCLUSIVE",
+          "victim_horizon": {
+            "comparable": false,
+            "reason": "VICTIM_NOT_PRESENT_OR_SUCCESSFUL_ON_BOTH_PREFIXES"
+          },
+          "nonce_dependency": {
+            "accepted_same_sender_transactions": 0,
+            "dependency": true,
+            "executed_prefix_transactions": 5,
+            "expected_nonce": 141738,
+            "failing_original_index": 6,
+            "failing_tx_hash": "0x3652c5bb2328f25d659e4a3f7194bc54fe3e69b1e57be202f721e36dee8611dd",
+            "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+            "missing_nonce_values": [],
+            "parent_nonce": 141738,
+            "parent_state_root": "0xbf2205e4f513adfc102534eb359d3d1c454fab423f8b5dd4ac9917c022626dcd",
+            "removed_same_sender": [
+              {
+                "index": 5,
+                "nonce": 141738,
+                "tx_hash": "0xc75e66c8a3031877653941a5f4b57671fd7d4da47ce3256f6cd6da1e5d925c48"
+              }
+            ],
+            "sender": "0x2e3381202988d535e8185e7089f633f7c9998e83",
+            "signed_nonce": 141739
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "RPC13540927_329a3d1b",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\raw\\20261029T081004Z_RPC13540927_329a3d1b_parent_reserves\\eth_getProof.json",
+      "proof_expected_sha256": "ca8a40900b7db734c49c5a6914f1967327367ec9d4513745d5eba509f3f198d8",
+      "proof_actual_sha256": "ca8a40900b7db734c49c5a6914f1967327367ec9d4513745d5eba509f3f198d8",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [
+        {
+          "artifact": "data/manifests/RPC13540927_329a3d1b.pool-event-v1-exploratory.json",
+          "status": "EXPLORATORY_UNPROVEN_PARENT_RESERVES",
+          "exclusion_reason": null,
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "95968655299301416732",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        },
+        {
+          "artifact": "data/manifests/RPC13540927_329a3d1b.pool-event-v1-proof-backed-exploratory-v2.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "Case outcome was examined during feasibility work before pool-event-v1 was frozen.",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "95968655299301416732",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        },
+        {
+          "artifact": "data/manifests/RPC13540927_329a3d1b.pool-event-v1-proof-backed-exploratory.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "Case outcome was examined during feasibility work before pool-event-v1 was frozen.",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "95968655299301416732",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        }
+      ],
+      "replay_sidecars": [
+        {
+          "artifact": "data/manifests/RPC13540927_329a3d1b.nonce-dependency-v2.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+          "victim_horizon": {
+            "actual_output_raw": 95968655299301416732,
+            "asset": "ETH",
+            "asset_kind": "NATIVE_ETH",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "counterfactual_output_raw": 96448478853865990818,
+            "delta_output_percent": "0.499979449611051139505151839237562317648633208599481504484483",
+            "delta_output_raw": 479823554564574086,
+            "full_block_branch_valid": true,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "recipient": "0x4f35db83f5026251502c1e01a2720f1957a5874a"
+          },
+          "nonce_dependency": {
+            "dependency": false,
+            "kind": "NOT_PROTOCOL_INVALID"
+          }
+        },
+        {
+          "artifact": "data/manifests/RPC13540927_329a3d1b.nonce-dependency-v3.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+          "victim_horizon": {
+            "actual_output_raw": 95968655299301416732,
+            "asset": "ETH",
+            "asset_kind": "NATIVE_ETH",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "counterfactual_output_raw": 96448478853865990818,
+            "delta_output_percent": "0.499979449611051139505151839237562317648633208599481504484483",
+            "delta_output_raw": 479823554564574086,
+            "full_block_branch_valid": true,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "recipient": "0x4f35db83f5026251502c1e01a2720f1957a5874a"
+          },
+          "nonce_dependency": {
+            "dependency": false,
+            "kind": "NOT_PROTOCOL_INVALID"
+          }
+        },
+        {
+          "artifact": "data/manifests/RPC13540927_329a3d1b.nonce-dependency.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+          "victim_horizon": {
+            "actual_output_raw": 95968655299301416732,
+            "asset": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "counterfactual_output_raw": 96448478853865990818,
+            "delta_output_percent": "0.499979449611051139505151839237562317648633208599481504484483",
+            "delta_output_raw": 479823554564574086,
+            "full_block_branch_valid": true,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "recipient": "0x4f35db83f5026251502c1e01a2720f1957a5874a"
+          },
+          "nonce_dependency": {
+            "dependency": false,
+            "kind": "NOT_PROTOCOL_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "RPC13588008_c59a833e",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\manifests\\RPC13588008_c59a833e.parent-reserve-proof.json",
+      "proof_expected_sha256": "96b7df41151b489b30fde6c6e3bc65c2d8b992918fe00967362cb65cd241d07a",
+      "proof_actual_sha256": "96b7df41151b489b30fde6c6e3bc65c2d8b992918fe00967362cb65cd241d07a",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [
+        {
+          "artifact": "data/manifests/RPC13588008_c59a833e.pool-event-v1-proof-backed-exploratory.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "Post-hoc seed109 feasibility screening; this case is exploratory and outside the frozen confirmatory holdout.",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "3338429605325976410",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        }
+      ],
+      "replay_sidecars": [
+        {
+          "artifact": "data/manifests/RPC13588008_c59a833e.nonce-dependency-v2.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+          "victim_horizon": {
+            "actual_output_raw": 3338429605325976410,
+            "asset": "ETH",
+            "asset_kind": "NATIVE_ETH",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "counterfactual_output_raw": 3397789919960400884,
+            "delta_output_percent": "1.77809094850236678749849020647778771482354261472579943616025",
+            "delta_output_raw": 59360314634424474,
+            "full_block_branch_valid": true,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "recipient": "0x51b58094fcceb49174a4f7d5eefb012ba6461c51"
+          },
+          "nonce_dependency": {
+            "dependency": false,
+            "kind": "NOT_PROTOCOL_INVALID"
+          }
+        },
+        {
+          "artifact": "data/manifests/RPC13588008_c59a833e.nonce-dependency.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+          "victim_horizon": {
+            "actual_output_raw": 3338429605325976410,
+            "asset": "ETH",
+            "asset_kind": "NATIVE_ETH",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "counterfactual_output_raw": 3397789919960400884,
+            "delta_output_percent": "1.77809094850236678749849020647778771482354261472579943616025",
+            "delta_output_raw": 59360314634424474,
+            "full_block_branch_valid": true,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 3,
+              "transfer": 1,
+              "withdrawal": 4
+            },
+            "recipient": "0x51b58094fcceb49174a4f7d5eefb012ba6461c51"
+          },
+          "nonce_dependency": {
+            "dependency": false,
+            "kind": "NOT_PROTOCOL_INVALID"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "RPC14249223_d78e18b9",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data/raw/20261029T132527Z_RPC14249223_d78e18b9_parent_reserves/eth_getProof.json",
+      "proof_expected_sha256": "e912227ed8fcc7d45402df0ecde3541c4168a6c544ebd100bbaeb1fc7f12f4a5",
+      "proof_actual_sha256": "e912227ed8fcc7d45402df0ecde3541c4168a6c544ebd100bbaeb1fc7f12f4a5",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [],
+      "replay_sidecars": []
+    },
+    {
+      "case_id": "RPC14428248_87d9ea70",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\raw\\20261029T101710Z_RPC14428248_87d9ea70_parent_reserves\\eth_getProof.json",
+      "proof_expected_sha256": "0c0dac60ab108d237831c41f375d05fb8b4d842518584288897c65b565946788",
+      "proof_actual_sha256": "0c0dac60ab108d237831c41f375d05fb8b4d842518584288897c65b565946788",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [
+        {
+          "artifact": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory-v2.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "external_candidate arm; source-level independence and known inclusion probabilities are not established",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "6617073208957493751507",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        },
+        {
+          "artifact": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory-v3.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "primary random-block feasibility extension; not the registered completed 385-case confirmatory primary holdout",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "6617073208957493751507",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        },
+        {
+          "artifact": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "external_candidate arm; source-level independence and known inclusion probabilities are not established",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "6617073208957493751507",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        }
+      ],
+      "replay_sidecars": [
+        {
+          "artifact": "data/manifests/RPC14428248_87d9ea70.nonce-dependency-v2.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "INCONCLUSIVE",
+          "victim_horizon": {
+            "actual_output_raw": 6617073208957493751507,
+            "asset": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+            "asset_kind": "ERC20",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 3,
+              "transfer": 1
+            },
+            "counterfactual_output_raw": 6928520013701768658326,
+            "delta_output_percent": "4.70671541494616029975278079108184505908698070509476140050846",
+            "delta_output_raw": 311446804744274906819,
+            "full_block_branch_valid": false,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 3,
+              "transfer": 1
+            },
+            "recipient": "0x1d283807630ffb876a5d78b8e0788e491449f241"
+          },
+          "nonce_dependency": {
+            "accepted_same_sender_transactions": 0,
+            "dependency": true,
+            "executed_prefix_transactions": 2,
+            "expected_nonce": 59171,
+            "failing_original_index": 3,
+            "failing_tx_hash": "0x30160b4c0042e0ebde1b66b73b442916deee1c8c1bbc734b7d23bca0b00cdc2e",
+            "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+            "missing_nonce_values": [],
+            "parent_nonce": 59171,
+            "parent_state_root": "0x08e6bf8823fb5cc19196e4206582f06410150e46a25beb4a6c0388ca729dd5fd",
+            "removed_same_sender": [
+              {
+                "index": 1,
+                "nonce": 59171,
+                "tx_hash": "0xc9d7ad17b66e64d6d20df5fb9a555d66603577793f968d016e4bafc6b6b3f562"
+              }
+            ],
+            "sender": "0x38563699560e4512c7574c8cc5cf89fd43923bca",
+            "signed_nonce": 59172
+          }
+        },
+        {
+          "artifact": "data/manifests/RPC14428248_87d9ea70.nonce-dependency.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "INCONCLUSIVE",
+          "victim_horizon": {
+            "actual_output_raw": 6617073208957493751507,
+            "asset": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+            "asset_kind": "ERC20",
+            "comparable": true,
+            "counterfactual_event_positions": {
+              "swap": 3,
+              "transfer": 1
+            },
+            "counterfactual_output_raw": 6928520013701768658326,
+            "delta_output_percent": "4.70671541494616029975278079108184505908698070509476140050846",
+            "delta_output_raw": 311446804744274906819,
+            "full_block_branch_valid": false,
+            "horizon": "victim_transaction_inclusive_prefix_only",
+            "independently_checked_balances": false,
+            "original_event_positions": {
+              "swap": 3,
+              "transfer": 1
+            },
+            "recipient": "0x1d283807630ffb876a5d78b8e0788e491449f241"
+          },
+          "nonce_dependency": {
+            "accepted_same_sender_transactions": 0,
+            "dependency": true,
+            "executed_prefix_transactions": 2,
+            "expected_nonce": 59171,
+            "failing_original_index": 3,
+            "failing_tx_hash": "0x30160b4c0042e0ebde1b66b73b442916deee1c8c1bbc734b7d23bca0b00cdc2e",
+            "kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+            "missing_nonce_values": [],
+            "parent_nonce": 59171,
+            "parent_state_root": "0x08e6bf8823fb5cc19196e4206582f06410150e46a25beb4a6c0388ca729dd5fd",
+            "removed_same_sender": [
+              {
+                "index": 1,
+                "nonce": 59171,
+                "tx_hash": "0xc9d7ad17b66e64d6d20df5fb9a555d66603577793f968d016e4bafc6b6b3f562"
+              }
+            ],
+            "sender": "0x38563699560e4512c7574c8cc5cf89fd43923bca",
+            "signed_nonce": 59172
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "RPC14856486_ab75600d",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\raw\\20261029T133659Z_RPC14856486_ab75600d_parent_reserves\\eth_getProof.json",
+      "proof_expected_sha256": "abb36648acc8818c493436c92d425e18ca6ba443bbb41e5d11e77cf48cfc3002",
+      "proof_actual_sha256": "abb36648acc8818c493436c92d425e18ca6ba443bbb41e5d11e77cf48cfc3002",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [
+        {
+          "artifact": "data/manifests/rpc-holdout-seed-20261046-RPC14856486_ab75600d-pool-event-v1-exploratory.json",
+          "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+          "exclusion_reason": "Post-hoc feasibility case in an existing connected component; comparator inputs and outcome inspected during screening.",
+          "original_replay_check": {
+            "matched_original_required": true,
+            "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+            "reproduced_victim_output_raw": "2372669959104276332",
+            "target_pair_swaps_through_victim": 2
+          },
+          "paired": true
+        }
+      ],
+      "replay_sidecars": []
+    },
+    {
+      "case_id": "RPC15016908_9241c5a7",
+      "parent_proof_verified_flag": true,
+      "proof_artifact": "data\\raw\\20261029T094458Z_RPC15016908_9241c5a7_parent_reserves\\eth_getProof.json",
+      "proof_expected_sha256": "efd44bd8f76a67cc7d28598a364acbc2d6f58a0a5d6deab2eadd4f3a5648880f",
+      "proof_actual_sha256": "efd44bd8f76a67cc7d28598a364acbc2d6f58a0a5d6deab2eadd4f3a5648880f",
+      "proof_checksum_matches": true,
+      "pool_event_artifacts": [
+        {
+          "artifact": "data/manifests/RPC15016908_9241c5a7.pool-event-v1-feasibility.json",
+          "status": "POOL_BASELINE_SUPPORTED_UNPAIRED",
+          "exclusion_reason": [
+            "external_candidate arm is excluded from primary random-block estimand absent source-level independence and known inclusion probabilities",
+            "case is a feasibility observation, not a powered holdout"
+          ],
+          "original_replay_check": null,
+          "paired": false
+        }
+      ],
+      "replay_sidecars": [
+        {
+          "artifact": "data/manifests/RPC15016908_9241c5a7.nonce-dependency.json",
+          "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+          "counterfactual_status": "COUNTERFACTUAL_REPLAYED",
+          "victim_horizon": {
+            "comparable": false,
+            "reason": "VICTIM_NOT_PRESENT_OR_SUCCESSFUL_ON_BOTH_PREFIXES"
+          },
+          "nonce_dependency": {
+            "dependency": false,
+            "kind": "NOT_PROTOCOL_INVALID"
+          }
+        }
+      ]
+    }
+  ],
+  "conclusion": "No unprocessed case is eligible for a new confirmatory pool-event comparison: existing paired comparators are explicitly exploratory/post-hoc or outside the registered holdout, while cases without a comparator lack a comparable successful victim outcome in both branches. No counterfactual was run by this audit."
+}

@@ -1,0 +1,29 @@
+{
+  "address": "0x25e1474170c4c0aa64fa98123bdc8db49d7802fa",
+  "compiler": "0.6.6+commit.6c089d02",
+  "contract": "ERC677Token.sol:ERC677Token",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-25e14741-20261101T153238Z/metadata.json",
+  "metadata_sha256": "5727edbebd52176780095da37fbb86cf71a046fbd7ca26c9d620b1455f9136f5",
+  "name": "External candidate 0x25e1474170c4c0aa64fa98123bdc8db49d7802fa",
+  "runtime_code_hash": "0x8ed5976eb3d37dbf268812627805798a48efe08f5820cb4320731cd7353edb4a",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-25e14741-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "8dac3c90cc560e2fe6f5d142748b6d0e32b7460d42cdb6a154271002e824f34a",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 5502,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 29452,
+      "original_name": "ERC677Token.sol",
+      "path": "data/research/token-sources/sourcify-candidate-25e14741-20261101T153238Z/sources/ERC677Token.sol",
+      "sha256": "e64becdea1c5c035121c751b336ce68095e050cf1dc2b70ba8021ee0777c174b"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x25e1474170c4c0aa64fa98123bdc8db49d7802fa?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T14:56:55Z"
+}

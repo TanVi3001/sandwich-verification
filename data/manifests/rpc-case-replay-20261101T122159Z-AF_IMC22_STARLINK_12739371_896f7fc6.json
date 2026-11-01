@@ -1,0 +1,28 @@
+{
+  "bundle": "data/raw/20261101T120916041908Z_AF_IMC22_STARLINK_12739371_896f7fc6_1c818bd6",
+  "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+  "collection_issues": [],
+  "collection_status": "PARTIAL",
+  "counterfactual_replay_status": "DISABLED",
+  "created_at_utc": "2026-11-01T12:21:59.166515+00:00",
+  "full_block_requested": true,
+  "original_compared_transactions": 375,
+  "original_comparison": true,
+  "original_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_report_sha256": "7bf36de5a6c51467b94460ac767a84313df1093b0b875dd0ebdac5421e676e3b",
+  "original_run": "artifacts/runs/20261101T120927609480Z_evm_original_b96e7f75",
+  "pool_path": "data/manifests/aflashbot-starlink-feasibility-20261101.jsonl",
+  "pool_sha256": "e2688baf88c7006b0307510a7b22d452e9a2c35afd337c8584bfcffd37e20ca0",
+  "rpc_calls_after_collection": 13,
+  "rpc_calls_after_original": 1593,
+  "rpc_calls_total": 1593,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_path": "data/manifests/aflashbot-starlink-scope-20261101.jsonl",
+  "scope_sha256": "430e82b4b80b85de3addaee6a5246c83d7dc917d5809a3f13ee01fecced27952",
+  "scope_sidecar": "data/manifests/AF_IMC22_STARLINK_12739371_896f7fc6.scope.json",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "ORIGINAL_REPLAY_FINISHED"
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+  "status": "POST_HOC_FEASIBILITY_ONLY",
+  "confirmatory_holdout_eligible": false,
+  "independence_gate_passed": false,
+  "independence_failure": "front signer overlaps prior selected case RPC14098872_fdf474cb",
+  "candidate": {
+    "chain_id": 1,
+    "block_number": 12739371,
+    "block_hash": "0xc4fc6ea525676b817c86683bd123d27b98e0d5c54b20a6c17eaa6aeb88819d0c",
+    "parent_hash": "0x5eaba717e5118b676118bcbffad16a30a3f0607a2ab5fb4f095f181ed740b006",
+    "pair": "0xa5e9c917b4b821e4e0a5bbefce078ab6540d6b5e",
+    "victim_tx": "0x896f7fc6b16fe82e514549e524fbdfc6cebea8e35d40adf85bf1b97ea9a8dd53",
+    "suspected_transactions": [
+      "0x1e3d68d47b288c6dcadb80e82d518a88526b749cdfcac93038fd63b6ebb9a851",
+      "0x3f32e2c9a6ec050c4adaa0c7a9b7e674c513e2279f318b128a5b4ca26c10ded0"
+    ],
+    "source_line_number": 648092,
+    "source_line_sha256": "8eb72a7b4c039b23a41e5bf359023db5c3415a98d762fbee0f140424aff778ce",
+    "selection_key_sha256": "04cbdea0513f57ffa23209b8adc40fb60538a9552c439fc8b1c8e8dedcc3a833",
+    "pool_component_nomination_count": 37,
+    "unique_pool_component_count": 1
+  },
+  "independence_audit": {
+    "path": "data/manifests/aflashbot-starlink-independence-audit-20261101.json",
+    "manifest_files_scanned": 976,
+    "recorded_block_windows_scanned": 1455733,
+    "window_overlaps": 0,
+    "identity_hit_records": 4,
+    "unique_prior_case_ids": [
+      "RPC14098872_fdf474cb"
+    ],
+    "candidate_pool_in_exploratory_exclusion_set": false
+  },
+  "scope": {
+    "status": "SCOPE_VERIFIED",
+    "parent_state_root": "0x8eed873fbf656848dafa3f2e1a826c139cfda660ab92f13bfac4c27f91921f80",
+    "parent_state_witness_sha256": "297f880cd09ae85e1b64bb491b79a7ca2381060ca4a2ab88e4b9528ab0a1416f"
+  },
+  "original_replay": {
+    "status": "ORIGINAL_REPLAY_MATCHED",
+    "compared_transactions": 375,
+    "matched": true,
+    "unchecked": [
+      "consensus",
+      "end_of_block_state_root",
+      "independent_token_and_native_balances"
+    ],
+    "rpc_calls": 1593
+  },
+  "counterfactual": {
+    "status": "COUNTERFACTUAL_REPLAYED",
+    "retained_transactions": 373,
+    "full_resolved_prefix": true,
+    "victim_success": true,
+    "actual_output_raw": "50219473287970676273460878419",
+    "counterfactual_output_raw": "52705034033914402153133343389",
+    "delta_output_raw": "2485560745943725879672464970",
+    "token_decimals": 18,
+    "token_balances_independently_checked": false
+  },
+  "verdict": "INCONCLUSIVE",
+  "reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "leakage_audit_scope": "Exact identities and block-window overlap over local selection and scan manifests; detected a prior signer collision, no claim about latent ownership or unavailable external records.",
+  "files": {
+    "docs/aflashbot-starlink-feasibility-2026-11-01.md": {
+      "sha256": "71e9b9e3d51fd2818b7201b0eb7d2cd408cb365dd8d17cae000935c9fa18669f",
+      "bytes": 9683
+    },
+    "scripts/register_aflashbot_starlink_candidate.py": {
+      "sha256": "e711ed5355fb10dc95b621e237451ea637446e1a356b48ab7d57529d51b051a0",
+      "bytes": 7385
+    },
+    "scripts/audit_aflashbot_starlink_independence.py": {
+      "sha256": "b17a4d97a9cbd07fa7e6c24c8036024d37560578442052d0cd3abb62419f3445",
+      "bytes": 5632
+    },
+    "scripts/replay_scoped_rpc_counterfactual.py": {
+      "sha256": "9ad95f0f83459ad6c40622528d52b6529faf0b38eddde92d20174b5ec7eaec07",
+      "bytes": 5122
+    },
+    "data/manifests/aflashbot-starlink-feasibility-20261101.jsonl": {
+      "sha256": "e2688baf88c7006b0307510a7b22d452e9a2c35afd337c8584bfcffd37e20ca0",
+      "bytes": 999
+    },
+    "data/manifests/aflashbot-starlink-scope-input-20261101.jsonl": {
+      "sha256": "855ded21d2bd3d2c925cfc70c5ff3a17df57b13275edcbab6c244afcb9f9c7ae",
+      "bytes": 2257
+    },
+    "data/manifests/aflashbot-starlink-scope-20261101.jsonl": {
+      "sha256": "430e82b4b80b85de3addaee6a5246c83d7dc917d5809a3f13ee01fecced27952",
+      "bytes": 2982
+    },
+    "data/manifests/aflashbot-starlink-independence-audit-20261101.json": {
+      "sha256": "684c11190b341541820aa4c03a7b81c50ebc95a3e4fdababf4f3dfe200db3f94",
+      "bytes": 59200
+    },
+    "data/manifests/AF_IMC22_STARLINK_12739371_896f7fc6.scope.json": {
+      "sha256": "6a6306bdea9a4193f6197c818832e5ad69b354f268c33ececec997bccc116846",
+      "bytes": 3496
+    },
+    "data/manifests/rpc-case-replay-20261101T122159Z-AF_IMC22_STARLINK_12739371_896f7fc6.json": {
+      "sha256": "e73177332253dbcdd0d805d9171e30ab2b4e99efc33b89075fcf06d03c4fa6fb",
+      "bytes": 1375
+    },
+    "data/manifests/rpc-case-replay-run-20261101T122159Z-AF_IMC22_STARLINK_12739371_896f7fc6.json": {
+      "sha256": "8fb876e917dd34805ee5d15b861315e8c572f3cae3ef0168efd51e626dc421e5",
+      "bytes": 1316
+    },
+    "data/manifests/rpc-case-counterfactual-20261101T122248Z-AF_IMC22_STARLINK_12739371_896f7fc6.json": {
+      "sha256": "a5d716022484a3316605e66d58590edfd4fe279b81307819356daa3b0fb640dd",
+      "bytes": 1974
+    },
+    "data/manifests/token-source-runtime-review-20261101T120315Z.json": {
+      "sha256": "06868f75b3fdb367c722852b2137821957fa7a18eb2aaf496d623eaafbddaa21",
+      "bytes": 2229
+    },
+    "data/manifests/aflashbot-imc22-source-audit-20261101.json": {
+      "sha256": "0525f8c2e05818d1ec1647dd7ed8a3a6ff57fb6a19b17525ca81563dd405462a",
+      "bytes": 6271
+    },
+    "artifacts/runs/20261101T120927609480Z_evm_original_b96e7f75/report.json": {
+      "sha256": "7bf36de5a6c51467b94460ac767a84313df1093b0b875dd0ebdac5421e676e3b",
+      "bytes": 253301
+    },
+    "artifacts/runs/20261101T122230061653Z_evm_remove_suspects_b34d2e1a/report.json": {
+      "sha256": "e6594cfb85ed59ff315f2285dcb10331a7514064b6be12a3a645f033342cb88c",
+      "bytes": 250484
+    },
+    "data/manifests/token-scope-registry-2026-11-01.2.json": {
+      "sha256": "69e4a34f1d8c3d193d581e0309187f5eb7146567ae9b5f6c6fedcb6ec0b700bf",
+      "bytes": 62579
+    },
+    "data/manifests/aflashbot-starlink-pool-event-case-20261101.json": {
+      "sha256": "d266bca5116c5a4f0e10ce2ae7cf3f700892873565d6db149eed1ac8daa6da7e",
+      "bytes": 1053
+    },
+    "data/manifests/aflashbot-starlink-pool-event-scoped-output-20261101.json": {
+      "sha256": "a0f4e30c4a6f9ba317b1659658a500873fe0fd526ad4de0d4142917120c1c9ca",
+      "bytes": 508
+    },
+    "data/manifests/aflashbot-starlink-pool-event-comparison-20261101.json": {
+      "sha256": "25444fb930c801e652f94efafe20ebb0bdb13f710e009d46794bf193014f9e83",
+      "bytes": 3210
+    },
+    "scripts/prove_v2_parent_reserves.py": {
+      "sha256": "ba9f4bd77808c69d6058e49e2050b49abbc30f40b8361e463973a2244df1add4",
+      "bytes": 6634
+    },
+    "scripts/compare_pool_event_baseline.py": {
+      "sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+      "bytes": 22507
+    },
+    "README.md": {
+      "sha256": "7526278c96397998598e0e885c61733e6ca0f1759110004895d6087104af355c",
+      "bytes": 50468
+    },
+    "docs/progress.md": {
+      "sha256": "0528ebd247f0d2290a64f218ab7d8d241f32bdfc82fa6e0f040fabe9c7cc6bec",
+      "bytes": 135353
+    },
+    "docs/project-status-2026-11-01.md": {
+      "sha256": "13b2b441f0347d8dc3a606acc0938c410836e8e179ad925b1ca847ef47080e1a",
+      "bytes": 11944
+    },
+    "data\\raw\\20261101T125136Z_AF_IMC22_STARLINK_12739371_896f7fc6_parent_reserves\\parent-reserves.json": {
+      "sha256": "a5a55cbb57af9561c16deb8f7f7e24624a72b467dd6a64cee2e0aced1b821fa4",
+      "bytes": 1518
+    },
+    "data\\raw\\20261101T125136Z_AF_IMC22_STARLINK_12739371_896f7fc6_parent_reserves\\eth_getProof.json": {
+      "sha256": "371c591846e779a122c781f239ac3dc4de21bebdf4e94ae7f55ac13201b7641b",
+      "bytes": 8594
+    }
+  },
+  "created_at_utc": "2026-11-01T12:52:22.219493+00:00",
+  "pool_event_comparison": {
+    "model": "pool-event-v1",
+    "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+    "proof_verified": true,
+    "reserve_proof_storage_slot": "0x8",
+    "reserve_proof_sha256": "371c591846e779a122c781f239ac3dc4de21bebdf4e94ae7f55ac13201b7641b",
+    "reserve0": "2898180565151072644011402172441",
+    "reserve1": "53826719904939360094",
+    "original_target_pair_swaps_reproduced": 2,
+    "material_disagreement": false,
+    "absolute_method_difference_bps": 0.0,
+    "effect_direction_disagrees": false,
+    "amount_out_min_status_disagrees": false,
+    "confirmatory_eligible": false,
+    "confirmatory_exclusion_reason": "Fails signer-independence due overlap with prior case RPC14098872_fdf474cb; post-hoc feasibility only."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "candidate-source-access-audit-v1",
+  "audited_at": "2026-11-01",
+  "source": {
+    "name": "MA thesis supporting code and datasets",
+    "thesis_title": "Current State of MEV in the Ethereum Ecosystem",
+    "thesis_url": "https://monami.hs-mittweida.de/files/14643/14643.pdf",
+    "repository_url": "https://github.com/MaMwWun/MAThesis",
+    "reported_artifacts": [
+      "sandwich_results.json",
+      "ZeroMevBlock 14.444.725:16.700.000"
+    ],
+    "reported_block_range": [14444725, 16700000],
+    "reported_methods": [
+      "sandwich detector adapted from Weintraub et al.",
+      "separately scraped ZeroMEV comparison data"
+    ]
+  },
+  "checks": [
+    {"endpoint": "GitHub repository page", "result": "HTTP_404_REPOSITORY_NOT_FOUND"},
+    {"endpoint": "GitHub REST repository endpoint", "result": "HTTP_404_REPOSITORY_NOT_FOUND"},
+    {"endpoint": "raw main/README.md", "result": "HTTP_404_NOT_FOUND"},
+    {"endpoint": "git ls-remote", "result": "FATAL_REPOSITORY_NOT_FOUND"},
+    {"endpoint": "Internet Archive CDX GitHub path pattern", "result": "ROOT_AND_THESIS_PDF_CAPTURE_ONLY"},
+    {"endpoint": "Internet Archive CDX raw.githubusercontent.com path pattern", "result": "HTTP_503_UNAVAILABLE"},
+    {"endpoint": "Internet Archive CDX GitHub API path pattern", "result": "NO_CAPTURE_ROWS"},
+    {"endpoint": "Internet Archive root snapshot replay", "result": "BLOCKED_SUSPECTED_BOT_TRAFFIC"}
+  ],
+  "decision": "UNAVAILABLE_REPOSITORY_404_NO_ARTIFACT",
+  "classification": "candidate_nomination_or_detector_output_not_independent_ground_truth",
+  "counts_added": {"candidate_rows": 0, "scope_results": 0, "replays": 0, "labels": 0},
+  "artifact_commit": null,
+  "artifact_sha256": null,
+  "limitations": [
+    "No commit or file inventory could be pinned because the cited repository was not found.",
+    "Internet Archive listed no API capture and blocked root snapshot replay; the available CDX records do not establish preservation of data files.",
+    "The audit is bounded to the cited URL and does not prove that no mirror or replacement exists.",
+    "The reported dataset range spans pre-Merge and post-Merge blocks; any future acquisition requires range filtering."
+  ],
+  "report_path": "docs/ma-thesis-dataset-repository-access-audit-2026-11-01.md"
+}

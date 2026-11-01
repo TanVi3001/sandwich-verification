@@ -1,0 +1,104 @@
+{
+  "seed": 20261220,
+  "classification": "EXPLORATORY_DISCOVERY_NOT_CONFIRMATORY",
+  "scan_run_id": "20261101T141455Z_public_rpc_v2_2248e970",
+  "scan": {
+    "candidate_count": 1221,
+    "logs_count": 207933,
+    "strata": {
+      "adjacent": 12,
+      "background_same_pool_swap": 1007,
+      "disagreement_revert_ambiguous": 202
+    },
+    "rpc_calls": 12770,
+    "raw_dir": "data/raw/20261101T141455Z_public_rpc_v2_2248e970",
+    "raw_checkpoint_status": "RAW_SCAN_COMPLETE",
+    "completed_windows": 10000,
+    "total_windows": 10000
+  },
+  "identity": {
+    "candidate_count": 1221,
+    "role_tx_hashes": 2360,
+    "canonical_identity_status_counts": {
+      "CANONICAL_ROLE_IDENTITIES_MATCHED": 1219,
+      "CANONICAL_ROLE_IDENTITY_MISMATCH": 2
+    },
+    "pilot_overlap_nonexclusive": {
+      "pilot_pool": 269,
+      "pilot_signer": 38
+    }
+  },
+  "direct_overlap": {
+    "source_file_count": 106,
+    "source_row_count": 23040,
+    "direct_overlap_count": 27606
+  },
+  "components": {
+    "candidate_rows": 1221,
+    "canonical_identity_matched": 1219,
+    "component_exclusion_reason_counts_nonexclusive": {
+      "CANONICAL_IDENTITY_MISMATCH": 1,
+      "PILOT_POOL": 2,
+      "PILOT_SIGNER": 1,
+      "PRIOR_HOLDOUT_IDENTITY_OVERLAP": 5
+    },
+    "component_sizes_descending": [
+      1206,
+      12,
+      1,
+      1,
+      1
+    ],
+    "connected_components": 5,
+    "counterfactual_run": false,
+    "direct_prior_overlap_record_count": 27606,
+    "original_replay_run": false,
+    "pilot_overlapping_rows": 287,
+    "scope_gate_run": false,
+    "selected_for_scope": 0,
+    "tainted_components": 5
+  },
+  "decision": {
+    "scope_gate_run": false,
+    "original_replay_run": false,
+    "counterfactual_run": false,
+    "reason": "All five connected components were tainted by prior identity, pilot overlap, and/or canonical identity mismatch."
+  },
+  "coverage_after_seed": {
+    "manifest": "data/manifests/rpc-prelondon-window-union-20261101-post-seed20.json",
+    "sha256": "f9171d3bd49bb110c32d6cb761daf6708432935ffc06a7b0199383b3e92fe63a",
+    "covered_block_count": 2930000,
+    "residual_block_count": 34165,
+    "residual_interval_count": 30671
+  },
+  "artifact_paths": {
+    "preregistration": "data/manifests/preregistered-prelondon-residual-discovery-20261220.json",
+    "scan_manifest": "data/manifests/rpc-candidate-run-20261101T141944Z_2248e970.json",
+    "candidate_pool": "data/manifests/rpc-candidate-pool-20261101T141944Z_2248e970.jsonl",
+    "candidate_strata": "data/manifests/rpc-candidate-strata-20261101T141944Z_2248e970.csv",
+    "identity_frame": "data/manifests/rpc-holdout-prelondon-discovery-20261220-identity.jsonl",
+    "identity_summary": "data/manifests/rpc-holdout-prelondon-discovery-20261220-identity-summary.json",
+    "direct_overlap": "data/manifests/rpc-holdout-prelondon-discovery-20261220-direct-overlap.json",
+    "selection": "data/manifests/rpc-holdout-prelondon-discovery-20261220-selection.jsonl",
+    "component_audit": "data/manifests/rpc-holdout-prelondon-discovery-20261220-audit.jsonl",
+    "raw_checkpoint": "data/raw/20261101T141455Z_public_rpc_v2_2248e970/checkpoint.json",
+    "coverage_union": "data/manifests/rpc-prelondon-window-union-20261101-post-seed20.json"
+  },
+  "sha256": {
+    "preregistration": "1ccedfdb51ca900a81c3383f960b5f3cb47fee8510f9addf651376f1eb72a7cb",
+    "scan_manifest": "304d38d15a284397d9b656f5ad916622648375b12d8d42f13320349c2589259b",
+    "candidate_pool": "b6ff021ad2c5c76aa5fd676d48dc0dce6aa67c1af1eeaf1bb28b620c52326eba",
+    "candidate_strata": "2b0e2bcef7d7909552fa8a0c2599b445bfcd996d6fec5d5ec185570d03cc1a0a",
+    "identity_frame": "f67040e630789c335dd35bbc93c527d412bf0c39bb34b17a1265e2e6f9937a99",
+    "identity_summary": "8f86c667daeb4891cba5008c1a27eec621b8e1031b4feede7568d6b320c24964",
+    "direct_overlap": "35cfaeeed7808b5cecd5526072bca40be0b5ba89cc20fad0f79e60fa85633d22",
+    "selection": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "component_audit": "2e4c0a5b585362779ad51dd353b9b983ed2005d1b22712cf20892aacbdcb7454",
+    "raw_checkpoint": "d55e18d7725e2d8ddf0f3f85315a7c81ac0e9605ad8d69081cc7493964de68f5"
+  },
+  "limitations": [
+    "Conditional exploratory discovery, not a full-chain holdout or prevalence estimate.",
+    "Two canonical role identity mismatches were excluded before scope.",
+    "No damage, profit, intent or sandwich classification is inferred."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "address": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+  "compiler": "0.6.8+commit.0bbfe453",
+  "contract": "ChiToken.sol:ChiToken",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/metadata.json",
+  "metadata_sha256": "d97a8b569a4c23c760c3033032cd98cadea80ed7a1228eed32e0663c03c27cde",
+  "name": "External candidate 0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+  "runtime_code_hash": "0x494bb541422149e2150e67f301ce8847c07ab6649e8e399e20646b89bbb3f6e1",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "70685cc4ae74b47e6a25da14deb9c9979ffbf441377fe0761072f49d49ccc95e",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 3287,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 32014,
+      "original_name": "ChiToken.sol",
+      "path": "data/research/token-sources/sourcify-candidate-00000000-20261101T153238Z/sources/ChiToken.sol",
+      "sha256": "5ed7e98f315ffc706d28f1578ff28b22a77a56be9c3123d3a9d7ea5014b87285"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x0000000000004946c0e9f43f4dee607b0ef1fa1c?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T11:25:59Z"
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": "eigenphi-defi-behavior-demo-audit-v1",
+  "audited_at_utc": "2026-11-01T14:53:57.383497+00:00",
+  "source": {
+    "publisher": "EigenPhi Data Team",
+    "source_description": "DeFi-Behavior demo data, folder 07-28.zip",
+    "folder_url": "https://drive.google.com/drive/folders/1aAGfAGOsj2aM2YNWmWi50RVpWh7UTu9i?usp=sharing",
+    "announcement_url": "https://discuss.huggingface.co/t/new-demo-dataset-defi-behavior-0728-real-on-chain-trading-episodes-already-labeled/164993",
+    "license_as_announced": "CC-BY-SA-4.0",
+    "license_evidence": "Public EigenPhi forum announcement, July 29 2025",
+    "independence_note": "Labels and role tags are supplied by EigenPhi; not independent gold labels for this study."
+  },
+  "artifact": {
+    "archive_local_path": "data\\raw\\eigenphi-defi-behavior-2025\\07-28.zip",
+    "archive_bytes": 48259315,
+    "archive_sha256": "8a439ae207e8a13202c6e5232e0c5aaa9e464434c7dad9efecffbaaac4353514",
+    "archive_entries": 27010,
+    "json_records": 27009,
+    "expanded_bytes": 293991500
+  },
+  "observed": {
+    "records_declaring_chain_id_1": 27009,
+    "unique_source_tx_hash_fields": 27009,
+    "duplicate_tx_hashes": 0,
+    "filename_txhash_matches": 27009,
+    "block_min": 23013926,
+    "block_max": 23021075,
+    "timestamp_utc_min": "2025-07-27T23:59:59+00:00",
+    "timestamp_utc_max": "2025-07-28T23:59:59+00:00",
+    "unique_blocks": 5919,
+    "records_in_frozen_pre_london_interval": 0,
+    "records_before_merge_boundary": 0,
+    "source_type_label_counts": {
+      "Arbitrage": 11308,
+      "JIT": 548,
+      "Liquidation": 9,
+      "PartialJIT": 1673,
+      "PartialSandwich": 10061,
+      "Sandwich": 3003
+    },
+    "source_sandwich_role_counts": {
+      "BackRun": 2857,
+      "FrontRun": 2856,
+      "MidFrontRun": 78,
+      "MiddleAttacker": 17,
+      "UNSPECIFIED": 13945,
+      "Victim": 4253,
+      "VirtualTotal": 3003
+    },
+    "source_type_by_role_counts": {
+      "Arbitrage|UNSPECIFIED": 11308,
+      "JIT|UNSPECIFIED": 548,
+      "Liquidation|UNSPECIFIED": 9,
+      "PartialJIT|UNSPECIFIED": 1673,
+      "PartialSandwich|BackRun": 2857,
+      "PartialSandwich|FrontRun": 2856,
+      "PartialSandwich|MidFrontRun": 78,
+      "PartialSandwich|MiddleAttacker": 17,
+      "PartialSandwich|Victim": 4253,
+      "Sandwich|VirtualTotal": 3003
+    },
+    "token_flow_role_tag_counts": {
+      "Arbitrageur": 21129,
+      "Borrower": 37,
+      "CommonTrader": 12243,
+      "JitAffected": 617,
+      "JitInitiator": 2196,
+      "Liquidator": 9,
+      "Miner": 23458,
+      "SandwichAttacker": 11552,
+      "SandwichMiddleAttacker": 31,
+      "SandwichVictim": 4586
+    }
+  },
+  "decision": {
+    "status": "EXCLUDED_POST_MERGE_AND_SOURCE_LABELS_NOT_INDEPENDENT",
+    "eligible_for_frozen_pre_london_holdout": false,
+    "eligible_as_independent_ground_truth": false,
+    "scope_gate_run": false,
+    "original_replay_run": false,
+    "counterfactual_run": false,
+    "reason": "All records fall after the Merge boundary and outside the frozen pre-London cohort; source labels are EigenPhi-provided. Keep as a separate post-Merge source audit only."
+  },
+  "integrity": {
+    "status": "PASS",
+    "errors": []
+  },
+  "limitations": [
+    "This is an audit of a provider-curated demo, not an independent label validation.",
+    "Rows are transaction-level and do not establish complete front/victim/back case tuples by themselves.",
+    "Post-Merge rows are outside the current historical replay backend and preregistered cohort."
+  ]
+}

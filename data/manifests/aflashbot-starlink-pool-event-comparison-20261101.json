@@ -1,0 +1,64 @@
+{
+  "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+  "comparison": {
+    "absolute_method_difference_bps_of_actual_output": 0.0,
+    "actual_output_raw": "50219473287970676273460878419",
+    "amount_out_min_raw": "50195270508489906812507946084",
+    "amount_out_min_status_disagrees": false,
+    "effect_direction_disagrees": false,
+    "full_evm_effect_raw": "2485560745943725879672464970",
+    "full_evm_remove_output_raw": "52705034033914402153133343389",
+    "material_disagreement": false,
+    "materiality_threshold_bps": 100,
+    "method_difference_raw": "0",
+    "output_asset": "0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
+    "pool_event_effect_raw": "2485560745943725879672464970",
+    "pool_event_remove_output_raw": "52705034033914402153133343389"
+  },
+  "confirmatory_eligible": false,
+  "confirmatory_exclusion_reason": "Fails signer-independence due overlap with prior case RPC14098872_fdf474cb; post-hoc feasibility only.",
+  "inputs_sha256": {
+    "case": "d266bca5116c5a4f0e10ce2ae7cf3f700892873565d6db149eed1ac8daa6da7e",
+    "original_report": "7bf36de5a6c51467b94460ac767a84313df1093b0b875dd0ebdac5421e676e3b",
+    "parent_reserves": "a5a55cbb57af9561c16deb8f7f7e24624a72b467dd6a64cee2e0aced1b821fa4",
+    "removal_report": "e6594cfb85ed59ff315f2285dcb10331a7514064b6be12a3a645f033342cb88c",
+    "scope": "6a6306bdea9a4193f6197c818832e5ad69b354f268c33ececec997bccc116846",
+    "scoped_output": "a0f4e30c4a6f9ba317b1659658a500873fe0fd526ad4de0d4142917120c1c9ca",
+    "script": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+    "victim_prefix_audit": null
+  },
+  "limitations": [
+    "Pool-only baseline holds observed pair inputs for retained pre-victim swaps fixed.",
+    "No router, callback, token, nonce, funding, gas, or whole-block execution is modeled.",
+    "Do not interpret output disagreement as victim economic loss or sandwich proof."
+  ],
+  "model": "pool-event-v1",
+  "original_replay_check": {
+    "matched_original_required": true,
+    "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+    "reproduced_victim_output_raw": "50219473287970676273460878419",
+    "target_pair_swaps_through_victim": 2
+  },
+  "parent_reserves": {
+    "proof_metadata": {
+      "proof_artifact": "data/raw/20261101T125136Z_AF_IMC22_STARLINK_12739371_896f7fc6_parent_reserves/eth_getProof.json",
+      "proof_sha256": "371c591846e779a122c781f239ac3dc4de21bebdf4e94ae7f55ac13201b7641b",
+      "proof_verifier": "sandwich_verification.replay.witness.Witness.proof; HexaryTrie EIP-1186 verification",
+      "storage_slot": "0x8"
+    },
+    "proof_verified": true,
+    "reserve0": "2898180565151072644011402172441",
+    "reserve1": "53826719904939360094",
+    "source": "parent-storage-proof"
+  },
+  "parent_state_root": "0x8eed873fbf656848dafa3f2e1a826c139cfda660ab92f13bfac4c27f91921f80",
+  "pool": "0xa5e9c917b4b821e4e0a5bbefce078ab6540d6b5e",
+  "schema_version": 1,
+  "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+  "victim_horizon": {
+    "comparable": true,
+    "first_invalid_original_index": null,
+    "full_block_branch_valid": true,
+    "horizon": "full_valid_block_victim_step"
+  }
+}

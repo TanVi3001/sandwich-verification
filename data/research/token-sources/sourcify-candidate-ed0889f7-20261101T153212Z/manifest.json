@@ -1,0 +1,153 @@
+{
+  "address": "0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+  "compiler": "0.7.6+commit.7338295f",
+  "contract": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol:PowerfulERC20",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/metadata.json",
+  "metadata_sha256": "e38db90a5f40cc7361739822afc4475c6231f454fe58017025adb1c6fd16152d",
+  "name": "External candidate 0xed0889f7e1c7c7267407222be277e1f1ef4d4892",
+  "runtime_code_hash": "0xdaeb772532ef0aa2c9dff22049c7cba1158f9dd52efcafd9102fac9cf8771bc8",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "63cf9c7b4673a7cd2454239a237e6466346ba7f46a23c94f01c10b0087e5436c",
+  "runtime_transformation": {
+    "reason": "byte_for_byte_equal",
+    "type": "none"
+  },
+  "source_files": [
+    {
+      "bytes": 493,
+      "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/access/Roles.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/access/Roles.sol",
+      "sha256": "21695acc25007e98d672217d34a317f5f369eba79df61e66e6879b674e6ee0cf"
+    },
+    {
+      "bytes": 403,
+      "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/service/ServicePayer.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/service/ServicePayer.sol",
+      "sha256": "b9a97a6730afd69f751ce162980c8bc6c4655c7744832ba3dfdb4cf33102b667"
+    },
+    {
+      "bytes": 1959,
+      "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/PowerfulERC20.sol",
+      "sha256": "4ed5c872e3c59caa143184d99f47a353819ba7938b65c829e7ab00ba92a82206"
+    },
+    {
+      "bytes": 1662,
+      "original_name": "/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/behaviours/ERC20Mintable.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/_absolute_/Users/Jan/Documents/ETH/erc20-generator/contracts/token/ERC20/behaviours/ERC20Mintable.sol",
+      "sha256": "72fe7f39bf54df7f1c0b092fc879eedd10d87e9e2b532e5c85d225358f758fc4"
+    },
+    {
+      "bytes": 7398,
+      "original_name": "@openzeppelin/contracts/access/AccessControl.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/access/AccessControl.sol",
+      "sha256": "35b726a11b0fcbbd0e0ae9b31fa75a717f6ef4128e7b504dfb0bd5730e1e9a8c"
+    },
+    {
+      "bytes": 2237,
+      "original_name": "@openzeppelin/contracts/access/Ownable.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/access/Ownable.sol",
+      "sha256": "35815368d0ade6f5a14e0b40b393dd816e26a2cb2ea76c1611f20952656f1e1d"
+    },
+    {
+      "bytes": 1691,
+      "original_name": "@openzeppelin/contracts/introspection/ERC165.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/introspection/ERC165.sol",
+      "sha256": "5dab7b13fa3361b146d34e5997d34de1393d508b69d9d1788ef74334ccb6c348"
+    },
+    {
+      "bytes": 5583,
+      "original_name": "@openzeppelin/contracts/introspection/ERC165Checker.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/introspection/ERC165Checker.sol",
+      "sha256": "6eb652db6530f6c8f840da355c29a593cd64a1ceb7f56e558f3d8644b068130e"
+    },
+    {
+      "bytes": 786,
+      "original_name": "@openzeppelin/contracts/introspection/IERC165.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/introspection/IERC165.sol",
+      "sha256": "5d049456c48ad13cbb65120872b419403d2884ab6f3324e35d5aec2bef7f30be"
+    },
+    {
+      "bytes": 7217,
+      "original_name": "@openzeppelin/contracts/math/SafeMath.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/math/SafeMath.sol",
+      "sha256": "60e99c951790aa056fe6f7f887780fc8a34783859bc420aad188e1abae116fdf"
+    },
+    {
+      "bytes": 10781,
+      "original_name": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "sha256": "6ffee9468057eaa137f1768ad603dca458a3979e775e360d74a665da0199dafb"
+    },
+    {
+      "bytes": 1204,
+      "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol",
+      "sha256": "704be5b8ae21a33e26e06401e650c5ba569fa52bda07bbea366ca3e423b27072"
+    },
+    {
+      "bytes": 1159,
+      "original_name": "@openzeppelin/contracts/token/ERC20/ERC20Capped.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/token/ERC20/ERC20Capped.sol",
+      "sha256": "fa816a093dae0a9242c5b0a40646846a5d8a12fadc9322218da3378ca9cff57a"
+    },
+    {
+      "bytes": 2696,
+      "original_name": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+      "sha256": "663bde8def619689c9f219a5774486f1770f3be73411f1fe3ad9071c098c76a4"
+    },
+    {
+      "bytes": 7811,
+      "original_name": "@openzeppelin/contracts/utils/Address.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/utils/Address.sol",
+      "sha256": "dfd9d78ab99420ee118a9732e7759e96ce41e6362d1430547e3e36d5c011006d"
+    },
+    {
+      "bytes": 941,
+      "original_name": "@openzeppelin/contracts/utils/Context.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/utils/Context.sol",
+      "sha256": "9a3d1e5be0f0ace13e2d9aa1d0a1c3a6574983983ad5de94fc412f878bf7fe89"
+    },
+    {
+      "bytes": 9380,
+      "original_name": "@openzeppelin/contracts/utils/EnumerableSet.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/@openzeppelin/contracts/utils/EnumerableSet.sol",
+      "sha256": "eebcb2f6efbad8c0a81b9b70e7cdb5bf319452cfd81b6a5c64483f06fcae0170"
+    },
+    {
+      "bytes": 7558,
+      "original_name": "erc-payable-token/contracts/token/ERC1363/ERC1363.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/erc-payable-token/contracts/token/ERC1363/ERC1363.sol",
+      "sha256": "5084e99d77bb03772ddc7eb41611dbddd600c9b15ae6d18e5d498b00cb8354b7"
+    },
+    {
+      "bytes": 4757,
+      "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363.sol",
+      "sha256": "e4736db87c968322dcce73e4736ac53818ed361398c36371f22de9668fe3f2e4"
+    },
+    {
+      "bytes": 1526,
+      "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363Receiver.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363Receiver.sol",
+      "sha256": "fed05e42df380dcc6859ac76ee3d59ef9dcfd13243a9cab5a0e31b7e495e9354"
+    },
+    {
+      "bytes": 1345,
+      "original_name": "erc-payable-token/contracts/token/ERC1363/IERC1363Spender.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/erc-payable-token/contracts/token/ERC1363/IERC1363Spender.sol",
+      "sha256": "a162eec231ad02a64f6961277b7c645f886205738720a9ee1e82fc763d4ee3bc"
+    },
+    {
+      "bytes": 763,
+      "original_name": "eth-token-recover/contracts/TokenRecover.sol",
+      "path": "data/research/token-sources/sourcify-candidate-ed0889f7-20261101T153212Z/sources/eth-token-recover/contracts/TokenRecover.sol",
+      "sha256": "b98aec693e110f8a760b31e9b6709a18a28372cc3b565f69548fed465f11d271"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xed0889f7e1c7c7267407222be277e1f1ef4d4892?fields=all",
+  "sourcify_match": "exact_match",
+  "sourcify_runtime_match": "exact_match",
+  "sourcify_verified_at": "2024-08-08T14:38:42Z"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "preregistered-prelondon-residual-discovery-v1",
+  "status": "FROZEN_BEFORE_SEED24_SCAN_OUTCOME__CENSUS_OF_REMAINING_RESIDUAL__DISCOVERY_ONLY_NOT_CONFIRMATORY",
+  "created_at_utc": "2026-11-01T14:38:43.122563+00:00",
+  "population": {
+    "chain_id": 1,
+    "from_block": 10000835,
+    "to_block_exclusive": 12965000,
+    "sampling_cohort": "pre_london_exploratory",
+    "prior_coverage_union": "data/manifests/rpc-prelondon-window-union-20261101-post-seed23.json",
+    "prior_coverage_union_sha256": "adf5ff517f234c76ae5fd966aa941d43bad48786ecd3373ab034f8943cb8d8b2",
+    "previously_covered_block_positions": 2960000,
+    "eligible_unscanned_block_positions": 4165
+  },
+  "sampling": {
+    "seed": 20261224,
+    "sampled_positions": 4165,
+    "window_size_blocks": 1,
+    "replacement": false,
+    "sampling_algorithm": "screen_public_rpc_candidates.seeded_windows; enumerate all integer block offsets remaining in the residual frame",
+    "design": "census_remaining_residual_not_random_sample"
+  },
+  "candidate_generation": {
+    "scanner": "scripts/screen_public_rpc_candidates.py",
+    "scanner_sha256": "2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13",
+    "token_registry": "data/manifests/token-scope-registry.json",
+    "token_registry_sha256": "72f80bbfad371d6f46fb426c2375dc63c2e4f1d4c2856a560947391f08b7059a",
+    "pool_exclusion": null,
+    "scope_during_scan": false,
+    "candidate_rule": "canonical Uniswap V2 Swap logs and registered token-path nominations; nominations are not labels"
+  },
+  "gates": [
+    "Scan every remaining eligible position once.",
+    "Preserve raw checkpoints and hashes.",
+    "Canonical role identity audit.",
+    "Direct prior block/signer/pool/transaction overlap audit.",
+    "Connected component taint before scope.",
+    "Scope requires independent candidate plus parent proof/source runtime checks.",
+    "Original replay must match before counterfactual.",
+    "No nonce/order/calldata/funding change.",
+    "No confirmatory accounting."
+  ],
+  "limitations": [
+    "Census is only of the remaining sampled residual, not full pre-London chain.",
+    "All historical coverage combines scanner and registry snapshots.",
+    "Human independent labels remain unavailable."
+  ]
+}

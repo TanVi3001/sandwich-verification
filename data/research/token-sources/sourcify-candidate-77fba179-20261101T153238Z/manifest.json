@@ -1,0 +1,35 @@
+{
+  "address": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+  "compiler": "0.6.11+commit.5ef660b1",
+  "contract": "Forth.sol:Forth",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/metadata.json",
+  "metadata_sha256": "5e9197ce328777f83f57e7aafa95026a6260c512ce2af7d51c62c6d47a41f7e8",
+  "name": "External candidate 0x77fba179c79de5b7653f68b5039af940ada60ce0",
+  "runtime_code_hash": "0x95e095df98c01c4a4b4bd60ae6da8c1a38c8fada6d48321d1853610e3a843974",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "b2a969fa77db2ee7d656fd86290d213d5207829b43e39a31f97f5ba1fcb538e6",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 12983,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 18846,
+      "original_name": "Forth.sol",
+      "path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/sources/Forth.sol",
+      "sha256": "ccac54d5cbe4ff0ceceabf211ad38389faba1fd672675c5c1d7370ae626a2ee7"
+    },
+    {
+      "bytes": 7225,
+      "original_name": "SafeMath.sol",
+      "path": "data/research/token-sources/sourcify-candidate-77fba179-20261101T153238Z/sources/SafeMath.sol",
+      "sha256": "4a04d0a20a19e3ef1dcabae9cad9ba006430a4e7eec4d9b519db87999722c98a"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x77fba179c79de5b7653f68b5039af940ada60ce0?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T15:28:18Z"
+}

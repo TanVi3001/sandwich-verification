@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0xf90f1de7ebe171e84b70af4df53b3e2964afafc2a6280da3f25a14ec72d5339b",
+  "case_id": "RIS_a4fc21bf53ca_7a1750ab",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "parent_state_root": "0xf301f72671a966d57da865df3d06bbcef7130985037ede06afd2ad9ced143d9b",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0": {
+          "expected_runtime_code_hash": "0x95e095df98c01c4a4b4bd60ae6da8c1a38c8fada6d48321d1853610e3a843974",
+          "source_snapshot_sha256": "6d1ec30d1e5cdf170a78b88baf4b0a88b28ade354937b8491baa984db04f6d71",
+          "transfer_review": "The verified source transfer routes through _transferTokens, subtracts and adds the same uint96 amount, and emits Transfer. Vote delegation bookkeeping is updated separately after the balance move. No fee, pause, blacklist, or transfer hook was found."
+        },
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+          "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0": "0x95e095df98c01c4a4b4bd60ae6da8c1a38c8fada6d48321d1853610e3a843974",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+      },
+      "token_source_references": {
+        "0x77fba179c79de5b7653f68b5039af940ada60ce0": "https://sourcify.dev/server/v2/contract/1/0x77fba179c79de5b7653f68b5039af940ada60ce0?fields=all",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "erc20_transfer",
+      "victim_output_raw": "167766541788366201774",
+      "victim_receipt_status": 1,
+      "witness_path": "data\\raw\\holdout-external-shard4-20261101-screen2-20261101T153438Z\\RIS_a4fc21bf53ca_7a1750ab.witness.json",
+      "witness_sha256": "3a996238ca63cd2829a094fe03c9253b974b1e6c4ef6af67acf69136675b2bb9"
+    },
+    "scope_result_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-scope.jsonl",
+    "scope_result_sha256": "30d39059a19bc0b4670b005aaff79564151d21bf7bf608937ae88c255e65d0eb"
+  },
+  "parent_hash": "0xb08e5c0b3de0bd1615ec1b2a15971ac3840acb4b7bfe90135936a61d989bc72c",
+  "parent_state_root": "0xf301f72671a966d57da865df3d06bbcef7130985037ede06afd2ad9ced143d9b",
+  "qualification": "Source/runtime transfer review plus parent-root code proof and observed victim Transfer output; suspect hashes remain analyst hypotheses.",
+  "scope_verified": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "candidate-source-review-additional-leads-v1",
+  "reviewed_at": "2026-11-01",
+  "scope": "bounded public-source check for pre-Merge Ethereum sandwich candidates",
+  "result": "NO_ADMISSIBLE_INDEPENDENT_CANDIDATE_ROWS_ACQUIRED",
+  "leads": [
+    {
+      "source": "Ethereum DEFIER dataset / Evil Under the Sun (USENIX Security 2021)",
+      "urls": [
+        "https://serea.github.io/dataset/",
+        "https://www.usenix.org/conference/usenixsecurity21/presentation/su"
+      ],
+      "public_evidence": "Author page states 42 real-world DApp attack incidents, 126 transaction clusters, 58,555 transactions, manual annotation, and email required for access; schema has transaction hash and attack stage. Paper is about DApp exploits, not sandwich victim/front/back roles.",
+      "decision": "EXCLUDED_TASK_AND_LABEL_MISMATCH_ACCESS_GATED"
+    },
+    {
+      "source": "Non-Atomic Arbitrage in Decentralized Finance (IEEE S&P 2024)",
+      "url": "https://doi.org/10.1109/sp54263.2024.00256",
+      "public_evidence": "Paper states it obtains sandwich/arbitrage/liquidation transaction labels from ZeroMEV. No independent row export was identified in this bounded check.",
+      "decision": "RELATED_WORK_DERIVED_LABEL_SOURCE_NOT_INDEPENDENT"
+    },
+    {
+      "source": "AmericanCrypto MEV Events public page",
+      "url": "https://www.americancrypto.net/sandwich/0x05c9f1747539e342f29e936fc366c0874fee3ab5b5582c4559055cc6548554f2?id=17809314",
+      "public_evidence": "Follow-up read succeeded. Public feed displays only the latest 15 events; current examples are post-Merge. API docs state direct /v1 calls require an API key and active paid subscription. The docs example metadata range starts at block 19,123,456 (post-Merge), but this is example output and does not prove the full service range. Free bulk export, pre-Merge coverage, independent label adjudication, and redistribution license remain unestablished.",
+      "decision": "INELIGIBLE_CURRENT_HOLDOUT_PAID_API_AND_PREMERGE_COVERAGE_UNVERIFIED_NO_DATA_ACQUIRED",
+      "followup_observation_urls": [
+        "https://www.americancrypto.net/sandwich",
+        "https://www.americancrypto.net/docs"
+      ],
+      "access_action": "No signup, key, purchase, authenticated API request, or data import."
+    }
+  ],
+  "pipeline_effect": "No files downloaded/imported; no candidate entered leakage, scope, replay, or counterfactual. Counts unchanged.",
+  "limitations": [
+    "Bounded public-source screen, not an exhaustive search.",
+    "No admissible independent candidate rows acquired.",
+    "No contact, purchase, or authenticated access was attempted."
+  ]
+}

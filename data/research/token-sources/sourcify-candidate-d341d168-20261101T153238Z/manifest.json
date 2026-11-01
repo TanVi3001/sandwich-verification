@@ -1,0 +1,29 @@
+{
+  "address": "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+  "compiler": "0.4.18+commit.9cf6e910",
+  "contract": "onG.sol:onG",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/metadata.json",
+  "metadata_sha256": "a4a588f5e475652fe9e079f5ac701f06f4a13bb895e02b1ee40a4247b7b522c0",
+  "name": "External candidate 0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+  "runtime_code_hash": "0xb357a7e2f463c453659d3ba4578488a2a9ac5aa7117a750fa41446a12762475b",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "f4cfd47fd5a8bc87be3186ae12c31badf7a70c77095a102920b7b86d72d3ce9e",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 5650,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 8361,
+      "original_name": "onG.sol",
+      "path": "data/research/token-sources/sourcify-candidate-d341d168-20261101T153238Z/sources/onG.sol",
+      "sha256": "196494b58cfd2e394486b0730671bd887ded541598faac207597c563ee152dde"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0xd341d1680eeee3255b8c4c75bcce7eb57f144dae?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2025-07-04T19:26:00Z"
+}

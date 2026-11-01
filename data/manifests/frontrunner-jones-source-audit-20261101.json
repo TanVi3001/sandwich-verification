@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "SOURCE_AUDITED_NO_HOLDOUT_CASE_ADMITTED",
+  "created_at_utc": "2026-11-01T11:50:02.072616+00:00",
+  "source": {
+    "paper": "Frontrunner Jones and the Raiders of the Dark Forest (USENIX Security 2021)",
+    "repository": "https://github.com/christoftorres/Frontrunner-Jones",
+    "commit": "84e98dae4ab37fad7629433fe3ad41967152431f",
+    "license": "No repository-level license declaration observed; redistribution not authorized by this audit.",
+    "artifact": "data/insertion_results.tar.xz -> insertion_results.json (JSON Lines)",
+    "role_semantics": "Detector-derived candidate nominations; not independent ground-truth labels or actor attribution."
+  },
+  "inputs": {
+    "data/raw/frontrunner-jones-84e98dae/insertion_results.json": {
+      "sha256": "41582a332f54a28a1bfe1bc5cd5ad4f05ec796a6fc3cce919b7ee482666b735d",
+      "bytes": 575231549
+    },
+    "data/raw/frontrunner-jones-84e98dae/insertion_attacks.csv": {
+      "sha256": "c7ebcf5c955dc5c90bdd2e4b3d3f29598030b736dee6cb390775bb028924fdf7",
+      "bytes": 51981421
+    },
+    "data/raw/frontrunner-jones-84e98dae/insertion_results.tar.xz": {
+      "sha256": "2aecec257ac631300f0157cac6349d49b4f85327148341eb4eb5b2d8a51446e7",
+      "bytes": 76409772
+    },
+    "data/manifests/rpc-prelondon-window-union-20261101-post-90k.json.gz": {
+      "sha256": "e17ab99c2988abe98e21be95ae1352239f144958b65f922b8a7feb18205eba6a",
+      "bytes": 935487
+    },
+    "data/manifests/rpc-prelondon-exploratory-pool-exclusions-20261101.json": {
+      "sha256": "4d7f4dd61ee5acb07114c481cf11967ca230a0c9f5986d3e6e110c2536b1c726",
+      "bytes": 18758
+    },
+    "data/manifests/token-scope-registry.json": {
+      "sha256": "2f9a615c1f609cbd2bc4797679906bf6ac53e9def2e94e68dab25859fcf8ae4a",
+      "bytes": 60660
+    },
+    "data/manifests/rolling-shadows-expanded-pilot-cases-20261028T120700493441Z.jsonl": {
+      "sha256": "51262bed4361efd2cc90cbb9737f7331914b7706fab209c81e3d514ed49f141f",
+      "bytes": 206896
+    },
+    "data/manifests/rolling-shadows-candidate-pool-20261028T021341Z_rolling_10a64416.jsonl": {
+      "sha256": "0309c3afb00276ca9691fa643b8a64370fbed93c9e3d23bd08c235bec615ea3c",
+      "bytes": 2137272
+    },
+    "data/raw/rolling-shadows-79d31e0a/mev_sandwich_results_1.json": {
+      "sha256": "10a64416d307c9eabe2fbf55bc1ddbd892011d873cb62ad5bedc56e99ea6942b",
+      "bytes": 17466993
+    }
+  },
+  "frame": {
+    "pre_london_block_range": [
+      10000835,
+      12965000
+    ],
+    "uniswap_v2_dataset_block_range": [
+      10103460,
+      11299998
+    ],
+    "scan_window_union": "data/manifests/rpc-prelondon-window-union-20261101-post-90k.json.gz",
+    "prior_pool_exclusions": "data/manifests/rpc-prelondon-exploratory-pool-exclusions-20261101.json",
+    "frozen_token_registry": {
+      "path": "data/manifests/token-scope-registry.json",
+      "registry_version": "2026-11-01.1",
+      "eligible_token_count": 26
+    }
+  },
+  "counts": {
+    "all_rows": 196691,
+    "uniswap_v2_rows": 180185,
+    "victim_router02_rows": 174118,
+    "supported_exact_input_selector_rows": 154706,
+    "router02_one_hop_rows": 128224,
+    "registry_one_hop_rows": 1838,
+    "registry_rows_in_prior_scan_windows": 1754,
+    "registry_rows_outside_prior_scan_windows": 84,
+    "unique_router02_one_hop_victim_hashes": 124345,
+    "unique_registry_one_hop_victim_hashes": 1735,
+    "pilot_mapped_cases": 30,
+    "pilot_unmapped_case_ids": [],
+    "registry_rows_after_prior_scan_window_exclusion": 84,
+    "unique_victims_after_prior_scan_window_exclusion": 81,
+    "duplicate_nomination_rows_removed": 3,
+    "pilot_overlap_candidates_nonexclusive": {
+      "pool": 22
+    },
+    "pilot_independent_unique_candidates": 59,
+    "pool_exclusion_hits_nonexclusive": 81,
+    "eligible_after_pilot_and_prior_pool_exclusions": 0,
+    "components_before_exclusion": 1,
+    "components_after_pilot_exclusion": 1,
+    "components_after_pilot_and_pool_exclusion": 0,
+    "scope_gate_cases": 0,
+    "original_replay_cases": 0,
+    "counterfactual_cases": 0
+  },
+  "disposition": [
+    "All unique candidates outside the recorded scan-window union map to previously excluded pool identities.",
+    "Candidate cases are also highly connected by the frozen block/signer/pool/transaction component rule.",
+    "No row entered scope gate, original replay, or counterfactual; no candidate was admitted to holdout counts.",
+    "Original source files remain local under ignored data/raw and are not copied into Git due unresolved licensing."
+  ],
+  "limitations": [
+    "The source dataset is detector-selected and cannot estimate primary-rule precision, recall, or prevalence.",
+    "The source's role labels are hypotheses only; no sandwich label, ownership link, loss, or profit is established.",
+    "This aggregate audit does not independently validate every upstream row against canonical receipts.",
+    "Two independent human reviewers remain necessary for blinded labels."
+  ],
+  "audit_script_sha256": "1201d2602a8d85cda12a3d0a10065de004dc03dbcba01a6ee178397598cbe85f"
+}

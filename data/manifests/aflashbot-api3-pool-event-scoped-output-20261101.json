@@ -1,0 +1,13 @@
+{
+  "case_id": "AF_IMC22_API3_11548270_1d2a5d32",
+  "comparison": {
+    "comparable": true,
+    "asset": "0x0b38210ea11411557c13457d4da7dc6ea731b88a",
+    "actual_output_raw": "4534340148166844515829",
+    "counterfactual_output_raw": "4534289089947645731857"
+  },
+  "inputs_sha256": {
+    "scope_sidecar": "b478289dbc20e08b86e68305cc2b54e11b1342e0b91b7b44d2275efd2d605e03",
+    "counterfactual_result": "e989a6d3b95d898134e7ab2172d103b53aa73f125a08a82a9b4cc09fde035add"
+  }
+}

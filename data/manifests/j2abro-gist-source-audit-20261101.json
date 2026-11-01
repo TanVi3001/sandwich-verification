@@ -1,0 +1,85 @@
+{
+  "schema_version": "candidate-source-audit-v1",
+  "observed_at_utc": "2026-11-01T15:28:42Z",
+  "source": {
+    "name": "j2abro UniswapV2_sandwich.csv GitHub Gist",
+    "url": "https://gist.github.com/j2abro/5e2570952b051e4058ff4d23f248a7bb",
+    "api_url": "https://api.github.com/gists/5e2570952b051e4058ff4d23f248a7bb",
+    "revision": "50983e7fc34e40a0e7d0f3115319e30df469a7d9",
+    "committed_at": "2022-04-08T23:07:24Z",
+    "file": "UniswapV2_sandwich.csv",
+    "bytes": 549,
+    "content_sha256": "dcb401997cc46aa3168b49cca31e943871c7347e8131000f80553e65d74860e4",
+    "rows": 3,
+    "source_type": "single hand-curated example; not a pool or an independently adjudicated label set"
+  },
+  "rpc": {
+    "endpoint": "https://cloudflare-eth.com",
+    "methods": [
+      "eth_getTransactionByHash",
+      "eth_getTransactionReceipt"
+    ],
+    "read_only": true,
+    "block_rpc_check": "eth_getBlockByNumber for 11908528 and 11908530 returned null at this endpoint; canonical block body was not independently fetched"
+  },
+  "rows": [
+    {
+      "role_hypothesis": "front",
+      "tx_hash": "0x699de2603b40fea219afeccf388ea6c66b36758d89ab1eebb3324239ee442378",
+      "source_block": 11908528,
+      "canonical_block": 11908528,
+      "transaction_index": 2,
+      "block_hash": "0x8005027311cc4fde634c90b6f07dde31ef65137a5264d3dafc010c548e6c05a3",
+      "sender": "0xdd07249e403979bd79848c27aa5454c7e66bdee7",
+      "to": "0x000000000000084e91743124a982076c59f10084",
+      "input_selector": "0x00000003",
+      "receipt_status": 1,
+      "gas_used_hex": "0xf18a",
+      "receipt_log_count": 4
+    },
+    {
+      "role_hypothesis": "victim",
+      "tx_hash": "0xd82a86f8324fba7e0d374b461d6faf0c39a0d53fde06505d6c2cb8447609c617",
+      "source_block": 11908528,
+      "canonical_block": 11908528,
+      "transaction_index": 62,
+      "block_hash": "0x8005027311cc4fde634c90b6f07dde31ef65137a5264d3dafc010c548e6c05a3",
+      "sender": "0xb1adceddb2941033a090dd166a462fe1c2029484",
+      "to": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+      "input_selector": "0x7ff36ab5",
+      "receipt_status": 1,
+      "gas_used_hex": "0x17c00",
+      "receipt_log_count": 5
+    },
+    {
+      "role_hypothesis": "back",
+      "tx_hash": "0x62fedc4df9aebe7cdf7965fe1e35de7d657c94db2c55551c1954eb823a0351b6",
+      "source_block": 11908530,
+      "canonical_block": 11908530,
+      "transaction_index": 56,
+      "block_hash": "0x05f8e5d052e9561dda5bb8fd71e3d5dedef913eb510a669ac2adfe5f38aff3b6",
+      "sender": "0xdd07249e403979bd79848c27aa5454c7e66bdee7",
+      "to": "0x000000000000084e91743124a982076c59f10084",
+      "input_selector": "0x578e4b23",
+      "receipt_status": 1,
+      "gas_used_hex": "0x15ebb",
+      "receipt_log_count": 4
+    }
+  ],
+  "gates": {
+    "exact_source_identity_match": true,
+    "prior_local_exact_tx_overlap_found": false,
+    "same_block_front_victim_back": false,
+    "scope_decision": "REJECT_OUT_OF_SCOPE_CROSS_BLOCK_BRACKET",
+    "reason": "The source itself records front and victim in block 11908528, but back-run in block 11908530. The frozen study requires the complete candidate bracket in one block. The victim transaction is Router02 swapExactETHForTokens (selector 0x7ff36ab5), but no further scope checks are warranted after the decisive same-block failure.",
+    "original_replay": "NOT_RUN_SCOPE_REJECTED",
+    "counterfactual": "NOT_RUN_ORIGINAL_REPLAY_NOT_ELIGIBLE",
+    "holdout_rows_added": 0,
+    "human_labels_added": 0
+  },
+  "limitations": [
+    "The author-provided labels are role hypotheses, not ground truth.",
+    "Only one illustrative tuple is published; the Gist does not provide a reproducible candidate pool, full block/replay evidence, data license, or annotation protocol.",
+    "The public RPC transaction lookups returned block/receipt metadata, but the endpoint returned null for full historical block-body lookups; no full block bundle was collected."
+  ]
+}

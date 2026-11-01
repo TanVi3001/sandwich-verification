@@ -1,0 +1,516 @@
+{
+  "audit_path": "data/manifests/rpc-holdout-prelondon-discovery-20261215-audit.jsonl",
+  "audit_sha256": "cb0225f947623956afb9e2a3aadf24aee3e7446fe6b87063d9fe3693b93ac18b",
+  "created_at_utc": "2026-11-01T13:47:57.052642+00:00",
+  "frame": {
+    "candidate_rows": 1147,
+    "canonical_identity_matched": 1147,
+    "component_exclusion_reason_counts_nonexclusive": {
+      "PILOT_POOL": 3,
+      "PILOT_SIGNER": 2,
+      "PRIOR_HOLDOUT_IDENTITY_OVERLAP": 4
+    },
+    "component_sizes_descending": [
+      1143,
+      2,
+      1,
+      1
+    ],
+    "connected_components": 4,
+    "counterfactual_run": false,
+    "direct_prior_overlap_record_count": 13099,
+    "original_replay_run": false,
+    "pilot_overlapping_rows": 305,
+    "scope_gate_run": false,
+    "selected_for_scope": 0,
+    "tainted_components": 4
+  },
+  "inputs": {
+    "candidate_pool": {
+      "path": "data/manifests/rpc-candidate-pool-20261101T134712Z_2248e970.jsonl",
+      "sha256": "89d72b04f4f61fcd77906940687bc06143f1396a4cc701023ebaa93307b48a4b"
+    },
+    "direct_overlap": {
+      "path": "data/manifests/rpc-holdout-prelondon-discovery-20261215-direct-overlap.json",
+      "sha256": "03d11d27831795ec8eccccef8fd28aa10a8c24f444aa0e457dbfa11c15694c83"
+    },
+    "identity_frame": {
+      "path": "data/manifests/rpc-holdout-prelondon-discovery-20261215-identity.jsonl",
+      "sha256": "17c4acadbb96decb089f5016a9c80a5765032614a7cb2d66c9e77c20370b46e7"
+    },
+    "pilot_pool_exclusion": null,
+    "pilot_pool_prefilter_applied": false,
+    "prior_manifest_sources": [
+      {
+        "path": "data/manifests/rpc-holdout-combined-seeds-20261043-48-v1-audit.jsonl",
+        "rows": 14,
+        "sha256": "fe19fc2d17d1d919b13bc4bee35292d06f39ac76f51849f58130d071e720b490"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-combined-seeds-20261043-48-v2-audit.jsonl",
+        "rows": 14,
+        "sha256": "fe19fc2d17d1d919b13bc4bee35292d06f39ac76f51849f58130d071e720b490"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-combined-seeds-20261043-48-v2.jsonl",
+        "rows": 5,
+        "sha256": "7cc78e2e6f85bbce878e21ea77953c267d56893eec9a33dd704e1b12bf361df4"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-economics-input-RPC13540927_329a3d1b-20261029.jsonl",
+        "rows": 1,
+        "sha256": "94b03903ddec6ad77661f83677553876a86678325f79d8e252eb392522c87188"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-14000000-20261029.jsonl",
+        "rows": 1,
+        "sha256": "d2e35da581777d7cbf1b2dab7c51642d58dd4b8496eb05b2359c1953e6a5b1be"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-20261029.jsonl",
+        "rows": 1,
+        "sha256": "7dc86d34d01ec707926df8523f12eee9dc871d20d4a14384d740b970f3f63943"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-combined-v1-20261029.jsonl",
+        "rows": 1,
+        "sha256": "30f0734dae324d895932ca9cc2b4c48a84ab06a84b567b5db3fafef1c5cdc387"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-expanded-v3-20261029.jsonl",
+        "rows": 1,
+        "sha256": "7dc86d34d01ec707926df8523f12eee9dc871d20d4a14384d740b970f3f63943"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-legacy-20261029.jsonl",
+        "rows": 2,
+        "sha256": "17ff170729956d873efd42befff721645d1be1c0218a90b73e91e063f133a042"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-legacy-v2-20261029.jsonl",
+        "rows": 2,
+        "sha256": "17ff170729956d873efd42befff721645d1be1c0218a90b73e91e063f133a042"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-legacy-v3-20261029.jsonl",
+        "rows": 1,
+        "sha256": "b54aeb4f1365bd4bd61bb11b2edcf4d19b1fae163ae6616e9d723694fc223b2c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed-audit.jsonl",
+        "rows": 25,
+        "sha256": "c159955c9e2c978b08902c068aa2f45c3292170315acbe6e34c54d5f668f6867"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed-v2-audit.jsonl",
+        "rows": 25,
+        "sha256": "5009baf8cf56b313810d427010100fc7b70921442dd5367fa24c2eddf4e60b5b"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed-v2.jsonl",
+        "rows": 2,
+        "sha256": "ef60e1fb9bc098bca06401bc95b4c094600cc4c0df05bf8ad94f57a1b5ac4538"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-crossseed.jsonl",
+        "rows": 2,
+        "sha256": "ef60e1fb9bc098bca06401bc95b4c094600cc4c0df05bf8ad94f57a1b5ac4538"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-prior-safe-audit.jsonl",
+        "rows": 25,
+        "sha256": "1f745855cc69ce19b5bf7ed5b13499c17958bc70eb512ee653414036f1e3658f"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-120-prior-safe.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-crossseed-audit.jsonl",
+        "rows": 23,
+        "sha256": "c075355fe83ad77866a15018a0e0909e25753888c772ccfa9294b0c2d99a4645"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-109-crossseed.jsonl",
+        "rows": 3,
+        "sha256": "3558baebb6e17529293aa9f4e9d410d011c14fe68490eb9cfa35628a50f64585"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-crossseed-audit.jsonl",
+        "rows": 21,
+        "sha256": "67bd3b5a7c3de3158fa12e6baf660e18c9398474c52ede547627e9cb5273007f"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed101-102-crossseed.jsonl",
+        "rows": 2,
+        "sha256": "fa560b00e149fe8ca530c96e53e8b52a52dd3cb2eba2f4646e90d178d36f7811"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed20261101-audit.jsonl",
+        "rows": 11,
+        "sha256": "e73eae8dd58e3984a9968214c47321d9cfbd3d4f61587ea1d8f86b3dd3dbc368"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed20261101-final-audit.jsonl",
+        "rows": 11,
+        "sha256": "60359f17e8e53f5682516aaf82c555704d1eb7db3bcbacf3fc7d73bfa7cd61ec"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed20261101-final.jsonl",
+        "rows": 3,
+        "sha256": "0bf46b59b19e09269f69c8df759795708867cf2bffc15a4bf51985098fca42e6"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed20261101.jsonl",
+        "rows": 3,
+        "sha256": "0fe5344ce8a34e8ea2e00fc4a024fc7b9e60ed4d45bfecf37aa2886c94254cff"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed20261102-audit.jsonl",
+        "rows": 10,
+        "sha256": "1f555bdae25158bf4df122a165bced1117fe08baeefbc72220b02d5e1a7c71b0"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-feasibility-seed20261102.jsonl",
+        "rows": 2,
+        "sha256": "c31dda95422462ef16290802ff382b1e9f16fbef4e79e9320d0ee0565b9bbace"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v3.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v4.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v5-audit.jsonl",
+        "rows": 17,
+        "sha256": "c709f4558a16a5d3b4037596ac26f95b75a3016209db682d53d08b3bff39a65f"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v5.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v6-audit.jsonl",
+        "rows": 7,
+        "sha256": "1e0b2a1dd0dad098fd022106c944bfd9ccbe9c1c1cc2e5e5cb772698180e448b"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v6.jsonl",
+        "rows": 1,
+        "sha256": "2e406f7663688e7f73479e805fe24f60385b8509562eea6596c3d697c1078f4c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v7-audit.jsonl",
+        "rows": 7,
+        "sha256": "db9a8cc562f293db8eee5f71d2b1138fa3e214ad6722722b81942a0375e3515c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v7.jsonl",
+        "rows": 1,
+        "sha256": "39c30f200e2f9a0c6d4cd2d06c23b3b372b7de068a98317ca8f994a099e92bdd"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v8-audit.jsonl",
+        "rows": 1,
+        "sha256": "1bb137670fa5979361bbea0711650be42805424bb930c2cfa4d343d55104549e"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-frame-20261029-v8.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261212-audit.jsonl",
+        "rows": 1442,
+        "sha256": "678b4126ef28ca670d984a97bfb3203e28df31fc77422a99753937199ca8311a"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261212-identity.jsonl",
+        "rows": 1442,
+        "sha256": "5902a0500dc737296ac8912e994ac5a9e00ba10e2f405a53ef217cf0fa584230"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261212-selection.jsonl",
+        "rows": 1,
+        "sha256": "35b2b8aad18aa08dea6db9ffe600eb20c0387e95c73038e496d29a177f3f2f13"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261213-audit.jsonl",
+        "rows": 1323,
+        "sha256": "2c0014a620d219dfe166a8b802d5edb2e2e238dfabd0ab27630dca9848438840"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261213-identity.jsonl",
+        "rows": 1323,
+        "sha256": "596d72b0e8570ec5aec186e670370bc8cf4d20761e0f5ef553713567460393e9"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261213-selection.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261214-audit.jsonl",
+        "rows": 1163,
+        "sha256": "e7528fc174721511c130e19e19eb31682b6531d2c92273b1c687b8faa06ec675"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261214-identity.jsonl",
+        "rows": 1163,
+        "sha256": "ee34f7ecd47b955b8dbc6f73043593d4f884c499bebacd66c34eb9ef531769d1"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-discovery-20261214-selection.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T071959Z-audit.jsonl",
+        "rows": 348,
+        "sha256": "f408618dca0a0e3ad379aab9451e222e30d1ad9c88cbcc278f012fc0b35e1cac"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T071959Z-v2-audit.jsonl",
+        "rows": 348,
+        "sha256": "aa9ce58df3ba6031f70c9a26207069710db3c1652f8de3aee347d05b8bfac94c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T071959Z-v2.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T071959Z.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T072917Z-audit.jsonl",
+        "rows": 340,
+        "sha256": "c7bce171a46128971190b947d1a95a7b2bae7764e5f49147d913d60d4619ab9c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T072917Z-v2-audit.jsonl",
+        "rows": 340,
+        "sha256": "3ae2d858141d1e59533ac651aa02d235d885edeb36679cdb1550076fa14d9eb7"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T072917Z-v2.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-residual-20261101T072917Z.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261031-audit.jsonl",
+        "rows": 1,
+        "sha256": "a644600e2bf1fd01bdf855acc93bf5abfac1d8e10e3b8a14d2ed6bb89f83b20b"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261031-case-snapshot.jsonl",
+        "rows": 1,
+        "sha256": "40b02e26ba04ae0b07749e0b717f46b999e677cb70f804b4491c067556622fab"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261031-scoped-audit.jsonl",
+        "rows": 1,
+        "sha256": "b6248e92efc6a13aaadf078e56671a86d46b72239190fedd82567f2b2ae0cdd2"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261031-scoped.jsonl",
+        "rows": 1,
+        "sha256": "d67c2cf2c849f9ce0145eaa07b3c75c5ab421c48b66c56c986a4dba050b8e70a"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261031.jsonl",
+        "rows": 1,
+        "sha256": "bb363795c82555674ad36c89c3a652db337a8c91e68beacaa8e72f5f8d5f68aa"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261107-audit.jsonl",
+        "rows": 1,
+        "sha256": "db9ff68031ab1b900af1c789cd37618ffa644c53b8349789eddc8db3399ae033"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261107.jsonl",
+        "rows": 1,
+        "sha256": "15aea3bd8a286de055489abdde7060e2fd8309f72db1d511ec9ab9a8516051e4"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261108-audit.jsonl",
+        "rows": 1,
+        "sha256": "bc99e98428146a48ee302b0e219fe02d40ccef487dc7893b9c1179bbfda28c7d"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261108.jsonl",
+        "rows": 1,
+        "sha256": "601eb39dec480aad4d3dd84196fbd80f683d6aa24c0e6fa4f94740a39a284f4f"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261127-final-audit.jsonl",
+        "rows": 348,
+        "sha256": "aa9ce58df3ba6031f70c9a26207069710db3c1652f8de3aee347d05b8bfac94c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261127-final-v2-audit.jsonl",
+        "rows": 348,
+        "sha256": "aa9ce58df3ba6031f70c9a26207069710db3c1652f8de3aee347d05b8bfac94c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261127-final-v2.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261127-final.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261128-final-audit.jsonl",
+        "rows": 340,
+        "sha256": "3ae2d858141d1e59533ac651aa02d235d885edeb36679cdb1550076fa14d9eb7"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261128-final-v2-audit.jsonl",
+        "rows": 340,
+        "sha256": "3ae2d858141d1e59533ac651aa02d235d885edeb36679cdb1550076fa14d9eb7"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261128-final-v2.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-prelondon-seed20261128-final.jsonl",
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-scope-disposition-20261029-v2.jsonl",
+        "rows": 18,
+        "sha256": "3c8b192b476bdff98c64ff55100619e8b7591b458ea315e50686b07daf206911"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-scope-disposition-20261029.jsonl",
+        "rows": 17,
+        "sha256": "62bd89264799cb554d86c149d7c097f76a5b8cd2bfdab673cadf479ddc3fcdf7"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261043-v1-audit.jsonl",
+        "rows": 2,
+        "sha256": "2afcb0a56295883a79551c1f33ff97197c8c6aec33f9a8079a8c852637134874"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261043-v1.jsonl",
+        "rows": 1,
+        "sha256": "4c709458f6f0b658b2c71c06a60facbd1f136d7f30f9512f924e9966df7875c9"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261044-v1-audit.jsonl",
+        "rows": 1,
+        "sha256": "839ceb251f1fea5266c99a55b8c6621eedf9140e0f768056856f73a6b7512641"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261044-v1.jsonl",
+        "rows": 1,
+        "sha256": "a96357215af1487eea911ac14c77200d8f95ed3dd55eaf99b623db4e9d11704c"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261045-v1-audit.jsonl",
+        "rows": 2,
+        "sha256": "104af2ff37b9226b65cbef4284226cbbae76b09de27d29f984578aaacb0bd229"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261045-v1.jsonl",
+        "rows": 2,
+        "sha256": "29bc46e82611a025e80db4c10fd7981372191aa8bc4b753da59c07f482916b2e"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261045-victim-economics.jsonl",
+        "rows": 2,
+        "sha256": "5f4007989aa046a71441e3948d6272f58c7f5eceb98ba816e5eee6710d0bf935"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261046-RPC13026211_18474157-economics-case.jsonl",
+        "rows": 1,
+        "sha256": "6c86c83a0f36f726ec27988151ff4bd90741a2d3a9057a4eaabe7f4dac638920"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261046-RPC13056927-economics-case.jsonl",
+        "rows": 1,
+        "sha256": "87f00d8c53210a434ff44d76cda883038f064aad916428b52bc943e4533005c9"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261046-RPC13056927-economics-native-v1.jsonl",
+        "rows": 1,
+        "sha256": "2ab546dc17c14dc99b0c5d328108d853108bfe9edcc69566126600ee14657f6a"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261046-RPC14249223_d78e18b9-economics-case.jsonl",
+        "rows": 1,
+        "sha256": "bfc6637b7e2d7acbbb61c7ceaaeea583eb8b5d8f7e7e8479af1cf919b7623b89"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261046-RPC14856486_ab75600d-economics-case.jsonl",
+        "rows": 1,
+        "sha256": "b66cd306b215e55f120f6febf57a54091c4a15fd0ccc7a0fb99b7885fc5c95bf"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261046-v1-audit.jsonl",
+        "rows": 4,
+        "sha256": "5c47fdef6ab3ebf6ee5de3d31acea3f93c5c473a4cc51c523e42a55d35dbe554"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261046-v1.jsonl",
+        "rows": 4,
+        "sha256": "05b00c092ca916f0d9f33c6b7a5e2ca9fbc38dac4594654073db456de7fdc21d"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261055-v1-audit.jsonl",
+        "rows": 1,
+        "sha256": "8d926f3a56f9dc03756a99d4b8a2db65f99234db8c139313872bc0ccd39ddaa5"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261055-v1.jsonl",
+        "rows": 1,
+        "sha256": "a6986b3a2854c3068de93cce3a2eef6aa7a2924ff148648d1286cf91cece6a61"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261057-v1-audit.jsonl",
+        "rows": 1,
+        "sha256": "933de17687debbc09b913c01ab40a136db7126125710ec1519f150e26b0e3cb8"
+      },
+      {
+        "path": "data/manifests/rpc-holdout-seed-20261057-v1.jsonl",
+        "rows": 1,
+        "sha256": "7c2e0b489f892c7d15e8e484bee9e871be10dbc14464f6e1f9f9b57e6cce60c7"
+      }
+    ],
+    "scan_manifest": {
+      "path": "data/manifests/rpc-candidate-run-20261101T134712Z_2248e970.json",
+      "sha256": "36cb8f4963e70444020326593c4dcfc9aaac3fc25a3b86ef57b746261b290889"
+    }
+  },
+  "limitations": [
+    "Connected components are formed before pilot/prior-overlap taint propagation; a whole component is excluded if any member touches a pilot or prior holdout identity.",
+    "When pilot_pool_prefilter_applied is false, pilot-linked candidates are still excluded by canonical identity and archived direct-overlap audits; no pool-based filtering occurred during scanning.",
+    "The candidate sample is exploratory and is not prevalence, precision, recall, or a confirmatory holdout.",
+    "A selected case must still pass canonical scope and complete original replay before any counterfactual."
+  ],
+  "schema_version": "rpc-candidate-component-audit-v1",
+  "seed": 20261215,
+  "selection_path": "data/manifests/rpc-holdout-prelondon-discovery-20261215-selection.jsonl",
+  "selection_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status": "FEASIBILITY_SCREEN_ONLY"
+}

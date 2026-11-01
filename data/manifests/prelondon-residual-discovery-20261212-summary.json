@@ -1,0 +1,181 @@
+{
+  "schema_version": "prelondon-residual-discovery-case-v1",
+  "classification": "EXPLORATORY_FEASIBILITY_ONLY",
+  "case_id": "RPC11551933_03b07b34",
+  "sample": {
+    "seed": 20261212,
+    "positions_sampled": 10000,
+    "positions_available_before_scan": 124165,
+    "pool_prefilter_applied": false,
+    "scope_during_scan": false
+  },
+  "counts": {
+    "raw_nominations": 1442,
+    "strata": {
+      "adjacent": 20,
+      "background_same_pool_swap": 1249,
+      "disagreement_revert_ambiguous": 173
+    },
+    "canonical_role_identity_matched": 1441,
+    "canonical_role_identity_mismatch": 1,
+    "direct_overlap_records": 3398,
+    "direct_overlap_source_files": 82,
+    "connected_components": 3,
+    "component_sizes_descending": [
+      1429,
+      9,
+      4
+    ],
+    "tainted_components": 2,
+    "eligible_components": 1,
+    "selected_for_scope": 1,
+    "scope_passed": 1,
+    "original_matched_transactions": 141,
+    "counterfactual_valid_full_block": false,
+    "victim_horizon_comparable": false,
+    "pool_event_comparator_run": false,
+    "holdout_admitted": 0,
+    "human_labels": 0
+  },
+  "selected_case": {
+    "block_number": 11551933,
+    "block_hash": "0x26154911f0f3ff1409c5a53d429818b179e1e153b5a8fad1505c166ff266c88d",
+    "pair": "0x0379da7a5895d13037b6937b109fa8607a659adf",
+    "component_size": 9,
+    "within_component_inclusion_probability": 0.1111111111111111,
+    "scope_status": "SCOPE_VERIFIED",
+    "original_status": "ORIGINAL_REPLAY_MATCHED",
+    "original_report_sha256": "465fe1116517d6bdcff19f583801c531ee7869325ff19b41b26ecbe7dcff52c8",
+    "counterfactual_status": "INCONCLUSIVE",
+    "nonce_dependency_kind": "NONCE_GAP_CAUSED_BY_REMOVAL",
+    "nonce_failure_original_index": 45,
+    "executed_prefix_transactions": 44,
+    "victim_horizon_comparable": false,
+    "verdict": "INCONCLUSIVE"
+  },
+  "limitations": [
+    "The scan is conditional on historically unscanned block positions and is not a random sample of the full pre-London chain.",
+    "The candidate source is on-chain structure, not independent ground truth; front/back roles remain hypotheses.",
+    "The removal branch is protocol-invalid before the victim, so no output delta or pool-event paired comparison exists.",
+    "No independent token balance economics, consensus validation, ownership, intent, profit/loss, or sandwich label is established.",
+    "This case adds zero to confirmatory and powered holdout counts."
+  ],
+  "artifacts": {
+    "artifacts/runs/20261101T130854956755Z_evm_original_3c63f6fc/report.json": {
+      "sha256": "465fe1116517d6bdcff19f583801c531ee7869325ff19b41b26ecbe7dcff52c8",
+      "bytes": 225686
+    },
+    "artifacts/runs/20261101T132520650954Z_evm_remove_suspects_9c18d0ec/report.json": {
+      "sha256": "90212043524e0edc59636d85de3e5f8b0f78bd99624baf054209db2ef4afb6e0",
+      "bytes": 60451
+    },
+    "data/manifests/RPC11551933_03b07b34.nonce-dependency-20261212.json": {
+      "sha256": "10d1fba0816918d516b0bac4c1180a40c90987244e1e6167b077e7effaec33c5",
+      "bytes": 2290
+    },
+    "data/manifests/RPC11551933_03b07b34.scope.json": {
+      "sha256": "5f66b9cbeb6e97e5cd9d07d002193a95a0fcd762c22756c8b149bc05e6143803",
+      "bytes": 3657
+    },
+    "data/manifests/preregistered-prelondon-residual-discovery-20261212.json": {
+      "sha256": "67ab0d87e82a2d06d559d34b5bd1a99baa434bb09929374dc327c6c18aae9630",
+      "bytes": 2751
+    },
+    "data/manifests/rpc-candidate-pool-20261101T130355Z_2248e970.jsonl": {
+      "sha256": "9eb5688f94afab2a19fa5e36ddc0f552a4d1b63c0dd904459d7cab4679fd87a2",
+      "bytes": 1667866
+    },
+    "data/manifests/rpc-candidate-pool-20261101T130815Z_2248e970.jsonl": {
+      "sha256": "9eb5688f94afab2a19fa5e36ddc0f552a4d1b63c0dd904459d7cab4679fd87a2",
+      "bytes": 1667866
+    },
+    "data/manifests/rpc-candidate-run-20261101T130355Z_2248e970.json": {
+      "sha256": "61530d2409e51a1594ca138a63f2620d182c6716d2df2537df0620dac91506cb",
+      "bytes": 3897185
+    },
+    "data/manifests/rpc-candidate-run-20261101T130815Z_2248e970.json": {
+      "sha256": "2cd28c6bb21bf46b60d19c51a5baf9df51a9d0bb26f9c3bb99033e47b48dab55",
+      "bytes": 3897409
+    },
+    "data/manifests/rpc-candidate-scope-20261101T130815Z_2248e970.jsonl": {
+      "sha256": "ca3ffec1b9d5c96b5da2cb403e3ad4ea7e27c743a1f81e9a9d27051844813771",
+      "bytes": 2653
+    },
+    "data/manifests/rpc-case-replay-20261101T132526Z-RPC11551933_03b07b34.json": {
+      "sha256": "844087cec3ac29d59659089b30b8ffe28407891ea2be7aa9d15d4b53cecfd6c1",
+      "bytes": 1661
+    },
+    "data/manifests/rpc-case-replay-run-20261101T132526Z-RPC11551933_03b07b34.json": {
+      "sha256": "9f5ba38cff3104610a0ff4b20b28d3bde65b94d0c5ea61f36d0a07a1ce0301a0",
+      "bytes": 1414
+    },
+    "data/manifests/rpc-holdout-prelondon-discovery-20261212-audit.jsonl": {
+      "sha256": "678b4126ef28ca670d984a97bfb3203e28df31fc77422a99753937199ca8311a",
+      "bytes": 1298615
+    },
+    "data/manifests/rpc-holdout-prelondon-discovery-20261212-direct-overlap.json": {
+      "sha256": "b83623b84c76f3ffbba5c844d59eda35b9baca2e759f1cd8f9e3906331627854",
+      "bytes": 879060
+    },
+    "data/manifests/rpc-holdout-prelondon-discovery-20261212-identity-summary.json": {
+      "sha256": "cac30a24066e17eb5f53276505da6a318a54cff5bc6612bc7f0f4752956297a8",
+      "bytes": 1379
+    },
+    "data/manifests/rpc-holdout-prelondon-discovery-20261212-identity.jsonl": {
+      "sha256": "5902a0500dc737296ac8912e994ac5a9e00ba10e2f405a53ef217cf0fa584230",
+      "bytes": 3843316
+    },
+    "data/manifests/rpc-holdout-prelondon-discovery-20261212-selection.jsonl": {
+      "sha256": "35b2b8aad18aa08dea6db9ffe600eb20c0387e95c73038e496d29a177f3f2f13",
+      "bytes": 837
+    },
+    "data/manifests/rpc-holdout-prelondon-discovery-20261212-summary.json": {
+      "sha256": "9c7ce5b1fbe166795486348a9812c67295587a99131b00c4b22aabde98a5ef0e",
+      "bytes": 19506
+    },
+    "data/manifests/rpc-prelondon-window-union-20261101-post-seed12.json": {
+      "sha256": "469b06e4e5569df71796b6c6fe9f8983aea6796b894bd56acd901685b65eee6d",
+      "bytes": 11761606
+    },
+    "data/manifests/rpc-prelondon-window-union-20261101-post-seed12.json.gz": {
+      "sha256": "8c0785b35c67fc71cc7296f155a86ba046ff73c7f35210647757eee800ec8c04",
+      "bytes": 900106
+    },
+    "data/raw/20261101T130848157997Z_RPC11551933_03b07b34_9a059282/manifest.json": {
+      "sha256": "acc13d34465fde5f139492adce51499433989d93bbdf4c82f76cf92526f71770",
+      "bytes": 16431
+    },
+    "docs/prelondon-residual-discovery-case-20261212.md": {
+      "sha256": "acacc8dc64f24340909d3d852e0bde66353dfe0ffb57a4047695d36900ced06b",
+      "bytes": 3380
+    },
+    "docs/preregistered-prelondon-residual-discovery-2026-11-01.md": {
+      "sha256": "2ace882a694991682a05a3c39ef31693d1bb877f31120aaefef800c4b162e2e1",
+      "bytes": 1737
+    },
+    "scripts/audit_rpc_candidate_signers.py": {
+      "sha256": "42d526e8d2841b3c95219a8783e38b7a49f6f5a43ddec439733c24b1c3796ea6",
+      "bytes": 9512
+    },
+    "scripts/audit_rpc_holdout_direct_overlap.py": {
+      "sha256": "4baa2a3af24d7a36683822f52a4e873bb620edbc242c504222b02e524851c168",
+      "bytes": 7726
+    },
+    "scripts/screen_public_rpc_candidates.py": {
+      "sha256": "2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13",
+      "bytes": 64693
+    },
+    "scripts/select_rpc_components_from_identity_audit.py": {
+      "sha256": "6c800d5be7c7d38f177a2a3a38d4033496fdb28d88a5f9cbddc7d5e6500706e4",
+      "bytes": 13129
+    }
+  },
+  "coverage_after_sample": {
+    "covered_block_positions": 2850000,
+    "total_block_positions": 2964165,
+    "remaining_unscanned_positions": 114165,
+    "residual_intervals": 75322,
+    "union_path": "data/manifests/rpc-prelondon-window-union-20261101-post-seed12.json",
+    "union_sha256": "469b06e4e5569df71796b6c6fe9f8983aea6796b894bd56acd901685b65eee6d"
+  }
+}

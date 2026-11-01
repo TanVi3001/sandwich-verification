@@ -1,0 +1,28 @@
+{
+  "bundle": "data/raw/20261101T123537890405Z_AF_IMC22_API3_11548270_1d2a5d32_df97be7d",
+  "case_id": "AF_IMC22_API3_11548270_1d2a5d32",
+  "collection_issues": [],
+  "collection_status": "PARTIAL",
+  "counterfactual_replay_status": "DISABLED",
+  "created_at_utc": "2026-11-01T12:46:14.158025+00:00",
+  "full_block_requested": true,
+  "original_compared_transactions": 245,
+  "original_comparison": true,
+  "original_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_report_sha256": "81350ef6529dba11289a4412d6b26368020cbb65b304befb78e02af3891aa3fc",
+  "original_run": "artifacts/runs/20261101T123546370845Z_evm_original_34dffae8",
+  "pool_path": "data/manifests/aflashbot-api3-feasibility-20261101.jsonl",
+  "pool_sha256": "6dbbf5090e60d7c891921dc4c8e81cdb99c46fc5f9df812d37035d869eeaea67",
+  "rpc_calls_after_collection": 13,
+  "rpc_calls_after_original": 1362,
+  "rpc_calls_total": 1362,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_path": "data/manifests/aflashbot-api3-scope-20261101.jsonl",
+  "scope_sha256": "1c8083b50831d83ca91a7e96d2861779329f62dd4540e6043753f0ba44db97ad",
+  "scope_sidecar": "data/manifests/AF_IMC22_API3_11548270_1d2a5d32.scope.json",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "ORIGINAL_REPLAY_FINISHED"
+}

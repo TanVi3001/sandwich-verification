@@ -253,7 +253,7 @@ To make blind packets for a named eligible case, pass its JSON manifest with `--
 
 `audit_rpc_holdout_direct_overlap.py` checks exact block, pair, signer, and transaction identities against archived holdout JSONL files and writes a checksummed-input audit. Use it as a supplement to `prepare_rpc_holdout_frame.py`; it does not replace the pilot/component audit. `replay_scoped_rpc_candidate.py` requires a `SCOPE_VERIFIED` record and a checksum-matched witness, collects the complete block, runs original EVM replay, and opens `remove-suspects-v1` only if that original matches. Its default witness budget is 5,000 RPC requests; `--no-counterfactual` stops after the original.
 
-For an already-scanned, no-scope exploratory candidate frame, `audit_rpc_candidate_signers.py` attaches canonical senders to the front/victim/back transaction hashes and checks transaction hash, block hash, block number, and transaction index. Then `audit_rpc_holdout_direct_overlap.py` checks exact identities against archived selections. `select_rpc_components_from_identity_audit.py` validates those checksums, groups all candidate rows on shared block/pool/signer/transaction identities, and propagates pilot or prior-overlap taint to the entire component before choosing one row per remaining component. This route does not bypass `prepare_rpc_holdout_frame.py` for a new or differently scoped holdout; only rows from eligible audited components may be sent to a later scope gate.
+For an already-scanned, no-scope exploratory candidate frame, `audit_rpc_candidate_signers.py` attaches canonical senders to the front/victim/back transaction hashes and checks transaction hash, block hash, block number, and transaction index. Then `audit_rpc_holdout_direct_overlap.py` checks exact identities against archived selections. `select_rpc_components_from_identity_audit.py` validates those checksums, groups all candidate rows on shared block/pool/signer/transaction identities, and propagates pilot or prior-overlap taint to the entire component before choosing one row per remaining component. A discovery scan with no pool prefilter must pass `--allow-unfiltered-scan`; pilot overlap is still checked through the canonical identity frame and archived direct-overlap audit. This route does not bypass `prepare_rpc_holdout_frame.py` for a new or differently scoped holdout; only rows from eligible audited components may be sent to a later scope gate.
 
 `build_exploratory_pool_exclusions.py` creates a separate, checksum-pinned pool union from a frozen exclusion base, prior holdout identity files, and previously observed exploratory candidate pools. It is an efficiency filter for exploratory continuation only; because it changes the sampling frame, its output must not be described as a frozen confirmatory sample. The 2026-11-01 run and its limits are in [`pre-london-residual-screening-20261101.md`](../docs/pre-london-residual-screening-20261101.md).
 
@@ -263,3 +263,46 @@ uv run python scripts/replay_scoped_rpc_candidate.py --pool data/manifests/<pool
 ```
 
 Do not interpret a successful replay or output difference as an attacker label, economic loss, or intent. Run the separate victim-boundary economics pass and record its independent limitations. Post-hoc cases must be excluded from confirmatory denominators.
+
+## Validate the pre-London residual aggregate
+
+`validate_prelondon_residual_aggregate.py` is a read-only integrity check for
+seeds 20261215-20261224. It verifies each summary/preregistration checksum,
+per-seed counts, aggregate arithmetic, and byte-exact gzip packaging of the
+coverage union:
+
+```powershell
+uv run python scripts/validate_prelondon_residual_aggregate.py
+```
+
+## Audit the EigenPhi DeFi-Behavior demo archive
+
+`audit_eigenphi_demo_archive.py` inspects the public 07-28 demo zip without extracting it. It verifies transaction-hash/file-name identity, chain IDs, record uniqueness, labels/roles, block range, archive size, and checksum. The source is post-Merge and provider-labeled, so it cannot enter the current pre-London holdout:
+
+```powershell
+uv run python scripts/audit_eigenphi_demo_archive.py
+```
+
+The source archive is not tracked; download it from the public folder listed in the [audit report](../docs/eigenphi-defi-behavior-demo-audit-2026-11-01.md) before running the command.
+
+## Audit the BreakingPtxs PoW nominations
+
+`audit_breaking_ptxs_pow.py` checks the four pinned local CSV shards, expands the
+multi-victim rows, compares identities with a bounded set of recorded manifests,
+and validates a deterministic sample against public Ethereum RPC. The README
+for this source says the MEV rows come from ZeroMEV, so this is not an
+independent-label dataset:
+
+```powershell
+uv run python scripts/audit_breaking_ptxs_pow.py
+```
+
+If the raw source has already been downloaded to ignored storage, run the
+exploratory parent-state scope check on the reviewed-token cases from that
+sample:
+
+```powershell
+uv run python scripts/scope_breaking_ptxs_sample.py --limit 2
+```
+
+Neither script admits rows to the holdout. See the [source audit](../docs/breaking-ptxs-pow-source-audit-2026-11-01.md).

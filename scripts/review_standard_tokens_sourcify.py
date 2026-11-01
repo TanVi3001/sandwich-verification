@@ -61,9 +61,8 @@ def sha256(path: Path) -> str:
 
 def safe_source_path(source_name: str) -> Path:
     normalized = source_name.replace("\\", "/")
-    # Sourcify can return build-host absolute paths. Preserve the source tree
-    # below its known Nix package root; never let a rooted source name escape
-    # the repository's token-sources directory on Windows.
+    # Sourcify can return build-host absolute paths. Keep those paths relative
+    # to the local snapshot root; never let a rooted source name escape it.
     nix_match = re.fullmatch(r"/nix/store/[A-Za-z0-9]+-dss/(.+)", normalized)
     if nix_match:
         normalized = nix_match.group(1)
@@ -71,12 +70,19 @@ def safe_source_path(source_name: str) -> Path:
         # Sourcify may preserve a source root as /contracts/...; keep the
         # whitelisted subtree relative to the local snapshot directory.
         normalized = normalized.removeprefix("/")
+    elif normalized.startswith("/"):
+        # Other Unix build hosts (for example /Users/... or /home/...) are
+        # preserved under a synthetic relative prefix.
+        normalized = "_absolute_" + normalized
+    elif re.match(r"^[A-Za-z]:/", normalized):
+        # Convert a Windows drive root into a path component so it cannot be
+        # interpreted as a drive-qualified destination on Windows.
+        normalized = "_absolute_/" + normalized[0] + normalized[2:]
     path = Path(*normalized.split("/"))
     if (normalized.startswith("/") or ":" in normalized or ".." in normalized.split("/")
             or not re.fullmatch(r"[A-Za-z0-9_./@-]+", normalized)):
         raise ValueError(f"Unsafe Sourcify source path: {source_name}")
     return path
-
 
 def prove_runtime_identity(metadata: dict, address: str) -> tuple[str, str, dict]:
     bytecode = metadata["runtimeBytecode"]
@@ -90,18 +96,53 @@ def prove_runtime_identity(metadata: dict, address: str) -> tuple[str, str, dict
             raise ValueError(f"Runtime bytes differ without Sourcify transformations for {address}")
         transformation = {"type": "none", "reason": "byte_for_byte_equal"}
     else:
-        if len(transformations) != 1:
-            raise ValueError(f"Expected only the Sourcify CBOR metadata replacement for {address}")
-        transformation = transformations[0]
-        if transformation.get("type") != "replace" or transformation.get("reason") != "cborAuxdata":
-            raise ValueError(f"Unexpected runtime transformation for {address}: {transformation}")
-        offset = int(transformation["offset"])
-        expected_aux = bytecode.get("transformationValues", {}).get("cborAuxdata", {}).get("1")
-        if not isinstance(expected_aux, str):
-            raise ValueError(f"Sourcify CBOR metadata bytes missing for {address}")
-        expected_aux_bytes = bytes.fromhex(expected_aux.removeprefix("0x"))
-        if onchain[:offset] != compiled[:offset] or onchain[offset:] != expected_aux_bytes:
-            raise ValueError(f"Compiled runtime differs outside CBOR auxdata for {address}")
+        reasons = {item.get("reason") for item in transformations}
+        if reasons == {"cborAuxdata"} and len(transformations) == 1:
+            transformation = transformations[0]
+            if transformation.get("type") != "replace":
+                raise ValueError(f"Unexpected runtime transformation for {address}: {transformation}")
+            offset = int(transformation["offset"])
+            expected_aux = bytecode.get("transformationValues", {}).get("cborAuxdata", {}).get("1")
+            if not isinstance(expected_aux, str):
+                raise ValueError(f"Sourcify CBOR metadata bytes missing for {address}")
+            expected_aux_bytes = bytes.fromhex(expected_aux.removeprefix("0x"))
+            if onchain[:offset] != compiled[:offset] or onchain[offset:] != expected_aux_bytes:
+                raise ValueError(f"Compiled runtime differs outside CBOR auxdata for {address}")
+        elif reasons == {"immutable"}:
+            references = bytecode.get("immutableReferences") or {}
+            immutable_values = bytecode.get("transformationValues", {}).get("immutables", {})
+            expected_refs = {
+                (str(immutable_id), int(reference["start"]), int(reference["length"]))
+                for immutable_id, items in references.items() for reference in items
+            }
+            observed_refs = set()
+            normalized_onchain = bytearray(onchain)
+            for item in transformations:
+                if item.get("type") != "replace":
+                    raise ValueError(f"Unexpected runtime transformation for {address}: {item}")
+                immutable_id = str(item.get("id"))
+                offset = int(item["offset"])
+                reference_rows = [row for row in references.get(immutable_id, [])
+                                  if int(row["start"]) == offset]
+                if len(reference_rows) != 1:
+                    raise ValueError(f"Sourcify immutable reference is ambiguous for {address}")
+                length = int(reference_rows[0]["length"])
+                key = (immutable_id, offset, length)
+                observed_refs.add(key)
+                expected_value = immutable_values.get(immutable_id)
+                if not isinstance(expected_value, str):
+                    raise ValueError(f"Sourcify immutable value missing for {address}")
+                value_bytes = bytes.fromhex(expected_value.removeprefix("0x"))
+                if len(value_bytes) != length or onchain[offset:offset + length] != value_bytes:
+                    raise ValueError(f"On-chain immutable value differs from Sourcify evidence for {address}")
+                normalized_onchain[offset:offset + length] = compiled[offset:offset + length]
+            if observed_refs != expected_refs or bytes(normalized_onchain) != compiled:
+                raise ValueError(f"Compiled runtime differs outside Sourcify immutable references for {address}")
+            transformation = {"type": "verified_immutable_replacements",
+                              "references": [dict(id=i, offset=o, length=n)
+                                             for i, o, n in sorted(observed_refs)]}
+        else:
+            raise ValueError(f"Unsupported or mixed Sourcify runtime transformations for {address}: {transformations}")
     actual = fetch_json(RPC, {"jsonrpc": "2.0", "id": 1, "method": "eth_getCode", "params": [address, "latest"]})
     rpc_code = bytes.fromhex(actual["result"].removeprefix("0x"))
     if rpc_code != onchain:
@@ -111,16 +152,33 @@ def prove_runtime_identity(metadata: dict, address: str) -> tuple[str, str, dict
 
 
 def main() -> None:
+    global RPC
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--token", action="append", choices=sorted(TOKENS),
-                        help="token slug(s) to review; defaults to all configured tokens")
-    selected = parser.parse_args().token or list(TOKENS)
+                        help="configured token slug(s) to review; defaults to all configured tokens")
+    parser.add_argument("--candidate", action="append", default=[], metavar="ADDRESS",
+                        help="additional Ethereum token address; source/runtime only, transfer behavior still needs review")
+    parser.add_argument("--rpc-url", default=RPC,
+                        help="read-only Ethereum RPC used to check source/runtime identity")
+    args = parser.parse_args()
+    RPC = args.rpc_url
+    if args.token is None and not args.candidate:
+        selected = [(slug, *TOKENS[slug]) for slug in TOKENS]
+    else:
+        selected = [(slug, *TOKENS[slug]) for slug in (args.token or [])]
+        for address in args.candidate:
+            address = address.lower()
+            if not re.fullmatch(r"0x[0-9a-f]{40}", address):
+                parser.error(f"Invalid Ethereum address: {address}")
+            selected.append((f"candidate-{address[2:10]}", address,
+                             f"External candidate {address}"))
+        if len({address.lower() for _, address, _ in selected}) != len(selected):
+            parser.error("The same token was selected more than once")
     created = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     all_entries = []
-    for slug in selected:
-        address, name = TOKENS[slug]
+    for slug, address, name in selected:
         address = address.lower()
         url = f"https://sourcify.dev/server/v2/contract/1/{address}?fields=all"
         response = fetch_json(url)

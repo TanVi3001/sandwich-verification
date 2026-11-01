@@ -1,0 +1,29 @@
+{
+  "address": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+  "compiler": "0.6.6+commit.6c089d02",
+  "contract": "DexKit.sol:DexKit",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/metadata.json",
+  "metadata_sha256": "0c868d7c7229fc931576acb770e1394ad17227eeae7626ad00e7e508e434ed1e",
+  "name": "External candidate 0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+  "runtime_code_hash": "0x29e253708980b3538da3af88ae24c994aa4c189c66493b0170fbb17fc95dda8c",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "8fc18693323caff807def03f0eb6931b1160e9a2b57062bc6a674124a28f8864",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 6386,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 40283,
+      "original_name": "DexKit.sol",
+      "path": "data/research/token-sources/sourcify-candidate-7866e48c-20261101T153238Z/sources/DexKit.sol",
+      "sha256": "2b7c638e0ff04006d14563d8deeca9454852114d1db9958e9e6d66ee5af9bd70"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T12:56:03Z"
+}

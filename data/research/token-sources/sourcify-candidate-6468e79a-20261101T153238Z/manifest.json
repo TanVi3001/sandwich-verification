@@ -1,0 +1,29 @@
+{
+  "address": "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+  "compiler": "0.6.8+commit.0bbfe453",
+  "contract": "eXRD.sol:eXRD",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/metadata.json",
+  "metadata_sha256": "8fd095c5c5e65f0bc20c8b0cdce8b1862e6d107b66c7921f0823238537adbe3b",
+  "name": "External candidate 0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+  "runtime_code_hash": "0x464091534ec545c17de0202829d37e0799cd634ec959ec1d380bd9a396142ad9",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "bc6f1067fd745b3eed30cf50ea90c6d90f8f91d3ba9f51ba33a2a05ff6985fd6",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 9562,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 33602,
+      "original_name": "eXRD.sol",
+      "path": "data/research/token-sources/sourcify-candidate-6468e79a-20261101T153238Z/sources/eXRD.sol",
+      "sha256": "b6f8d02c7d4fcbb8dbebcf156a09dd3dc4f11015890685b80f7278e54feebaa6"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x6468e79a80c0eab0f9a2b574c8d5bc374af59414?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T15:20:53Z"
+}

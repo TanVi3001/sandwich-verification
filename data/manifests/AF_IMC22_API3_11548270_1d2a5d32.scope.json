@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0xa08c729345f3a872fb5900d3396314b7f539952472e7bd717b37199818d6f437",
+  "case_id": "AF_IMC22_API3_11548270_1d2a5d32",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0x4dd26482738be6c06c31467a19dcda9ad781e8c4",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x0b38210ea11411557c13457d4da7dc6ea731b88a",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "parent_state_root": "0xf4d2a4b87b44c8780678c6e7072b90cf7e1930d51346ccd808425e0909997f0d",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0x0b38210ea11411557c13457d4da7dc6ea731b88a": {
+          "expected_runtime_code_hash": "0x56112270fbacead5b802fd6851819f743230fa3140464d8bfdf1b79cf6a9d284",
+          "source_snapshot_sha256": "8ed0ca8af40e27a4b6769c68f8370085e134aca9fe12ed09969e77815fd54a2d",
+          "transfer_review": "Api3Token inherits OpenZeppelin ERC20 without overriding transfer, transferFrom, _transfer, or _beforeTokenTransfer. The inherited transfer path subtracts and adds the exact amount and emits Transfer. DAO-gated minting and caller-authorized burning are separate methods; no fee, pause, blacklist, or conditional ordinary-transfer hook was found."
+        },
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+          "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0x0b38210ea11411557c13457d4da7dc6ea731b88a": "0x56112270fbacead5b802fd6851819f743230fa3140464d8bfdf1b79cf6a9d284",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+      },
+      "token_source_references": {
+        "0x0b38210ea11411557c13457d4da7dc6ea731b88a": "https://sourcify.dev/server/v2/contract/1/0x0b38210ea11411557c13457d4da7dc6ea731b88a?fields=all",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "erc20_transfer",
+      "victim_output_raw": "4534340148166844515829",
+      "victim_receipt_status": 1,
+      "witness_path": "data\\raw\\AF_IMC22_API3_11548270_1d2a5d32.witness.json",
+      "witness_sha256": "6a0ff00895a433580297bcbf27b3126730754b462b4179204383b0b80d3d70a2"
+    },
+    "scope_result_path": "data/manifests/aflashbot-api3-scope-20261101.jsonl",
+    "scope_result_sha256": "1c8083b50831d83ca91a7e96d2861779329f62dd4540e6043753f0ba44db97ad"
+  },
+  "parent_hash": "0xad59d41816b288413aa113d7c4586cc68ab7ea7f1395ce61a7559800d7ed6670",
+  "parent_state_root": "0xf4d2a4b87b44c8780678c6e7072b90cf7e1930d51346ccd808425e0909997f0d",
+  "qualification": "Source/runtime transfer review plus parent-root code proof and observed victim Transfer output; suspect hashes remain analyst hypotheses.",
+  "scope_verified": true
+}

@@ -1,0 +1,101 @@
+{
+  "seed": 20261216,
+  "classification": "EXPLORATORY_DISCOVERY_NOT_CONFIRMATORY",
+  "scan_run_id": "20261101T134906Z_public_rpc_v2_2248e970",
+  "scan": {
+    "candidate_count": 1239,
+    "logs_count": 206129,
+    "strata": {
+      "adjacent": 20,
+      "background_same_pool_swap": 1022,
+      "disagreement_revert_ambiguous": 197
+    },
+    "rpc_calls": 12147,
+    "raw_dir": "data/raw/20261101T134906Z_public_rpc_v2_2248e970",
+    "raw_checkpoint_status": "RAW_SCAN_COMPLETE",
+    "completed_windows": 10000,
+    "total_windows": 10000
+  },
+  "identity": {
+    "candidate_count": 1239,
+    "role_tx_hashes": 2385,
+    "canonical_identity_status_counts": {
+      "CANONICAL_ROLE_IDENTITIES_MATCHED": 1239
+    },
+    "pilot_overlap_nonexclusive": {
+      "pilot_pool": 299,
+      "pilot_signer": 51
+    }
+  },
+  "direct_overlap": {
+    "source_file_count": 94,
+    "source_row_count": 13220,
+    "direct_overlap_count": 15809
+  },
+  "components": {
+    "candidate_rows": 1239,
+    "canonical_identity_matched": 1239,
+    "component_exclusion_reason_counts_nonexclusive": {
+      "PILOT_POOL": 2,
+      "PILOT_SIGNER": 1,
+      "PRIOR_HOLDOUT_IDENTITY_OVERLAP": 4
+    },
+    "component_sizes_descending": [
+      1233,
+      4,
+      1,
+      1
+    ],
+    "connected_components": 4,
+    "counterfactual_run": false,
+    "direct_prior_overlap_record_count": 15809,
+    "original_replay_run": false,
+    "pilot_overlapping_rows": 334,
+    "scope_gate_run": false,
+    "selected_for_scope": 0,
+    "tainted_components": 4
+  },
+  "decision": {
+    "scope_gate_run": false,
+    "original_replay_run": false,
+    "counterfactual_run": false,
+    "reason": "All four identity-connected components overlapped prior holdout identities; no component was selected for scope."
+  },
+  "coverage_after_seed": {
+    "manifest": "data/manifests/rpc-prelondon-window-union-20261101-post-seed16.json",
+    "sha256": "aeb1ef2c3ffcabbcfc5724d9395bc95169810e2a49a2be2038de6de280086596",
+    "covered_block_count": 2890000,
+    "residual_block_count": 74165,
+    "residual_interval_count": 57737
+  },
+  "sha256": {
+    "preregistration": "4a288089ba358c356c0bde86a666f2aa4ee4bbb1cdce3b73326082c47a5519ec",
+    "scan_manifest": "d95f4dba02d6f8c6bc6defa137d9bc2a32e8d2cded72ad21813b0d4fbf4dcb0a",
+    "candidate_pool": "adc84783c0a6c5cea0ab0911eff48cb1120baf954a7df95b76396a023aa9b6ac",
+    "candidate_strata": "bc43f39b828505e08477e11417deda54521437d543de9a3d09b8cc74990d0a5f",
+    "identity_frame": "253d653d1e83f5f5fa97d00de6b9cc370c0680ac82325b946e620d305462e1bd",
+    "identity_summary": "9e54c7d7359c11f297207930fe2eb894b036f68de94c47400c712b8301f7b55d",
+    "direct_overlap": "32ad83a1d7c9175b89bb84f993e333fb80577c6918bdc6a27222de7ea8cdd5e5",
+    "selection": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "component_audit": "872875a583a9a1e4b1481eb10f1e48574dcacd8cb91740a67a416139a362e29c",
+    "raw_checkpoint": "bd400ae5bc26b20b8b604d939860037e208496128db0c7c8a833bc70b711630d"
+  },
+  "limitations": [
+    "This sample is conditional exploratory discovery, not a full-chain holdout or prevalence estimate.",
+    "Zero eligible components in this seed does not imply none remain in the residual population.",
+    "No victim harm, attacker profit, intent, or sandwich classification is inferred."
+  ],
+  "component_summary_path": "data/manifests/rpc-holdout-prelondon-discovery-20261216-summary.json",
+  "artifact_paths": {
+    "preregistration": "data/manifests/preregistered-prelondon-residual-discovery-20261216.json",
+    "scan_manifest": "data/manifests/rpc-candidate-run-20261101T135346Z_2248e970.json",
+    "candidate_pool": "data/manifests/rpc-candidate-pool-20261101T135346Z_2248e970.jsonl",
+    "candidate_strata": "data/manifests/rpc-candidate-strata-20261101T135346Z_2248e970.csv",
+    "identity_frame": "data/manifests/rpc-holdout-prelondon-discovery-20261216-identity.jsonl",
+    "identity_summary": "data/manifests/rpc-holdout-prelondon-discovery-20261216-identity-summary.json",
+    "direct_overlap": "data/manifests/rpc-holdout-prelondon-discovery-20261216-direct-overlap.json",
+    "selection": "data/manifests/rpc-holdout-prelondon-discovery-20261216-selection.jsonl",
+    "component_audit": "data/manifests/rpc-holdout-prelondon-discovery-20261216-audit.jsonl",
+    "raw_checkpoint": "data/raw/20261101T134906Z_public_rpc_v2_2248e970/checkpoint.json"
+  }
+}

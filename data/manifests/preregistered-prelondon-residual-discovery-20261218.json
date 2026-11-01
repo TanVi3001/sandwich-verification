@@ -1,0 +1,46 @@
+{
+  "schema_version": "preregistered-prelondon-residual-discovery-v1",
+  "status": "FROZEN_BEFORE_SEED18_SCAN_OUTCOME__DISCOVERY_ONLY_NOT_CONFIRMATORY",
+  "created_at_utc": "2026-11-01T14:00:34.605860+00:00",
+  "population": {
+    "chain_id": 1,
+    "from_block": 10000835,
+    "to_block_exclusive": 12965000,
+    "sampling_cohort": "pre_london_exploratory",
+    "prior_coverage_union": "data/manifests/rpc-prelondon-window-union-20261101-post-seed17.json",
+    "prior_coverage_union_sha256": "c229ae196a4bb5e2b1534dd37c5fda396d843819b5606864abb36828550eb37d",
+    "previously_covered_block_positions": 2900000,
+    "eligible_unscanned_block_positions": 64165
+  },
+  "sampling": {
+    "seed": 20261218,
+    "sampled_positions": 10000,
+    "window_size_blocks": 1,
+    "replacement": false,
+    "sampling_algorithm": "screen_public_rpc_candidates.seeded_windows; uniform without replacement across remaining integer block offsets"
+  },
+  "candidate_generation": {
+    "scanner": "scripts/screen_public_rpc_candidates.py",
+    "scanner_sha256": "2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13",
+    "token_registry": "data/manifests/token-scope-registry.json",
+    "token_registry_sha256": "72f80bbfad371d6f46fb426c2375dc63c2e4f1d4c2856a560947391f08b7059a",
+    "pool_exclusion": null,
+    "scope_during_scan": false,
+    "candidate_rule": "canonical Uniswap V2 Swap logs and registered token-path nominations; nominations are not labels"
+  },
+  "gates": [
+    "Preserve window checkpoints and hashes; only resume exact checkpoint.",
+    "Audit canonical sender and transaction/block identity on all nominations.",
+    "Audit block/signer/pool/role-transaction overlap against archived selections.",
+    "Build shared-entity components and propagate taint before scope.",
+    "Scope only leakage-cleared components using parent proofs and source/runtime rules.",
+    "Original replay must match before remove-suspects counterfactual.",
+    "Do not repair nonces or change transaction order, calldata, or funding.",
+    "Keep exploratory; do not add to confirmatory/powered holdout denominators."
+  ],
+  "limitations": [
+    "Conditional residual sample, not a full-chain holdout or prevalence estimate.",
+    "No pool filter, but scanner structure and pinned token registry define nominations.",
+    "Independent human labels are unavailable."
+  ]
+}

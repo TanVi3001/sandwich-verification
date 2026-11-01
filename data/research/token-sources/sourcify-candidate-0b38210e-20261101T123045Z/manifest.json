@@ -1,0 +1,29 @@
+{
+  "address": "0x0b38210ea11411557c13457d4da7dc6ea731b88a",
+  "compiler": "0.6.12+commit.27d51765",
+  "contract": "Api3Token.sol:Api3Token",
+  "metadata_path": "data/research/token-sources/sourcify-candidate-0b38210e-20261101T123045Z/metadata.json",
+  "metadata_sha256": "0d574d8843a42b7d74266af8f187303e81d9e31ce30023091077ef726e270232",
+  "name": "External candidate 0x0b38210ea11411557c13457d4da7dc6ea731b88a",
+  "runtime_code_hash": "0x56112270fbacead5b802fd6851819f743230fa3140464d8bfdf1b79cf6a9d284",
+  "runtime_snapshot_path": "data/research/token-sources/sourcify-candidate-0b38210e-20261101T123045Z/runtime-bytecode.json",
+  "runtime_snapshot_sha256": "9169092f85fd1ffb105ba287211bcb1a3cc4264576ae535278358bd535402b98",
+  "runtime_transformation": {
+    "id": "1",
+    "offset": 4978,
+    "reason": "cborAuxdata",
+    "type": "replace"
+  },
+  "source_files": [
+    {
+      "bytes": 33856,
+      "original_name": "Api3Token.sol",
+      "path": "data/research/token-sources/sourcify-candidate-0b38210e-20261101T123045Z/sources/Api3Token.sol",
+      "sha256": "59349c46a889e7a98dfc304ce7274bcde1c149cd0dde6f016b183ce7841423b9"
+    }
+  ],
+  "sourcify_api": "https://sourcify.dev/server/v2/contract/1/0x0b38210ea11411557c13457d4da7dc6ea731b88a?fields=all",
+  "sourcify_match": "match",
+  "sourcify_runtime_match": "match",
+  "sourcify_verified_at": "2024-08-08T14:46:30Z"
+}

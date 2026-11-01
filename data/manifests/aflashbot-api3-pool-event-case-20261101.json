@@ -1,0 +1,22 @@
+{
+  "case_id": "AF_IMC22_API3_11548270_1d2a5d32",
+  "pool": "0x4dd26482738be6c06c31467a19dcda9ad781e8c4",
+  "block_hash": "0xa08c729345f3a872fb5900d3396314b7f539952472e7bd717b37199818d6f437",
+  "block_number": 11548270,
+  "parent_hash": "0xad59d41816b288413aa113d7c4586cc68ab7ea7f1395ce61a7559800d7ed6670",
+  "parent_state_root": "0xf4d2a4b87b44c8780678c6e7072b90cf7e1930d51346ccd808425e0909997f0d",
+  "suspect_role_hashes_unlabeled": [
+    "0xa603f0719ddb326e54bb0f4636a7998b26634d594cdc772b342c0f33ca212ecd",
+    "0x1d2a5d32cf392b52b9c6709bd29e1f6002d3407121b671ac4e36ac1ac994b33d",
+    "0x8ec070f33c1c70605887021ebacaf576f36279c04f95749c0becfb4c97a8e698"
+  ],
+  "scope": {
+    "status": "SCOPE_VERIFIED"
+  },
+  "counterfactual": {
+    "run": "artifacts/runs/20261101T124618274648Z_evm_remove_suspects_7b60c1bf",
+    "victim_output_comparable": true,
+    "full_block_execution_complete": true
+  },
+  "provenance": "Post-hoc exploratory case; excluded from confirmatory analysis."
+}

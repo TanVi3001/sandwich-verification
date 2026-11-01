@@ -1,0 +1,30 @@
+{
+  "bundle": "data/raw/20261101T153745468054Z_RIS_1a156b4af47b_1ddda83a_9ded6b68",
+  "case_id": "RIS_1a156b4af47b_1ddda83a",
+  "collection_issues": [
+    "bulk block receipts unavailable or inconsistent; used per-transaction receipt reads",
+    "historical balance probe failed; archive state availability unconfirmed"
+  ],
+  "collection_status": "PARTIAL",
+  "counterfactual_replay_status": "NOT_RUN_ORIGINAL_NOT_MATCHED",
+  "created_at_utc": "2026-11-01T15:40:01.673898+00:00",
+  "full_block_requested": true,
+  "original_compared_transactions": null,
+  "original_comparison": null,
+  "original_reason_codes": [
+    "MISSING_STATE"
+  ],
+  "original_replay_status": "INCONCLUSIVE",
+  "original_report_sha256": "859fa92b663b9536a22697c631b83f466523bd58a043e263d3e370f85ee10572",
+  "original_run": "artifacts/runs/20261101T153957867697Z_evm_original_66c173d5",
+  "pool_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-pool.jsonl",
+  "pool_sha256": "e8ffcf689bd6d350a5bc5ff14afedba44ad051668755df8ecfcd936343aa84b2",
+  "rpc_calls_after_collection": 199,
+  "rpc_calls_after_original": 200,
+  "rpc_calls_total": 200,
+  "rpc_source": "https://cloudflare-eth.com",
+  "scope_path": "data/manifests/holdout-external-shard4-20261101-screen2-20261101T153438Z-scope.jsonl",
+  "scope_sha256": "30d39059a19bc0b4670b005aaff79564151d21bf7bf608937ae88c255e65d0eb",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "ORIGINAL_REPLAY_FINISHED"
+}

@@ -1,0 +1,528 @@
+{
+  "schema_version": "prelondon-residual-discovery-aggregate-v1",
+  "classification": "EXPLORATORY_RESIDUAL_FRAME_CLOSURE_NOT_CONFIRMATORY",
+  "seed_range": [
+    20261215,
+    20261224
+  ],
+  "per_seed": [
+    {
+      "seed": 20261215,
+      "positions_scanned": 10000,
+      "swap_logs": 207342,
+      "nominations": 1147,
+      "identity_matched": 1147,
+      "identity_mismatched": 0,
+      "components": 4,
+      "tainted_components": 4,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 13259,
+      "direct_overlap_records": 13099
+    },
+    {
+      "seed": 20261216,
+      "positions_scanned": 10000,
+      "swap_logs": 206129,
+      "nominations": 1239,
+      "identity_matched": 1239,
+      "identity_mismatched": 0,
+      "components": 4,
+      "tainted_components": 4,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 12147,
+      "direct_overlap_records": 15809
+    },
+    {
+      "seed": 20261217,
+      "positions_scanned": 10000,
+      "swap_logs": 206492,
+      "nominations": 1103,
+      "identity_matched": 1103,
+      "identity_mismatched": 0,
+      "components": 2,
+      "tainted_components": 2,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 12029,
+      "direct_overlap_records": 18634
+    },
+    {
+      "seed": 20261218,
+      "positions_scanned": 10000,
+      "swap_logs": 206108,
+      "nominations": 1302,
+      "identity_matched": 1292,
+      "identity_mismatched": 10,
+      "components": 4,
+      "tainted_components": 4,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 12439,
+      "direct_overlap_records": 21623
+    },
+    {
+      "seed": 20261219,
+      "positions_scanned": 10000,
+      "swap_logs": 206592,
+      "nominations": 1266,
+      "identity_matched": 1266,
+      "identity_mismatched": 0,
+      "components": 3,
+      "tainted_components": 3,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 12655,
+      "direct_overlap_records": 24782
+    },
+    {
+      "seed": 20261220,
+      "positions_scanned": 10000,
+      "swap_logs": 207933,
+      "nominations": 1221,
+      "identity_matched": 1219,
+      "identity_mismatched": 2,
+      "components": 5,
+      "tainted_components": 5,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 12770,
+      "direct_overlap_records": 27606
+    },
+    {
+      "seed": 20261221,
+      "positions_scanned": 10000,
+      "swap_logs": 206829,
+      "nominations": 1141,
+      "identity_matched": 1140,
+      "identity_mismatched": 1,
+      "components": 3,
+      "tainted_components": 3,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 12197,
+      "direct_overlap_records": 31141
+    },
+    {
+      "seed": 20261222,
+      "positions_scanned": 10000,
+      "swap_logs": 204992,
+      "nominations": 1216,
+      "identity_matched": 1216,
+      "identity_mismatched": 0,
+      "components": 4,
+      "tainted_components": 4,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 11909,
+      "direct_overlap_records": 33850
+    },
+    {
+      "seed": 20261223,
+      "positions_scanned": 10000,
+      "swap_logs": 208642,
+      "nominations": 1365,
+      "identity_matched": 1365,
+      "identity_mismatched": 0,
+      "components": 5,
+      "tainted_components": 5,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 11946,
+      "direct_overlap_records": 37434
+    },
+    {
+      "seed": 20261224,
+      "positions_scanned": 4165,
+      "swap_logs": 87420,
+      "nominations": 552,
+      "identity_matched": 551,
+      "identity_mismatched": 1,
+      "components": 11,
+      "tainted_components": 11,
+      "selected_for_scope": 0,
+      "scan_rpc_calls": 5209,
+      "direct_overlap_records": 36880
+    }
+  ],
+  "totals": {
+    "sampled_positions": 94165,
+    "swap_logs": 1948479,
+    "nominations": 11552,
+    "identity_matched": 11538,
+    "identity_mismatched": 14,
+    "components": 45,
+    "tainted_components": 45,
+    "selected_for_scope": 0,
+    "scan_rpc_calls": 116560
+  },
+  "scanner_sha256_unique": [
+    "2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13"
+  ],
+  "token_registry_sha256_unique": [
+    "72f80bbfad371d6f46fb426c2375dc63c2e4f1d4c2856a560947391f08b7059a"
+  ],
+  "coverage_after_seed24": {
+    "block_window_sampling": {
+      "lower_block": 10000835,
+      "sampling_cohort": "pre_london_exploratory",
+      "upper_block_exclusive": 12965000,
+      "window_size": 1,
+      "windows": [
+        {
+          "from_block": 10000835,
+          "to_block": 12964999
+        }
+      ]
+    },
+    "covered_block_count": 2964165,
+    "limitations": [
+      "This consolidates completed scanner window coverage across historical scanner/registry snapshots; it is not a uniform census under one frozen registry.",
+      "The exclusion union removes previously queried positions; any new sample remains exploratory and is not a holdout denominator."
+    ],
+    "purpose": "Use as one exclusion manifest when sampling only previously unscanned pre-London blocks.",
+    "residual_block_count": 0,
+    "residual_interval_count": 0,
+    "residual_intervals": [],
+    "schema_version": "prelondon-prior-window-union-v1",
+    "source_manifest_count": 49,
+    "source_manifests": [
+      {
+        "path": "data/manifests/rpc-candidate-run-20261030T021941Z_5fcf5c8e.json.gz",
+        "run_id": "20261030T020918Z_public_rpc_v2_9f7d1c59",
+        "sha256": "70b3e4fd2fae7674507d7dc432213cfad9ca7fac8350190b5d324086a1f4502b",
+        "window_count_in_interval": 20000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T033650Z_5fcf5c8e.json.gz",
+        "run_id": "20261101T033600Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "b3b26606001cbb0a739d4f44ccdf3c955a7d7a573877562fa99bdc995b12022b",
+        "window_count_in_interval": 1000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T034040Z_5fcf5c8e.json.gz",
+        "run_id": "20261101T033600Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "d44b65402f2c27fdc25a25f2a650a3bf4974a59c4375784c00c8af6a83c73157",
+        "window_count_in_interval": 1000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T035903Z_5fcf5c8e.json.gz",
+        "run_id": "20261101T035842Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "19b6c0acc0f44acc526c7a01a349642134f8209c5d8f86d6f5f9bc2871a0bb11",
+        "window_count_in_interval": 1000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T040127Z_5fcf5c8e.json.gz",
+        "run_id": "20261101T040003Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "287cca880eab8a92c8cd3c404b9667f0a667214d428d505fb558e642b4e1f595",
+        "window_count_in_interval": 2500
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T040913Z_5fcf5c8e.json.gz",
+        "run_id": "20261101T040526Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "89462881d894e61b791231b9a09247ede70138a51f60a3c7107d148175fb0360",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T041509Z_5fcf5c8e.json.gz",
+        "run_id": "20261101T041314Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "323e5eefff249d031b6fd1b055a411e7522ec889ef4c7cabaf36721fa49ea767",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T042302Z_5fcf5c8e.json",
+        "run_id": "20261101T042121Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "d4941a3866fe5fa79e3c57a7deac6bd66841199373ffed5113aba6752696f251",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T042444Z_5fcf5c8e.json",
+        "run_id": "20261101T042121Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "8fdfee5b9607da1fec197f62f100f04f51936a80e9a10ddf24ad45a7342c809a",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T044645Z_5fcf5c8e.json",
+        "run_id": "20261101T044507Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "b56ab15c36666d20ba953a4426c90c2d5bc8994c519b00f44d1555dc6cb11666",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T044808Z_5fcf5c8e.json",
+        "run_id": "20261101T044507Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "129d64e2642b40dbba2406bbb700eb1395fccadf3e5ccd3390e673e72d174803",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T051549Z_5fcf5c8e.json",
+        "run_id": "20261101T051508Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "4a51ef87b31cd8823b753d3496999c420d662fcbbca8d9b33d0f6322786977ca",
+        "window_count_in_interval": 2000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T051750Z_5fcf5c8e.json",
+        "run_id": "20261101T051712Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "f3856be691390809f0672bfe4c2148476498b474cef8138137bdb7be8b33df46",
+        "window_count_in_interval": 1900
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T051816Z_5fcf5c8e.json",
+        "run_id": "20261101T051814Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "c227776e0e6678e1a1cb000262fda804e5dc5d420afbc251d544fc9d3cbf72b0",
+        "window_count_in_interval": 100
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T052245Z_5fcf5c8e.json",
+        "run_id": "20261101T052116Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "773409036994d92a242242a510d2fcc3dcdfa9fb69c332c4faa4d752d007b6fa",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T052837Z_5fcf5c8e.json",
+        "run_id": "20261101T052634Z_public_rpc_v2_5fcf5c8e",
+        "sha256": "d89bba6850294cd2d24f1390a97ea7df06e2142a1aa71a308f0f9fb3f8518f9e",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T054029Z_2248e970.json",
+        "run_id": "20261101T053635Z_public_rpc_v2_2248e970",
+        "sha256": "d3e528a55bad1bebdee30e7c50668e28ccbcb440bcfb4646ebc6f4669bf2f7ef",
+        "window_count_in_interval": 15000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T055000Z_2248e970.json",
+        "run_id": "20261101T054422Z_public_rpc_v2_2248e970",
+        "sha256": "23c93a1055a13eee588699abc6d4de6182ada5f43d0d86a697c1bd0c02b4ca97",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T055631Z_2248e970.json",
+        "run_id": "20261101T055445Z_public_rpc_v2_2248e970",
+        "sha256": "53d7036bc998b46abb2560a4d72766777102f07137c122b325571310c92754c3",
+        "window_count_in_interval": 2500
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T060140Z_2248e970.json",
+        "run_id": "20261101T055924Z_public_rpc_v2_2248e970",
+        "sha256": "caff394c45c9048a5fad90f0ed028e4b0552e9e8ef8bad961f1ed98b46ab39c4",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T071959Z_2248e970.json.gz",
+        "run_id": "20261101T071718Z_public_rpc_v2_2248e970",
+        "sha256": "a83b280d67c9c43d405c1ef07577cee27630971e1f931b017a70aeeab4a01516",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T072917Z_2248e970.json.gz",
+        "run_id": "20261101T072636Z_public_rpc_v2_2248e970",
+        "sha256": "4e4d53dd7c8d1cef8757b008019e61171193e306a5b3ba7345f805d48d6293c0",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T073329Z_2248e970.json.gz",
+        "run_id": "20261101T073107Z_public_rpc_v2_2248e970",
+        "sha256": "faefef7c98309782cdef74fa37a3c5945f59762ddf728c8a899df937a91f51d6",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T073620Z_2248e970.json.gz",
+        "run_id": "20261101T073359Z_public_rpc_v2_2248e970",
+        "sha256": "bbd96f491739f17cc7fb18d6e70266cd27b1c5f85c488a5bf108151ad15a4dff",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T073857Z_2248e970.json.gz",
+        "run_id": "20261101T073634Z_public_rpc_v2_2248e970",
+        "sha256": "befda34ddbd03cc3d697ae4969385aea9122ebafe4aba300b87993ee258b8c12",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T074131Z_2248e970.json.gz",
+        "run_id": "20261101T073912Z_public_rpc_v2_2248e970",
+        "sha256": "ec8cfa0424ffd13a253152be9bebc57e78faa5e384ab02bc9463f70a77956be7",
+        "window_count_in_interval": 5000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T075556Z_2248e970.json.gz",
+        "run_id": "20261101T075100Z_public_rpc_v2_2248e970",
+        "sha256": "1e6f497e1dc82e0e6058773582a59beef2a3b33f3bda5962cfe44ab7d74e1f59",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T080159Z_2248e970.json.gz",
+        "run_id": "20261101T075616Z_public_rpc_v2_2248e970",
+        "sha256": "053d850e4039c378b02b1a016c1bedcb1d514b8f3b5e478de142cdb263992679",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T080807Z_2248e970.json.gz",
+        "run_id": "20261101T080222Z_public_rpc_v2_2248e970",
+        "sha256": "5944ab159e22b1af7d32eaf05e872ff42bf421981fc43f6da0cf0fcf17fe74f4",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T081512Z_2248e970.json.gz",
+        "run_id": "20261101T080844Z_public_rpc_v2_2248e970",
+        "sha256": "b0866909b3b9f202eee7983eb021d489dfa1252b7005bf15d877b43e2082522b",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T082132Z_2248e970.json.gz",
+        "run_id": "20261101T081643Z_public_rpc_v2_2248e970",
+        "sha256": "b28d14b9e42080b07d2a020a7cf589bf0cafd4eece37fb4a90c9eedb77f179cf",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T111648Z_2248e970.json.gz",
+        "run_id": "20261101T111026Z_public_rpc_v2_2248e970",
+        "sha256": "caba6118c1dc69ec1808e3364216baaec631c4736b976cc5dda0ec74e74898a7",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T112244Z_2248e970.json.gz",
+        "run_id": "20261101T111734Z_public_rpc_v2_2248e970",
+        "sha256": "a4dd7e1b430a733dfd431a864587abd55f7be323e37d84042f8a50e406a5dafd",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T112833Z_2248e970.json.gz",
+        "run_id": "20261101T112321Z_public_rpc_v2_2248e970",
+        "sha256": "613304b16fc37fab16e50d6fe6cd80eec4226d6f7f96450332dc44b160260eb1",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T113631Z_2248e970.json.gz",
+        "run_id": "20261101T113039Z_public_rpc_v2_2248e970",
+        "sha256": "871b69be29bd721e357f82080c34153642a2b10abb58bdf85dfe1d418b8ebddb",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T130355Z_2248e970.json",
+        "run_id": "20261101T125805Z_public_rpc_v2_2248e970",
+        "sha256": "61530d2409e51a1594ca138a63f2620d182c6716d2df2537df0620dac91506cb",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T130815Z_2248e970.json",
+        "run_id": "20261101T125805Z_public_rpc_v2_2248e970",
+        "sha256": "2cd28c6bb21bf46b60d19c51a5baf9df51a9d0bb26f9c3bb99033e47b48dab55",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T133351Z_2248e970.json",
+        "run_id": "20261101T132859Z_public_rpc_v2_2248e970",
+        "sha256": "5d8150c8f81974c833ca0bc1a623c0a4dca6067ee94bb9b1da0947dca2b7dbc4",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T134057Z_2248e970.json",
+        "run_id": "20261101T133634Z_public_rpc_v2_2248e970",
+        "sha256": "646c9ff23da07ff365a9eeeeb7c3cdc7094472ad8658edf9b5ba2268bf9f2c30",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T134712Z_2248e970.json",
+        "run_id": "20261101T134239Z_public_rpc_v2_2248e970",
+        "sha256": "36cb8f4963e70444020326593c4dcfc9aaac3fc25a3b86ef57b746261b290889",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T135346Z_2248e970.json",
+        "run_id": "20261101T134906Z_public_rpc_v2_2248e970",
+        "sha256": "d95f4dba02d6f8c6bc6defa137d9bc2a32e8d2cded72ad21813b0d4fbf4dcb0a",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T135928Z_2248e970.json",
+        "run_id": "20261101T135507Z_public_rpc_v2_2248e970",
+        "sha256": "6ebd1fc8f98dd89235b5a21fc0f5c9f6a4dd19401080fe25dacfa3ebf2f3d5ff",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T140603Z_2248e970.json",
+        "run_id": "20261101T140100Z_public_rpc_v2_2248e970",
+        "sha256": "85f3c64e1999c6ecf82c6aafe0524bfbd999d8ab1fcd8255c257b25ef821df73",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T141332Z_2248e970.json",
+        "run_id": "20261101T140734Z_public_rpc_v2_2248e970",
+        "sha256": "26f54ff77bbc8a678f2dd594e87b110ab97fd58b9aad22ce863e0ae1d9697152",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T141944Z_2248e970.json",
+        "run_id": "20261101T141455Z_public_rpc_v2_2248e970",
+        "sha256": "304d38d15a284397d9b656f5ad916622648375b12d8d42f13320349c2589259b",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T142551Z_2248e970.json",
+        "run_id": "20261101T142115Z_public_rpc_v2_2248e970",
+        "sha256": "04088500970100d23b8093601459cfccf892d372ebbeb14d470bd09577f1749a",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T143141Z_2248e970.json",
+        "run_id": "20261101T142715Z_public_rpc_v2_2248e970",
+        "sha256": "379e72ebc1ff3375706d84f88d6224e18a52085b47b562dd55a4f8f698a60c27",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T143735Z_2248e970.json",
+        "run_id": "20261101T143257Z_public_rpc_v2_2248e970",
+        "sha256": "786190c2fb166c9e563c90799c7a81b1af8c3fa0be5b96f1c80d8ea17023fcf6",
+        "window_count_in_interval": 10000
+      },
+      {
+        "path": "data/manifests/rpc-candidate-run-20261101T144054Z_2248e970.json",
+        "run_id": "20261101T143859Z_public_rpc_v2_2248e970",
+        "sha256": "9d68118e14a118ee56d63ad8b9db50aae623eb269c8628034d7a919efda61354",
+        "window_count_in_interval": 4165
+      }
+    ],
+    "status": "CONSOLIDATED_COMPLETED_WINDOW_UNION"
+  },
+  "input_artifact_hashes": {
+    "20261215": {
+      "summary_sha256": "468aac4c47e22a3d0d0497bd259c7c5ca316e8d4fba2e5ea436fdc5c1c57d92b",
+      "preregistration_sha256": "a6cbcf29198fc8bfab9c61a1b9a73021ee015827cc5408f04261135452e7005d"
+    },
+    "20261216": {
+      "summary_sha256": "063abe72ac6f0699aa5dccaceadf0bd7fa6102d7af44dac0865a416d66a7093d",
+      "preregistration_sha256": "4a288089ba358c356c0bde86a666f2aa4ee4bbb1cdce3b73326082c47a5519ec"
+    },
+    "20261217": {
+      "summary_sha256": "3d86b207dab1828fc2fe43949f969f16659ee5f8fb2fc49f6641eb52170785f6",
+      "preregistration_sha256": "949675c351c1fd6e79a22608459931581b5593d00bef92d46a8417270497ef16"
+    },
+    "20261218": {
+      "summary_sha256": "aac556b63009917a64cbfbb05b32552d09b3abcd357d954c4083f656a8567255",
+      "preregistration_sha256": "1482653f91f6d4b6cbdc7dc5177d69d78620d2a51205a448dd9c90121531970b"
+    },
+    "20261219": {
+      "summary_sha256": "5657edf83aee90899c44abee15c626bffaa0bd102361935331306a355cf29cd4",
+      "preregistration_sha256": "2c6669d015d21fd9a7d89a931ea7a0b73020c25b19ddad48bb21ac2ee111ab19"
+    },
+    "20261220": {
+      "summary_sha256": "6f4905cdfb6f0b85e61473e8c6457923abb780c8634b5c964c7b948288d0ee43",
+      "preregistration_sha256": "1ccedfdb51ca900a81c3383f960b5f3cb47fee8510f9addf651376f1eb72a7cb"
+    },
+    "20261221": {
+      "summary_sha256": "eccdbc2be5068baeda8267081464b3dfa867ce2b89173eeb82b46dd9ca61a28c",
+      "preregistration_sha256": "34e567214fa23bcd17949d0b4d9851d164ed9ba2f22c7a7bb514ca1588d2f954"
+    },
+    "20261222": {
+      "summary_sha256": "6621792cefe7d810c50b0be7de2bb00e9123a082c81bbc7b988b850c3c20fdb2",
+      "preregistration_sha256": "1e8026936eb5f354deef4d31c2e48046facef4ac7eb45f5aabf6bcb942c725e9"
+    },
+    "20261223": {
+      "summary_sha256": "37c38499f9602624ae7b904536e5d922a08338ebc2b86d5b9facc0da1e158c4d",
+      "preregistration_sha256": "2c757c434bc293177752eaeb3113ce1d83b764246a3b41371995390f64323ab3"
+    },
+    "20261224": {
+      "summary_sha256": "dd46196fd04d5057e18905fe22cf4dbbb23fb715892722c5d74fb68610b2ebc0",
+      "preregistration_sha256": "c9a29b9a87cbceaaad305a6ba2af478bbbec507c26fccbb10a7a410032055db9"
+    }
+  },
+  "interpretation": [
+    "The ten sequential draws cover the 94,165 positions that remained after seed14; first nine draws sampled 10,000 positions uniformly without replacement from each then-current residual frame and seed24 enumerated all 4,165 remaining positions.",
+    "All nominations were screened using canonical role identity, direct prior/pilot overlap, and connected-component taint before any scope gate.",
+    "Zero candidates across these seeds were selected for scope; this does not estimate sandwich prevalence because the sampled frame, scanner nomination rules, and exclusions condition inclusion.",
+    "The union combines historical scan manifests and does not constitute a single-version full-chain census.",
+    "No holdout cases, human labels, victim-loss/profit claims, intent findings, or sandwich classifications were added."
+  ]
+}

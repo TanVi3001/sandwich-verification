@@ -1,0 +1,13 @@
+{
+  "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+  "comparison": {
+    "comparable": true,
+    "asset": "0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
+    "actual_output_raw": "50219473287970676273460878419",
+    "counterfactual_output_raw": "52705034033914402153133343389"
+  },
+  "inputs_sha256": {
+    "scope_sidecar": "6a6306bdea9a4193f6197c818832e5ad69b354f268c33ececec997bccc116846",
+    "counterfactual_result": "a5d716022484a3316605e66d58590edfd4fe279b81307819356daa3b0fb640dd"
+  }
+}
