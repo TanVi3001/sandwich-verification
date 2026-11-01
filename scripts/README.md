@@ -371,9 +371,10 @@ screen the sampled Router02 blocks against the full 464-address positive list:
 uv run python scripts/collect_gastrace_account_histories.py data/raw/gastrace-figshare-v1-GFCC.zip --sample-size 20 --max-source-transactions 100 --seed gastrace-account-history-probe-v1 --out data/manifests/gastrace-positive-address-history-probe-20261102.json
 uv run python scripts/collect_gastrace_account_histories.py data/raw/gastrace-figshare-v1-GFCC.zip --sample-size 30 --max-source-transactions 100 --seed gastrace-account-history-probe-v1 --exclude-history-manifest data/manifests/gastrace-positive-address-history-probe-20261102.json --out data/manifests/gastrace-positive-address-history-probe2-20261102.json
 uv run python scripts/screen_gastrace_positive_blocks.py data/raw/gastrace-figshare-v1-GFCC.zip data/manifests/gastrace-positive-address-history-probe-20261102.json data/manifests/gastrace-positive-address-history-probe2-20261102.json --rpc-url https://eth-mainnet.public.blastapi.io --out data/manifests/gastrace-positive-block-screen-20261102.json
+uv run python scripts/audit_gastrace_position_lead_receipts.py data/manifests/gastrace-positive-block-screen-20261102.json --rpc-url https://eth-mainnet.public.blastapi.io --out data/manifests/gastrace-position-lead-receipt-audit-20261102.json
 ```
 
-This screen emits positional leads only. Resolve receipts, pool and route,
-token behavior, parent state, leakage, and scope before considering original
-replay; do not treat positive account labels as transaction roles or human
-ground truth.
+The receipt audit checks canonical identity/order, success status, the victim's
+registered one-hop route, parent factory pair, and same-pair Swap logs. Neither
+screen runs the scope gate or replay; do not treat positive account labels as
+transaction roles or human ground truth.

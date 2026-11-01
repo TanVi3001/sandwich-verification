@@ -18,6 +18,8 @@ To test whether the account list can nominate on-chain leads, a deterministic SH
 
 These are **position-only leads**. The account-level positive label does not identify an attack transaction or establish victim/attacker roles. Pair identity, receipts, one-hop route, token behavior, parent-state evidence, leakage, and scope have not been verified. No scope gate or replay was run. The scan manifest and both history manifests are included for reproducibility; the account history archive itself remains in ignored `data/raw` storage.
 
+The next receipt gate examined all nine unique role transactions in those seven combinations against canonical Ethereum RPC. All transaction/receipt identities, block hashes, and ordering matched the full-block observation. Six combinations had status-1 receipts; one victim transaction reverted. Only one victim decoded as a one-hop route through two tokens in the project's current discovery registry. Its canonical parent-state factory pair did not emit a `Swap` log in either positive-account outer transaction. **Zero of seven combinations therefore passed the receipt-plus-same-pair prefilter.** The other victim transactions did not decode under the supported one-hop/registered-token rule. No lead reached leakage review, the full scope gate, original replay, or counterfactual. This rejects these seven combinations as current project cases, without asserting that the accounts are not attackers elsewhere.
+
 ## Decision
 
 This artifact is useful for reproducing an account-classification experiment, not for building the registered case-level sandwich holdout. The positive labels do not identify which transactions should be grouped into a case, the block range and sampling procedure are not recoverable from the released archive, and human-label provenance is not documented. **No candidate cases, scope results, replays, counterfactuals, or holdout labels are added.** Do not treat the reported account-classification precision as transaction-level sandwich precision.
@@ -32,6 +34,7 @@ The bounded follow-up can be reproduced with the two saved history manifests and
 
 ```powershell
 uv run python scripts/screen_gastrace_positive_blocks.py data/raw/gastrace-figshare-v1-GFCC.zip data/manifests/gastrace-positive-address-history-probe-20261102.json data/manifests/gastrace-positive-address-history-probe2-20261102.json --rpc-url https://eth-mainnet.public.blastapi.io --out data/manifests/gastrace-positive-block-screen-20261102.json
+uv run python scripts/audit_gastrace_position_lead_receipts.py data/manifests/gastrace-positive-block-screen-20261102.json --rpc-url https://eth-mainnet.public.blastapi.io --out data/manifests/gastrace-position-lead-receipt-audit-20261102.json
 ```
 
 ## Evidence
@@ -41,4 +44,5 @@ uv run python scripts/screen_gastrace_positive_blocks.py data/raw/gastrace-figsh
 - [Versioned Figshare API record](https://api.figshare.com/v2/articles/25142996/versions/1)
 - [Audit manifest](../data/manifests/gastrace-figshare-v1-audit-20261102.json)
 - [History probe 1](../data/manifests/gastrace-positive-address-history-probe-20261102.json), [history probe 2](../data/manifests/gastrace-positive-address-history-probe2-20261102.json), and [full-block screen](../data/manifests/gastrace-positive-block-screen-20261102.json)
+- [Receipt and same-pair prefilter audit](../data/manifests/gastrace-position-lead-receipt-audit-20261102.json) and [audit script](../scripts/audit_gastrace_position_lead_receipts.py)
 - [Audit script](../scripts/audit_gastrace_account_dataset.py)
