@@ -1,0 +1,50 @@
+{
+  "schema_version": "candidate-source-audit-v1",
+  "reviewed_at": "2026-11-02",
+  "source_name": "BCCC-DeFiFraudTrans-2025",
+  "source_urls": [
+    "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/defi-fraud-transactions-bccc-defifraudtrans-2025/",
+    "https://doi.org/10.1016/j.bcra.2025.100376",
+    "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/dataset-request/"
+  ],
+  "reported_period": "2017-2024",
+  "reported_transaction_samples": 1026867,
+  "reported_wallet_addresses": 9374,
+  "reported_features": 79,
+  "reported_label_unit": "fraud_or_legitimate_transaction",
+  "reported_label_provenance": [
+    "Etherscan tags",
+    "anomaly detection cross-check",
+    "consistency verification",
+    "duplicate removal"
+  ],
+  "access": {
+    "public_rows_available": false,
+    "download_action": "request_dataset",
+    "request_submitted": false,
+    "researcher_contacted": false
+  },
+  "compatibility": {
+    "ethereum_mainnet": true,
+    "pre_merge_rows_identifiable_from_public_artifact": false,
+    "sandwich_role_hashes_documented": false,
+    "router02_one_hop_scope_labels": false,
+    "independent_human_adjudication": false
+  },
+  "disposition": "EXCLUDED_REQUEST_GATED_GENERIC_FRAUD_LABELS_NO_PUBLIC_ROWS",
+  "counts_added": {
+    "acquired_rows": 0,
+    "candidate_cases": 0,
+    "scope_passed": 0,
+    "original_replays": 0,
+    "counterfactuals": 0,
+    "holdout_cases": 0,
+    "human_labels": 0
+  },
+  "limitations": [
+    "A request-gated row export may contain additional fields not visible in public metadata.",
+    "The reported time range does not establish which records fall in the project's pre-Merge cohort.",
+    "Broad fraud labels cannot be interpreted as sandwich labels or role adjudications."
+  ],
+  "report_path": "docs/bccc-defifraudtrans-source-audit-2026-11-02.md"
+}
