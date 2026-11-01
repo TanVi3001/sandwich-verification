@@ -1,0 +1,82 @@
+{
+  "dune_flashbots": {
+    "api_key_configured": false,
+    "commit_api_response_sha256": "47ffaac4a60f3e649ee891cc6cfe31be261284d007da767cb066da73e7f85259",
+    "disposition": "SCHEMA_LEAD_ONLY_NO_QUERY_RESULT_ACQUIRED",
+    "docs_http_status": 200,
+    "docs_repository": "https://github.com/duneanalytics/docsV2",
+    "docs_sha256": "e7771e9dd7e8c17549d6a38a25d509304a1f263ace09d591b2ac15da1eb68bc1",
+    "documented_engine": "mev-inspect-py",
+    "documented_fields": [
+      "block_number",
+      "frontrun_swap_transaction_hash",
+      "backrun_swap_transaction_hash",
+      "sandwicher_address",
+      "profit_amount",
+      "profit_token_address",
+      "sandwiched_swaps.transaction_hash"
+    ],
+    "documented_tables": [
+      "flashbots.sandwiches",
+      "flashbots.sandwiched_swaps"
+    ],
+    "flashbots_table_docs_url": "https://raw.githubusercontent.com/duneanalytics/docsV2/b02bbbe84810d5681b1f5450fb18db4a397e2f41/data-tables/community/flashbots/README.md",
+    "repository_commit": "b02bbbe84810d5681b1f5450fb18db4a397e2f41"
+  },
+  "geth_detector_dataverse": {
+    "disposition": "NO_RELEASED_VERSION_OR_FILES_AT_OBSERVATION_TIME",
+    "doi": "10.7910/DVN/QIPU8D",
+    "metadata": {
+      "data": {
+        "authority": "10.7910",
+        "datasetFileUploadsAvailable": 993,
+        "datasetType": "dataset",
+        "effectiveDatasetFileCountLimit": 1000,
+        "id": 8567946,
+        "identifier": "DVN/QIPU8D",
+        "locks": [],
+        "persistentUrl": "https://doi.org/10.7910/DVN/QIPU8D",
+        "protocol": "doi",
+        "publicationDate": "2024-02-26",
+        "publisher": "Harvard Dataverse",
+        "separator": "/",
+        "storageIdentifier": "s3://10.7910/DVN/QIPU8D"
+      },
+      "status": "OK"
+    },
+    "metadata_api_url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/QIPU8D",
+    "metadata_http_status": 200,
+    "metadata_response_sha256": "1d909d648105228de22d2cb1fb3ce49d1ac8a014b367b3ddc066fbb163a032e1",
+    "released_version_count": 0,
+    "versions_api_url": "https://dataverse.harvard.edu/api/datasets/8567946/versions",
+    "versions_http_status": 200,
+    "versions_response": {
+      "data": [],
+      "status": "OK"
+    },
+    "versions_response_sha256": "8e50de8b66126035eea8377eeea8becc09c4ccd7d1406c5a690e13172519abff"
+  },
+  "observed_at_utc": "2026-11-01T11:15:20.642985+00:00",
+  "sandwatch": {
+    "commit_api_sha256": "9bf0eb41f8b62675006ba6685e46c56d140998e2e3fa5aef2e66f7e3123b4e06",
+    "data_links": {
+      "google_drive": "https://drive.google.com/drive/folders/1uj2pM5KwT7Fqls_xPDB73apkvnMR7J-W?usp=sharing",
+      "onedrive": "https://1drv.ms/f/c/cdc0f83bf736d892/Er8gDXKbH7NMhO0HN_FTqOgBIDN4kyWxiVZItxCHMIdj-w"
+    },
+    "disposition": "SOURCE_LEAD_ONLY_NOT_IMPORTED",
+    "google_drive_contains_repo_dataset_names": false,
+    "google_drive_final_url": "https://drive.google.com/drive/folders/1uj2pM5KwT7Fqls_xPDB73apkvnMR7J-W?usp=sharing",
+    "google_drive_html_sha256": "e4335fdfee85e3f0682161f74e1c692dcd8633d05a1b2b384472ad38b2b29241",
+    "google_drive_http_status": 200,
+    "readme_http_status": 200,
+    "readme_mentions_eigenphi": true,
+    "readme_mentions_labeled_graphs": true,
+    "readme_mentions_raw_mempool": true,
+    "readme_sha256": "42c58ab489dabc857d9b63ddbd85c10cd75f9a1566110536a6a81322e953ac80",
+    "readme_url": "https://raw.githubusercontent.com/fduwch/SandWatch/b63c9a4c41f4d5e2f7f0d4e264c9b2ed631ad1b5/README.md",
+    "repository": "https://github.com/fduwch/SandWatch",
+    "repository_commit": "b63c9a4c41f4d5e2f7f0d4e264c9b2ed631ad1b5"
+  },
+  "schema_version": "candidate-source-access-audit-v1",
+  "scope_note": "No source data files were downloaded or imported. Project inclusion remains limited to verified, backend-compatible pre-London cases with all required canonical evidence."
+}

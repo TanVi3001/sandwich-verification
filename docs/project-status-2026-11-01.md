@@ -1,5 +1,10 @@
 # Project status - 2026-11-01
 
+
+## Latest residual scan update
+
+Seed 20261211 sampled 10,000 disjoint pre-London blocks, collected 131 Swap logs, and emitted zero candidates (10,891 RPC calls, one retry). It used the 30-pool exploratory exclusion and `--no-scope`; no scope or replay ran. Across the 15-run residual aggregate, coverage is 2,840,000/2,964,165 block positions, leaving 124,165 in 78,378 intervals. The aggregate records 120,000 sampled positions, 4,879 logs, and 135,405 RPC calls since the 2,720,000-block historical union. These exploratory scans add no holdout cases or labels. See the [continuation report](pre-london-residual-continuation-20261101-seed11.md), [aggregate v8](../data/manifests/rpc-prelondon-residual-candidate-screen-20261101-v8.json), and [coverage union](../data/manifests/rpc-prelondon-window-union-20261101-post-90k.json.gz). The 385-primary, 291-external, 169-effective-comparator, and two-reviewer gates remain unmet; Phase 4 remains **NO-GO**.
+
 ## Current result
 
 Two additional pre-London feasibility cases have completed scope, full-block replay, proof-backed parent reserve verification, victim-boundary balance reconciliation, and the pool-event comparison. The original replay was matched before each removal branch ran.

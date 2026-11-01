@@ -586,3 +586,41 @@ The checkpointed public Blockscout collector completed all 464 accounts: 1,634 p
 ## Residual pre-London component screen - 2026-11-01
 
 Six additional checkpointed random-block scans sampled 30,000 distinct pre-London positions and collected 3,745 canonical-pair Swap logs. The first two yielded 688 raw structural rows, but all rows joined into one component on pool `0x811beed0119b4afce20d2583eb608c6f7af1954f`. The component touches a pilot signer; the second batch also overlaps the first batch and earlier holdout identities. It was fully excluded before scope-gating. Four subsequent scans used a 30-pool exploratory exclusion union and emitted zero rows. No scope, original replay, or counterfactual ran. The updated coverage union is 2,750,000/2,964,165 blocks, with 214,165 remaining; the scanner/registry snapshots are mixed, so this is interval coverage accounting rather than a frozen-registry census. See the [screening report](pre-london-residual-screening-20261101.md), [machine-readable aggregate](../data/manifests/rpc-prelondon-residual-candidate-screen-20261101-v2.json), and [compressed coverage union](../data/manifests/rpc-prelondon-window-union-20261101-final.json.gz). Holdout/comparator denominators and human labels are unchanged; 385-primary, 291-external, 169-effective-comparator, and two-reviewer gates remain unmet. Phase 4 remains **NO-GO**.
+
+
+## Pre-London residual scan continuation ? seeds 20261203?20261206
+
+Four additional checkpointed scans sampled 40,000 disjoint single-block windows, collecting 507 canonical-pair `Swap` logs with 45,489 read-only RPC calls (one retry). All four used the 30-pool exploratory exclusion union and `--no-scope`; each produced zero structural rows. Scope, original replay, and counterfactual did not run. The cumulative ten-run residual aggregate records 70,000 sampled positions, 4,252 logs, and 80,890 RPC calls since the 2,720,000-block historical union. Coverage is 2,790,000/2,964,165, leaving 174,165 positions in 84,571 intervals. No holdout cases or labels were added; this is not a prevalence estimate. See the [extension report](pre-london-residual-extension-20261101.md), [aggregate v3](../data/manifests/rpc-prelondon-residual-candidate-screen-20261101-v3.json), and [compressed union](../data/manifests/rpc-prelondon-window-union-20261101-post-40k.json.gz). The reviewer and sample targets remain unmet; Phase 4 remains **NO-GO**.
+
+
+## Independent-source audit - SandWatch dataset lead (2026-11-01)
+
+A new source lead advertises Ethereum on-chain and mempool sandwich datasets, but the linked OneDrive data was inaccessible and the Google Drive folder returned a sign-in page without a public listing. The README provides no immutable dataset version, checksums, block range, or data license; it notes benchmark data derived from EigenPhi. No rows were imported or counted. Independence, pre-Merge compatibility, case hashes, and original replay eligibility remain unverified. See the [source audit](sandwatch-dataset-source-audit-20261101.md) and [upstream repository](https://github.com/fduwch/SandWatch).
+
+
+## Independent-source audit - Geth detector data DOI (2026-11-01)
+
+A second public lead points to historical sandwich detector outputs in Harvard Dataverse. The paper reports a November 2023 evaluation over blocks 18,500,000-18,720,000 and comparison against EigenPhi; the public Dataverse API currently lists no released versions/files. Its stated era is outside this pre-London cohort and its labels are provider-comparison dependent. Nothing was imported. See the [source audit](ethereum-detection-dataverse-source-audit-20261101.md), [publisher article](https://link.springer.com/article/10.1007/s10791-024-09445-6), and [Dataverse DOI](https://doi.org/10.7910/DVN/QIPU8D).
+
+
+## Pre-London residual scan continuation - seeds 20261207-20261208
+
+Two further checkpointed scans sampled 20,000 disjoint blocks and collected 249 canonical-pair `Swap` logs using 21,952 RPC calls (one transient retry). Both used the 30-pool exploratory exclusion and `--no-scope`; both yielded zero structural rows. No scope/replay/counterfactual ran. The cumulative union covers 2,810,000/2,964,165 positions with 154,165 remaining in 83,785 intervals; the 12-run aggregate records 90,000 sampled positions, 4,501 logs, and 102,842 RPC calls since the 2,720,000-block historical union. The 80,000 pool-filtered follow-up positions are not a prevalence sample. No holdout case or human label was added. See the [continuation report](pre-london-residual-continuation-20261101-seeds07-08.md), [aggregate v5](../data/manifests/rpc-prelondon-residual-candidate-screen-20261101-v5.json), [compressed union](../data/manifests/rpc-prelondon-window-union-20261101-post-60k.json.gz), and [source-access manifest](../data/research/candidate-sources/candidate-source-access-audit-20261101.json).
+
+
+## Independent-source audit - Flashbots Dune schema lead (2026-11-01)
+
+The archived Dune documentation describes sandwich and sandwiched-swap tables containing block and transaction hashes, but identifies the Flashbots `mev-inspect-py` engine as their source. No frozen query result, coverage, or checksums are published in that documentation; no Dune query result was acquired here and no DUNE_API_KEY is configured. This is a possible nomination source, not independent ground truth or a holdout. No rows were imported. See the [source audit](flashbots-dune-sandwich-source-audit-20261101.md) and [checksum-pinned access manifest](../data/research/candidate-sources/candidate-source-access-audit-20261101.json).
+
+
+## Pre-London residual scan continuation - seed 20261209
+
+The checkpointed scan completed 10,000 disjoint one-block windows, collected 137 canonical-pair `Swap` logs, and used 10,826 RPC calls without retries. It emitted zero candidates, so scope/original replay/counterfactual did not run. The cumulative 13-run union covers 2,820,000/2,964,165 positions, leaving 144,165 across 82,583 intervals; the aggregate records 100,000 sampled positions, 4,638 logs, and 113,668 RPC calls since the 2,720,000-block historical union. The eleven later pool-filtered scans are exploratory, not a prevalence sample. No case or human label was added. See the [continuation report](pre-london-residual-continuation-20261101-seed09.md), [aggregate v6](../data/manifests/rpc-prelondon-residual-candidate-screen-20261101-v6.json), and [compressed union](../data/manifests/rpc-prelondon-window-union-20261101-post-70k.json.gz).
+
+## Pre-London residual scan continuation - seed 20261210
+
+The checkpointed scan completed 10,000 disjoint one-block windows, collected 110 canonical-pair `Swap` logs, and used 10,846 RPC calls without retries. It emitted zero candidates, so scope/original replay/counterfactual did not run. The cumulative 14-run union covers 2,830,000/2,964,165 positions, leaving 134,165 across 80,796 intervals; the aggregate records 110,000 sampled positions, 4,748 logs, and 124,514 RPC calls since the 2,720,000-block historical union. The twelve later pool-filtered scans are exploratory, not a prevalence sample. No independent case or human label was added. See the [continuation report](pre-london-residual-continuation-20261101-seed10.md), [aggregate v7](../data/manifests/rpc-prelondon-residual-candidate-screen-20261101-v7.json), and [compressed union](../data/manifests/rpc-prelondon-window-union-20261101-post-80k.json.gz).
+
+## Pre-London residual scan continuation - seed 20261211
+
+The checkpointed scan completed 10,000 disjoint one-block windows, collected 131 canonical-pair `Swap` logs, and used 10,891 RPC calls with one retry. It emitted zero candidates, so scope/original replay/counterfactual did not run. The cumulative 15-run union covers 2,840,000/2,964,165 positions, leaving 124,165 across 78,378 intervals; the aggregate records 120,000 sampled positions, 4,879 logs, and 135,405 RPC calls since the 2,720,000-block historical union. The thirteen later pool-filtered scans are exploratory, not a prevalence sample. No independent case or human label was added. See the [continuation report](pre-london-residual-continuation-20261101-seed11.md), [aggregate v8](../data/manifests/rpc-prelondon-residual-candidate-screen-20261101-v8.json), and [compressed union](../data/manifests/rpc-prelondon-window-union-20261101-post-90k.json.gz).
