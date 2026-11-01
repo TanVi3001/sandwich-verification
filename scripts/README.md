@@ -339,6 +339,17 @@ output records each manifest checksum and the excluded hash count. Exclusion is
 by transaction hash only. Block, signer, pool, and transaction-component
 leakage still needs a separate audit after resolution and full-block screening.
 
+When Blockscout leaves sampled hashes unresolved, `retry_arbinet_lookup_failures.py`
+retries only those hashes through a read-only Ethereum RPC and writes a
+checksum-linked fallback manifest. Merge successful lookups only after
+verifying the source sample digest; then apply the full-block, overlap, and
+scope gates as separate stages.
+
+```powershell
+uv run python scripts/retry_arbinet_lookup_failures.py data/manifests/<sample>.json --rpc-url https://ethereum.publicnode.com --out data/manifests/<sample>-rpc-fallback.json
+uv run python scripts/merge_arbinet_lookup_fallback.py data/manifests/<sample>.json --fallback-manifest data/manifests/<sample>-rpc-fallback.json --out data/manifests/<sample>-complete.json
+```
+
 ```powershell
 uv run python scripts/audit_arbinet_tensor_dataset.py data/raw/external-arbinet-test_dataset.pt --sample-positive 1000 --workers 12 --seed arbinet-paris-probe-v3 --exclude-sample-manifest data/manifests/arbinet-training-positive-sample500-20261102.json --lookup-source rpc --rpc-url https://ethereum.publicnode.com --out data/manifests/arbinet-training-positive-sample1000-v3-20261102.json
 ```
@@ -349,6 +360,21 @@ screens before enriching leads:
 ```powershell
 uv run python scripts/filter_arbinet_screen_block_overlap.py data/manifests/<new-screen>.json --exclude-block-screen data/manifests/arbinet-training-positive-sample500-block-screen-20261102.json --out data/manifests/<new-screen>-block-independent.json
 ```
+
+For an already pinned historical block/account, `probe_parent_eip1186.py`
+fetches an EIP-1186 proof and code at the parent block, checks the header
+context, verifies the account/storage proof against the supplied parent state
+root, and verifies the code bytes against the proven runtime hash. It writes a
+reusable witness under ignored `data/raw/` and a checksum manifest under
+`data/manifests/`. Use a new output directory and case ID for every probe:
+
+```powershell
+uv run python scripts/probe_parent_eip1186.py --block-number <parent-number> --block-hash <parent-hash> --parent-state-root <parent-root> --address <account> --expected-code-hash <runtime-hash> --slot 8 --header-context pre-merge --case-id <case-id> --out-dir data/raw/<case-id>-proof
+```
+
+Successful probes establish only that the selected endpoint supplied that
+specific account/slot proof. They do not replace complete replay witness
+acquisition or original-replay validation. See the [bounded endpoint audit](../docs/archive-proof-endpoint-audit-2026-11-02.md).
 
 ## Audit the versioned GasTrace Figshare artifact
 

@@ -1,0 +1,32 @@
+{
+  "address": "0xd34d4916440dba56a5719af981e646d69c9cec0d",
+  "block_hash": "0xb34a98a539236e73c6a12c4d67285caa186fdadb16da9d97502e5528fb67603a",
+  "block_number": 15561274,
+  "case_id": "arbinet-paris-v5-state-pool",
+  "chain_id": 1,
+  "code_bytes_verified": true,
+  "expected_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+  "header_checks": [
+    "block hash",
+    "block number",
+    "parent state root",
+    "zero difficulty",
+    "zero nonce",
+    "empty ommers hash",
+    "extraData <= 32 bytes"
+  ],
+  "observed_at_utc": "2026-11-01T23:07:35.180372+00:00",
+  "parent_state_root": "0xee2f21f005741a4fd3692a78be48217536670b78f3e078508c8e6c5626914572",
+  "proof_verified": true,
+  "proof_verifier": "sandwich_verification.replay.witness.Witness.proof; HexaryTrie against supplied parent state root",
+  "rpc_calls": 5,
+  "rpc_endpoint": "https://eth-mainnet.g.alchemy.com/public",
+  "schema_version": "historical-eip1186-proof-probe-v1",
+  "secret_in_endpoint": false,
+  "verified_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+  "verified_storage_slots": [
+    8
+  ],
+  "witness_artifact": "data/raw/arbinet-paris-v5-state-pool-proof/witness.json",
+  "witness_sha256": "b8d56cb1c739d8c4a6493e61e9bff854913d6f7b17fc890a4fc5393e03068351"
+}

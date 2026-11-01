@@ -1,0 +1,30 @@
+{
+  "address": "0x231b7589426ffe1b75405526fc32ac09d44364c4",
+  "block_hash": "0x7b0bd8754370eb8443155d8990a52d0b75ab6e19f94dcd76fe7fdc15501793c5",
+  "block_number": 12584665,
+  "case_id": "rpc12584666-alchemy-public",
+  "chain_id": 1,
+  "code_bytes_verified": true,
+  "expected_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+  "header_checks": [
+    "block hash",
+    "block number",
+    "parent state root",
+    "pre-Merge block-height bound"
+  ],
+  "header_context": "pre-merge",
+  "observed_at_utc": "2026-11-01T23:09:21.288496+00:00",
+  "parent_state_root": "0xeeba3623575f39d2bb6842fc0861b2854bb930de984d4177af1814f2fff7cf0f",
+  "proof_verified": true,
+  "proof_verifier": "sandwich_verification.replay.witness.Witness.proof; HexaryTrie against supplied parent state root",
+  "rpc_calls": 5,
+  "rpc_endpoint": "https://eth-mainnet.g.alchemy.com/public",
+  "schema_version": "historical-eip1186-proof-probe-v1",
+  "secret_in_endpoint": false,
+  "verified_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+  "verified_storage_slots": [
+    8
+  ],
+  "witness_artifact": "data/raw/rpc12584666-alchemy-public-proof/witness.json",
+  "witness_sha256": "20abf47d1ef33a88ac73cac50d6f84b8a73c0e5d97e95467b4b71b6d17ab4eec"
+}
