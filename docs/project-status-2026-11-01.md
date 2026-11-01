@@ -1,5 +1,9 @@
 # Project status - 2026-11-01
 
+# Superseded status snapshot
+
+This is a historical point-in-time report. For current project status, use [project-status-2026-11-02.md](project-status-2026-11-02.md). The 2026-11-02 audit also clarifies that the final pre-London seed scans used token registry .3, whereas registry .4 is current; aggregate block-position coverage therefore does not represent a same-version current-registry census.
+
 The latest A Flashbot feasibility continuation is consolidated in the [two-case summary](aflashbot-feasibility-summary-2026-11-01.md) and its [machine-readable manifest](../data/manifests/aflashbot-feasibility-summary-20261101.json). It adds zero holdout or confirmatory cases; human labels remain pending.
 
 A bounded follow-up of additional public dataset leads found no admissible candidate pool. The [source-screen note](independent-candidate-source-review-continuation-2026-11-01.md) records access, provenance, and backend-compatibility limits; it is not an exhaustive claim that no source exists.

@@ -1,5 +1,10 @@
 # Tiến độ có bằng chứng — 28/10/2026
 ## Phase 2 — baseline và pilot: DONE (phạm vi pilot và tái lập baseline liên quan)
+
+## Current status snapshot (2026-11-02)
+
+The current canonical status is [project-status-2026-11-02.md](project-status-2026-11-02.md). The proof-backed pool-event inventory covers 20 exploratory pairs (17 exact, 3 nonzero, one material, two direction disagreements) and validates all 143 recorded input digests; none is confirmatory. The latest source audits add no eligible holdout case. The pre-London residual coverage union combines registry snapshots: seeds15–24 used registry .3 (29 tokens), while current registry .4 has 38. Treat the aggregate as mixed-snapshot position coverage, not a current-registry census. Two independent human reviewers and the frozen sample targets remain pending.
+
 ## ArbiNet source audit (2026-11-02): PARTIAL
 
 The pinned external detector dataset was restricted-parsed and a seeded 500-positive sample resolved 500/500 across 489 full blocks. It yielded 439 position-only Router02 leads. Receipt/route enrichment covered a deterministic 32-lead subset: no shared V2 Swap pair, 29 one-hop and 3 two-hop routes, and no fully reviewed token path. The remaining 407 leads were not receipt-enriched; this source contributes zero holdout cases. Its blocks are post-Merge Paris era, which the current historical backend rejects; no replay or counterfactual ran. See [ArbiNet source audit](arbinet-candidate-source-audit-2026-11-02.md). Human double-blind labels remain pending.
