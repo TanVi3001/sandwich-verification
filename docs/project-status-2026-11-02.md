@@ -67,3 +67,7 @@ The additional [LiFi/Relay gist and Bitquery screen](mev-gist-bitquery-source-sc
 ## HOUSTON incident-index source audit - 2026-11-02
 
 Pinned and parsed the public HOUSTON incident PDF: 115 attack hashes, 41 in the pre-Merge interval and 19 in the pre-London interval. The source lists one DeFi exploit transaction per incident, not sandwich front/victim/back roles; these hashes also fall in previously reviewed block windows. It adds no block-disjoint holdout, scope pass, or replay. See the [audit](houston-defi-incidents-source-audit-2026-11-02.md) and [manifest](../data/manifests/houston-defi-incidents-source-audit-20261102.json).
+
+## Additional public-data endpoint and schema screen - 2026-11-02
+
+Rechecked FairOnChain's advertised V2 CSV endpoints; both returned HTTP 404 despite the public/no-auth claim. A separate GitHub repository's sampled V2 pool files are balance snapshots every 100 blocks, not swap rows; its Box event archive documents Uniswap V3 only. SandWatch links public artifacts, but its documented Jan–May 2024 real-world sample is post-Merge and the benchmark period/hash export was not verified. These sources add zero candidate rows or cases. See [follow-up source audit](candidate-source-screen-followup-2026-11-02.md) and [manifest](../data/manifests/candidate-source-screen-followup-20261102.json).

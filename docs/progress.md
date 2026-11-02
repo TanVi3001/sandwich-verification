@@ -862,3 +862,7 @@ The LiFi/Relay gist claims 9,010 transaction rows but publishes only its Markdow
 ## HOUSTON source audit (2026-11-02)
 
 Pinned and parsed the public HOUSTON incident-index PDF: 115 attack hashes, 41 in the pre-Merge study interval and 19 in the pre-London interval. The index has one exploit transaction per incident and no sandwich roles; all listed pre-Merge blocks overlap previously reviewed windows. It adds zero scope/replay/counterfactual or holdout cases. See [audit report](houston-defi-incidents-source-audit-2026-11-02.md) and [machine manifest](../data/manifests/houston-defi-incidents-source-audit-20261102.json).
+
+## Public Uniswap V2 data leads — 2026-11-02
+
+Audited FairOnChain's advertised public CSV endpoints, two files returned by `bhemen/uniswap-data`, and SandWatch's linked dataset shares. FairOnChain's two V2 URLs returned 404; the GitHub V2 files are 100-block balance snapshots without transaction identifiers and its Box event logs are V3; SandWatch's documented Jan–May 2024 sample is post-Merge while its benchmark frame remains unverified. Verified both downloaded snapshot files against GitHub blob metadata, then removed them because they cannot provide transaction candidates. Added no cases, replays, holdout rows, or labels. See [source report](candidate-source-screen-followup-2026-11-02.md) and [manifest](../data/manifests/candidate-source-screen-followup-20261102.json).

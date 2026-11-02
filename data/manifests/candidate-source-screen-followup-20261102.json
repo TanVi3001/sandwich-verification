@@ -1,0 +1,79 @@
+{
+  "schema_version": "candidate-source-screen-followup-v1",
+  "reviewed_at": "2026-11-02",
+  "frozen_cohort": {
+    "chain": "Ethereum mainnet",
+    "protocol": "canonical Uniswap V2",
+    "first_factory_block": 10000835,
+    "last_block_exclusive": 12965000,
+    "backend": "pre-London EVM"
+  },
+  "sources": [
+    {
+      "name": "FairOnChain Open Prices Ethereum",
+      "project_page": "https://fair.deepmining.ch/ethereum",
+      "repository": "https://github.com/DeepMining-Lab/Open_Price_Infra",
+      "advertised_v2_pools": [
+        "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852"
+      ],
+      "advertised_fields": ["transaction_hash", "block_number", "pool_address", "log_index"],
+      "claims_public_no_auth": true,
+      "direct_csv_results": {
+        "https://files.deepmining.ch/files/ethereum/prices/weth_usdc_uniswap_v2_03.csv": 404,
+        "https://files.deepmining.ch/files/ethereum/prices/weth_usdt_uniswap_v2_03.csv": 404
+      },
+      "repository_data_payload_present": false,
+      "disposition": "NOT_DOWNLOADABLE_AT_AUDIT_TIME",
+      "rows_imported": 0
+    },
+    {
+      "name": "bhemen/uniswap-data",
+      "repository": "https://github.com/bhemen/uniswap-data",
+      "commit": "1d65cedf7d7584a984f446f4afe90cd40a895464",
+      "license_declared": false,
+      "v2_pool_snapshots": [
+        {
+          "filename": "v2-0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc-USDC-WETH.csv",
+          "bytes": 20426055,
+          "git_blob_sha1": "91ede60f369add6ff640db24663ee51a04c64d15",
+          "sha256": "26db5e19c9d23c22302f0d46f8c7afd9257ee697d7932d8c47c1284a4f11b898"
+        },
+        {
+          "filename": "v2-0x0d4a11d5eeaac28ec3f61d100daf4d40471f1852-WETH-USDT.csv",
+          "bytes": 20256535,
+          "git_blob_sha1": "365ed5a59be5b6145ffbdf44633847ed89cb2f44",
+          "sha256": "0edae0482673aa00a80a79dfae64c167231641f1f6277f64ff6653a3c7e17d64"
+        }
+      ],
+      "snapshot_frequency_blocks": 100,
+      "has_transaction_hash": false,
+      "has_transaction_index": false,
+      "box_event_logs_protocol": "Uniswap V3",
+      "disposition": "EXCLUDED_NO_V2_SWAP_OR_TRANSACTION_ROWS",
+      "raw_payload_retained": false,
+      "rows_imported": 0
+    },
+    {
+      "name": "SandWatch public dataset links",
+      "repository": "https://github.com/fduwch/SandWatch",
+      "primary_data_share": "https://1drv.ms/f/c/cdc0f83bf736d892/Er8gDXKbH7NMhO0HN_FTqOgBIDN4kyWxiVZItxCHMIdj-w",
+      "backup_data_share": "https://drive.google.com/drive/folders/1uj2pM5KwT7Fqls_xPDB73apkvnMR7J-W?usp=sharing",
+      "paper_real_world_collection_period": "2024-01 through 2024-05",
+      "real_world_period_post_merge": true,
+      "benchmark_period_verified": false,
+      "hash_level_export_verified": false,
+      "disposition": "NOT_ADMITTED_TO_PRE_LONDON_COHORT",
+      "rows_imported": 0
+    }
+  ],
+  "aggregate": {
+    "candidate_rows_added": 0,
+    "leakage_checks_run": 0,
+    "scope_cases_added": 0,
+    "original_replays_added": 0,
+    "counterfactuals_added": 0,
+    "holdout_rows_added": 0,
+    "human_labels_added": 0
+  }
+}
