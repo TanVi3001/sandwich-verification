@@ -152,7 +152,7 @@ The scope and comparison boundaries for these works are documented in the [bound
 
 ## Artifact map
 
-- [Project status and open gates](project-status-2026-11-01.md)
+- [Project status and open gates](project-status-2026-11-02.md)
 - [Phase 2/3 research-gap decision](research-gap-decision-2026-10.md)
 - [Major-venue literature review](phase3-major-venues-review-20261029.md)
 - [Pilot replay report](pilot-batch-20261028T120700493441Z.md)
@@ -179,5 +179,8 @@ The scope and comparison boundaries for these works are documented in the [bound
 - [Rolling in the Shadows shard 4 exploratory replay, economics, and comparator](rolling-shadows-shard4-replay-20261101.md)
 - [MA Thesis dataset repository access audit](ma-thesis-dataset-repository-access-audit-2026-11-01.md)
 - [ZeroMEV public API historical-source audit](zeromev-public-api-access-audit-2026-11-02.md)
+- [Additional public Uniswap V2 source screen](candidate-source-screen-followup-2026-11-02.md)
 
 The public HOUSTON DeFi incident index contains 115 exploit transaction hashes; 41 fall in the pre-Merge interval and 19 in the pre-London interval. It records an incident attack transaction, not sandwich front/victim/back roles, and the listed blocks overlap the already reviewed scan frame. It therefore adds no block-disjoint holdout and was not forced through the victim scope gate. See the [source audit](houston-defi-incidents-source-audit-2026-11-02.md) and [manifest](../data/manifests/houston-defi-incidents-source-audit-20261102.json).
+
+A follow-up checked three additional public data leads. The FairOnChain page advertises downloadable Uniswap V2 swap CSVs, but both linked files returned HTTP 404. The pinned `bhemen/uniswap-data` repository contains sampled V2 pool-balance snapshots, not transaction-level swap rows; its separate Box event archive is Uniswap V3. SandWatch links to data folders, but its reported Jan–May 2024 operational sample is post-Merge and the benchmark's hash-level sample frame was not verified. These sources add no candidate rows or replay evidence. See the [source-screen report](candidate-source-screen-followup-2026-11-02.md) and [machine manifest](../data/manifests/candidate-source-screen-followup-20261102.json).
