@@ -61,3 +61,5 @@ The 2025 MIP comparative-MEV article reports 66,125 sandwich detections for May 
 ## Protected-order-flow paper and artifact review - 2026-11-02
 
 Reviewed [*No Place to Hide*](no-place-to-hide-source-audit-2026-11-02.md) and its pinned public pipeline. This materially expands adjacent-work coverage, especially for public-mempool sandwich measurements, but its 2023–2026 collection is post-Merge and its public repo has code rather than a released Ethereum case table. It adds zero cases to the frozen cohort. Primary/external holdout counts and the separate-reviewer labeling gate are unchanged.
+
+The additional [LiFi/Relay gist and Bitquery screen](mev-gist-bitquery-source-screen-2026-11-02.md) also adds zero cases: the gist lacks the CSVs it names and uses EigenPhi-derived flags, while the full-history Bitquery product is commercially priced and was not acquired.

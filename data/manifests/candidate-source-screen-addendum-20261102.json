@@ -67,6 +67,26 @@
       "post_merge": true,
       "data_downloaded": false,
       "disposition": "RELATED_WORK_AND_REPRODUCIBLE_PIPELINE_ONLY_POST_MERGE_NO_RELEASED_CASE_EXPORT"
+    },
+    {
+      "name": "MEV Leakage Analysis: LiFi vs Relay on Ethereum L1",
+      "url": "https://gist.github.com/vaibhavchellani/356395b7d441c6dbb6e4bf63cb996ddd",
+      "reported_source_rows": 9010,
+      "named_csv_files_in_gist": 3,
+      "files_actually_present": ["mev.md"],
+      "provider_labels": "EigenPhi GCS lookup",
+      "sample_period_disclosed": false,
+      "data_downloaded": false,
+      "disposition": "EXCLUDED_NO_SOURCE_ROWS_OR_REPRODUCIBLE_SAMPLE_FRAME_PROVIDER_LABELS"
+    },
+    {
+      "name": "Bitquery Ethereum historical Parquet",
+      "url": "https://www.bitquery.io/datastore/datasets/ethereum",
+      "full_history_listed_price_usd": 36000,
+      "recent_free_sample_only": true,
+      "data_downloaded": false,
+      "purchase_or_request_made": false,
+      "disposition": "NOT_ACQUIRED_COMMERCIAL_FULL_HISTORY_DATASET"
     }
   ],
   "counts_added": {
