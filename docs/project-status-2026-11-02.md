@@ -13,6 +13,10 @@ This is the current evidence-based status snapshot. It supersedes the 2026-11-01
 | Pool-event comparison | **EXPLORATORY ONLY** | The 2026-11-02 inventory validates 20 proof-backed paired comparisons and all 143 recorded input digests. Results: 17 exact matches, 3 nonzero differences, 1 material difference at the registered 100 bps threshold, 2 effect-direction disagreements, and 0 `amountOutMin` status disagreements. All 20 are excluded from confirmatory inference. Three other cases have standalone parent proofs but no comparable paired victim output. |
 | Human double-blind labels | **PENDING** | No completed independent labels or distinct reviewer identities are available. Two separate reviewers are required; none have been inferred or substituted. No agreement, precision/recall, adjudicated labels, or population nonce-dependency estimate can be reported. |
 
+## Literature update
+
+The review now explicitly includes Patrick Züst's 2021 ETH Zürich thesis, which reports a year-long, overlapping-period sandwich analysis with 480,276 same-block front/back pairs. This rules out broad novelty claims about large-scale sandwich detection or economics. Its linked thesis material did not yield a versioned row-level case export or scan-code repository, so it adds no replay candidate. The only plausible gap remains a narrower, still unproven measurement-validity comparison. See the [source audit](zust-2021-sandwich-study-audit-2026-11-02.md), [related work](related-work.md), and [manifest](../data/manifests/zust-2021-sandwich-study-audit-20261102.json).
+
 ## Candidate acquisition and replay
 
 - **Pre-London residual discovery:** seeds 15–24 screened 94,165 remaining positions and recorded 11,552 nominations, 14 role-identity mismatches, and 45/45 components tainted by prior identities. Zero cases were selected for scope; therefore this batch adds no original replay or counterfactual.

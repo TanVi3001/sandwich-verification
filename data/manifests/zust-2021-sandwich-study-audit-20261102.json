@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "audit_id": "zust-2021-sandwich-study-audit-20261102",
+  "reviewed_at_utc": "2026-11-02",
+  "source": {
+    "title": "Analyzing and Preventing Sandwich Attacks in Ethereum",
+    "author": "Patrick Züst",
+    "year": 2021,
+    "type": "ETH Zurich bachelor's thesis",
+    "url": "https://pub.tik.ee.ethz.ch/students/2021-FS/BA-2021-07.pdf",
+    "sha256": null,
+    "sha256_note": "The PDF was reviewed through the official publisher URL; a local copy was not retained for checksum recording."
+  },
+  "reported_study": {
+    "start_block": 9976964,
+    "start_date": "2020-05-01",
+    "end_block": 12344944,
+    "end_date": "2021-04-30",
+    "blocks_scanned": 2367980,
+    "reported_attack_count": 480276,
+    "victim_required_for_primary_pair_detection": false,
+    "pair_rule": "same-block, ordered, distinct front/back transactions; same pool; opposite directions; back input equals front output"
+  },
+  "candidate_artifact_audit": {
+    "row_level_hash_export_linked_in_thesis": false,
+    "versioned_scan_code_linked_in_thesis": false,
+    "candidate_rows_imported": 0,
+    "scope_gate_run": false,
+    "original_replay_run": false,
+    "disposition": "NO_CANDIDATE_ARTIFACT_LOCATED_IN_BOUNDED_REVIEW",
+    "absence_claim_is_exhaustive": false
+  },
+  "comparison": {
+    "historical_period_overlaps_project_pre_london_cohort": true,
+    "same_remove_suspects_intervention": false,
+    "same_full_evm_victim_horizon_estimand": false,
+    "supports_novelty_claim": false,
+    "phase3": "NO-GO",
+    "phase4": "NO-GO"
+  },
+  "report": "docs/zust-2021-sandwich-study-audit-2026-11-02.md"
+}
