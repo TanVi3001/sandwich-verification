@@ -356,3 +356,7 @@ Pinned the public API schema and checked the documented historical endpoints. Th
 ## A Flashbot victim-boundary balance audit — 2026-11-02
 
 Saved original and removal branches for the API3 and StarLink feasibility cases were replayed offline through the victim. Both now have complete balance observations: token input/output, replayed logs, native value and gas, and `amountOutMin` reconcile on both branches. API3 output changes by −0.051058219198783972 API3; StarLink output changes by +2,485,560,745.943725879672464970 STARLINK while victim gas rises by 0.001031184 ETH. StarLink fails signer independence; API3 passes only a bounded local identity audit. Neither enters the holdout; no common-numeraire loss/profit claim is made. See the [report](docs/aflashbot-victim-boundary-economics-2026-11-02.md) and [machine summary](data/manifests/aflashbot-victim-boundary-economics-20261102.json).
+
+## MIP 2025 comparative-MEV dataset source audit — 2026-11-02
+
+The paper reports 66,125 sandwich detections from a May 2024 Ethereum window, but its cited modified-MEV-Inspect repository now returns 404 and no row-level dataset export was located. The window is post-Merge and labels are detector-derived, so this source adds no cases to the frozen pre-London cohort. See the [source audit](docs/mip-2025-sandwich-source-audit-2026-11-02.md) and [manifest](data/manifests/mip-2025-source-audit-20261102.json).

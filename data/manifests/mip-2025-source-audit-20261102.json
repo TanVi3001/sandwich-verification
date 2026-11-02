@@ -1,0 +1,60 @@
+{
+  "schema_version": "external-candidate-source-audit-v1",
+  "observed_at_utc": "2026-11-02",
+  "source_name": "Cherkas and Batiuk 2025 comparative MEV dataset",
+  "paper_title": "Methodology for Comparative Analysis of Maximal Extractable Value (MEV) in Decentralized Exchange Protocols",
+  "paper_doi": "10.23939/ujit2025.01.108",
+  "paper_url": "https://doi.org/10.23939/ujit2025.01.108",
+  "publisher_pdf": "https://science.lpnu.ua/sites/default/files/journal-paper/2025/jun/39610/12108-116_0.pdf",
+  "reported_data_window_utc": [
+    "2024-05-13",
+    "2024-05-19"
+  ],
+  "reported_counts": {
+    "blocks": 50041,
+    "swap_method_calls": 1707482,
+    "classified_transaction_traces": 46762510,
+    "sandwich_detections": 66125,
+    "arbitrages": 17954,
+    "liquidations": 96,
+    "dex_count": 35
+  },
+  "collection_method": "RPC block/trace/receipt collection, ABI method classification, pattern matching using modified MEV Inspect Py",
+  "label_independence": "DETECTOR_DERIVED_NOT_INDEPENDENT_HUMAN_LABELS",
+  "cited_code_repository": "https://github.com/ncherkas/mev-inspect-py",
+  "repository_checks": [
+    {
+      "method": "browser",
+      "result": "HTTP_404_NOT_FOUND"
+    },
+    {
+      "method": "GitHub REST repository lookup",
+      "result": "HTTP_404_NOT_FOUND"
+    },
+    {
+      "method": "git ls-remote",
+      "result": "REPOSITORY_NOT_FOUND"
+    }
+  ],
+  "pinned_code_commit": null,
+  "row_level_sandwich_export_linked": false,
+  "immutable_dataset_release_linked": false,
+  "data_license_identified": false,
+  "cohort_status": "POST_MERGE_OUTSIDE_FROZEN_PRE_LONDON_COHORT",
+  "admission_status": "NOT_ELIGIBLE",
+  "admission_reasons": [
+    "Published data window is May 2024, after Ethereum Merge and outside the current frozen pre-London replay cohort.",
+    "No reproducible row-level candidate export or immutable dataset release was located in the paper or cited repository.",
+    "Reported sandwich roles are detector-derived, not independent adjudicated labels."
+  ],
+  "transaction_hash_count": 0,
+  "candidate_count": 0,
+  "scope_result_count": 0,
+  "original_replay_count": 0,
+  "counterfactual_count": 0,
+  "comparator_count": 0,
+  "holdout_case_count": 0,
+  "human_label_count": 0,
+  "external_access_request_sent": false,
+  "audit_report": "docs/mip-2025-sandwich-source-audit-2026-11-02.md"
+}

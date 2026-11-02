@@ -51,3 +51,7 @@ These source-specific results are not interchangeable with a random holdout. Det
 ## Latest replay-economics update - 2026-11-02
 
 API3 and StarLink feasibility cases were replayed offline through the victim with saved witnesses. Both branches for both cases have complete input/output/gas balance reconciliation and clear `amountOutMin`. This adds no independent holdout case: API3 has only a bounded local identity pass and StarLink fails signer independence. No common-numeraire loss/profit estimate is supported. See the [report](aflashbot-victim-boundary-economics-2026-11-02.md) and [manifest](../data/manifests/aflashbot-victim-boundary-economics-20261102.json).
+
+## Additional candidate-source review - 2026-11-02
+
+The 2025 MIP comparative-MEV article reports 66,125 sandwich detections for May 2024. Its cited modified MEV-Inspect repository could not be retrieved (browser/API/git checks returned not found), and no row-level export or immutable dataset release was located. The dataset is post-Merge and its labels are detector-derived, so it adds zero cases to the frozen pre-London cohort. See the [audit](mip-2025-sandwich-source-audit-2026-11-02.md) and [manifest](../data/manifests/mip-2025-source-audit-20261102.json).
