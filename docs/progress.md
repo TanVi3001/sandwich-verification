@@ -7,6 +7,10 @@ The current canonical status is [project-status-2026-11-02.md](project-status-20
 
 The seeds15–24 raw Swap logs were reprocessed against registry .4. On the same 94,165 positions, nominations rose from 11,552 to 11,613; all previous candidate IDs remained and 61 new candidates use seven tokens added in .4. These rows are from previously inspected windows, so the leakage gate excluded all 61 before scope. No original replay or counterfactual ran. See [rescreen report](token-registry-rescreen-seeds15-24-2026-11-02.md) and [comparison manifest](../data/manifests/token-registry-rescreen-seeds15-24-20261102.json).
 
+## Additional EigenPhi-dependent source audit (2026-11-02)
+
+The 2026 revision of *The Marginal Effects of Ethereum Network MEV Transaction Reordering* attributes its sandwich rows to EigenPhi, but links no public row-level hash export or code. The reported period is post-Merge. No authenticated provider access or download was used; the source adds zero cases. See the [source audit](marginal-effects-mev-source-audit-2026-11-02.md) and [manifest](../data/manifests/marginal-effects-mev-source-audit-20261102.json).
+
 ## ArbiNet source audit (2026-11-02): PARTIAL
 
 The pinned external detector dataset was restricted-parsed and a seeded 500-positive sample resolved 500/500 across 489 full blocks. It yielded 439 position-only Router02 leads. Receipt/route enrichment covered a deterministic 32-lead subset: no shared V2 Swap pair, 29 one-hop and 3 two-hop routes, and no fully reviewed token path. The remaining 407 leads were not receipt-enriched; this source contributes zero holdout cases. Its blocks are post-Merge Paris era, which the current historical backend rejects; no replay or counterfactual ran. See [ArbiNet source audit](arbinet-candidate-source-audit-2026-11-02.md). Human double-blind labels remain pending.

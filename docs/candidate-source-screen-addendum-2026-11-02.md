@@ -8,8 +8,11 @@
 | [MEV attack detector demo](https://github.com/soundesk/mev-attack-detector) | Public generated CSV and label files, described by the repository as synthetic. The README gives blocks 18,908,945–19,564,022 (Jan–Mar 2024). | Synthetic rows, post-Merge blocks, and no real transaction evidence; unsuitable for acquisition or replay. | `EXCLUDED_SYNTHETIC_POST_MERGE` |
 | [BSC sandwiches dashboard](https://dune.com/blockspace_forensics_consortium/bsc-sandwiches-attacker-details) | Public dashboard listing BNB Smart Chain sandwich details. | Wrong chain for the frozen Ethereum mainnet cohort and current backend. | `EXCLUDED_WRONG_CHAIN` |
 | [Solana protected-order-flow sandwich dataset](https://huggingface.co/datasets/Lioba/solana_sandwich_attack_dataset) | Public dataset page describes Solana signatures/slots and record files. | Wrong chain and execution model; not Ethereum transaction hashes or EVM blocks. | `EXCLUDED_WRONG_CHAIN` |
+| [Mizrach and Yoshida, *The Marginal Effects of Ethereum Network MEV Transaction Reordering*](https://arxiv.org/abs/2508.04003) | The paper says EigenPhi supplied sandwich data and gives aggregate estimates plus a single example; no public row-level export or code release is linked. EigenPhi's official API terms describe paid access and restrict the stated purpose. | The reported sample is post-Merge, no reproducible hash-level export is linked, and provider labels are not independent blinded labels. No authenticated access or data download was used. | `RELATED_WORK_ONLY_NO_PUBLIC_ROW_LEVEL_CANDIDATE_ARTIFACT_POST_MERGE` |
 
 No data was downloaded or imported. No candidate, scope result, original replay, counterfactual, holdout row, or human label was added. The checksummed disposition list is in the [machine-readable manifest](../data/manifests/candidate-source-screen-addendum-20261102.json). This is a bounded source screen, not an exhaustive claim that no usable source exists.
+
+The separate EigenPhi-dependent paper audit is recorded in the [source report](marginal-effects-mev-source-audit-2026-11-02.md) and [machine-readable manifest](../data/manifests/marginal-effects-mev-source-audit-20261102.json).
 
 ## Implication
 

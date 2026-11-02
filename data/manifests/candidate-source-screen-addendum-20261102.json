@@ -40,6 +40,20 @@
       "chain": "Solana",
       "disposition": "EXCLUDED_WRONG_CHAIN",
       "data_downloaded": false
+    },
+    {
+      "name": "The Marginal Effects of Ethereum Network MEV Transaction Reordering",
+      "url": "https://arxiv.org/abs/2508.04003",
+      "authors": ["Bruce Mizrach", "Nathaniel Yoshida"],
+      "revision": "May 2026",
+      "reported_period": "2022-10 through 2024-09; detailed analysis includes 2024-10",
+      "sandwich_data_provider": "EigenPhi",
+      "public_row_level_hash_export_linked": false,
+      "public_code_repository_linked": false,
+      "post_merge": true,
+      "authenticated_access_used": false,
+      "data_downloaded": false,
+      "disposition": "RELATED_WORK_ONLY_NO_PUBLIC_ROW_LEVEL_CANDIDATE_ARTIFACT_POST_MERGE"
     }
   ],
   "counts_added": {

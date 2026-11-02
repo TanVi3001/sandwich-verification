@@ -1,0 +1,49 @@
+{
+  "schema_version": "marginal-effects-mev-source-audit-v1",
+  "reviewed_at": "2026-11-02",
+  "paper": {
+    "title": "The Marginal Effects of Ethereum Network MEV Transaction Reordering",
+    "authors": ["Bruce Mizrach", "Nathaniel Yoshida"],
+    "url": "https://arxiv.org/abs/2508.04003",
+    "revision": "May 2026",
+    "reported_sandwich_period": "2022-10 through 2024-09; detailed analysis includes 2024-10",
+    "sandwich_data_provider": "EigenPhi"
+  },
+  "source_artifact": {
+    "public_row_level_hash_export_linked": false,
+    "public_code_repository_linked": false,
+    "public_data_download_linked": false,
+    "individual_example_role_hashes_complete": false,
+    "public_provider_guide": "https://eigenphi-1.gitbook.io/arbitrage-scan-user-guide/sandwich",
+    "provider_terms": "https://www.eigenphi.com/terms-and-conditions",
+    "authenticated_access_used": false,
+    "data_downloaded": false,
+    "provider_contacted": false
+  },
+  "frozen_cohort": {
+    "chain": "Ethereum mainnet",
+    "protocol": "canonical Uniswap V2",
+    "first_factory_block": 10000835,
+    "last_block_exclusive": 15537394,
+    "backend": "pre-Merge EVM"
+  },
+  "disposition": "RELATED_WORK_ONLY_NO_PUBLIC_ROW_LEVEL_CANDIDATE_ARTIFACT_POST_MERGE",
+  "actions": {
+    "candidate_hashes_acquired": 0,
+    "leakage_gate_run": false,
+    "scope_gate_run": false,
+    "parent_proof_run": false,
+    "original_replay_run": false,
+    "counterfactual_run": false,
+    "economics_run": false
+  },
+  "counts_added": {
+    "candidate_cases": 0,
+    "scope_passed": 0,
+    "original_replays": 0,
+    "counterfactuals": 0,
+    "holdout_cases": 0,
+    "human_labels": 0
+  },
+  "report_path": "docs/marginal-effects-mev-source-audit-2026-11-02.md"
+}
