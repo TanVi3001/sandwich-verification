@@ -858,3 +858,7 @@ Pinned the authors' public collection/detection repository at `f5d2eb742612e0b56
 ## LiFi/Relay gist and Bitquery data product screen - 2026-11-02
 
 The LiFi/Relay gist claims 9,010 transaction rows but publishes only its Markdown summary, not the named CSV files; MEV flags are EigenPhi GCS lookup outputs and the sampling period is absent. Bitquery advertises full-history Ethereum Parquet for USD 36,000, while its free samples are recent. No download or purchase was made. Both sources add zero current-cohort cases. See [source screen](mev-gist-bitquery-source-screen-2026-11-02.md) and [manifest](../data/manifests/mev-gist-bitquery-source-screen-20261102.json).
+
+## HOUSTON source audit (2026-11-02)
+
+Pinned and parsed the public HOUSTON incident-index PDF: 115 attack hashes, 41 in the pre-Merge study interval and 19 in the pre-London interval. The index has one exploit transaction per incident and no sandwich roles; all listed pre-Merge blocks overlap previously reviewed windows. It adds zero scope/replay/counterfactual or holdout cases. See [audit report](houston-defi-incidents-source-audit-2026-11-02.md) and [machine manifest](../data/manifests/houston-defi-incidents-source-audit-20261102.json).

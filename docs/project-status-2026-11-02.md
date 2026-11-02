@@ -63,3 +63,7 @@ The 2025 MIP comparative-MEV article reports 66,125 sandwich detections for May 
 Reviewed [*No Place to Hide*](no-place-to-hide-source-audit-2026-11-02.md) and its pinned public pipeline. This materially expands adjacent-work coverage, especially for public-mempool sandwich measurements, but its 2023–2026 collection is post-Merge and its public repo has code rather than a released Ethereum case table. It adds zero cases to the frozen cohort. Primary/external holdout counts and the separate-reviewer labeling gate are unchanged.
 
 The additional [LiFi/Relay gist and Bitquery screen](mev-gist-bitquery-source-screen-2026-11-02.md) also adds zero cases: the gist lacks the CSVs it names and uses EigenPhi-derived flags, while the full-history Bitquery product is commercially priced and was not acquired.
+
+## HOUSTON incident-index source audit - 2026-11-02
+
+Pinned and parsed the public HOUSTON incident PDF: 115 attack hashes, 41 in the pre-Merge interval and 19 in the pre-London interval. The source lists one DeFi exploit transaction per incident, not sandwich front/victim/back roles; these hashes also fall in previously reviewed block windows. It adds no block-disjoint holdout, scope pass, or replay. See the [audit](houston-defi-incidents-source-audit-2026-11-02.md) and [manifest](../data/manifests/houston-defi-incidents-source-audit-20261102.json).

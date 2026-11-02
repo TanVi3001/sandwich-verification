@@ -1,0 +1,1201 @@
+{
+  "schema_version": "candidate-source-audit-v1",
+  "audited_on": "2026-11-02",
+  "source": {
+    "name": "HOUSTON DeFi incidents dataset",
+    "repository": "https://github.com/ucsb-seclab/houston",
+    "pinned_commit": "c3dc7bc49d03c131e721f3b4b2ec6cdbd956c954",
+    "dataset_page": "https://github.com/ucsb-seclab/houston/tree/c3dc7bc49d03c131e721f3b4b2ec6cdbd956c954/dataset",
+    "pdf_url": "https://raw.githubusercontent.com/ucsb-seclab/houston/c3dc7bc49d03c131e721f3b4b2ec6cdbd956c954/dataset/defi-incidents-dataset.pdf",
+    "pdf_sha256": "0113b6fa17fa39a58312627152e8600e1ba1d01b28ac6a52840fd387f83c7535",
+    "pdf_bytes": 120347,
+    "pdf_pages": 4,
+    "license_spdx": null,
+    "repository_readme_claims": "The PDF lists attacks analyzed by HOUSTON with write-up marker, protocol, attacked contract, block, and attack transaction hash; repository says only the PolyNetwork raw-data example is included due to data size."
+  },
+  "parser": {
+    "library": "pypdf",
+    "version": "6.16.2",
+    "row_pattern": "row, writeup marker, incident, 20-byte attacked contract, block number, 32-byte attack transaction hash",
+    "parsed_records": 115
+  },
+  "study_frame": {
+    "chain": "Ethereum mainnet",
+    "protocol": "canonical Uniswap V2",
+    "factory_block": 10000835,
+    "merge_block_exclusive": 15537394,
+    "pre_london_last_block_exclusive": 12965000,
+    "prior_coverage_union": "data/manifests/rpc-prelondon-window-union-20261101-post-seed24.json.gz",
+    "post_london_coverage_claim": "docs/seed-20261126-residual-frame-closure.md"
+  },
+  "counts": {
+    "listed_incident_hashes": 115,
+    "listed_hashes_premerge": 41,
+    "listed_hashes_in_pre_london_interval": 19,
+    "rows_with_sandwich_roles": 0,
+    "scope_passed": 0,
+    "matched_original_replay": 0,
+    "counterfactuals": 0,
+    "holdout_rows": 0,
+    "human_labels": 0
+  },
+  "disposition": "EXCLUDED_INCIDENT_ATTACK_HASHES_NOT_SANDWICH_ROLE_POOL; every pre-Merge row block lies in already reviewed block-window coverage and therefore cannot add a block-disjoint holdout; no role inference or replay performed.",
+  "limitations": [
+    "The source label identifies an incident attack transaction, not a front-run/victim/back-run role set.",
+    "The repository contains only one large raw-data example (PolyNetwork); the PDF is an incident index, not transaction bundles or a sandwich dataset.",
+    "Block coverage combines scanner/registry snapshots; overlap excludes independent holdout status but does not prove every token/candidate was uniformly screened.",
+    "The HOUSTON workflow itself requires its own historical archive/index infrastructure; this audit only parsed the published index PDF."
+  ],
+  "records": [
+    {
+      "row": 1,
+      "incident": "Euler",
+      "writeup_marker": "url",
+      "attack_contract": "0xbb0d4bb654a21054af95456a3b29c63e8d1f4c0a",
+      "block": 16817996,
+      "attack_tx": "0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 2,
+      "incident": "Polynetwork",
+      "writeup_marker": "url",
+      "attack_contract": "0x838bf9e95cb12dd76a54c9f9d2e3082eaf928270",
+      "block": 12996659,
+      "attack_tx": "0xb1f70464bd95b774c6ce60fc706eb5f9e35cb5f06e6cfe7c17dcda46ffd59581",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 3,
+      "incident": "Nomad",
+      "writeup_marker": "url",
+      "attack_contract": "0x5d94309e5a0090b165fa4181519701637b6daeba",
+      "block": 15259101,
+      "attack_tx": "0x61497a1a8a8659a06358e130ea590e1eed8956edbd99dbb2048cfb46850a8f17",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 4,
+      "incident": "RevestFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xe952bda8c06481506e4731c4f54ced2d4ab81659",
+      "block": 14465357,
+      "attack_tx": "0xe0b0c2672b760bef4e2851e91c69c8c0ad135c6987bbf1f43f5846d89e691428",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 5,
+      "incident": "SNOOD",
+      "writeup_marker": "url",
+      "attack_contract": "0xd45740ab9ec920bedbd9bab2e863519e59731941",
+      "block": 14983664,
+      "attack_tx": "0x9a6227ef97d7ce75732645bd604ef128bb5dfbc1bfbe0966ad1cd2870d45a20e",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 6,
+      "incident": "Auctus",
+      "writeup_marker": "url",
+      "attack_contract": "0xe7597f774fd0a15a617894dc39d45a28b97afa4f",
+      "block": 14460636,
+      "attack_tx": "0x2e7d7e7a6eb157b98974c8687fbd848d0158d37edc1302ea08ee5ddb376befea",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 7,
+      "incident": "Bacon Protocol",
+      "writeup_marker": "url",
+      "attack_contract": "0x781ad73f140815763d9a4d4752daf9203361d07d",
+      "block": 14326932,
+      "attack_tx": "0x7d2296bcb936aa5e2397ddf8ccba59f54a178c3901666b49291d880369dbcf31",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 8,
+      "incident": "CreamFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0x3d5bc3c8d13dcb8bf317092d84783c2697ae9258",
+      "block": 13124942,
+      "attack_tx": "0xd7ec3046ec75efbd04b3eea8752a8a6373a92c0dd813d08b655661054d3239c5",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 9,
+      "incident": "JAY",
+      "writeup_marker": "url",
+      "attack_contract": "0xf2919d1d80aff2940274014bef534f7791906ff2",
+      "block": 16288200,
+      "attack_tx": "0xd4fafa1261f6e4f9c8543228a67caf9d02811e4ad3058a2714323964a8db61f6",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 10,
+      "incident": "Kashi",
+      "writeup_marker": "url",
+      "attack_contract": "0xbb02a884621fb8f5bfd263a67f58b65df5b090f3",
+      "block": 15928290,
+      "attack_tx": "0x3d163bfbec5686d428a6d43e45e2626a220cc4fcfac7620c620b82c1f2537c78",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 11,
+      "incident": "MonoX Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0x66e7d7839333f502df355f5bd87aea24bac2ee63",
+      "block": 13715026,
+      "attack_tx": "0x9f14d093a2349de08f02fc0fb018dadb449351d0cdb7d0738ff69cc6fef5f299",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 12,
+      "incident": "Pickle Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0x6847259b2b3a4c17e7c43c54409810af48ba5210",
+      "block": 11303123,
+      "attack_tx": "0xe72d4e7ba9b5af0cf2a8cfb1e30fd9f388df0ab3da79790be842bfbed11087b0",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 13,
+      "incident": "Saddle Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0x88cc4aa0dd6cf126b00c012dda9f6f4fd9388b17",
+      "block": 14684307,
+      "attack_tx": "0x2b023d65485c4bb68d781960c2196588d03b871dc9eb1c054f596b7ca6f7da56",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 14,
+      "incident": "Umbrella Network",
+      "writeup_marker": "url",
+      "attack_contract": "0xb3fb1d01b07a706736ca175f827e4f56021b85de",
+      "block": 14421984,
+      "attack_tx": "0x33479bcfbc792aa0f8103ab0d7a3784788b5b0e1467c81ffbed1b7682660b4fa",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 15,
+      "incident": "OlympusDAO",
+      "writeup_marker": "url",
+      "attack_contract": "0x007fe7c498a2cf30971ad8f2cbc36bd14ac51156",
+      "block": 15794364,
+      "attack_tx": "0x3ed75df83d907412af874b7998d911fdf990704da87c2b1a8cf95ca5d21504cf",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 16,
+      "incident": "Rubic",
+      "writeup_marker": "url",
+      "attack_contract": "0x3335a88bb18fd3b6824b59af62b50ce494143333",
+      "block": 16260581,
+      "attack_tx": "0x9a97d85642f956ad7a6b852cf7bed6f9669e2c2815f3279855acf7f1328e7d46",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 17,
+      "incident": "Templedao",
+      "writeup_marker": "url",
+      "attack_contract": "0xd2869042e12a3506100af1d192b5b04d65137941",
+      "block": 15725067,
+      "attack_tx": "0x8c3f442fc6d640a6ff3ea0b12be64f1d4609ea94edd2966f42c01cd9bdcf04b5",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 18,
+      "incident": "Visor Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0xc9f27a50f82571c1c8423a42970613b8dbda14ef",
+      "block": 13849007,
+      "attack_tx": "0x69272d8c84d67d1da2f6425b339192fa472898dce936f24818fda415c1c1ff3f",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 19,
+      "incident": "Audius",
+      "writeup_marker": "url",
+      "attack_contract": "0x4deca517d6817b6510798b7328f2314d3003abac",
+      "block": 15201736,
+      "attack_tx": "0x3bbb15f9852c389e8d77399fe88b49b042d0f22aad4a33c979fbabc60a34b24f",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 20,
+      "incident": "LuckyTiger NFT",
+      "writeup_marker": "url",
+      "attack_contract": "0x9c87a5726e98f2f404cdd8ac8968e9b2c80c0967",
+      "block": 15403431,
+      "attack_tx": "0x804ff3801542bff435a5d733f4d8a93a535d73d0de0f843fd979756a7eab26af",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 21,
+      "incident": "Omni NFT",
+      "writeup_marker": "url",
+      "attack_contract": "0xebe72cdafebc1abf26517dd64b28762df77912a9",
+      "block": 15114361,
+      "attack_tx": "0x264e16f4862d182a6a0b74977df28a85747b6f237b5e229c9a5bbacdf499ccb4",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 22,
+      "incident": "DODO",
+      "writeup_marker": "url",
+      "attack_contract": "0x2bbd66fc4898242bdbd2583bbe1d76e8b8f71445",
+      "block": 12000022,
+      "attack_tx": "0xff9b3b2cb09d149762fcffc56ef71362bec1ef6a7d68727155c2d68f395ac1e8",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 23,
+      "incident": "Team Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0xe2fe530c047f2d85298b07d9333c05737f1435fb",
+      "block": 15838225,
+      "attack_tx": "0xb2e3ea72d353da43a2ac9a8f1670fd16463ab370e563b9b5b26119b2601277ce",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 24,
+      "incident": "XCarnival",
+      "writeup_marker": "url",
+      "attack_contract": "0x39360ac1239a0b98cb8076d4135d0f72b7fd9909",
+      "block": 15028888,
+      "attack_tx": "0xabfcfaf3620bbb2d41a3ffea6e31e93b9b5f61c061b9cfc5a53c74ebe890294d",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 25,
+      "incident": "Harvest Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0x9b3be0cc5dd26fd0254088d03d8206792715588b",
+      "block": 11129474,
+      "attack_tx": "0x35f8d2f572fceaac9288e5d462117850ef2694786992a8c3f6d02612277b0877",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 26,
+      "incident": "DFXFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0x46161158b1947d9149e066d6d31af1283b2d377c",
+      "block": 15941674,
+      "attack_tx": "0x390def749b71f516d8bf4329a4cb07bb3568a3627c25e607556621182a17f1f9",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 27,
+      "incident": "Inverse Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0x39b1df026010b5aea781f90542ee19e900f2db15",
+      "block": 14506359,
+      "attack_tx": "0x600373f67521324c8068cfd025f121a0843d57ec813411661b07edc5ff781842",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 28,
+      "incident": "IndexedFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xf00a38376c8668fc1f3cd3daeef42e0e44a7fcdb",
+      "block": 13417949,
+      "attack_tx": "0x44aad3b853866468161735496a5d9cc961ce5aa872924c5d78673076b1cd95aa",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 29,
+      "incident": "xToken",
+      "writeup_marker": "url",
+      "attack_contract": "0x55dbb68f69337fcabe261f296b50b4723d333830",
+      "block": 13118320,
+      "attack_tx": "0x924e6a6288587b497f73ddcf6ae3c184f15ab35dfcb85f3074b55266974029ef",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 30,
+      "incident": "Punk Protocol",
+      "writeup_marker": "url",
+      "attack_contract": "0x929cb86046e421abf7e1e02de7836742654d49d6",
+      "block": 12995895,
+      "attack_tx": "0x7604c7dd6e9bcdba8bac277f1f8e7c1e4c6bb57afd4ddf6a16f629e8495a0281",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 31,
+      "incident": "Popsicle Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0xd63b340f6e9cccf0c997c83c8d036fa53b113546",
+      "block": 12955063,
+      "attack_tx": "0xcd7dae143a4c0223349c16237ce4cd7696b1638d116a72755231ede872ab70fc",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 32,
+      "incident": "Thorchain",
+      "writeup_marker": "url",
+      "attack_contract": "0xc145990e84155416144c532e31f89b840ca8c2ce",
+      "block": 12878653,
+      "attack_tx": "0x2e9611f4b3a4729005a00653197b7f26211a9d8d20c1bdf193613b58dc6af93b",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 33,
+      "incident": "Alpha Finance",
+      "writeup_marker": "url",
+      "attack_contract": "0x33bf0bb8e1405dc440eccb97ffd92fef438c8a27",
+      "block": 11846605,
+      "attack_tx": "0xcc57ac77dc3953de7832162ea4cd925970e064ead3f6861ee40076aca8e7e571",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 34,
+      "incident": "Balancer",
+      "writeup_marker": "url",
+      "attack_contract": "0x0e511aa1a137aad267dfe3a6bfca0b856c1a3682",
+      "block": 10355807,
+      "attack_tx": "0x013be97768b702fe8eccef1a40544d5ecb3c1961ad5f87fee4d16fdc08c78106",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 35,
+      "incident": "VETH",
+      "writeup_marker": "url",
+      "attack_contract": "0x75572098dc462f976127f59f8c97dfa291f81d8b",
+      "block": 10368560,
+      "attack_tx": "0xdd1120a90ed4112b634266d6a244b93ca86785317bc75f0e170ab0cd97c65224",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 36,
+      "incident": "BZX",
+      "writeup_marker": "url",
+      "attack_contract": "0x77f973fcaf871459aa58cd81881ce453759281bc",
+      "block": 9484688,
+      "attack_tx": "0xb5c8bd9430b6cc87a0e2fe110ece6bf527fa4f170a4bc8cd032f768fc5219838",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 37,
+      "incident": "SodaFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0x86207a87fd89fe3396c9cf8267f2960494c21102",
+      "block": 10898307,
+      "attack_tx": "0xdcb229feb468fb33e6dfb7dd26db7ee40780960779735a709097a3e76d8824e3",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 38,
+      "incident": "88mph",
+      "writeup_marker": "url",
+      "attack_contract": "0x25a5feb5ac6533fe3c4e8e8e2a55f9e1f1f8e5f0",
+      "block": 11278398,
+      "attack_tx": "0x404f6f44d1267057d2d7ada0f0d75aa9a51110997e160539d48da8e9793fe32f",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 39,
+      "incident": "CoverProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0xe0b94a7bb45dd905c79bb1992c9879f40f1caed5",
+      "block": 11542321,
+      "attack_tx": "0xca135d1c4268d6354a019b66946d4fbe4de6f7ddf0ff56389a5cc2ba695b035f",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 40,
+      "incident": "ConicFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xbb787d6243a8d450659e09ea6fd82f1c859691e9",
+      "block": 17740955,
+      "attack_tx": "0x8b74995d1d61d3d7547575649136b8765acb22882960f0636941c44ec7bbe146",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 41,
+      "incident": "Dexible",
+      "writeup_marker": "url",
+      "attack_contract": "0xde62e1b0edaa55aac5ffbe21984d321706418024",
+      "block": 16646003,
+      "attack_tx": "0xb3cfbd40752c149761d105890f40d860a4366a819add6f5414db9bc474cc6481",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 42,
+      "incident": "DeusDAO",
+      "writeup_marker": "url",
+      "attack_contract": "0x63c28e2ff796e1480eb9ac8c3c55dcb9ae7b3df6",
+      "block": 17196340,
+      "attack_tx": "0x6129dd42778345bc278822a7feadeacb933f5e56ce51114e686832ad239307a8",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 43,
+      "incident": "SturdyFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xe5d78eb340627b8d5bcff63590ebec1ef9118c89",
+      "block": 17460610,
+      "attack_tx": "0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 44,
+      "incident": "Fulcrum",
+      "writeup_marker": "url",
+      "attack_contract": "0xf2f469795c8932efd5ab53e01e1c800a774edd81",
+      "block": 9258206,
+      "attack_tx": "0xa5611cdc8f0c9e90b89399eb81016cd6346206155d751ea318c6bb4ab129cdc3",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 45,
+      "incident": "KlondikeFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xacbdb82f07b2653137d3a08a22637121422ae747",
+      "block": 13221565,
+      "attack_tx": "0x5be7bcfd15d9190d293bcd072febf5fe0fc7e095ae8d64b25fc5cf5e9911e8e2",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 46,
+      "incident": "Shanshu",
+      "writeup_marker": "url",
+      "attack_contract": "0x35c674c288577df3e9b5dafef945795b741c7810",
+      "block": 12865334,
+      "attack_tx": "0x00edd68087ee372a1b6e05249cc6c992bb7b8478cc0ddc70c2a1453428285808",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 47,
+      "incident": "WildCredit",
+      "writeup_marker": "url",
+      "attack_contract": "0x7b3b69eab43c1aa677df04b4b65f0d169fcdc6ca",
+      "block": 12514105,
+      "attack_tx": "0xdbef3b393a64608756c284568217355f694a0e5c8edf80eac75ec087d642ce07",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 48,
+      "incident": "BTFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xded1219b5ba4da3a9d57c9f12c0d5da50f2fc4a2",
+      "block": 11817852,
+      "attack_tx": "0xc71cea6fa00d11e98f6733ee8740f239cb37b11dec29e7cf85d7a4077977fa65",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 49,
+      "incident": "CheeseBank",
+      "writeup_marker": "url",
+      "attack_contract": "0x833e440332caa07597a5116fbb6163f0e15f743d",
+      "block": 11205648,
+      "attack_tx": "0x600a869aa3a259158310a233b815ff67ca41eab8961a49918c2031297a02f1cc",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 50,
+      "incident": "ValueDeFi",
+      "writeup_marker": "url",
+      "attack_contract": "0xddd7df28b1fb668b77860b473af819b03db61101",
+      "block": 11256673,
+      "attack_tx": "0x46a03488247425f845e444b9c10b52ba3c14927c687d38287c0faddc7471150a",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 51,
+      "incident": "WarpFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xae465fd39b519602ee28f062037f7b9c41fdc8cf",
+      "block": 11473330,
+      "attack_tx": "0x8bb8dc5c7c830bac85fa48acad2505e9300a91c3ff239c9517d0cae33b595090",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 52,
+      "incident": "Loopring",
+      "writeup_marker": "url",
+      "attack_contract": "0x4b89f8996892d137c3de1312d1dd4e4f4ffca171",
+      "block": 10962060,
+      "attack_tx": "0x33eab26b3d33672e6676e4d0cfbc2d8b29d9d93200c6e79a0a1cc9b6748f84f8",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 53,
+      "incident": "SealFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0x33c2da7fd5b125e629b3950f3c38d7f721d7b30d",
+      "block": 11369794,
+      "attack_tx": "0xddcbc6f146ce81dd2c0104d02c24b75605defa0cbbbca9adfcbae038ba61ad5b",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": true
+    },
+    {
+      "row": 54,
+      "incident": "PrismaFi",
+      "writeup_marker": "url",
+      "attack_contract": "0xcc7218100da61441905e0c327749972e3cbee9ee",
+      "block": 19532297,
+      "attack_tx": "0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 55,
+      "incident": "Paraswap",
+      "writeup_marker": "url",
+      "attack_contract": "0x00000000fdac7708d0d360bddc1bc7d097f47439",
+      "block": 19470561,
+      "attack_tx": "0x35a73969f582872c25c96c48d8bb31c23eab8a49c19282c67509b96186734e60",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 56,
+      "incident": "BBT",
+      "writeup_marker": "url",
+      "attack_contract": "0x3541499cda8ca51b24724bb8e7ce569727406e04",
+      "block": 19417823,
+      "attack_tx": "0x4019890fe5a5bd527cd3b9f7ee6d94e55b331709b703317860d028745e33a8ca",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 57,
+      "incident": "Juice",
+      "writeup_marker": "url",
+      "attack_contract": "0x8584ddbd1e28bca4bc6fb96bafe39f850301940e",
+      "block": 19395644,
+      "attack_tx": "0xc9b2cbc1437bbcd8c328b6d7cdbdae33d7d2a9ef07eca18b4922aac0430991e7",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 58,
+      "incident": "BlueberryProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0x643d448cea0d3616f0b32e3718f563b164e7edd2",
+      "block": 19287289,
+      "attack_tx": "0xf0464b01d962f714eee9d4392b2494524d0e10ce3eb3723873afd1346b8b06e4",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 59,
+      "incident": "GAIN",
+      "writeup_marker": "url",
+      "attack_contract": "0xde59b88abefa5e6c8aa6d742eee0f887dab136ac",
+      "block": 19277620,
+      "attack_tx": "0x7acc896b8d82874c67127ff3359d7437a15fdb4229ed83da00da1f4d8370764e",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 60,
+      "incident": "RuggedArt",
+      "writeup_marker": "url",
+      "attack_contract": "0xfe380fe1db07e531e3519b9ae3ea9f7888ce20c6",
+      "block": 19262234,
+      "attack_tx": "0x5a63da39b5b83fccdd825fed0226f330f802e995b8e49e19fbdd246876c67e1f",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 61,
+      "incident": "ParticleTrade",
+      "writeup_marker": "url",
+      "attack_contract": "0xe4764f9cd8ecc9659d3abf35259638b20ac536e4",
+      "block": 19231446,
+      "attack_tx": "0xd9b3e229acc755881890394cc76fde0d7b83b1abd4d046b0f69c1fd9fd495ff6",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 62,
+      "incident": "Minerercx",
+      "writeup_marker": "url",
+      "attack_contract": "0x732276168b421d4792e743711e1a48172ea574a2",
+      "block": 19226600,
+      "attack_tx": "0x75e3aeb00df69882a1b15d424e5e642650326ca3b923d7fd1922d57c51bc2c78",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 63,
+      "incident": "Game",
+      "writeup_marker": "url",
+      "attack_contract": "0x52d69c67536f55efefe02941868e5e762538dbd6",
+      "block": 19213888,
+      "attack_tx": "0xf8a4df2a98dc869fc7e301fd319e768db380a68291f59d407392cd332c1958ee",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 64,
+      "incident": "FILXDN404",
+      "writeup_marker": "-",
+      "attack_contract": "0x2c7112245fc4af701ebf90399264a7e89205dad4",
+      "block": 19196686,
+      "attack_tx": "0xbeef09ee9d694d2b24f3f367568cc6ba1dad591ea9f969c36e5b181fd301be82",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 65,
+      "incident": "AffineDeFi",
+      "writeup_marker": "url",
+      "attack_contract": "0xcd6ca2f0d0c182c5049d9a1f65cde51a706ae142",
+      "block": 19132935,
+      "attack_tx": "0x03543ef96c26d6c79ff6c24219c686ae6d0eb5453b322e54d3b6a5ce456385e5",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 66,
+      "incident": "MIMSpell",
+      "writeup_marker": "url",
+      "attack_contract": "0x7259e152103756e1616a77ae982353c3751a6a90",
+      "block": 19118660,
+      "attack_tx": "0x26a83db7e28838dd9fee6fb7314ae58dcc6aee9a20bf224c386ff5e80f7e4cf2",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 67,
+      "incident": "BarleyFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0x04c80bb477890f3021f03b068238836ee20aa0b8",
+      "block": 19106655,
+      "attack_tx": "0x995e880635f4a7462a420a58527023f946710167ea4c6c093d7d193062a33b01",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 68,
+      "incident": "WiseLending",
+      "writeup_marker": "url",
+      "attack_contract": "0x37e49bf3749513a02fa535f0cbc383796e8107e4",
+      "block": 18992904,
+      "attack_tx": "0x67d6c554314c9b306d683afb3bc4a10e70509ceb0fdf8415a5e270a91fae52de",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 69,
+      "incident": "PineProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0xc3f4659588b13f23e09ec54783a3c407e39ad589",
+      "block": 18835345,
+      "attack_tx": "0x88db033171344c7b89d50f48e1e50ef3a622371cf3ab997613469904838c83ad",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 70,
+      "incident": "FloorProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0x49ad262c49c7aa708cc2df262ed53b64a17dd5ee",
+      "block": 18802261,
+      "attack_tx": "0xa329b27fbe0f7b7f92060a9e5370fdf03d60e5c4835f09d7234e5bbecf417ccf",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 71,
+      "incident": "GoodDollar",
+      "writeup_marker": "url",
+      "attack_contract": "0x0c6c80d2061afa35e160f3799411d83bdeea0a5a",
+      "block": 18802015,
+      "attack_tx": "0x726459a46839c915ee2fb3d8de7f986e3c7391c605b7a622112161a84c7384d0",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 72,
+      "incident": "NFTTrader",
+      "writeup_marker": "url",
+      "attack_contract": "0xc310e760778ecbca4c65b6c559874757a4c4ece0",
+      "block": 18791785,
+      "attack_tx": "0x3dc115307c7b79e9ff0afe4c1a0796c22e366a47b47ed2d82194bcd59bb4bd46",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 73,
+      "incident": "HYPR",
+      "writeup_marker": "url",
+      "attack_contract": "0x40c31236b228935b0329eff066b1ad96e319595e",
+      "block": 18774585,
+      "attack_tx": "0x51ce3d9cfc85c1f6a532b908bb2debb16c7569eb8b76effe614016aac6635f65",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 74,
+      "incident": "bZxProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0x7f3fe9d492a9a60aebb06d82cba23c6f32cad10b",
+      "block": 18695729,
+      "attack_tx": "0x0fc5c0d41e5506fdb9434fab4815a4ff671afc834e47a533b3bed7182ece73b0",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 75,
+      "incident": "Burntbubba",
+      "writeup_marker": "url",
+      "attack_contract": "0xa44e79a2c9a8965e7a6fa77bf0ca8faf50e6c73e",
+      "block": 18680255,
+      "attack_tx": "0x2b6d0af0dc513a15e325703405739057f9de6ef3f99934b957653b8a3fade4c6",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 76,
+      "incident": "TheNFTV2",
+      "writeup_marker": "url",
+      "attack_contract": "0x79a7d3559d73ea032120a69e59223d4375deb595",
+      "block": 18647465,
+      "attack_tx": "0xd5b4d68432cbbd912130bbb5b93399031ddbb400d8f723c78050574de7533106",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 77,
+      "incident": "KyberSwap",
+      "writeup_marker": "url",
+      "attack_contract": "0xfd7b111aa83b9b6f547e617c7601efd997f64703",
+      "block": 18630392,
+      "attack_tx": "0x485e08dc2b6a4b3aeadcb89c3d18a37666dc7d9424961a2091d6b3696792f0f3",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 78,
+      "incident": "MahaLend",
+      "writeup_marker": "url",
+      "attack_contract": "0xfd11aba71c06061f446ade4eec057179f19c23c4",
+      "block": 18544605,
+      "attack_tx": "0x2881e839d4d562fad5356183e4f6a9d427ba6f475614ce8ef64dbfe557a4a2cc",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 79,
+      "incident": "Raft_fi",
+      "writeup_marker": "url",
+      "attack_contract": "0x9ab6b21cdf116f611110b048987e58894786c244",
+      "block": 18543486,
+      "attack_tx": "0xfeedbf51b4e2338e38171f6e19501327294ab1907ab44cfd2d7e7336c975ace7",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 80,
+      "incident": "OnyxProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0x5fdbcd61bc9bd4b6d3fd1f49a5d253165ea11750",
+      "block": 18476513,
+      "attack_tx": "0xf7c21600452939a81b599017ee24ee0dfd92aaaccd0a55d02819a7658a6ef635",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 81,
+      "incident": "AstridProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0xbaa87546cf87b5de1b0b52353a86792d40b8ba70",
+      "block": 18448168,
+      "attack_tx": "0x8af9b5fb3e2e3df8659ffb2e0f0c1f4c90d5a80f4f6fccef143b823ce673fb60",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 82,
+      "incident": "kTAF",
+      "writeup_marker": "url",
+      "attack_contract": "0xf5140fc35c6f94d02d7466f793feb0216082d7e5",
+      "block": 18385886,
+      "attack_tx": "0x325999373f1aae98db2d89662ff1afbe0c842736f7564d16a7b52bf5c777d3a4",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 83,
+      "incident": "Hopelend",
+      "writeup_marker": "url",
+      "attack_contract": "0x53fbcada1201a465740f2d64ecdf6fac425f9030",
+      "block": 18377042,
+      "attack_tx": "0x1a7ee0a7efc70ed7429edef069a1dd001fbff378748d91f17ab1876dc6d10392",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 84,
+      "incident": "uniclyNFT",
+      "writeup_marker": "url",
+      "attack_contract": "0xd3c41c85be295607e8ea5c58487ec5894300ee67",
+      "block": 18149402,
+      "attack_tx": "0xc42fe1ce2516e125a386d198703b2422aa0190b25ef6a7b0a1d3c6f5d199ffad",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 85,
+      "incident": "0x0DEX",
+      "writeup_marker": "url",
+      "attack_contract": "0x3d18ad735f949febd59bbfcb5864ee0157607616",
+      "block": 18115708,
+      "attack_tx": "0x00b375f8e90fc54c1345b33c686977ebec26877e2c8cac165429927a6c9bdbec",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 86,
+      "incident": "FloorDAO",
+      "writeup_marker": "url",
+      "attack_contract": "0x759c6de5bca9ade8a1a2719a31553c4b7de02539",
+      "block": 18068773,
+      "attack_tx": "0x1274b32d4dfacd2703ad032e8bd669a83f012dde9d27ed92e4e7da0387adafe4",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 87,
+      "incident": "DAppSocial",
+      "writeup_marker": "url",
+      "attack_contract": "0x319ec3ad98cf8b12a8be5719fec6e0a9bb1ad0d1",
+      "block": 18048983,
+      "attack_tx": "0xbd72bccec6dd824f8cac5d9a3a2364794c9272d7f7348d074b580e3c6e44312e",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 88,
+      "incident": "BTC20",
+      "writeup_marker": "url",
+      "attack_contract": "0xe86df1970055e9caee93dae9b7d5fd71595d0e18",
+      "block": 17949215,
+      "attack_tx": "0xcdd93e37ba2991ce02d8ca07bf6563bf5cd5ae801cbbce3dd0babb22e30b2dbe",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 89,
+      "incident": "ZunamiProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0xb40b6608b2743e691c9b54ddbdee7bf03cd79f1c",
+      "block": 17908909,
+      "attack_tx": "0x2aec4fdb2a09ad4269a410f2c770737626fb62c54e0fa8ac25e8582d4b690cca",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 90,
+      "incident": "EarningFram",
+      "writeup_marker": "url",
+      "attack_contract": "0x863e572b215fd67c855d973f870266cf827aea5e",
+      "block": 17875886,
+      "attack_tx": "0x6e6e556a5685980317cb2afdb628ed4a845b3cbd1c98bdaffd0561cb2c4790fa",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 91,
+      "incident": "Uwerx",
+      "writeup_marker": "url",
+      "attack_contract": "0x4306b12f8e824ce1fa9604bbd88f2ad4f0fe3c54",
+      "block": 17826203,
+      "attack_tx": "0x3b19e152943f31fe0830b67315ddc89be9a066dc89174256e17bc8c2d35b5af8",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 92,
+      "incident": "BaoCommunity",
+      "writeup_marker": "url",
+      "attack_contract": "0xb0f8fe96b4880adbdede0ddf446bd1e7ef122c4e",
+      "block": 17620871,
+      "attack_tx": "0xdd7dd68cd879d07cfc2cb74606baa2a5bf18df0e3bda9f6b43f904f4f7bbdfc1",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 93,
+      "incident": "AzukiDAO",
+      "writeup_marker": "url",
+      "attack_contract": "0x8189afbe7b0e81dae735ef027cd31371b3974feb",
+      "block": 17593309,
+      "attack_tx": "0x6233c9315dd3b6a6fcc7d653f4dca6c263e684a76b4ad3d93595e3b8e8714d34",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 94,
+      "incident": "Pawnfi",
+      "writeup_marker": "url",
+      "attack_contract": "0x85018cf6f53c8bbd03c3137e71f4fca226cda92c",
+      "block": 17496620,
+      "attack_tx": "0x8d3036371ccf27579d3cb3d4b4b71e99334cae8d7e8088247517ec640c7a59a5",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 95,
+      "incident": "LEVUSDC",
+      "writeup_marker": "url",
+      "attack_contract": "0x7b190a928aa76eece5cb3e0f6b3bdb24fcdd9b4f",
+      "block": 17484162,
+      "attack_tx": "0xf0a13b445674094c455de9e947a25bade75cac9f5176695fca418898ea25742f",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 96,
+      "incident": "CompounderFinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xaf274e912243b19b882f02d731dacd7cd13072d0",
+      "block": 17426065,
+      "attack_tx": "0xcff84cc137c92e427f720ca1f2b36fbad793f34ec5117eed127060686e6797b1",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 97,
+      "incident": "VINU",
+      "writeup_marker": "url",
+      "attack_contract": "0xf7ef0d57277ad6c2babf87ab64ba61abdd2590d2",
+      "block": 17421007,
+      "attack_tx": "0xaf46a42fe1ed7193b25c523723dc047c7500e50a00ecb7bbb822d665adb3e1f3",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 98,
+      "incident": "MCC",
+      "writeup_marker": "url",
+      "attack_contract": "0x1a7981d87e3b6a95c1516eb820e223fe979896b3",
+      "block": 17221446,
+      "attack_tx": "0xf72f1d10fc6923f87279ce6c0aef46e372c6652a696f280b0465a301a92f2e26",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 99,
+      "incident": "N00dToken",
+      "writeup_marker": "url",
+      "attack_contract": "0x3561081260186e69369e6c32f280836554292e08",
+      "block": 15826380,
+      "attack_tx": "0x8037b3dc0bf9d5d396c10506824096afb8125ea96ada011d35faa89fa3893aea",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 100,
+      "incident": "XSTABLEProtocol",
+      "writeup_marker": "url",
+      "attack_contract": "0x91383a15c391c142b80045d8b4730c1c37ac0378",
+      "block": 15310017,
+      "attack_tx": "0x873f7c77d5489c1990f701e9bb312c103c5ebcdcf0a472db726730814bfd55f3",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 101,
+      "incident": "SandboxLAND",
+      "writeup_marker": "url",
+      "attack_contract": "0x50f5474724e0ee42d9a4e711ccfb275809fd6d4a",
+      "block": 14163042,
+      "attack_tx": "0x34516ee081c221d8576939f68aee71e002dd5557180d45194209d6692241f7b1",
+      "in_premerge_interval": true,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 102,
+      "incident": "shoco",
+      "writeup_marker": "url",
+      "attack_contract": "0x31a4f372aa891b46ba44dc64be1d8947c889e9c6",
+      "block": 16440979,
+      "attack_tx": "0x2e832f044b4a0a0b8d38166fe4d781ab330b05b9efa9e72a7a0895f1b984084b",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 103,
+      "incident": "tinu",
+      "writeup_marker": "url",
+      "attack_contract": "0x2d0e64b6bf13660a4c0de42a0b88144a7c10991f",
+      "block": 16489409,
+      "attack_tx": "0x6200bf5c43c214caa1177c3676293442059b4f39eb5dbae6cfd4e6ad16305668",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 104,
+      "incident": "Zenterest",
+      "writeup_marker": "url",
+      "attack_contract": "0x47d748c9babd5cca642f9f98e07442c0b5b04d2f",
+      "block": 20541640,
+      "attack_tx": "0xfe8bc757d87e97a5471378c90d390df47e1b29bb9fca918b94acd8ecfaadc598",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 105,
+      "incident": "grok",
+      "writeup_marker": "url",
+      "attack_contract": "0x8390a1da07e376ef7add4be859ba74fb83aa02d5",
+      "block": 18538679,
+      "attack_tx": "0x3e9bcee951cdad84805e0c82d2a1e982e71f2ec301a1cbd344c832e0acaee813",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 106,
+      "incident": "Penpiexyzio",
+      "writeup_marker": "url",
+      "attack_contract": "0x6fcf753f2c67b83f7b09746bbc4fa0047b35d050",
+      "block": 20671625,
+      "attack_tx": "0xfda0dde38fa4c5b0e13c506782527a039d3a87f93f9208c104ee569a642172d2",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 107,
+      "incident": "deeznutz",
+      "writeup_marker": "url",
+      "attack_contract": "0xb57e874082417b66877429481473cf9fcd8e0b8a",
+      "block": 19277803,
+      "attack_tx": "0xbeefd8faba2aa82704afe821fd41b670319203dd9090f7af8affdf6bcfec2d61",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 108,
+      "incident": "pandora",
+      "writeup_marker": "url",
+      "attack_contract": "0xddadf1bf44363d07e750c20219c2347ed7d826b9",
+      "block": 19184578,
+      "attack_tx": "0x7c5a909b45014e35ddb89697f6be38d08eff30e7c3d3d553033a6efc3b444fdd",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 109,
+      "incident": "peapodsfinance",
+      "writeup_marker": "url",
+      "attack_contract": "0xdbb20a979a92cccce15229e41c9b082d5b5d7e31",
+      "block": 19109730,
+      "attack_tx": "0x95c1604789c93f41940a7fd9eca11276975a9a65d250b89a247736287dbd2b7e",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 110,
+      "incident": "paraspacenft",
+      "writeup_marker": "url",
+      "attack_contract": "0x638a98bbb92a7582d07c52ff407d49664dc8b3ee",
+      "block": 16845559,
+      "attack_tx": "0xe3f0d14cfb6076cabdc9057001c3fafe28767a192e88005bc37bd7d385a1116a",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 111,
+      "incident": "cowswap",
+      "writeup_marker": "url",
+      "attack_contract": "0xcd07a7695e3372acd2b2077557de93e667b92bd8",
+      "block": 16574030,
+      "attack_tx": "0xc678fc9a6422c91ad6874134aea5acdfdac030ddd41432e3db490f4ba031b790",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 112,
+      "incident": "qtntoken",
+      "writeup_marker": "-",
+      "attack_contract": "0xc9fa8f4cfd11559b50c5c7f6672b9eea2757e1bd",
+      "block": 16430290,
+      "attack_tx": "0xf37ae0a3ba160c2c33e98800f6fae583e9d7d893e4314e7651bdfb84c9f310de",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 113,
+      "incident": "YodlRouter",
+      "writeup_marker": "url",
+      "attack_contract": "0xe3a0bc3483ae5a04db7ef2954315133a6f7d228e",
+      "block": 20520369,
+      "attack_tx": "0x54f659773dae6e01f83184d4b6d717c7f1bb71c0aa59e8c8f4a57c25271424b3",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 114,
+      "incident": "Convergence",
+      "writeup_marker": "url",
+      "attack_contract": "0x2b083beaac310cc5e190b1d2507038ccb03e7606",
+      "block": 20434450,
+      "attack_tx": "0x636be30e58acce0629b2bf975b5c3133840cd7d41ffc3b903720c528f01c65d9",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    },
+    {
+      "row": 115,
+      "incident": "shata",
+      "writeup_marker": "-",
+      "attack_contract": "0xbdb515028a6fa6cd1634b5a9651184494abfd336",
+      "block": 16696240,
+      "attack_tx": "0x1fe5a53405d00ce2f3e15b214c7486c69cbc5bf165cf9596e86f797f62e81914",
+      "in_premerge_interval": false,
+      "in_pre_london_interval": false
+    }
+  ]
+}
