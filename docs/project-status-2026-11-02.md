@@ -57,3 +57,7 @@ API3 and StarLink feasibility cases were replayed offline through the victim wit
 ## Additional candidate-source review - 2026-11-02
 
 The 2025 MIP comparative-MEV article reports 66,125 sandwich detections for May 2024. Its cited modified MEV-Inspect repository could not be retrieved (browser/API/git checks returned not found), and no row-level export or immutable dataset release was located. The dataset is post-Merge and its labels are detector-derived, so it adds zero cases to the frozen pre-London cohort. See the [audit](mip-2025-sandwich-source-audit-2026-11-02.md) and [manifest](../data/manifests/mip-2025-source-audit-20261102.json).
+
+## Protected-order-flow paper and artifact review - 2026-11-02
+
+Reviewed [*No Place to Hide*](no-place-to-hide-source-audit-2026-11-02.md) and its pinned public pipeline. This materially expands adjacent-work coverage, especially for public-mempool sandwich measurements, but its 2023–2026 collection is post-Merge and its public repo has code rather than a released Ethereum case table. It adds zero cases to the frozen cohort. Primary/external holdout counts and the separate-reviewer labeling gate are unchanged.

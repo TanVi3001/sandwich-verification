@@ -2,6 +2,8 @@
 
 Supplemental major-venue review, dated 2026-10-29: [Phase 3 major-venue literature check](phase3-major-venues-review-20261029.md). It expands the bounded review across S&P, USENIX Security, CCS, FC, NDSS, ACM TWEB, Springer, and recent preprints. The result remains NO-GO for a novelty claim.
 
+New source review (2026-11-02): [*No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks*](https://arxiv.org/abs/2609.28115) reports a post-Merge Ethereum public-sandwich analysis and links a public collection/detection pipeline. Its code repository has no released row-level Ethereum database at the pinned revision, and its 2023–2026 period does not overlap the frozen pre-Merge cohort. It is relevant adjacent work, not an eligible current holdout source; see the [artifact audit](no-place-to-hide-source-audit-2026-11-02.md).
+
 Nguồn nội bộ: [trang nghiên cứu](https://app.notion.com/p/40496678cf8c818a8e2be85860566571) và brief v0.1. Các mô tả từ Notion là đầu mối cần kiểm tra, không mặc định là kết quả do repo tái lập.
 
 ## Đã kiểm tra và tái lập một phần — 2026-10-28

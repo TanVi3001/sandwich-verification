@@ -54,6 +54,19 @@
       "authenticated_access_used": false,
       "data_downloaded": false,
       "disposition": "RELATED_WORK_ONLY_NO_PUBLIC_ROW_LEVEL_CANDIDATE_ARTIFACT_POST_MERGE"
+    },
+    {
+      "name": "No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks",
+      "url": "https://arxiv.org/abs/2609.28115",
+      "repository": "https://github.com/liobaheimbach/No-Place-to-Hide-An-Analysis-on-Protected-Order-Flow-Sandwich-Attacks",
+      "repository_commit": "f5d2eb742612e0b56cd778ad9a41fd52c5a1d4b8",
+      "reported_period": "2023-07-01 through 2026-06-30",
+      "released_row_level_ethereum_dataset": false,
+      "collection_pipeline_public": true,
+      "rpc_collection_required": true,
+      "post_merge": true,
+      "data_downloaded": false,
+      "disposition": "RELATED_WORK_AND_REPRODUCIBLE_PIPELINE_ONLY_POST_MERGE_NO_RELEASED_CASE_EXPORT"
     }
   ],
   "counts_added": {

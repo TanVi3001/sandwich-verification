@@ -116,6 +116,8 @@ Prior work already studies sandwich economics ([*High-Frequency Trading on Decen
 
 A 2025 preprint, [*Can Smaller Attacks Be More Effective?*](https://iksa.or.kr/file/download/7230), analyzes probabilistic attack sizing and reports Uniswap V2/V3 observations from November 2022. Its public PDF gives aggregate counts and a post-Merge example but no linked row-level transaction-hash export, so it broadens the related-work discussion without contributing replay candidates. The source audit records this boundary.
 
+The 2026 preprint [*No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks*](https://arxiv.org/abs/2609.28115) is directly relevant adjacent work: it reports a large post-Merge Ethereum public-mempool sandwich population and publishes a collection/detection pipeline. Its pinned repository contains collection and export code but no ready-to-sample Ethereum case export; the paper's observation period begins in July 2023, outside this study's frozen pre-Merge cohort. Its structural detector and public-scope measurement therefore inform related-work positioning but do not supply independent cases or blinded labels here. See the [artifact audit](no-place-to-hide-source-audit-2026-11-02.md).
+
 Accordingly, generic novelty for replaying or deleting transactions is unsupported. A narrower measurement-validity question—whether proof-backed pool-only counterfactuals materially differ from exact full-transaction execution, and how often deletion makes the retained block invalid before versus after the victim—remains plausible but unproven. The current feasibility cases are insufficient to establish a consequential recurring gap. Phase 3 novelty decision remains **NO-GO** and Phase 4 method work remains **NO-GO**.
 
 ## 5. Limitations

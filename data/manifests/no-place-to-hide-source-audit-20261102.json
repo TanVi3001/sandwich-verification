@@ -1,0 +1,51 @@
+{
+  "schema_version": "candidate-source-audit-v1",
+  "reviewed_at": "2026-11-02",
+  "paper": {
+    "title": "No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks",
+    "authors": ["Lioba Heimbach", "Omid Solmaz", "Berk Öz", "Cristina F. Torres"],
+    "url": "https://arxiv.org/abs/2609.28115",
+    "revision": "v1",
+    "reported_ethereum_period": "2023-07-01 through 2026-06-30",
+    "reported_public_ethereum_sandwiches": 1786785,
+    "collection_uses_rpc": true,
+    "source_labels": "research detector output; not independent blinded annotations"
+  },
+  "repository": {
+    "url": "https://github.com/liobaheimbach/No-Place-to-Hide-An-Analysis-on-Protected-Order-Flow-Sandwich-Attacks",
+    "commit": "f5d2eb742612e0b56cd778ad9a41fd52c5a1d4b8",
+    "commit_date": "2026-09-22T00:51:06Z",
+    "license_spdx_id": null,
+    "contains_collection_and_export_code": true,
+    "contains_released_ethereum_row_level_dataset": false,
+    "artifact_audit": "GitHub recursive tree at pinned main commit; scripts and READMEs only, no DuckDB/CSV/Parquet case export"
+  },
+  "frozen_cohort": {
+    "chain": "Ethereum mainnet",
+    "protocol": "canonical Uniswap V2",
+    "first_factory_block": 10000835,
+    "last_block_exclusive": 15537394,
+    "backend": "pre-Merge EVM"
+  },
+  "disposition": "RELATED_WORK_AND_REPRODUCIBLE_PIPELINE_ONLY_POST_MERGE_NO_RELEASED_CASE_EXPORT",
+  "actions": {
+    "data_downloaded": false,
+    "pipeline_run": false,
+    "rpc_queries": 0,
+    "leakage_gate_run": false,
+    "scope_gate_run": false,
+    "parent_proof_run": false,
+    "original_replay_run": false,
+    "counterfactual_run": false,
+    "economics_run": false
+  },
+  "counts_added": {
+    "candidate_cases": 0,
+    "scope_passed": 0,
+    "original_replays": 0,
+    "counterfactuals": 0,
+    "holdout_cases": 0,
+    "human_labels": 0
+  },
+  "report_path": "docs/no-place-to-hide-source-audit-2026-11-02.md"
+}
