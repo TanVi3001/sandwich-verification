@@ -352,3 +352,7 @@ A second hash sample excluded the first 500 transactions, then removed 37 repeat
 ## ZeroMEV public API access audit — 2026-11-02
 
 Pinned the public API schema and checked the documented historical endpoints. The schema exposes block/index and detector labels but no transaction hash; the listed public hosts returned DNS failure, Cloudflare 1016, or a placeholder response. ZeroMEV also derives its sandwich classifier from modified `mev-inspect-py`, so it is not independent ground truth. The audit adds zero candidates or holdout cases. See [report](docs/zeromev-public-api-access-audit-2026-11-02.md) and [manifest](data/manifests/zeromev-api-access-audit-20261102.json).
+
+## A Flashbot victim-boundary balance audit — 2026-11-02
+
+Saved original and removal branches for the API3 and StarLink feasibility cases were replayed offline through the victim. Both now have complete balance observations: token input/output, replayed logs, native value and gas, and `amountOutMin` reconcile on both branches. API3 output changes by −0.051058219198783972 API3; StarLink output changes by +2,485,560,745.943725879672464970 STARLINK while victim gas rises by 0.001031184 ETH. StarLink fails signer independence; API3 passes only a bounded local identity audit. Neither enters the holdout; no common-numeraire loss/profit claim is made. See the [report](docs/aflashbot-victim-boundary-economics-2026-11-02.md) and [machine summary](data/manifests/aflashbot-victim-boundary-economics-20261102.json).

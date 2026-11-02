@@ -47,3 +47,7 @@ These source-specific results are not interchangeable with a random holdout. Det
 - [ArbiNet candidate source audit](arbinet-candidate-source-audit-2026-11-02.md)
 - [ArbiNet third-sample report](arbinet-paris-sample-v4-screening-report-2026-11-02.md), [frozen Paris exploratory protocol](paris-exploratory-protocol-v1.md), and [archive proof endpoint audit](archive-proof-endpoint-audit-2026-11-02.md)
 - [Paper feasibility draft](paper-draft-feasibility.md)
+
+## Latest replay-economics update - 2026-11-02
+
+API3 and StarLink feasibility cases were replayed offline through the victim with saved witnesses. Both branches for both cases have complete input/output/gas balance reconciliation and clear `amountOutMin`. This adds no independent holdout case: API3 has only a bounded local identity pass and StarLink fails signer independence. No common-numeraire loss/profit estimate is supported. See the [report](aflashbot-victim-boundary-economics-2026-11-02.md) and [manifest](../data/manifests/aflashbot-victim-boundary-economics-20261102.json).

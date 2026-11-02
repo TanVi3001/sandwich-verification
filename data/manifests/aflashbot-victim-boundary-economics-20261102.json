@@ -1,0 +1,102 @@
+{
+  "balance_and_gas_reconciled_counterfactual": 2,
+  "balance_and_gas_reconciled_original": 2,
+  "case_count": 2,
+  "cases": [
+    {
+      "amount_out_min_token": "4534.269804165909769936",
+      "block_number": 11548270,
+      "case_id": "AF_IMC22_API3_11548270_1d2a5d32",
+      "counterfactual_balance_observation": "COMPLETE",
+      "counterfactual_economics_status": "BALANCES_AND_GAS_RECONCILED",
+      "counterfactual_margin_above_min_token": "0.019285781735961921",
+      "counterfactual_output_token": "4534.289089947645731857",
+      "gas_fee_counterfactual_eth": "0.011124036000000000",
+      "gas_fee_original_eth": "0.011124036000000000",
+      "holdout_admitted": false,
+      "independence_gate": "PASS_BOUNDED_LOCAL_IDENTITY_CHECK",
+      "input_amount": "12.802296078563691015",
+      "input_asset": "ETH",
+      "original_balance_observation": "COMPLETE",
+      "original_economics_status": "BALANCES_AND_GAS_RECONCILED",
+      "original_margin_above_min_token": "0.070344000934745893",
+      "original_output_token": "4534.340148166844515829",
+      "output_delta_percent_of_original": "-0.001126034164",
+      "output_delta_token": "-0.051058219198783972",
+      "output_token": "0x0b38210ea11411557c13457d4da7dc6ea731b88a",
+      "reconciliations": {
+        "counterfactual_input_matches_signed_amount": true,
+        "counterfactual_native_balance_matches_value_and_gas": true,
+        "counterfactual_output_balance_matches_log": true,
+        "original_and_counterfactual_above_amount_out_min": true,
+        "original_input_matches_signed_amount": true,
+        "original_native_balance_matches_value_and_gas": true,
+        "original_output_balance_matches_log": true
+      },
+      "result": {
+        "path": "data/manifests/pilot-victim-economics-cases-20261102T000754822354Z.jsonl",
+        "sha256": "c668f27e3e3dd04d0f525e3c43ec1ba6b51661eb22b897e2afd15226f0a1e832"
+      },
+      "snapshot": {
+        "path": "data/manifests/aflashbot-api3-economics-case-snapshot-20261102.jsonl",
+        "sha256": "4dddaab1a23ac09d3759c8b43d1b46d766e94ca917a617fb218a9e9c68f799ae"
+      },
+      "token_decimals": 18,
+      "victim_tx": "0x1d2a5d32cf392b52b9c6709bd29e1f6002d3407121b671ac4e36ac1ac994b33d"
+    },
+    {
+      "amount_out_min_token": "50195270508.489906812507946084",
+      "block_number": 12739371,
+      "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+      "counterfactual_balance_observation": "COMPLETE",
+      "counterfactual_economics_status": "BALANCES_AND_GAS_RECONCILED",
+      "counterfactual_margin_above_min_token": "2509763525.424495340625397305",
+      "counterfactual_output_token": "52705034033.914402153133343389",
+      "gas_fee_counterfactual_eth": "0.010198188000000000",
+      "gas_fee_original_eth": "0.009167004000000000",
+      "holdout_admitted": false,
+      "independence_gate": "FAIL_SIGNER_OVERLAP_RPC14098872_fdf474cb",
+      "input_amount": "1.000000000000000000",
+      "input_asset": "ETH",
+      "original_balance_observation": "COMPLETE",
+      "original_economics_status": "BALANCES_AND_GAS_RECONCILED",
+      "original_margin_above_min_token": "24202779.480769460952932335",
+      "original_output_token": "50219473287.970676273460878419",
+      "output_delta_percent_of_original": "4.949396286359",
+      "output_delta_token": "2485560745.943725879672464970",
+      "output_token": "0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
+      "reconciliations": {
+        "counterfactual_input_matches_signed_amount": true,
+        "counterfactual_native_balance_matches_value_and_gas": true,
+        "counterfactual_output_balance_matches_log": true,
+        "original_and_counterfactual_above_amount_out_min": true,
+        "original_input_matches_signed_amount": true,
+        "original_native_balance_matches_value_and_gas": true,
+        "original_output_balance_matches_log": true
+      },
+      "result": {
+        "path": "data/manifests/pilot-victim-economics-cases-20261102T000822272507Z.jsonl",
+        "sha256": "3debb592ae9e3df4a09364bdff2af002df38a20ccb350051e0bf5582e4d7aff2"
+      },
+      "snapshot": {
+        "path": "data/manifests/aflashbot-starlink-economics-case-snapshot-20261102.jsonl",
+        "sha256": "4b5d4d1a485f12b36acb5f6d04df7876e091aec66e0e8ca36b6fa75ab788e7e4"
+      },
+      "token_decimals": 18,
+      "victim_tx": "0x896f7fc6b16fe82e514549e524fbdfc6cebea8e35d40adf85bf1b97ea9a8dd53"
+    }
+  ],
+  "complete_counterfactual_observations": 2,
+  "complete_original_observations": 2,
+  "created_at_utc": "2026-11-02",
+  "holdout_admitted_count": 0,
+  "limitations": [
+    "Balances are derived from the same proof-backed EVM execution state, not independently reproduced by a second client.",
+    "No common-numeraire or USD valuation was performed.",
+    "Detector-defined roles do not establish actor ownership, intent, attacker profit, victim loss, or final sandwich labels.",
+    "Both cases remain post-hoc feasibility; StarLink fails signer independence and API3 passes only a bounded local identity audit.",
+    "No case contributes to registered holdout, precision/power, nonce-dependency, or comparator targets."
+  ],
+  "method": "Offline replay of each saved, matched original and full remove-suspects branch from checksum-verified witnesses; ERC-20 balanceOf and native balances observed immediately before and after the victim.",
+  "schema_version": "victim-boundary-economics-audit-v1"
+}
