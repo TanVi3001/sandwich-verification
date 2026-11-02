@@ -1,0 +1,61 @@
+{
+  "schema_version": "external-candidate-source-access-audit-v1",
+  "observed_at_utc": "2026-11-02",
+  "source_name": "ZeroMEV public transaction-level API",
+  "api_repository": "https://github.com/zeromev/zeromev-api",
+  "api_repository_commit": "c929a87d2656267a14f8ec2384685335820a9721",
+  "api_repository_commit_date": "2025-01-05T15:53:26Z",
+  "api_repository_tree": "b7525498dd79ca81158702b0c2c8b08dc348aaf6",
+  "api_code_license": "MIT",
+  "data_license": "NOT_IDENTIFIED",
+  "technical_docs_repository_commit": "fa9f166245799c9828bd52d189a4759caed93a5b",
+  "openapi_schema_path": "api-server/swagger.json",
+  "api_route": "GET /v1/mevBlock?block_number={n}&count={1..100}",
+  "schema_includes_transaction_hash": false,
+  "schema_includes_block_number_and_transaction_index": true,
+  "records_contain_detector_mev_type": true,
+  "detector_independence_status": "DERIVED_FROM_MODIFIED_FLASHBOTS_MEV_INSPECT_PY",
+  "endpoint_checks": [
+    {
+      "endpoint": "https://api-zeromev.cow.fi/v1/mevBlock?block_number=12584666",
+      "result": "DNS_NXDOMAIN",
+      "http_status": null
+    },
+    {
+      "endpoint": "https://data.zeromev.org/v1/mevBlock?block_number=12584666",
+      "result": "CLOUDFLARE_ERROR_1016",
+      "http_status": 530
+    },
+    {
+      "endpoint": "https://data.zeromev.org/",
+      "result": "CLOUDFLARE_ERROR_1016",
+      "http_status": 530
+    },
+    {
+      "endpoint": "https://api.zeromev.org/v1/mevBlock?block_number=12584666",
+      "result": "PLACEHOLDER_BODY_HELLO_WORLD",
+      "http_status": 200
+    },
+    {
+      "endpoint": "https://api.zeromev.org/docs",
+      "result": "PLACEHOLDER_BODY_HELLO_WORLD",
+      "http_status": 200
+    },
+    {
+      "endpoint": "https://zeromev.org/v1/mevBlock?block_number=12584666",
+      "result": "PLACEHOLDER_BODY_HELLO_WORLD",
+      "http_status": 200
+    }
+  ],
+  "request_method": "GET",
+  "credentials_used": false,
+  "candidate_hash_count": 0,
+  "candidate_count": 0,
+  "scope_pass_count": 0,
+  "original_replay_count": 0,
+  "counterfactual_count": 0,
+  "comparator_count": 0,
+  "holdout_case_count": 0,
+  "human_label_count": 0,
+  "audit_report": "docs/zeromev-public-api-access-audit-2026-11-02.md"
+}

@@ -170,3 +170,4 @@ The scope and comparison boundaries for these works are documented in the [bound
 - [Gated Hugging Face source review](candidate-source-review-hf-ethereum-mev-labels-2026-11-02.md)
 - [Rolling in the Shadows shard 4 exploratory replay, economics, and comparator](rolling-shadows-shard4-replay-20261101.md)
 - [MA Thesis dataset repository access audit](ma-thesis-dataset-repository-access-audit-2026-11-01.md)
+- [ZeroMEV public API historical-source audit](zeromev-public-api-access-audit-2026-11-02.md)
