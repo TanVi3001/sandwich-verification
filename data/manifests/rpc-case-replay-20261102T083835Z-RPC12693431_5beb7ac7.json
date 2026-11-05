@@ -1,0 +1,28 @@
+{
+  "bundle": "data/raw/20261102T081612121600Z_RPC12693431_5beb7ac7_937875c9",
+  "case_id": "RPC12693431_5beb7ac7",
+  "collection_issues": [],
+  "collection_status": "PARTIAL",
+  "counterfactual_replay_status": "DISABLED",
+  "created_at_utc": "2026-11-02T08:38:35.214957+00:00",
+  "full_block_requested": true,
+  "original_compared_transactions": 174,
+  "original_comparison": true,
+  "original_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_report_sha256": "e94d24efb50738b75368c1f0a1a2c7f0d021260db229c21166453a638941ad45",
+  "original_run": "artifacts/runs/20261102T081652055538Z_evm_original_2332ebc9",
+  "pool_path": "data/manifests/registry4-rescreen-feasibility-20261102-pool.jsonl",
+  "pool_sha256": "d296c2a8a58d28e00db716b6451fb37fe97092cf75cfbe1d89ce75af58de8793",
+  "rpc_calls_after_collection": 14,
+  "rpc_calls_after_original": 2185,
+  "rpc_calls_total": 2185,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_path": "data/manifests/registry4-rescreen-feasibility-20261102-scope.jsonl",
+  "scope_sha256": "eedd64d1d9b2d1841324f9696985703a20a5831ec4587c1043f6f187d214c36f",
+  "scope_sidecar": "data/manifests/RPC12693431_5beb7ac7.scope.json",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "ORIGINAL_REPLAY_FINISHED"
+}

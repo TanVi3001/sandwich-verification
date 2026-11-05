@@ -1,0 +1,16 @@
+{
+  "case_id": "RPC12716937_ebd4b02b",
+  "compared_transactions": 198,
+  "counterfactual_started": false,
+  "matched": true,
+  "prior_checkpoint_path": "artifacts/runs/20261102T084258357979Z_evm_original_16d7af3e/state-witness.json",
+  "prior_checkpoint_sha256": "abcaa91d76b660ed57a2c5bc120c295dc3fc1efc47794465066858664f8c383b",
+  "reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "report_sha256": "ab3fa551d35b49a487472a189439ca45cea7e2f295e8a26ff8eb89ca4986354a",
+  "rpc_calls": 1003,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "run_dir": "artifacts/runs/20261102T090648316040Z_evm_original_415b7078",
+  "status": "ORIGINAL_REPLAY_MATCHED"
+}

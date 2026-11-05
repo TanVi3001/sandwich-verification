@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "canonical_v2": true,
+    "ordinary_transfer_for_observed_case": true,
+    "victim_exact_input": true,
+    "victim_one_hop": true
+  },
+  "block_hash": "0x6d56a0199c7b5947a91eb8a47b446b824116f1ee09c67fdf4a57dd1eefc07c2f",
+  "case_id": "RPC10726639_7f52b080",
+  "eligible_for_remove_suspects_v1": true,
+  "evidence": {
+    "details": {
+      "all_parent_code_proofs_verified": true,
+      "factory_get_pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+      "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+      "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "pair_token0": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+      "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "parent_state_root": "0x57552dc9e6e34dc8db5f8c3d5bf2fd1149901e35e8c617b521291cf0de6f0321",
+      "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "token_registry_review": {
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c": {
+          "expected_runtime_code_hash": "0x494bb541422149e2150e67f301ce8847c07ab6649e8e399e20646b89bbb3f6e1",
+          "source_snapshot_sha256": "423b340d375cec1aa43f2c14314ee613461b27faa3f0a451b36df4342ead819b",
+          "transfer_review": "The verified source transfer/transferFrom subtract the exact requested amount, add it to the recipient, and emit Transfer. Mint/burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+        },
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+          "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "source_snapshot_sha256": null,
+          "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+        }
+      },
+      "token_runtime_code_hashes": {
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c": "0x494bb541422149e2150e67f301ce8847c07ab6649e8e399e20646b89bbb3f6e1",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+      },
+      "token_source_references": {
+        "0x0000000000004946c0e9f43f4dee607b0ef1fa1c": "https://sourcify.dev/server/v2/contract/1/0x0000000000004946c0e9f43f4dee607b0ef1fa1c?fields=all",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+      },
+      "transfer_matches_swap": true,
+      "victim_output_kind": "erc20_transfer",
+      "victim_output_raw": "786",
+      "victim_receipt_status": 1,
+      "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC10726639_7f52b080.witness.json",
+      "witness_sha256": "8b6616aa2cac0ac22fe58d876871d6413b34bf0808f38399bc849266a35fc0c2"
+    },
+    "scope_result_path": "data/manifests/registry4-rescreen-feasibility-20261102-scope.jsonl",
+    "scope_result_sha256": "eedd64d1d9b2d1841324f9696985703a20a5831ec4587c1043f6f187d214c36f"
+  },
+  "parent_hash": "0xc2c93d3be4f99bc070ceaf570474625e4f7069df48948e77d241e6294512f650",
+  "parent_state_root": "0x57552dc9e6e34dc8db5f8c3d5bf2fd1149901e35e8c617b521291cf0de6f0321",
+  "qualification": "Source/runtime transfer review plus parent-root code proof and observed victim Transfer output; suspect hashes remain analyst hypotheses.",
+  "scope_verified": true
+}

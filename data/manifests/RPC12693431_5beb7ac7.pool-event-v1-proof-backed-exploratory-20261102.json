@@ -1,0 +1,64 @@
+{
+  "case_id": "RPC12693431_5beb7ac7",
+  "comparison": {
+    "absolute_method_difference_bps_of_actual_output": 0.0,
+    "actual_output_raw": "1746904030470212685876",
+    "amount_out_min_raw": "1746903351600391106991",
+    "amount_out_min_status_disagrees": false,
+    "effect_direction_disagrees": false,
+    "full_evm_effect_raw": "22709064700983505506",
+    "full_evm_remove_output_raw": "1769613095171196191382",
+    "material_disagreement": false,
+    "materiality_threshold_bps": 100,
+    "method_difference_raw": "0",
+    "output_asset": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+    "pool_event_effect_raw": "22709064700983505506",
+    "pool_event_remove_output_raw": "1769613095171196191382"
+  },
+  "confirmatory_eligible": false,
+  "confirmatory_exclusion_reason": "Same-window registry .4 exploration; not a block-independent holdout; candidate roles remain hypotheses and no human labels are available.",
+  "inputs_sha256": {
+    "case": "5ecc52008f1d06e2febcc80c6b915b5fa611b05483c9478104e6fa9b2acc6a1c",
+    "original_report": "e94d24efb50738b75368c1f0a1a2c7f0d021260db229c21166453a638941ad45",
+    "parent_reserves": "6bde15be23d46131e1b8929ca59503b242b31770c859fb311a43ea2f3af7785a",
+    "removal_report": "e8b480cbddf2940b81327dc8374ce2f412c3bf6a3820c88ff33255d455324f0c",
+    "scope": "695ca373f14606b0ed4bd361e236030009522f3a03aada506a2336c98bda4442",
+    "scoped_output": "1a360af78521b80050684fde937da7a1c1ab4afb4b7b04a74fbc802a783a022d",
+    "script": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+    "victim_prefix_audit": null
+  },
+  "limitations": [
+    "Pool-only baseline holds observed pair inputs for retained pre-victim swaps fixed.",
+    "No router, callback, token, nonce, funding, gas, or whole-block execution is modeled.",
+    "Do not interpret output disagreement as victim economic loss or sandwich proof."
+  ],
+  "model": "pool-event-v1",
+  "original_replay_check": {
+    "matched_original_required": true,
+    "reproduced_all_observed_swap_outputs_and_sync_reserves": true,
+    "reproduced_victim_output_raw": "1746904030470212685876",
+    "target_pair_swaps_through_victim": 2
+  },
+  "parent_reserves": {
+    "proof_metadata": {
+      "proof_artifact": "data/raw/20261102T084210Z_RPC12693431_5beb7ac7_parent_reserves/eth_getProof.json",
+      "proof_sha256": "b8c23b29bbdad2a180a5170e171b67d7ad11c7d0a736a222cc6169a061c19368",
+      "proof_verifier": "sandwich_verification.replay.witness.Witness.proof; HexaryTrie EIP-1186 verification",
+      "storage_slot": "0x8"
+    },
+    "proof_verified": true,
+    "reserve0": "236987192679540471326608",
+    "reserve1": "265043163938531972946",
+    "source": "parent-storage-proof"
+  },
+  "parent_state_root": "0x6ccc3158d07d99986cb8aa76f8dd2671030112caa923eac66717ecb068c169df",
+  "pool": "0xcceb09c6d9bb5e9eaed77475b610e6019af05cde",
+  "schema_version": 1,
+  "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+  "victim_horizon": {
+    "comparable": true,
+    "first_invalid_original_index": null,
+    "full_block_branch_valid": true,
+    "horizon": "full_valid_block_victim_step"
+  }
+}

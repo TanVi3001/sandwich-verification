@@ -1,0 +1,42 @@
+{
+  "block_hash": "0x7be13b75dfa7a829cd5ee07f496865d3fbf4f8ddce851231c74c623c474f2baa",
+  "block_number": 11673776,
+  "bundle": "data/raw/20261102T103647969357Z_RPC11673776_3cc5e768_803887f4",
+  "case_id": "RPC11673776_3cc5e768",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "run": "artifacts/runs/20261102T105016747395Z_evm_remove_suspects_dfa0680d",
+    "status": "COUNTERFACTUAL_REPLAYED",
+    "victim_output_comparable": true
+  },
+  "input_manifest_paths": {
+    "pool": "data/manifests/registry4-rescreen-feasibility-20261102-pool.jsonl",
+    "replay_result": "data/manifests/rpc-case-replay-20261102T105037Z-RPC11673776_3cc5e768.json",
+    "scope_results": "data/manifests/registry4-rescreen-feasibility-20261102-scope.jsonl",
+    "scope_sidecar": "data/manifests/RPC11673776_3cc5e768.scope.json"
+  },
+  "original_run": "artifacts/runs/20261102T103657552234Z_evm_original_c176eaea",
+  "parent_hash": "0x53d3eceda897dd80f06623acaffd75047cec3511ab76b026fca94dd3cb4e3d65",
+  "parent_state_root": "0xc44b51a9da3867bc23ec43cc8c5c8b7ee03b25980a0c7cc5e2db6e4d0e16d0b1",
+  "pool": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+  "schema_version": 1,
+  "scope": {
+    "sidecar": "data/manifests/RPC11673776_3cc5e768.scope.json",
+    "status": "SCOPE_VERIFIED"
+  },
+  "source_arm": "registry4_rescreen_feasibility",
+  "source_lineage": {
+    "candidate_source": "Ethereum mainnet execution-layer Swap logs via public read-only JSON-RPC",
+    "exploratory_only": true,
+    "independent_holdout_eligible": false,
+    "reason": "Post-hoc registry .4 rescreen of previously inspected seed15-24 block windows; this case is not an independent holdout. Suspect hashes are hypotheses, not labels.",
+    "sampling_group": "pre_london_exploratory",
+    "scanner_sha256": "2248e970b82a8f3f141fc7abdc2f3272e0ba58f20d3ccf885afd18a519ccfd13"
+  },
+  "suspect_role_hashes_unlabeled": [
+    "0x3cc5e768ceae4d65827baa9fb7491ce4e5b1e91cda0b7af70f5e58cf7ddd8029",
+    "0x90c73d4906f16d717027f2eaf4af3cf6fb875f7a60ccdf30a0b6c2338665924e",
+    "0xba41acf4eb705dc85796477ee2e19f8923d4bc12b3d18ee03a03ff2a52973c77"
+  ],
+  "victim_tx": "0x3cc5e768ceae4d65827baa9fb7491ce4e5b1e91cda0b7af70f5e58cf7ddd8029"
+}

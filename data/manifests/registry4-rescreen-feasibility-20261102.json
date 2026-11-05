@@ -1,0 +1,436 @@
+{
+  "audit_id": "registry4-rescreen-feasibility-20261102",
+  "block_leakage_reason": "Every selected case is within a seed15-24 block window already screened under registry .3; registry .4 rescreen did not create a new sampling frame.",
+  "candidate_frame_is_independent": false,
+  "confirmatory_eligible_cases": 0,
+  "created_at_utc": "2026-11-02T00:53:12.140123+00:00",
+  "identity_path": "data/manifests/registry4-rescreen-feasibility-20261102-selection.jsonl",
+  "identity_sha256": "4e5a8b53144aa3f713426c022d637de373e92a9a7171759ed4dd8336af6fa529",
+  "limitations": [
+    "Post-hoc feasibility only; not a random holdout.",
+    "This script checks pilot overlap and components among the seven selected rows; full-project prior-signer independence is not asserted.",
+    "A scope pass is not original replay, comparator evidence, or a sandwich label."
+  ],
+  "new_candidate_rows_verified": 61,
+  "pilot_unmapped_case_ids": [],
+  "pool_path": "data/manifests/registry4-rescreen-feasibility-20261102-pool.jsonl",
+  "pool_sha256": "d296c2a8a58d28e00db716b6451fb37fe97092cf75cfbe1d89ce75af58de8793",
+  "role_identity_errors": [],
+  "rpc_calls": 138,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "schema_version": 1,
+  "scope_gate_results": [
+    {
+      "case_id": "RPC10726639_7f52b080",
+      "evidence": {
+        "all_parent_code_proofs_verified": true,
+        "factory_get_pair": "0xa6f3ef841d371a82ca757fad08efc0dee2f1f5e2",
+        "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+        "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "pair_token0": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "parent_state_root": "0x57552dc9e6e34dc8db5f8c3d5bf2fd1149901e35e8c617b521291cf0de6f0321",
+        "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "token_registry_review": {
+          "0x0000000000004946c0e9f43f4dee607b0ef1fa1c": {
+            "expected_runtime_code_hash": "0x494bb541422149e2150e67f301ce8847c07ab6649e8e399e20646b89bbb3f6e1",
+            "source_snapshot_sha256": "423b340d375cec1aa43f2c14314ee613461b27faa3f0a451b36df4342ead819b",
+            "transfer_review": "The verified source transfer/transferFrom subtract the exact requested amount, add it to the recipient, and emit Transfer. Mint/burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+          },
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+            "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+            "source_snapshot_sha256": null,
+            "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+          }
+        },
+        "token_runtime_code_hashes": {
+          "0x0000000000004946c0e9f43f4dee607b0ef1fa1c": "0x494bb541422149e2150e67f301ce8847c07ab6649e8e399e20646b89bbb3f6e1",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+        },
+        "token_source_references": {
+          "0x0000000000004946c0e9f43f4dee607b0ef1fa1c": "https://sourcify.dev/server/v2/contract/1/0x0000000000004946c0e9f43f4dee607b0ef1fa1c?fields=all",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+        },
+        "transfer_matches_swap": true,
+        "victim_output_kind": "erc20_transfer",
+        "victim_output_raw": "786",
+        "victim_receipt_status": 1,
+        "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC10726639_7f52b080.witness.json",
+        "witness_sha256": "8b6616aa2cac0ac22fe58d876871d6413b34bf0808f38399bc849266a35fc0c2"
+      },
+      "exploratory_only": true,
+      "gate_status": "SCOPE_VERIFIED",
+      "independent_holdout_eligible": false,
+      "note": "Scope only; original full-block replay is still required before any counterfactual.",
+      "primary_stratum": "adjacent",
+      "reason_codes": [],
+      "source_seed": 20261216
+    },
+    {
+      "case_id": "RPC12693431_5beb7ac7",
+      "evidence": {
+        "all_parent_code_proofs_verified": true,
+        "factory_get_pair": "0xcceb09c6d9bb5e9eaed77475b610e6019af05cde",
+        "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+        "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "pair_token0": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+        "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "parent_state_root": "0x6ccc3158d07d99986cb8aa76f8dd2671030112caa923eac66717ecb068c169df",
+        "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "token_registry_review": {
+          "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4": {
+            "expected_runtime_code_hash": "0x29e253708980b3538da3af88ae24c994aa4c189c66493b0170fbb17fc95dda8c",
+            "source_snapshot_sha256": "6c7270723e051afeeafb6e9ba9a826adcfa7d5577d14a1ebc3ea12bc1153b514",
+            "transfer_review": "The verified source inherits OpenZeppelin ERC20Snapshot. Its snapshot override records historical values then calls the standard exact-amount transfer; no amount is diverted. Snapshot state bookkeeping is the only transfer extension found. No fee, pause, blacklist, or conditional transfer restriction was found."
+          },
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+            "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+            "source_snapshot_sha256": null,
+            "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+          }
+        },
+        "token_runtime_code_hashes": {
+          "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4": "0x29e253708980b3538da3af88ae24c994aa4c189c66493b0170fbb17fc95dda8c",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+        },
+        "token_source_references": {
+          "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4": "https://sourcify.dev/server/v2/contract/1/0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4?fields=all",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+        },
+        "transfer_matches_swap": true,
+        "victim_output_kind": "erc20_transfer",
+        "victim_output_raw": "1746904030470212685876",
+        "victim_receipt_status": 1,
+        "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC12693431_5beb7ac7.witness.json",
+        "witness_sha256": "fcabc5860a479d7f0cbdf2bc6f5d585c377c174568908ecdc26c0763132493c9"
+      },
+      "exploratory_only": true,
+      "gate_status": "SCOPE_VERIFIED",
+      "independent_holdout_eligible": false,
+      "note": "Scope only; original full-block replay is still required before any counterfactual.",
+      "primary_stratum": "adjacent",
+      "reason_codes": [],
+      "source_seed": 20261223
+    },
+    {
+      "case_id": "RPC12716937_ebd4b02b",
+      "evidence": {
+        "all_parent_code_proofs_verified": true,
+        "factory_get_pair": "0x3f2eea452d4717dea05dbe55e1bfaf020294dd97",
+        "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+        "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "pair_token0": "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+        "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "parent_state_root": "0x17194dbc43e4b9a3a0311aaba0376e1d1903ae80a98c7bb9de25c4cd9389a417",
+        "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "token_registry_review": {
+          "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414": {
+            "expected_runtime_code_hash": "0x464091534ec545c17de0202829d37e0799cd634ec959ec1d380bd9a396142ad9",
+            "source_snapshot_sha256": "8028626cbecfa9b75050123f9c20e2bd3767b7bcd962678d2230b09c78731b15",
+            "transfer_review": "The verified eXRD contract inherits standard OpenZeppelin ERC20Burnable/ERC20Mintable without overriding the ordinary transfer path. Mint and burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+          },
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+            "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+            "source_snapshot_sha256": null,
+            "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+          }
+        },
+        "token_runtime_code_hashes": {
+          "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414": "0x464091534ec545c17de0202829d37e0799cd634ec959ec1d380bd9a396142ad9",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+        },
+        "token_source_references": {
+          "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414": "https://sourcify.dev/server/v2/contract/1/0x6468e79a80c0eab0f9a2b574c8d5bc374af59414?fields=all",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+        },
+        "transfer_matches_swap": true,
+        "victim_output_kind": "erc20_transfer",
+        "victim_output_raw": "894202628791130192105",
+        "victim_receipt_status": 1,
+        "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC12716937_ebd4b02b.witness.json",
+        "witness_sha256": "ec615c6e15b91495afaacb6bca7934c2ffe8a595b0ab549d956f3e4edc149699"
+      },
+      "exploratory_only": true,
+      "gate_status": "SCOPE_VERIFIED",
+      "independent_holdout_eligible": false,
+      "note": "Scope only; original full-block replay is still required before any counterfactual.",
+      "primary_stratum": "adjacent",
+      "reason_codes": [],
+      "source_seed": 20261217
+    },
+    {
+      "case_id": "RPC12288721_480ee28a",
+      "evidence": {
+        "all_parent_code_proofs_verified": true,
+        "factory_get_pair": "0xf6048f2a7e1c44012265fab271c8eb89bb74bd4e",
+        "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+        "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "pair_token0": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "parent_state_root": "0x1a87ae6c497130d8a35967c303e2e42f1cfbe5cac2092fe8e0afd036404e5a7e",
+        "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "token_registry_review": {
+          "0x77fba179c79de5b7653f68b5039af940ada60ce0": {
+            "expected_runtime_code_hash": "0x95e095df98c01c4a4b4bd60ae6da8c1a38c8fada6d48321d1853610e3a843974",
+            "source_snapshot_sha256": "6d1ec30d1e5cdf170a78b88baf4b0a88b28ade354937b8491baa984db04f6d71",
+            "transfer_review": "The verified source transfer routes through _transferTokens, subtracts and adds the same uint96 amount, and emits Transfer. Vote delegation bookkeeping is updated separately after the balance move. No fee, pause, blacklist, or transfer hook was found."
+          },
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+            "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+            "source_snapshot_sha256": null,
+            "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+          }
+        },
+        "token_runtime_code_hashes": {
+          "0x77fba179c79de5b7653f68b5039af940ada60ce0": "0x95e095df98c01c4a4b4bd60ae6da8c1a38c8fada6d48321d1853610e3a843974",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+        },
+        "token_source_references": {
+          "0x77fba179c79de5b7653f68b5039af940ada60ce0": "https://sourcify.dev/server/v2/contract/1/0x77fba179c79de5b7653f68b5039af940ada60ce0?fields=all",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+        },
+        "transfer_matches_swap": true,
+        "victim_output_kind": "erc20_transfer",
+        "victim_output_raw": "44164459103355024292",
+        "victim_receipt_status": 1,
+        "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC12288721_480ee28a.witness.json",
+        "witness_sha256": "24013cecf19ff3c013aade2d3ffa22ffce4b5da19152ec26b1ea73fbd471879e"
+      },
+      "exploratory_only": true,
+      "gate_status": "SCOPE_VERIFIED",
+      "independent_holdout_eligible": false,
+      "note": "Scope only; original full-block replay is still required before any counterfactual.",
+      "primary_stratum": "adjacent",
+      "reason_codes": [],
+      "source_seed": 20261219
+    },
+    {
+      "case_id": "RPC11673776_3cc5e768",
+      "evidence": {
+        "all_parent_code_proofs_verified": true,
+        "factory_get_pair": "0x495871f1825193471f614fde19c8c580f5e7ac63",
+        "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+        "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "pair_token0": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "parent_state_root": "0xc44b51a9da3867bc23ec43cc8c5c8b7ee03b25980a0c7cc5e2db6e4d0e16d0b1",
+        "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "token_registry_review": {
+          "0xbbff34e47e559ef680067a6b1c980639eeb64d24": {
+            "expected_runtime_code_hash": "0xe0ed033fd3acf53cd8ab042f94e07f098dd7b834a72db2a5de2a7e194089e7d5",
+            "source_snapshot_sha256": "40e04083f795eb93d058569d6a33696430c4a119f11e18ef016231b9f8cdbdfe",
+            "transfer_review": "The verified L2 token inherits standard OpenZeppelin ERC20Burnable. Ordinary transfer moves exactly the requested amount; transferFrom only adds infinite-allowance handling. migrate/migrateAll and burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+          },
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+            "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+            "source_snapshot_sha256": null,
+            "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+          }
+        },
+        "token_runtime_code_hashes": {
+          "0xbbff34e47e559ef680067a6b1c980639eeb64d24": "0xe0ed033fd3acf53cd8ab042f94e07f098dd7b834a72db2a5de2a7e194089e7d5",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+        },
+        "token_source_references": {
+          "0xbbff34e47e559ef680067a6b1c980639eeb64d24": "https://sourcify.dev/server/v2/contract/1/0xbbff34e47e559ef680067a6b1c980639eeb64d24?fields=all",
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+        },
+        "transfer_matches_swap": true,
+        "victim_output_kind": "erc20_transfer",
+        "victim_output_raw": "199731537426069781266153",
+        "victim_receipt_status": 1,
+        "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC11673776_3cc5e768.witness.json",
+        "witness_sha256": "e9dfcc4f9b69d1f47240da9f7eb053e14e94c1192874d5556cc2ff0cc1709e92"
+      },
+      "exploratory_only": true,
+      "gate_status": "SCOPE_VERIFIED",
+      "independent_holdout_eligible": false,
+      "note": "Scope only; original full-block replay is still required before any counterfactual.",
+      "primary_stratum": "background_same_pool_swap",
+      "reason_codes": [],
+      "source_seed": 20261219
+    },
+    {
+      "case_id": "RPC11774846_04f4da07",
+      "evidence": {
+        "all_parent_code_proofs_verified": true,
+        "factory_get_pair": "0x8364ada2e617314e342485e87fbe36af6d923ae7",
+        "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+        "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "pair_token0": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "pair_token1": "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+        "parent_state_root": "0xac56aff6c16586b615f86f33d33e404e84a2e527d3669734cb8e5d739b71c2e9",
+        "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+        "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+        "token_registry_review": {
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+            "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+            "source_snapshot_sha256": null,
+            "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+          },
+          "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae": {
+            "expected_runtime_code_hash": "0xb357a7e2f463c453659d3ba4578488a2a9ac5aa7117a750fa41446a12762475b",
+            "source_snapshot_sha256": "60c05e8f77f9164351c0e64915a5d545c4a1d40578c4535d3c868cbcb15c1d0f",
+            "transfer_review": "The verified source transfer and transferFrom subtract the exact requested amount from the sender, add that amount to the recipient, and emit Transfer. No fee, pause, blacklist, or hook was found."
+          }
+        },
+        "token_runtime_code_hashes": {
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+          "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae": "0xb357a7e2f463c453659d3ba4578488a2a9ac5aa7117a750fa41446a12762475b"
+        },
+        "token_source_references": {
+          "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code",
+          "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae": "https://sourcify.dev/server/v2/contract/1/0xd341d1680eeee3255b8c4c75bcce7eb57f144dae?fields=all"
+        },
+        "transfer_matches_swap": true,
+        "victim_output_kind": "erc20_transfer",
+        "victim_output_raw": "154189158117659869805374",
+        "victim_receipt_status": 1,
+        "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC11774846_04f4da07.witness.json",
+        "witness_sha256": "41c4c632914a232ec079d118691a5d1174129efc9c8e414ae2a5d1104d9ff4b0"
+      },
+      "exploratory_only": true,
+      "gate_status": "SCOPE_VERIFIED",
+      "independent_holdout_eligible": false,
+      "note": "Scope only; original full-block replay is still required before any counterfactual.",
+      "primary_stratum": "adjacent",
+      "reason_codes": [],
+      "source_seed": 20261219
+    }
+  ],
+  "scope_pass_count": 6,
+  "scope_path": "data/manifests/registry4-rescreen-feasibility-20261102-scope.jsonl",
+  "scope_sha256": "eedd64d1d9b2d1841324f9696985703a20a5831ec4587c1043f6f187d214c36f",
+  "selected_case_ids": [
+    "RPC10726639_7f52b080",
+    "RPC12693431_5beb7ac7",
+    "RPC12716937_ebd4b02b",
+    "RPC12288721_480ee28a",
+    "RPC11673776_3cc5e768",
+    "RPC11774846_04f4da07",
+    "RPC12706973_40870165"
+  ],
+  "selected_for_scope": [
+    "RPC10726639_7f52b080",
+    "RPC12693431_5beb7ac7",
+    "RPC12716937_ebd4b02b",
+    "RPC12288721_480ee28a",
+    "RPC11673776_3cc5e768",
+    "RPC11774846_04f4da07"
+  ],
+  "selected_pre_identity": 7,
+  "selection_rule": "One post-hoc row per registry-added token; prefer adjacent stratum, else earliest block/case ID.",
+  "source_bundle": "data/manifests/token-registry-rescreen-seeds15-24-evidence-20261102.tar.gz",
+  "source_bundle_sha256": "d308651d29376257ccb26daa5121c086fcb8efaf478bf714fa47b5f5321b2766",
+  "source_comparison_manifest": "data/manifests/token-registry-rescreen-seeds15-24-20261102.json",
+  "source_comparison_sha256": "db207b99a096cd98ba1be587a051fd9e085560891c4dcdfb3c5709c95569f020",
+  "source_registry": "data/manifests/token-scope-registry.json",
+  "source_registry_sha256": "04f59dd66c0053adadc91740603fcb39eac41630c544eeb41a69c1be224de8ba",
+  "source_seed_inputs": [
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T212536Z_2248e970.jsonl",
+      "new_pool_sha256": "44a21521d92529e599a973aa908659342ff58e82bd4df9279c0a27a15b8341d1",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T134712Z_2248e970.jsonl",
+      "old_pool_sha256": "89d72b04f4f61fcd77906940687bc06143f1396a4cc701023ebaa93307b48a4b",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261215,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T212536Z_2248e970.csv",
+      "strata_sha256": "e7b9edde02b9cc9e23c673fde6289d57df33ded24051aaee4eaaf85958619c0d"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T212839Z_2248e970.jsonl",
+      "new_pool_sha256": "7adb785e3366ecd468e6d6bf4b9ae4f8a2b95f5b4dd57d46eef32319644611e9",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T135346Z_2248e970.jsonl",
+      "old_pool_sha256": "adc84783c0a6c5cea0ab0911eff48cb1120baf954a7df95b76396a023aa9b6ac",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261216,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T212839Z_2248e970.csv",
+      "strata_sha256": "1caa92d8cb45018ba077a99c033ebc49e0279e5e5f1bae203bd99bd4cfd376b0"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T213108Z_2248e970.jsonl",
+      "new_pool_sha256": "ab620c130d392c3a3d1282402fcf29ad851579708cdcbe426e6a8430df7ea32a",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T135928Z_2248e970.jsonl",
+      "old_pool_sha256": "f2b5f5f01a2beac3b8690ce9c9ee3e9cb145230f4ad4160e6da34daa7280427e",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261217,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T213108Z_2248e970.csv",
+      "strata_sha256": "afbbc2b00798f9fc04ead22409d791cd0a12f5a827d1c1d77ed3fbd1ffabe855"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T213338Z_2248e970.jsonl",
+      "new_pool_sha256": "71eb793890e61103ee1d23b2209f3f641b9a81e295009e0cba65e94026b95643",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T140603Z_2248e970.jsonl",
+      "old_pool_sha256": "1fedb1ffd11b1282e22147f1c8e3f714427fd55443b47b3eb4fe727946595023",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261218,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T213338Z_2248e970.csv",
+      "strata_sha256": "35847dace44341264d5e068ca11e24d450360fe2b296be4ba81034f528002b78"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T213608Z_2248e970.jsonl",
+      "new_pool_sha256": "bf93fbfa5da868c23faedc0c512023bd029a0f36bff06fa593f6121b46d6f35b",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T141332Z_2248e970.jsonl",
+      "old_pool_sha256": "b60bdfc8ea009e0fa0922be2a7ea9463517ec4ceab2f1f79e0e081eed7b57e31",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261219,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T213608Z_2248e970.csv",
+      "strata_sha256": "350e5413b5eb4e29a88ab4881750e6bdc440f19aac3e73b76aef61c057cbffa9"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T213836Z_2248e970.jsonl",
+      "new_pool_sha256": "3a952136a0dee0b10c1584811fc468aea64a9a2d6d333315061289227767e5be",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T141944Z_2248e970.jsonl",
+      "old_pool_sha256": "b6ff021ad2c5c76aa5fd676d48dc0dce6aa67c1af1eeaf1bb28b620c52326eba",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261220,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T213836Z_2248e970.csv",
+      "strata_sha256": "5465fc505098fa824ab8918d6493d88dd116351cbe52d75beea33200416f5ff1"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T214104Z_2248e970.jsonl",
+      "new_pool_sha256": "2dc46a5a4211e0b277f1aafa33ecec855eb0d26617dfd003b140e7929474a678",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T142551Z_2248e970.jsonl",
+      "old_pool_sha256": "5fe2b82185a1179c08a337f2b1136b88f6ab9d7978e7f691aa76852de605020b",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261221,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T214104Z_2248e970.csv",
+      "strata_sha256": "2baaffad71b16ddf431502a04e7552c4d7f1d6eff76d814843e32281bdc632bb"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T214331Z_2248e970.jsonl",
+      "new_pool_sha256": "4c6826488ed7e631a2985537fe986c12a3783a62caa6d98f0e09ede46d2f8fc6",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T143141Z_2248e970.jsonl",
+      "old_pool_sha256": "3c88ea9de11e676503a41d8ecb1530da9e9a30128dc9b74179ecb3b1222a738f",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261222,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T214331Z_2248e970.csv",
+      "strata_sha256": "20840c6533f7ef563d3bdda057d1547357427f30f926e469e8a6ea3a677c092f"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T214604Z_2248e970.jsonl",
+      "new_pool_sha256": "21974e9e63070340099e50c1b9b3fa48c42b376156522076f0e09b210a7d8cce",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T143735Z_2248e970.jsonl",
+      "old_pool_sha256": "f8b8a1812bb20b55367af10469a9aa2c65368f334e4f90357da862bfde893618",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261223,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T214604Z_2248e970.csv",
+      "strata_sha256": "d482e9a40d8ff76dba40dc0fd567c66dad400ee8ec36bca9e7679a87a799750a"
+    },
+    {
+      "new_pool": "data/manifests/rpc-candidate-pool-20261101T212201Z_2248e970.jsonl",
+      "new_pool_sha256": "2f7d8a96b50c6a8d2b48e086e2541d24a60ccae583e1f54f06e642a5ae74e257",
+      "old_pool": "data/manifests/rpc-candidate-pool-20261101T144054Z_2248e970.jsonl",
+      "old_pool_sha256": "a8e17311b57d4cd4bdaf937492852538654af5893d1583df14e4acfb6630908a",
+      "same_sampled_windows_and_raw_log_hashes": true,
+      "seed": 20261224,
+      "strata": "data/manifests/rpc-candidate-strata-20261101T212201Z_2248e970.csv",
+      "strata_sha256": "dbee3ed3336931f74e8be7f1ea5bce163dd2b18f6e0c3f1f5943e87d48e546c5"
+    }
+  ]
+}

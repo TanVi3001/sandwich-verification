@@ -1,0 +1,75 @@
+{
+  "block_hash": "0xb21677fbb6a9a3d95e489cce47668e9ea553c9d5190bc49d3f7368c1a7c87cf0",
+  "block_number": 12716937,
+  "bundle": "data/raw/20261102T084247607953Z_RPC12716937_ebd4b02b_1d45aa8c",
+  "bundle_manifest_sha256": "b54df47f03e37a8ab44033530f1778be44efe7785850205bc66b216bfea386d3",
+  "case_id": "RPC12716937_ebd4b02b",
+  "confirmatory_status": "EXPLORATORY_ONLY_NOT_INDEPENDENT_HOLDOUT",
+  "counterfactual": {
+    "full_block_execution_complete": true,
+    "run": "artifacts/runs/20261102T091717396187Z_evm_remove_suspects_e125bfc4",
+    "status": "COUNTERFACTUAL_REPLAYED",
+    "victim_output_comparable": true
+  },
+  "counterfactual_run": "artifacts/runs/20261102T091717396187Z_evm_remove_suspects_e125bfc4",
+  "original_run": "artifacts/runs/20261102T090648316040Z_evm_original_415b7078",
+  "parent_hash": "0xd4175b01941d0ad625357978e2a578c8c5a807654a8345acfb0515df9fae1ae8",
+  "parent_state_root": "0x17194dbc43e4b9a3a0311aaba0376e1d1903ae80a98c7bb9de25c4cd9389a417",
+  "pool": "0x3f2eea452d4717dea05dbe55e1bfaf020294dd97",
+  "primary_stratum": "adjacent",
+  "schema_version": 1,
+  "scope": {
+    "sidecar": "data/manifests/RPC12716937_ebd4b02b.scope.json",
+    "status": "SCOPE_VERIFIED"
+  },
+  "scope_evidence": {
+    "all_parent_code_proofs_verified": true,
+    "factory_get_pair": "0x3f2eea452d4717dea05dbe55e1bfaf020294dd97",
+    "pair_code_hash": "0x5b83bdbcc56b2e630f2807bbadd2b0c21619108066b92a58de081261089e9ce5",
+    "pair_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "pair_token0": "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+    "pair_token1": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "parent_state_root": "0x17194dbc43e4b9a3a0311aaba0376e1d1903ae80a98c7bb9de25c4cd9389a417",
+    "router_factory": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+    "router_weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "token_registry_review": {
+      "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414": {
+        "expected_runtime_code_hash": "0x464091534ec545c17de0202829d37e0799cd634ec959ec1d380bd9a396142ad9",
+        "source_snapshot_sha256": "8028626cbecfa9b75050123f9c20e2bd3767b7bcd962678d2230b09c78731b15",
+        "transfer_review": "The verified eXRD contract inherits standard OpenZeppelin ERC20Burnable/ERC20Mintable without overriding the ordinary transfer path. Mint and burn are separate methods. No fee, pause, blacklist, or transfer hook was found."
+      },
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": {
+        "expected_runtime_code_hash": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23",
+        "source_snapshot_sha256": null,
+        "transfer_review": "Canonical WETH9 transfer moves the exact requested amount and emits Transfer."
+      }
+    },
+    "token_runtime_code_hashes": {
+      "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414": "0x464091534ec545c17de0202829d37e0799cd634ec959ec1d380bd9a396142ad9",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "0xd0a06b12ac47863b5c7be4185c2deaad1c61557033f56c7d4ea74429cbb25e23"
+    },
+    "token_source_references": {
+      "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414": "https://sourcify.dev/server/v2/contract/1/0x6468e79a80c0eab0f9a2b574c8d5bc374af59414?fields=all",
+      "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2": "https://etherscan.io/address/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2#code"
+    },
+    "transfer_matches_swap": true,
+    "victim_output_kind": "erc20_transfer",
+    "victim_output_raw": "894202628791130192105",
+    "victim_receipt_status": 1,
+    "witness_path": "data\\raw\\registry4-rescreen-feasibility-20261102\\RPC12716937_ebd4b02b.witness.json",
+    "witness_sha256": "ec615c6e15b91495afaacb6bca7934c2ffe8a595b0ab549d956f3e4edc149699"
+  },
+  "source_arm": "registry4_rescreen_feasibility",
+  "source_lineage": {
+    "candidate_source": "Ethereum mainnet execution-layer Swap logs via public read-only JSON-RPC",
+    "exploratory_only": true,
+    "independent_holdout_eligible": false,
+    "reason": "Selected from previously inspected pre-London seed15-24 block windows."
+  },
+  "suspect_role_hashes_unlabeled": [
+    "0x2a499e69f4a2c02e0d555d77f0f238b6e465fd944e2c44221edf61feece52b9e",
+    "0xebd4b02bbcb164cda359c0824e0fc0d0d32e11068bd9c454dc2586274b5f8ba4",
+    "0x6104b959d8f82f17782f6697ead166deda7d2d424aa84633d16a804e8475339a"
+  ],
+  "victim_tx": "0xebd4b02bbcb164cda359c0824e0fc0d0d32e11068bd9c454dc2586274b5f8ba4"
+}

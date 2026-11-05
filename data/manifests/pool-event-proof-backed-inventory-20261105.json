@@ -1,0 +1,2187 @@
+{
+  "case_count": 24,
+  "cases": [
+    {
+      "artifact": "data/manifests/aflashbot-api3-pool-event-comparison-20261101.json",
+      "artifact_sha256": "b0da66b7f56eea12b4904cb2d4a4bbdf5c2bab947de90301ebfb2ba9352f5c45",
+      "case_id": "AF_IMC22_API3_11548270_1d2a5d32",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 49.95669159988235,
+        "actual_output_raw": "4534340148166844515829",
+        "amount_out_min_raw": "4534269804165909769936",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": true,
+        "full_evm_effect_raw": "-51058219198783972",
+        "full_evm_remove_output_raw": "4534289089947645731857",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "-22652063239093586929",
+        "output_asset": "0x0b38210ea11411557c13457d4da7dc6ea731b88a",
+        "pool_event_effect_raw": "22601005019894802957",
+        "pool_event_remove_output_raw": "4556941153186739318786"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "d789265de1c55f676dbf9b152a2113cc005c9b9f8c8bbcc5e284e77a75ffcc93",
+          "matching_sources": [
+            "data/manifests/aflashbot-api3-pool-event-case-20261101.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "81350ef6529dba11289a4412d6b26368020cbb65b304befb78e02af3891aa3fc",
+          "matching_sources": [
+            "artifacts/runs/20261101T123546370845Z_evm_original_34dffae8/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "264231f5cdde2447348093ce06407746530f9b71deea74b5e821b4aedd145600",
+          "matching_sources": [
+            "data/raw/20261101T125012Z_AF_IMC22_API3_11548270_1d2a5d32_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "e8fa7fe5fd9a09125811d00ed912f9226fc9b3d733070a28b912b6a5f42749bd",
+          "matching_sources": [
+            "artifacts/runs/20261101T124618274648Z_evm_remove_suspects_7b60c1bf/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "b478289dbc20e08b86e68305cc2b54e11b1342e0b91b7b44d2275efd2d605e03",
+          "matching_sources": [
+            "data/manifests/AF_IMC22_API3_11548270_1d2a5d32.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "04fe2a56e853497e7e3b4ef1f856af76aa7942131086ccffc16533a14e3e836b",
+          "matching_sources": [
+            "data/manifests/aflashbot-api3-pool-event-scoped-output-20261101.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T125012Z_AF_IMC22_API3_11548270_1d2a5d32_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/aflashbot-starlink-pool-event-comparison-20261101.json",
+      "artifact_sha256": "25444fb930c801e652f94efafe20ebb0bdb13f710e009d46794bf193014f9e83",
+      "case_id": "AF_IMC22_STARLINK_12739371_896f7fc6",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "50219473287970676273460878419",
+        "amount_out_min_raw": "50195270508489906812507946084",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "2485560745943725879672464970",
+        "full_evm_remove_output_raw": "52705034033914402153133343389",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x8e6cd950ad6ba651f6dd608dc70e5886b1aa6b24",
+        "pool_event_effect_raw": "2485560745943725879672464970",
+        "pool_event_remove_output_raw": "52705034033914402153133343389"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "d266bca5116c5a4f0e10ce2ae7cf3f700892873565d6db149eed1ac8daa6da7e",
+          "matching_sources": [
+            "data/manifests/aflashbot-starlink-pool-event-case-20261101.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "7bf36de5a6c51467b94460ac767a84313df1093b0b875dd0ebdac5421e676e3b",
+          "matching_sources": [
+            "artifacts/runs/20261101T120927609480Z_evm_original_b96e7f75/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "a5a55cbb57af9561c16deb8f7f7e24624a72b467dd6a64cee2e0aced1b821fa4",
+          "matching_sources": [
+            "data/raw/20261101T125136Z_AF_IMC22_STARLINK_12739371_896f7fc6_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "e6594cfb85ed59ff315f2285dcb10331a7514064b6be12a3a645f033342cb88c",
+          "matching_sources": [
+            "artifacts/runs/20261101T122230061653Z_evm_remove_suspects_b34d2e1a/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "6a6306bdea9a4193f6197c818832e5ad69b354f268c33ececec997bccc116846",
+          "matching_sources": [
+            "data/manifests/AF_IMC22_STARLINK_12739371_896f7fc6.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "a0f4e30c4a6f9ba317b1659658a500873fe0fd526ad4de0d4142917120c1c9ca",
+          "matching_sources": [
+            "data/manifests/aflashbot-starlink-pool-event-scoped-output-20261101.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T125136Z_AF_IMC22_STARLINK_12739371_896f7fc6_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RIS_1a156b4af47b_1ddda83a.pool-event-comparison-shard4-20261101.json",
+      "artifact_sha256": "ddc41ee9009e969fe87e399f807243b4649c66aa3c8a3fda314568f21448642c",
+      "case_id": "RIS_1a156b4af47b_1ddda83a",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "6573870355095075500457",
+        "amount_out_min_raw": "6572120921976885560951",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "655462659079498616590",
+        "full_evm_remove_output_raw": "7229333014174574117047",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0xd341d1680eeee3255b8c4c75bcce7eb57f144dae",
+        "pool_event_effect_raw": "655462659079498616590",
+        "pool_event_remove_output_raw": "7229333014174574117047"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "5f7f61d084f738ff4130adda68a3a84fb0d0f48bba6aeaf1e0a56ba162a9b6c2",
+          "matching_sources": [
+            "data/manifests/RIS_1a156b4af47b_1ddda83a.pool-event-case-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "c708e09acd955e83a9487065a61b8501cdc09fe4bedd6323a1a02a1793e4cadc",
+          "matching_sources": [
+            "artifacts/runs/20261101T153724647835Z_evm_original_574dd4d4/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "ebdda6adf4500b7ef5bc2aa1fffd26313f3749907e6860e4f92c9802342c796e",
+          "matching_sources": [
+            "data/raw/20261101T163651365688Z_RIS_1a156b4af47b_1ddda83a_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "61599f2e060b561bfc913c654eb0451626523a9b913355f2f67398ff1fa53bb1",
+          "matching_sources": [
+            "artifacts/runs/20261101T155300233675Z_evm_remove_suspects_2b43875a/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "0105b281265f1f0bf147aedad9e70b92007a31b19439850e56305d9f8fcf7f7d",
+          "matching_sources": [
+            "data/manifests/RIS_1a156b4af47b_1ddda83a.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "dac2cd445d185c95016a8de6d3fb547047d10d72f610d70a70b74f8a776f91c7",
+          "matching_sources": [
+            "data/manifests/RIS_1a156b4af47b_1ddda83a.pool-event-scoped-output-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T163651365688Z_RIS_1a156b4af47b_1ddda83a_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RIS_30f5ab0aba70_d34ccde0.pool-event-comparison-shard4-20261101.json",
+      "artifact_sha256": "f746c81c1806d9f6807e3a0a19b2193ec338c2069aea366c68685c108b4e90cb",
+      "case_id": "RIS_30f5ab0aba70_d34ccde0",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "3400",
+        "amount_out_min_raw": "3400",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "204",
+        "full_evm_remove_output_raw": "3604",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x0000000000004946c0e9f43f4dee607b0ef1fa1c",
+        "pool_event_effect_raw": "204",
+        "pool_event_remove_output_raw": "3604"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "2ab628e92049c0a748f6cc9ce935f21d273cb4a926a513e054316014c4a33eda",
+          "matching_sources": [
+            "data/manifests/RIS_30f5ab0aba70_d34ccde0.pool-event-case-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "30480b1c5fe65edb1a887a26d36d615bbe56cf2e1ae33016ef41abafd3a5594b",
+          "matching_sources": [
+            "artifacts/runs/20261101T154107077178Z_evm_original_8485897f/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "e6d1b249bfdf65bacc92eca59f3c60da13e62d5f5809ac09faf407607c7b8a05",
+          "matching_sources": [
+            "data/raw/20261101T163653933237Z_RIS_30f5ab0aba70_d34ccde0_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "57d32b73692340c27db9cc88bec03bb221a931bb008eed275a77a47fde32457d",
+          "matching_sources": [
+            "artifacts/runs/20261101T155513122021Z_evm_remove_suspects_8e972618/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "a62ef8ac185ba7669a0d24e48de9e3dada01abd9a53acbfb30d75ae5b3c598a9",
+          "matching_sources": [
+            "data/manifests/RIS_30f5ab0aba70_d34ccde0.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "69bf1448e8b59cf3d1d5938a85c415c58ce02341349ac6ea58d5a833c1ec0c68",
+          "matching_sources": [
+            "data/manifests/RIS_30f5ab0aba70_d34ccde0.pool-event-scoped-output-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T163653933237Z_RIS_30f5ab0aba70_d34ccde0_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RIS_7f8c7ce61bbe_9ad4977c.pool-event-comparison-shard4-20261101.json",
+      "artifact_sha256": "0e77daff4dee62744c7339cc4de58e8539a40d64a014c250c52d0e5f9164341e",
+      "case_id": "RIS_7f8c7ce61bbe_9ad4977c",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "27443662535704068830481",
+        "amount_out_min_raw": "25535400593895502255000",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "875323090619244764231",
+        "full_evm_remove_output_raw": "28318985626323313594712",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "pool_event_effect_raw": "875323090619244764231",
+        "pool_event_remove_output_raw": "28318985626323313594712"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "701b7d4cbf7a34068c486999025ad53277f39a035f685206b0df5cc861ee63c7",
+          "matching_sources": [
+            "data/manifests/RIS_7f8c7ce61bbe_9ad4977c.pool-event-case-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "0874ff9cf51381217b645e552750901d1ac35b27afcbd8e364b99f948a4c4d30",
+          "matching_sources": [
+            "artifacts/runs/20261101T160926867051Z_evm_original_4ebb5296/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "904dec9cc81869a93fd11df086e5fb6a4b3f0484e991b5540e701d0d870ae3d5",
+          "matching_sources": [
+            "data/raw/20261101T163658688605Z_RIS_7f8c7ce61bbe_9ad4977c_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "9543fcfc257ebc9db204aa9689b85585e74522ab8da9430d97918473de738f0c",
+          "matching_sources": [
+            "artifacts/runs/20261101T162220865151Z_evm_remove_suspects_12beb6c3/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "c60468f2173b9cc3062a623ca3d1ac24cbb1dd7d512a6d5a2ec6d001a6955018",
+          "matching_sources": [
+            "data/manifests/RIS_7f8c7ce61bbe_9ad4977c.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "6dd3e8ad4cbb9289fb504a66a083cc376abfc483537a3bc6ad99006797003caa",
+          "matching_sources": [
+            "data/manifests/RIS_7f8c7ce61bbe_9ad4977c.pool-event-scoped-output-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T163658688605Z_RIS_7f8c7ce61bbe_9ad4977c_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RIS_9b868e474b7b_f181e339.pool-event-v1-proof-backed-exploratory.json",
+      "artifact_sha256": "8ee02d4ec8656fe6aacd772ceb9c3b57c2bd9e88ade729f9e5ccb59bb5a535f4",
+      "case_id": "RIS_9b868e474b7b_f181e339",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 46.45792324812494,
+        "actual_output_raw": "34286737001509303788924",
+        "amount_out_min_raw": "33421498920861823718515",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": true,
+        "full_evm_effect_raw": "-21882172626101845440",
+        "full_evm_remove_output_raw": "34264854828883201943484",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "-159289059604476486587",
+        "output_asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+        "pool_event_effect_raw": "137406886978374641147",
+        "pool_event_remove_output_raw": "34424143888487678430071"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "cf5bb7a01481c0b14cd69c36fbf8d0c21292a4397d2e89b6c32c1cd2c04726ec",
+          "matching_sources": [
+            "data/manifests/RIS_9b868e474b7b_f181e339.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "f332828e2615404a62bb5e99b911dd4c1f9474a682ca13501e8f7ac426c12cc6",
+          "matching_sources": [
+            "artifacts/runs/20261029T142755289167Z_evm_original_f91974df/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "043d39dd8d2ce17d807ca58d7c409f792e2746e21982f18aeab7ef31e0e821e5",
+          "matching_sources": [
+            "data/raw/20261029T155538Z_RIS_9b868e474b7b_f181e339_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "a55bd0bc6d51594e2b8102194cbb3a68a4066d0dcb7025ed4e1cb98447000ea6",
+          "matching_sources": [
+            "artifacts/runs/20261029T143815010888Z_evm_remove_suspects_784c8b38/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "4617c74b0896b8cb7c994c363de98b0eb63b0599b7fbb4188eb462e85b0ed5b3",
+          "matching_sources": [
+            "data/manifests/RIS_9b868e474b7b_f181e339.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "a73ee98a61abf9794bce6dc08cd3d8d402a0bcd2f08f9fe67d4648e6a577f619",
+          "matching_sources": [
+            "data/manifests/RIS_9b868e474b7b_f181e339.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+          "matching_sources": [
+            "git:b292a9887280c414e7230b2fd8789efc89276193:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T155538Z_RIS_9b868e474b7b_f181e339_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RIS_a4fc21bf53ca_7a1750ab.pool-event-comparison-shard4-20261101.json",
+      "artifact_sha256": "b4397f50341b67c4de08bd41fb5732c46f79216b08578239d08b08d9b2e37583",
+      "case_id": "RIS_a4fc21bf53ca_7a1750ab",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "167766541788366201774",
+        "amount_out_min_raw": "167765614015935439180",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "5354881240813172740",
+        "full_evm_remove_output_raw": "173121423029179374514",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "pool_event_effect_raw": "5354881240813172740",
+        "pool_event_remove_output_raw": "173121423029179374514"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "152e9225169a8d410ccac1930da2dc4a5dadc482d2fd6afe274bed575df64675",
+          "matching_sources": [
+            "data/manifests/RIS_a4fc21bf53ca_7a1750ab.pool-event-case-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "fd390c88a9d49df8724cba1fcce9d5ab314108b9163a0bf9925fc34bf620902e",
+          "matching_sources": [
+            "artifacts/runs/20261101T155447392056Z_evm_original_c919526a/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "012bfa5d470c8be78b73929b83bab85fed83bc32bf30faf2158c41b578e3721a",
+          "matching_sources": [
+            "data/raw/20261101T163656195339Z_RIS_a4fc21bf53ca_7a1750ab_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "691c6973ce592e1c8b447b30ac6b740cc349a079b958aefaa170b680bd4efccc",
+          "matching_sources": [
+            "artifacts/runs/20261101T160938288614Z_evm_remove_suspects_2b64c427/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "7f72b0bb9a763f10db12c9f45488cd7cc06d698023e932bc6f8b4fcc3bf22ca4",
+          "matching_sources": [
+            "data/manifests/RIS_a4fc21bf53ca_7a1750ab.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "84b5d7a6b1f785b674d6cad26e1fdd625b2614ad058e518df306e6b2bf117f4f",
+          "matching_sources": [
+            "data/manifests/RIS_a4fc21bf53ca_7a1750ab.pool-event-scoped-output-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T163656195339Z_RIS_a4fc21bf53ca_7a1750ab_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RIS_a586e5fbd0cf_be3af463.pool-event-comparison-shard4-20261101.json",
+      "artifact_sha256": "26c77ebcdd31b927e532f3e3f290a5b25ac0a278ce3a50632ca307382ae17932",
+      "case_id": "RIS_a586e5fbd0cf_be3af463",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "1544768717114413070445",
+        "amount_out_min_raw": "1544768717114413070443",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "125245359661233867426",
+        "full_evm_remove_output_raw": "1670014076775646937871",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+        "pool_event_effect_raw": "125245359661233867426",
+        "pool_event_remove_output_raw": "1670014076775646937871"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "847872b8eae5aba7d26963288dfc1938c6a32f950f1bf469fafeabcfe17bcb2b",
+          "matching_sources": [
+            "data/manifests/RIS_a586e5fbd0cf_be3af463.pool-event-case-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "ff440c6557e7208b1f654a6260493e2e4fac5085de1538c8942855a484b0021a",
+          "matching_sources": [
+            "artifacts/runs/20261101T162207125642Z_evm_original_62daffe2/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "6285fd0b30d29e7c628bdab1b589ac1df0ddf79a19f06e71cde7a5949041b1f8",
+          "matching_sources": [
+            "data/raw/20261101T163700820778Z_RIS_a586e5fbd0cf_be3af463_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "69beb57474b2aabb6e9af29fff4451a9d5e7b46a59cb639d20adb734bb1a5dc6",
+          "matching_sources": [
+            "artifacts/runs/20261101T163343076268Z_evm_remove_suspects_328b5a7c/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "1d4fff491c9d040b230d73e177c06951d79f119c0827b2da06711aaff4f377ca",
+          "matching_sources": [
+            "data/manifests/RIS_a586e5fbd0cf_be3af463.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "975908fe41122f1c3d3cbc3afdd5f19eef7b079488856533a2759ad7b3f3da05",
+          "matching_sources": [
+            "data/manifests/RIS_a586e5fbd0cf_be3af463.pool-event-scoped-output-shard4-20261101.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T163700820778Z_RIS_a586e5fbd0cf_be3af463_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC11111425_265f9924.pool-event-comparator.json",
+      "artifact_sha256": "6c9c094ec6245bbeb4a756ab1188fe7b31ca14551ebf0edae7991d6fb6f1a01f",
+      "case_id": "RPC11111425_265f9924",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "131119889960354559570",
+        "amount_out_min_raw": "130489263277196869632",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "2598486769633467091",
+        "full_evm_remove_output_raw": "133718376729988026661",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x514910771af9ca656af840dff83e8264ecf986ca",
+        "pool_event_effect_raw": "2598486769633467091",
+        "pool_event_remove_output_raw": "133718376729988026661"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "edbae3d97ea03f0d0bb94ece73a2ce5c5b21e52b46a0264beacdbb6cbd5fe673",
+          "matching_sources": [
+            "data/manifests/RPC11111425_265f9924.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "6f505d39d2f8a7a32d4247d2851080c82b3de47ed1e1767b24fb65b6882e2478",
+          "matching_sources": [
+            "artifacts/runs/20261101T044843485729Z_evm_original_b4b33c7f/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "7064425402ed88f77cf05b952f31f2c3c756ed0581c3893b7b1d73fb707721f0",
+          "matching_sources": [
+            "data/raw/20261101T050132Z_RPC11111425_265f9924_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "ee77542aae6331783130bbd22b9d9172b0e6bc7c8fdac0595edd15dbce766828",
+          "matching_sources": [
+            "artifacts/runs/20261101T045916579290Z_evm_remove_suspects_941ca859/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "014f2defd4a41c56244dcff3c8c8b2bbf68ca99d0083b957b5a57120b4a7d625",
+          "matching_sources": [
+            "data/manifests/RPC11111425_265f9924.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "e2932d3cd83345822b80bfaf9ccc0e10d224d9f51e0f85cfb1c1d89e450227bb",
+          "matching_sources": [
+            "data/manifests/RPC11111425_265f9924.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T050132Z_RPC11111425_265f9924_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC11594733_208ad30e.pool-event-comparator.json",
+      "artifact_sha256": "e13af9fd765fb4caad006079640acc589aeccf7ba3e34bb0a41b532aa5d5e591",
+      "case_id": "RPC11594733_208ad30e",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 3419.6211984606257,
+        "actual_output_raw": "399609877073050066",
+        "amount_out_min_raw": "284264409787735896",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "26786737608553778",
+        "full_evm_remove_output_raw": "426396614681603844",
+        "material_disagreement": true,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "-136651440675324676",
+        "output_asset": "0xa7ed29b253d8b4e3109ce07c80fc570f81b63696",
+        "pool_event_effect_raw": "163438178283878454",
+        "pool_event_remove_output_raw": "563048055356928520"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "8c5f4942ddd3651a97cfb17a662a9eeb01ff81ddfc3102abc24859d2c4e63d47",
+          "matching_sources": [
+            "data/manifests/RPC11594733_208ad30e.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "0d197233f1bbfb95ebac2bd6cc496376dae36e553638243cf60fcbf802242c63",
+          "matching_sources": [
+            "artifacts/runs/20261101T042534449878Z_evm_original_a4beeb9c/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "824e1edfc2af7e18fc8100ed80b94a958e24b31beee77bd1800bc1f3efdf13ff",
+          "matching_sources": [
+            "data/raw/20261101T043804Z_RPC11594733_208ad30e_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "ca1c739cdf7740eb8fb938a585adbc3ad393a2c3216d0b00126593d33d8dbe12",
+          "matching_sources": [
+            "artifacts/runs/20261101T043701381850Z_evm_remove_suspects_bf1f9765/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "522c2d165113e302ef3022e61931675c6cbfb9e2f24b43323a4da9f5af48de48",
+          "matching_sources": [
+            "data/manifests/RPC11594733_208ad30e.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "48dcf50ab8bb2dbd382e46e6c4abc851811b2be7603da6f9e6c56c740a003e9b",
+          "matching_sources": [
+            "data/manifests/RPC11594733_208ad30e.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261101T043804Z_RPC11594733_208ad30e_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC11673776_3cc5e768.pool-event-v1-proof-backed-exploratory-20261102.json",
+      "artifact_sha256": "26289508b436f6afcd7432222cda7d0f9704268cd07821e0f7297ec26a8b9372",
+      "case_id": "RPC11673776_3cc5e768",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 49.506980537387236,
+        "actual_output_raw": "199731537426069781266153",
+        "amount_out_min_raw": "199731537425043649490866",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "9847152493599730183",
+        "full_evm_remove_output_raw": "199741384578563380996336",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "-988810533605486741985",
+        "output_asset": "0xbbff34e47e559ef680067a6b1c980639eeb64d24",
+        "pool_event_effect_raw": "998657686099086472168",
+        "pool_event_remove_output_raw": "200730195112168867738321"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "f6afb86805b2220e11bfa2ceccbf6d351763f22962f29c751397e7e9914f4c94",
+          "matching_sources": [
+            "data/manifests/RPC11673776_3cc5e768.pool-event-case-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "36bebc019275ead978d48e0fedee5765e2abfb94e23b6907fa371cde6ad46c2d",
+          "matching_sources": [
+            "artifacts/runs/20261102T103657552234Z_evm_original_c176eaea/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "afe865720dc1ff770d7d191d1b73966982fb37ad5f8ae9b8f25e245f3b282af4",
+          "matching_sources": [
+            "data/raw/20261102T105116Z_RPC11673776_3cc5e768_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "7db528506f1eeb2f94bd047fe3f3287fa6e08b31bd26edb827c7783f3476a471",
+          "matching_sources": [
+            "artifacts/runs/20261102T105016747395Z_evm_remove_suspects_dfa0680d/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "3b13299bddfd2ffb369109a1d3986d1687cc9a8e5bc62332c1e6f11cd119160a",
+          "matching_sources": [
+            "data/manifests/RPC11673776_3cc5e768.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "d9b7bdc7b1df10f56e218937d41c3f584a4c49ef4f0f39cf41580f82c5cd64d6",
+          "matching_sources": [
+            "data/manifests/RPC11673776_3cc5e768.scoped-output-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261102T105116Z_RPC11673776_3cc5e768_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC12288721_480ee28a.pool-event-v1-proof-backed-exploratory-20261102.json",
+      "artifact_sha256": "bc04e1c2f055e18820180bf8bda7e69020a2756299d242af076433ae59ef1b4a",
+      "case_id": "RPC12288721_480ee28a",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "44164459103355024292",
+        "amount_out_min_raw": "44159178440159468719",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "3770455897868537089",
+        "full_evm_remove_output_raw": "47934915001223561381",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+        "pool_event_effect_raw": "3770455897868537089",
+        "pool_event_remove_output_raw": "47934915001223561381"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "250835f36e7578272dc5fea69e2660a07ed540e3cc54aa9fbe2849373ba793ec",
+          "matching_sources": [
+            "data/manifests/RPC12288721_480ee28a.pool-event-case-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "5240f4eb90e1708fdd19d1cebfdcb01d4fcb5c1759243f0761afd986afb72967",
+          "matching_sources": [
+            "artifacts/runs/20261102T101242282879Z_evm_original_76eedf64/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "4fec7eda10084cac20e27eea9352cd118718d9fc1e3e83b50caff35bdceee70f",
+          "matching_sources": [
+            "data/raw/20261102T103613Z_RPC12288721_480ee28a_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "1b380839df895843caf691c4db9dc401dec95aca7dc751fd88ad981fc2e6aefe",
+          "matching_sources": [
+            "artifacts/runs/20261102T103248933184Z_evm_remove_suspects_57d9bf45/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "524aac6b7173e56031941e9d26e5711a265644cc204c15677f433ba4636fe0a5",
+          "matching_sources": [
+            "data/manifests/RPC12288721_480ee28a.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "38a79ef33552e173eae975e8c9675928cd4f1916a7629878592f46f2849ecf24",
+          "matching_sources": [
+            "data/manifests/RPC12288721_480ee28a.scoped-output-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261102T103613Z_RPC12288721_480ee28a_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC12584666_bbe41768.pool-event-v1-exploratory.json",
+      "artifact_sha256": "b78086b6c7b94c191069bacc169d2181fcb9350652a5bbe416e1c9dcfd11da08",
+      "case_id": "RPC12584666_bbe41768",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "8510630",
+        "amount_out_min_raw": "8510628",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "255317",
+        "full_evm_remove_output_raw": "8765947",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "pool_event_effect_raw": "255317",
+        "pool_event_remove_output_raw": "8765947"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "ca47e48fd711146f47c98080c7ae0876be84bbc92d1c56b8594a2cd96308cba1",
+          "matching_sources": [
+            "data/manifests/RPC12584666_bbe41768.baseline-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "48004c9e791eb2a85216b6678df78913e5869b5facf704cefcb7939237dd8e9c",
+          "matching_sources": [
+            "artifacts/runs/20261101T034159435595Z_evm_original_fc312c2b/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "bb54775a1cf470b4f519f6b3487e39652945077c86171032440b6f55e20f63e7",
+          "matching_sources": [
+            "data/raw/RPC12584666_bbe41768_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "9b024bbf4288ed94e37220cd61f6f50cb413c3f211d5201b1bc18a299b56f3d1",
+          "matching_sources": [
+            "artifacts/runs/20261101T035055687757Z_evm_remove_suspects_fa7b1032/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "9b9674b818581b863755c06568e1b5a14b7dae21ad68bdbc427cf795f747439f",
+          "matching_sources": [
+            "data/manifests/RPC12584666_bbe41768.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "ad34ab6d568406cc01ba707107f5e9b7aad64f900147800d7d89819976e0f8fc",
+          "matching_sources": [
+            "data/manifests/RPC12584666_bbe41768.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\RPC12584666_bbe41768_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC12693431_5beb7ac7.pool-event-v1-proof-backed-exploratory-20261102.json",
+      "artifact_sha256": "8a1a6ea4940a67f338f42aff2d3d334059c7b8bccc0118d4f3a8faa00b961b62",
+      "case_id": "RPC12693431_5beb7ac7",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "1746904030470212685876",
+        "amount_out_min_raw": "1746903351600391106991",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "22709064700983505506",
+        "full_evm_remove_output_raw": "1769613095171196191382",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x7866e48c74cbfb8183cd1a929cd9b95a7a5cb4f4",
+        "pool_event_effect_raw": "22709064700983505506",
+        "pool_event_remove_output_raw": "1769613095171196191382"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "5ecc52008f1d06e2febcc80c6b915b5fa611b05483c9478104e6fa9b2acc6a1c",
+          "matching_sources": [
+            "data/manifests/RPC12693431_5beb7ac7.pool-event-case-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "e94d24efb50738b75368c1f0a1a2c7f0d021260db229c21166453a638941ad45",
+          "matching_sources": [
+            "artifacts/runs/20261102T081652055538Z_evm_original_2332ebc9/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "6bde15be23d46131e1b8929ca59503b242b31770c859fb311a43ea2f3af7785a",
+          "matching_sources": [
+            "data/raw/20261102T084210Z_RPC12693431_5beb7ac7_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "e8b480cbddf2940b81327dc8374ce2f412c3bf6a3820c88ff33255d455324f0c",
+          "matching_sources": [
+            "artifacts/runs/20261102T083939519867Z_evm_remove_suspects_b5573829/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "695ca373f14606b0ed4bd361e236030009522f3a03aada506a2336c98bda4442",
+          "matching_sources": [
+            "data/manifests/RPC12693431_5beb7ac7.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "1a360af78521b80050684fde937da7a1c1ab4afb4b7b04a74fbc802a783a022d",
+          "matching_sources": [
+            "data/manifests/RPC12693431_5beb7ac7.scoped-output-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261102T084210Z_RPC12693431_5beb7ac7_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC12716937_ebd4b02b.pool-event-v1-proof-backed-exploratory-20261102.json",
+      "artifact_sha256": "a43ec020b3ed43042fc2d33aa5ebb8ceed2d874975995c63cb080cf36c3f1fbe",
+      "case_id": "RPC12716937_ebd4b02b",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "894202628791130192105",
+        "amount_out_min_raw": "894081377458150912459",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "178695024158650902846",
+        "full_evm_remove_output_raw": "1072897652949781094951",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+        "pool_event_effect_raw": "178695024158650902846",
+        "pool_event_remove_output_raw": "1072897652949781094951"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "fe989cc80ac8f4bab9a23912c3f58dd6f64ddbeb585fee7c1992041cef7c28f8",
+          "matching_sources": [
+            "data/manifests/RPC12716937_ebd4b02b.pool-event-case-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "ab3fa551d35b49a487472a189439ca45cea7e2f295e8a26ff8eb89ca4986354a",
+          "matching_sources": [
+            "artifacts/runs/20261102T090648316040Z_evm_original_415b7078/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "d282477141ab7b89c3b1a712d19cefe6090d59f86debb4b622fcab759141d2af",
+          "matching_sources": [
+            "data/raw/20261102T092013Z_RPC12716937_ebd4b02b_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "3f9dc3e05d6eb288b6c1296aca0e2c803873a592ac4f608bf2c7a3c89cd821e3",
+          "matching_sources": [
+            "artifacts/runs/20261102T091717396187Z_evm_remove_suspects_e125bfc4/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "1888e6d4c58c8416c7c593f29d86b70ee8c750b1ebfb9d17517cde15aa791071",
+          "matching_sources": [
+            "data/manifests/RPC12716937_ebd4b02b.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "088458121fd359a078cb1064ac5434cd270f86318324d9c911c3f02774f29076",
+          "matching_sources": [
+            "data/manifests/RPC12716937_ebd4b02b.scoped-output-exploratory-20261102.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261102T092013Z_RPC12716937_ebd4b02b_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC12993417_0be89a58.pool-event-v1-proof-backed-exploratory.json",
+      "artifact_sha256": "89a48c0657e6e4c50bfff82a4673e8949c9e50bd313ba3b672ab912ad90bc92c",
+      "case_id": "RPC12993417_0be89a58",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "3735755999727208770",
+        "amount_out_min_raw": "3735596260893503329",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "186620074210969726",
+        "full_evm_remove_output_raw": "3922376073938178496",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "ETH",
+        "pool_event_effect_raw": "186620074210969726",
+        "pool_event_remove_output_raw": "3922376073938178496"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "84427551b3b9394294942fb38134e9ad962a0b876fbffffd318e51828703e086",
+          "matching_sources": [
+            "data/manifests/RPC12993417_0be89a58.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "444cbd8b15a9af20486646aaa45f853ab7ca1db0de2a9147306888965bcdedd6",
+          "matching_sources": [
+            "artifacts/runs/20261029T173032544689Z_evm_original_4428a0a6/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "5c1c68a81d52509bc1d393720fceec6511e86aa636e34eff1f054f4b0905f438",
+          "matching_sources": [
+            "data/manifests/RPC12993417_0be89a58.parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "fadb2ccc60f87e4081eb3a1738595a71792f575617101aa346d362cf281873f2",
+          "matching_sources": [
+            "artifacts/runs/20261029T174719209520Z_evm_remove_suspects_1c7e98c3/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "d79de44996d6da160ce63907671d9dc957fd99d07f51cedda1331fea438ba7cb",
+          "matching_sources": [
+            "data/manifests/RPC12993417_0be89a58.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "97618b774ecd29765e5acc7fbfa8767ec436d5120330b49d74329775251615a8",
+          "matching_sources": [
+            "data/manifests/RPC12993417_0be89a58.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+          "matching_sources": [
+            "git:b292a9887280c414e7230b2fd8789efc89276193:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        },
+        "victim_prefix_audit": {
+          "expected_sha256": "8448a7b2e72087459104d65cd54e551dd199f5a1388236c1fbccb7a5520c6703",
+          "matching_sources": [
+            "data/manifests/RPC12993417_0be89a58.nonce-dependency.json"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T174720Z_RPC12993417_0be89a58_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": 6,
+        "full_block_branch_valid": false,
+        "horizon": "victim_transaction_inclusive_prefix_only"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC12996087_215240f9.pool-event-v1-proof-backed-exploratory.json",
+      "artifact_sha256": "ce265fec27e08adaea7d40a8084c9799d2115c38173c25c0d713970f26c05a17",
+      "case_id": "RPC12996087_215240f9",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "1571207496028007269",
+        "amount_out_min_raw": "1571207496028007269",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "82695131369895120",
+        "full_evm_remove_output_raw": "1653902627397902389",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "ETH",
+        "pool_event_effect_raw": "82695131369895120",
+        "pool_event_remove_output_raw": "1653902627397902389"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "2271605bc1a41f260f148c78fc673a30f6006f20fc6d89a8c6bdeb7194c186ce",
+          "matching_sources": [
+            "data/manifests/RPC12996087_215240f9.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "b521770f0b51b76209efe8fa331ec8267f00d36f62e002278469a8dd5e1e6637",
+          "matching_sources": [
+            "artifacts/runs/20261029T173516497604Z_evm_original_83627c67/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "f6a5e6523573aa8e9cadefebaa41a361ef978ebc1519ec811b7a57d04a5ab955",
+          "matching_sources": [
+            "data/manifests/RPC12996087_215240f9.parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "8d00e4da9ca3eccf91a9ec54dfe8c5c844f6ab365aa1069381af5dca12d47b11",
+          "matching_sources": [
+            "artifacts/runs/20261029T175729470815Z_evm_remove_suspects_99dd38d4/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "90fe2ac19522c133646898284abeda3c31b3d4c1d15010f2cfe27db2d1f83e05",
+          "matching_sources": [
+            "data/manifests/RPC12996087_215240f9.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "eb987aa218686b2f98b151de567c240cb371b129c8af72de7b54b7b176ae006b",
+          "matching_sources": [
+            "data/manifests/RPC12996087_215240f9.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+          "matching_sources": [
+            "git:b292a9887280c414e7230b2fd8789efc89276193:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T175731Z_RPC12996087_215240f9_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/rpc-holdout-seed-20261046-RPC13056927_bd6e3a7c-pool-event-v1-exploratory.json",
+      "artifact_sha256": "3b51bdd1f11096a01e4232743024919a19dbb50aebb0018276c5e10fdfdccbb5",
+      "case_id": "RPC13056927_bd6e3a7c",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "4009993538846749504",
+        "amount_out_min_raw": "4009993002263541489",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "211051726693820485",
+        "full_evm_remove_output_raw": "4221045265540569989",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "ETH",
+        "pool_event_effect_raw": "211051726693820485",
+        "pool_event_remove_output_raw": "4221045265540569989"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "304713f97f325f8d1514c70aa95ff31c0691eb87d7e2d6925c4bef41e1e7d458",
+          "matching_sources": [
+            "data/manifests/rpc-holdout-seed-20261046-RPC13056927_bd6e3a7c-baseline-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "dcd29ba6176f93d652eb4749074f5bcca922e13debf1665df51eac47208f2943",
+          "matching_sources": [
+            "artifacts/runs/20261029T121106929295Z_evm_original_d4a149d4/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "81a94b6328034a0755d7ee0697a49cf9d10d889d284d6960cc7ec0a7af86d131",
+          "matching_sources": [
+            "data/raw/20261029_RPC13056927_bd6e3a7c_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "27070c692c6b0116f3c4737530726e6f727767a4b238e75000f93b4b09003045",
+          "matching_sources": [
+            "artifacts/runs/20261029T123619963126Z_evm_remove_suspects_d819b860/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "657a71b465fc09d5da1f350aa20c0b1ede79aac0a85a4a3721b26164d8f93aef",
+          "matching_sources": [
+            "data/manifests/RPC13056927_bd6e3a7c.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "db88200746f21ffdfc17f37f9e06f0131cd650798a29816671cd4d95d2c841ab",
+          "matching_sources": [
+            "data/manifests/rpc-holdout-seed-20261046-RPC13056927_bd6e3a7c-scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+          "matching_sources": [
+            "git:b292a9887280c414e7230b2fd8789efc89276193:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029_RPC13056927_bd6e3a7c_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC13540927_329a3d1b.pool-event-v1-proof-backed-exploratory-v3.json",
+      "artifact_sha256": "257b2d41280a7c600db4208b431dd0b5c731f83fbd3601e82b641ee09bfeb968",
+      "case_id": "RPC13540927_329a3d1b",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "95968655299301416732",
+        "amount_out_min_raw": "95968635675488548077",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "479823554564574086",
+        "full_evm_remove_output_raw": "96448478853865990818",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "ETH",
+        "pool_event_effect_raw": "479823554564574086",
+        "pool_event_remove_output_raw": "96448478853865990818"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "7801fa6707de388df0a56323812c4afbdaec49241839c2af00a4a375a3a3621d",
+          "matching_sources": [
+            "data/manifests/rpc-holdout-case-RPC13540927_329a3d1b-20261029.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "bd33a814a977c12361885ad2eaf44525705b8894779f7c1a03496b81f89bcce1",
+          "matching_sources": [
+            "artifacts/runs/20261029T060020468583Z_evm_original_16ed683b/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "3157a2662f17e43e870f1071e5eeb5725e3c6e8256a0ead337a38c92a4e0d67d",
+          "matching_sources": [
+            "data/manifests/RPC13540927_329a3d1b.parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "2d5197bdd0b1558a9d0a32c53d364bd6753f5188a3d67776a674526f9fae9252",
+          "matching_sources": [
+            "artifacts/runs/20261029T061325804763Z_evm_remove_suspects_b7aeb187/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "4198c42723a6df553820cc4be6f3e9152f32dc14032273c447b03672b6ff5f4f",
+          "matching_sources": [
+            "data/manifests/RPC13540927_329a3d1b.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "a8b8d6da31470539f6a8b1d9c8f0c389c3206c2f7b495dc4dbb27ce6252a5dab",
+          "matching_sources": [
+            "data/manifests/RPC13540927_329a3d1b.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T081004Z_RPC13540927_329a3d1b_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 3,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC13588008_c59a833e.pool-event-v1-proof-backed-exploratory.json",
+      "artifact_sha256": "6e1af8a69d2de587d8664c43f195f28b50ac859e92123ca0413f754b554c46f2",
+      "case_id": "RPC13588008_c59a833e",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "3338429605325976410",
+        "amount_out_min_raw": "3338423606129756950",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "59360314634424474",
+        "full_evm_remove_output_raw": "3397789919960400884",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "ETH",
+        "pool_event_effect_raw": "59360314634424474",
+        "pool_event_remove_output_raw": "3397789919960400884"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "b217e8bfdc2bd45d840f240a71b997bcd311a45f7540a96be23aadea35f82f00",
+          "matching_sources": [
+            "data/manifests/rpc-seed109-case-analysis-v1/RPC13588008_c59a833e.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "d79289ab814cc0e8c83a5ecd4c54bdb05050b42c634f19e51e5493210b315828",
+          "matching_sources": [
+            "artifacts/runs/20261029T223142509215Z_evm_original_f8fa9c05/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "290acf9121b01af74d87cc15701d645f8d6818c2a021e0fa6cd9c7e619ab4d59",
+          "matching_sources": [
+            "data/manifests/RPC13588008_c59a833e.parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "dbfd1702256ff523dbed3c031c896ec520e0ab67871daad3627c77bfdf9d675a",
+          "matching_sources": [
+            "artifacts/runs/20261029T223156650209Z_evm_remove_suspects_1fb758a8/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "fb8f2131bfeacc148c0c1b3ece4d257f8c4903560509d401961b8595d2be4e03",
+          "matching_sources": [
+            "data/manifests/RPC13588008_c59a833e.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "71c28774f2c7dd5f538de8ecda3a7e48cf23741c4b821a3d18e1e534dd7274de",
+          "matching_sources": [
+            "data/manifests/RPC13588008_c59a833e.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\manifests\\RPC13588008_c59a833e.parent-reserve-proof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC14428248_87d9ea70.pool-event-v1-proof-backed-exploratory-v3.json",
+      "artifact_sha256": "81e262c9ef073cde27be68d7befebdf38abe0d7ec166464b4d767c0a1e0945d7",
+      "case_id": "RPC14428248_87d9ea70",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "6617073208957493751507",
+        "amount_out_min_raw": "6616736613085189068701",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "311446804744274906819",
+        "full_evm_remove_output_raw": "6928520013701768658326",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x0d8775f648430679a709e98d2b0cb6250d2887ef",
+        "pool_event_effect_raw": "311446804744274906819",
+        "pool_event_remove_output_raw": "6928520013701768658326"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "cd39a93511c94666ab49ce4f7ee2b3d77b8aeab72f42c12be195653ccee1b01e",
+          "matching_sources": [
+            "data/manifests/RPC14428248_87d9ea70.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "5923d8d3c236b3980c2bb30de70c89c138cfeb83f58c82e15bfcd71734d0e606",
+          "matching_sources": [
+            "artifacts/runs/20261029T100341258515Z_evm_original_cf0c439a/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "32e803ea5f70bc5daa31cf235240748f95a404b1c32c4b5eb3879b23d6b255d7",
+          "matching_sources": [
+            "data/raw/20261029T101710Z_RPC14428248_87d9ea70_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "18269fb0a470fb151c9eede4a07bb55f90ae58f52e169e5bf6cced5b57d038c2",
+          "matching_sources": [
+            "artifacts/runs/20261029T101500749995Z_evm_remove_suspects_74a9f59a/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "e49c4ca2dc82077f0be09d64813be40312a83e298bb00d872d96379da5544b7f",
+          "matching_sources": [
+            "data/manifests/RPC14428248_87d9ea70.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "5600863dc4c0d5c12cbf4b24a13e200fb4355c3be65643b0a4f63b84ca00f0e7",
+          "matching_sources": [
+            "data/manifests/RPC14428248_87d9ea70.scoped-output-v2.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+          "matching_sources": [
+            "git:b292a9887280c414e7230b2fd8789efc89276193:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        },
+        "victim_prefix_audit": {
+          "expected_sha256": "0058e1724ca306514e85df68337976b421331b9c1b4e941251b886e0441a1fb5",
+          "matching_sources": [
+            "data/manifests/RPC14428248_87d9ea70.nonce-dependency-v2.json"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T101710Z_RPC14428248_87d9ea70_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 3,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": 3,
+        "full_block_branch_valid": false,
+        "horizon": "victim_transaction_inclusive_prefix_only"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC14856486_ab75600d.pool-event-v1-proof-backed-exploratory-v3.json",
+      "artifact_sha256": "15f325d05300343ea9eebb89847ab668b055191d37885c879dd1e1b92e0f9282",
+      "case_id": "RPC14856486_ab75600d",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "2372669959104276332",
+        "amount_out_min_raw": "2372665546606870149",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "25172937921363030",
+        "full_evm_remove_output_raw": "2397842897025639362",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "ETH",
+        "pool_event_effect_raw": "25172937921363030",
+        "pool_event_remove_output_raw": "2397842897025639362"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "42f1b9dee0f885384246875bb008303b8bc0e14528f3a0bf53e4d540c464c57b",
+          "matching_sources": [
+            "data/manifests/RPC14856486_ab75600d.comparator-rerun-case.json",
+            "data/raw/RPC14856486_ab75600d_comparator-rerun-20261102/case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "fc77675ffbcf3ca8977352f8f7b749f91e5d73eafca6d9f233b7d310115be434",
+          "matching_sources": [
+            "artifacts/runs/20261029T133439484961Z_evm_original_24cb9959/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "91699b2b6b102ccd4d64000e45ee5bec7f6b6d060eb6983e176fb33398caaa65",
+          "matching_sources": [
+            "data/manifests/RPC14856486_ab75600d.parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "b2f2c20bb46bc24f0bc559fe558364d18538b858f8c6a54de6c5589fdc88bfb2",
+          "matching_sources": [
+            "artifacts/runs/20261029T133605198429Z_evm_remove_suspects_02305b64/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "b5d1d9a388e1e92d408e96e87e3ea1f90857aa331d9775fc864006ca0a739c07",
+          "matching_sources": [
+            "data/manifests/RPC14856486_ab75600d.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "cb65af61f3b67b8a12828dfad768a868909f7169abc615aaf8509f64773cf61e",
+          "matching_sources": [
+            "data/manifests/RPC14856486_ab75600d.scoped-output-inventory-20261102-portable.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "08d35cb725457378140ace72a2be9843d608123522bb87327d39825659ab27ba",
+          "matching_sources": [
+            "scripts/compare_pool_event_baseline.py",
+            "git:d05353401c1f4e2dd66ae8c7add72ab9799610af:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T133659Z_RPC14856486_ab75600d_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 2,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC15098161_c92e22f2.pool-event-v1-proof-backed-exploratory.json",
+      "artifact_sha256": "f11fcb318250cfbbd746ce019402768a6ef898920eba20c00010e626239425b0",
+      "case_id": "RPC15098161_c92e22f2",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "6986255487549857458",
+        "amount_out_min_raw": "6986190018366239138",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "70502106759475005",
+        "full_evm_remove_output_raw": "7056757594309332463",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "ETH",
+        "pool_event_effect_raw": "70502106759475005",
+        "pool_event_remove_output_raw": "7056757594309332463"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "cdf2a7c2048e363a1acc65715c9298dfae20e1ff8e26b327fef2258fb51b4f4b",
+          "matching_sources": [
+            "data/manifests/RPC15098161_c92e22f2.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "03bbc370208e1c09f3cb561a294ac7554234e771554dff43cfe52b589d6c6108",
+          "matching_sources": [
+            "artifacts/runs/20261029T103900877321Z_evm_original_646bd8b5/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "8970d103ba8c2989612470caa888bc764d268442bdbf2445a69f8a5d55fe19f5",
+          "matching_sources": [
+            "data/raw/20261029T110044Z_RPC15098161_c92e22f2_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "6bf2c9154a3c9235ad9110b9b3afb67fee62a5c2943dd0bcd06816b5136fe6af",
+          "matching_sources": [
+            "artifacts/runs/20261029T105938811347Z_evm_remove_suspects_4193d13f/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "b3b6e3d48ac26603ff0af22cff31196714cccb217b1bd8ca04858d4d9bca5a75",
+          "matching_sources": [
+            "data/manifests/RPC15098161_c92e22f2.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "fd922dc7ee108491533ee4ad5b87507a1902d808c5d2fc72497ac5c1e3395551",
+          "matching_sources": [
+            "data/manifests/RPC15098161_c92e22f2.scoped-output-v2.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+          "matching_sources": [
+            "git:b292a9887280c414e7230b2fd8789efc89276193:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        },
+        "victim_prefix_audit": {
+          "expected_sha256": "33887edd25ccf9a1039bd0d5eba33d8eedeb4d2bf72d27d2b6794404085bb5bc",
+          "matching_sources": [
+            "data/manifests/RPC15098161_c92e22f2.nonce-dependency.json"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T110044Z_RPC15098161_c92e22f2_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": 5,
+        "full_block_branch_valid": false,
+        "horizon": "victim_transaction_inclusive_prefix_only"
+      }
+    },
+    {
+      "artifact": "data/manifests/RPC15413917_cfac8b23.pool-event-v1-proof-backed-exploratory.json",
+      "artifact_sha256": "79c356bd219943f143cbcc4dc7ce1a58ce2cd862dbcefc3fbcfed6add860d47c",
+      "case_id": "RPC15413917_cfac8b23",
+      "comparison": {
+        "absolute_method_difference_bps_of_actual_output": 0.0,
+        "actual_output_raw": "165780158938377705681",
+        "amount_out_min_raw": "165456394232592747568",
+        "amount_out_min_status_disagrees": false,
+        "effect_direction_disagrees": false,
+        "full_evm_effect_raw": "7148082680227383",
+        "full_evm_remove_output_raw": "165787307021057933064",
+        "material_disagreement": false,
+        "materiality_threshold_bps": 100,
+        "method_difference_raw": "0",
+        "output_asset": "0x6b175474e89094c44da98b954eedeac495271d0f",
+        "pool_event_effect_raw": "7148082680227383",
+        "pool_event_remove_output_raw": "165787307021057933064"
+      },
+      "confirmatory_eligible": false,
+      "input_checksums": {
+        "case": {
+          "expected_sha256": "1693d95cbfceb124ab3246786c83d16ac3c54c4b1d12a3111f9256f53b297aac",
+          "matching_sources": [
+            "data/manifests/RPC15413917_cfac8b23.pool-event-case.json"
+          ],
+          "source_available": true
+        },
+        "original_report": {
+          "expected_sha256": "9476edfc97183c8956dd09972ec23ec138e7a6204c0b1991738a233051d0b7f7",
+          "matching_sources": [
+            "artifacts/runs/20261029T145251980598Z_evm_original_0c78f2ee/report.json"
+          ],
+          "source_available": true
+        },
+        "parent_reserves": {
+          "expected_sha256": "2d6e6f39b8bbc58223b9fc30076e64f99bb9a932a025d88c578d51d6ea91524b",
+          "matching_sources": [
+            "data/raw/20261029T151000Z_RPC15413917_cfac8b23_parent_reserves/parent-reserves.json"
+          ],
+          "source_available": true
+        },
+        "removal_report": {
+          "expected_sha256": "ca9830b2c81c618fc9d1e3a90119e4c94a0fac8fa433c85a5c9b3081f18381d5",
+          "matching_sources": [
+            "artifacts/runs/20261029T150750355985Z_evm_remove_suspects_3b869e7c/report.json"
+          ],
+          "source_available": true
+        },
+        "scope": {
+          "expected_sha256": "7be98066092f40a3bda219ed67349703b6c7c9e6ca827bc445ff1532d38d5d7f",
+          "matching_sources": [
+            "data/manifests/RPC15413917_cfac8b23.scope.json"
+          ],
+          "source_available": true
+        },
+        "scoped_output": {
+          "expected_sha256": "b1060347b7f350d68b3f8d30acdecee02144687d40ac012e336b558b7038106e",
+          "matching_sources": [
+            "data/manifests/RPC15413917_cfac8b23.scoped-output.json"
+          ],
+          "source_available": true
+        },
+        "script": {
+          "expected_sha256": "ede74442e244aadc4ee62f1f2dac77f37d37bedeb5ff99ae63c57100a562a9e7",
+          "matching_sources": [
+            "git:b292a9887280c414e7230b2fd8789efc89276193:scripts/compare_pool_event_baseline.py"
+          ],
+          "source_available": true
+        }
+      },
+      "linked_original_report_status_and_anchors_match": true,
+      "matched_original_check": true,
+      "parent_proof_file": "data\\raw\\20261029T151000Z_RPC15413917_cfac8b23_parent_reserves\\eth_getProof.json",
+      "parent_proof_file_checksum_matches": true,
+      "parent_proof_verified_flag": true,
+      "status": "PROOF_BACKED_EXPLORATORY_EXCLUDED",
+      "variants_found": 1,
+      "victim_horizon": {
+        "comparable": true,
+        "first_invalid_original_index": null,
+        "full_block_branch_valid": true,
+        "horizon": "full_valid_block_victim_step"
+      }
+    }
+  ],
+  "comparison_manifest_variants_scanned": 29,
+  "comparison_summary": {
+    "amount_out_min_status_disagreements": 0,
+    "effect_direction_disagreements": 2,
+    "exact_matches": 20,
+    "material_disagreements": 1,
+    "nonzero_differences": 4
+  },
+  "confirmatory_eligible_cases": 0,
+  "input_digest_checks": 171,
+  "input_digest_matches": 171,
+  "input_digest_misses": 0,
+  "interpretation": "Inventory of saved proof-backed exploratory comparisons only. It is not a confirmatory estimate, equivalence test, sandwich label, or victim-loss/attacker-profit estimate.",
+  "linked_original_report_status_and_anchors_match": 24,
+  "matched_original_checks": 24,
+  "parent_proof_file_checksum_matches": 24,
+  "schema_version": "pool-event-comparator-inventory-v1",
+  "standalone_parent_proof_cases": [
+    {
+      "case_id": "RPC12993417_0be89a58",
+      "no_pair_reason": null,
+      "paired_comparator_present": true,
+      "parent_reserves_manifest": "data/manifests/RPC12993417_0be89a58.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "5c1c68a81d52509bc1d393720fceec6511e86aa636e34eff1f054f4b0905f438",
+      "proof_file": "data/raw/20261029T174720Z_RPC12993417_0be89a58_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC12996087_215240f9",
+      "no_pair_reason": null,
+      "paired_comparator_present": true,
+      "parent_reserves_manifest": "data/manifests/RPC12996087_215240f9.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "f6a5e6523573aa8e9cadefebaa41a361ef978ebc1519ec811b7a57d04a5ab955",
+      "proof_file": "data/raw/20261029T175731Z_RPC12996087_215240f9_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC13124205_09fe49b9",
+      "no_pair_reason": "REMOVAL_NONCE_GAP_BEFORE_VICTIM",
+      "paired_comparator_present": false,
+      "parent_reserves_manifest": "data/manifests/RPC13124205_09fe49b9.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "61cdd7870357450bff1356377adbd8ffb9c63b68aecc9bd95a7684f3b60726dd",
+      "proof_file": "data/raw/20261029T174012Z_RPC13124205_09fe49b9_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC13540927_329a3d1b",
+      "no_pair_reason": null,
+      "paired_comparator_present": true,
+      "parent_reserves_manifest": "data/manifests/RPC13540927_329a3d1b.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "3157a2662f17e43e870f1071e5eeb5725e3c6e8256a0ead337a38c92a4e0d67d",
+      "proof_file": "data/raw/20261029T081004Z_RPC13540927_329a3d1b_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC13588008_c59a833e",
+      "no_pair_reason": null,
+      "paired_comparator_present": true,
+      "parent_reserves_manifest": "data/manifests/RPC13588008_c59a833e.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "290acf9121b01af74d87cc15701d645f8d6818c2a021e0fa6cd9c7e619ab4d59",
+      "proof_file": "data/manifests/RPC13588008_c59a833e.parent-reserve-proof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC14249223_d78e18b9",
+      "no_pair_reason": "ORIGINAL_VICTIM_REVERTED",
+      "paired_comparator_present": false,
+      "parent_reserves_manifest": "data/manifests/RPC14249223_d78e18b9.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "a236344e5a5d7effcfee4eebbfad07937736f8954927ae9fa5917dac8bee921e",
+      "proof_file": "data/raw/20261029T132527Z_RPC14249223_d78e18b9_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC14428248_87d9ea70",
+      "no_pair_reason": null,
+      "paired_comparator_present": true,
+      "parent_reserves_manifest": "data/manifests/RPC14428248_87d9ea70.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "6a9ffd9a96065a0d47e251b133ff0a84f7c2d6614a197800af079896355ee1e2",
+      "proof_file": "data/raw/20261029T101710Z_RPC14428248_87d9ea70_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC14856486_ab75600d",
+      "no_pair_reason": null,
+      "paired_comparator_present": true,
+      "parent_reserves_manifest": "data/manifests/RPC14856486_ab75600d.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "91699b2b6b102ccd4d64000e45ee5bec7f6b6d060eb6983e176fb33398caaa65",
+      "proof_file": "data/raw/20261029T133659Z_RPC14856486_ab75600d_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    },
+    {
+      "case_id": "RPC15016908_9241c5a7",
+      "no_pair_reason": "REMOVAL_VICTIM_REVERTED_INSUFFICIENT_OUTPUT_AMOUNT",
+      "paired_comparator_present": false,
+      "parent_reserves_manifest": "data/manifests/RPC15016908_9241c5a7.parent-reserves.json",
+      "parent_reserves_manifest_sha256": "8f41182567a3996bf7db5b0414cc8c67b379b3dc94a58df622d802263bc6520d",
+      "proof_file": "data/raw/20261029T094458Z_RPC15016908_9241c5a7_parent_reserves/eth_getProof.json",
+      "proof_file_checksum_matches": true
+    }
+  ],
+  "standalone_parent_proof_manifest_count": 9,
+  "standalone_parent_proofs_without_paired_comparator": 3,
+  "standalone_proof_file_checksum_matches": 9
+}

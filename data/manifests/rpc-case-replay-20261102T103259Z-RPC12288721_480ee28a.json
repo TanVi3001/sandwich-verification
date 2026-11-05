@@ -1,0 +1,44 @@
+{
+  "bundle": "data/raw/20261102T101228890319Z_RPC12288721_480ee28a_e8e6f4c2",
+  "case_id": "RPC12288721_480ee28a",
+  "collection_issues": [],
+  "collection_status": "PARTIAL",
+  "counterfactual_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "counterfactual_replay_status": "COUNTERFACTUAL_REPLAYED",
+  "counterfactual_report_sha256": "1b380839df895843caf691c4db9dc401dec95aca7dc751fd88ad981fc2e6aefe",
+  "counterfactual_run": "artifacts/runs/20261102T103248933184Z_evm_remove_suspects_57d9bf45",
+  "counterfactual_victim_output_comparison": {
+    "actual_output_raw": 44164459103355024292,
+    "basis": "matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+    "comparable": true,
+    "counterfactual_output_raw": 47934915001223561381,
+    "delta_output_raw": 3770455897868537089,
+    "full_block_execution_complete": true,
+    "horizon_kind": "FULL_RESOLVED_PREFIX",
+    "token": "0x77fba179c79de5b7653f68b5039af940ada60ce0",
+    "token_balances_independently_checked": false
+  },
+  "created_at_utc": "2026-11-02T10:32:59.937827+00:00",
+  "full_block_requested": true,
+  "original_compared_transactions": 223,
+  "original_comparison": true,
+  "original_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_report_sha256": "5240f4eb90e1708fdd19d1cebfdcb01d4fcb5c1759243f0761afd986afb72967",
+  "original_run": "artifacts/runs/20261102T101242282879Z_evm_original_76eedf64",
+  "pool_path": "data/manifests/registry4-rescreen-feasibility-20261102-pool.jsonl",
+  "pool_sha256": "d296c2a8a58d28e00db716b6451fb37fe97092cf75cfbe1d89ce75af58de8793",
+  "rpc_calls_after_collection": 13,
+  "rpc_calls_after_original": 2040,
+  "rpc_calls_total": 2040,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "scope_path": "data/manifests/registry4-rescreen-feasibility-20261102-scope.jsonl",
+  "scope_sha256": "eedd64d1d9b2d1841324f9696985703a20a5831ec4587c1043f6f187d214c36f",
+  "scope_sidecar": "data/manifests/RPC12288721_480ee28a.scope.json",
+  "scope_status": "SCOPE_VERIFIED",
+  "status": "ORIGINAL_REPLAY_FINISHED"
+}

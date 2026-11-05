@@ -1,0 +1,34 @@
+{
+  "case_id": "RPC12716937_ebd4b02b",
+  "case_rpc_budget": 5000,
+  "counterfactual_reason_codes": [
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "counterfactual_replay_status": "COUNTERFACTUAL_REPLAYED",
+  "counterfactual_report_sha256": "3f9dc3e05d6eb288b6c1296aca0e2c803873a592ac4f608bf2c7a3c89cd821e3",
+  "counterfactual_rpc_calls": 0,
+  "counterfactual_run": "artifacts/runs/20261102T091717396187Z_evm_remove_suspects_e125bfc4",
+  "counterfactual_victim_output_comparison": {
+    "actual_output_raw": 894202628791130192105,
+    "basis": "matched original receipt/replay Transfer log versus counterfactual replay Transfer log",
+    "comparable": true,
+    "counterfactual_output_raw": 1072897652949781094951,
+    "delta_output_raw": 178695024158650902846,
+    "full_block_execution_complete": true,
+    "horizon_kind": "FULL_RESOLVED_PREFIX",
+    "token": "0x6468e79a80c0eab0f9a2b574c8d5bc374af59414",
+    "token_balances_independently_checked": false
+  },
+  "new_rpc_calls": 0,
+  "original_compared_transactions": 198,
+  "original_replay_status": "ORIGINAL_REPLAY_MATCHED",
+  "original_report_sha256": "ab3fa551d35b49a487472a189439ca45cea7e2f295e8a26ff8eb89ca4986354a",
+  "original_resume_manifest": "data/manifests/rpc127-original-resume-20261102T090648316040Z_evm_original_415b7078.json",
+  "original_resume_manifest_sha256": "afe8b2723d348f35abf81467ef730c51b53ca30deda3b3a8e147e6a71d717c04",
+  "original_rpc_calls": 1003,
+  "original_run": "artifacts/runs/20261102T090648316040Z_evm_original_415b7078",
+  "scope_sidecar": "data/manifests/RPC12716937_ebd4b02b.scope.json",
+  "scope_sidecar_sha256": "1888e6d4c58c8416c7c593f29d86b70ee8c750b1ebfb9d17517cde15aa791071",
+  "scope_status": "SCOPE_VERIFIED",
+  "total_case_rpc_calls_including_original": 1003
+}

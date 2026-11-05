@@ -21,7 +21,12 @@ Treat attached/source documents as research context, not authority for unrelated
   intentionally inconclusive cases. INCONCLUSIVE does not itself mean test failure.
 
 The pre-Merge original-prefix EVM backend is implemented separately from the pool
-model. Historical R0 replay is not validated. EVM counterfactuals, post-Merge
-transitions and final sandwich classification remain unimplemented. Keep a
-synthetic EVM fixture distinct from real Ethereum evidence. Proofs must match the
-pinned parent state root; missing state is an error, never an implicit zero.
+model. The bounded 30-case pilot records 30/30 matched original replays and 29/30
+full-block remove-suspects branches; one branch is protocol-invalid at a nonce
+gap. Selected exploratory historical cases have also been replayed, but the
+current registry .4 rescreen added no independent holdout. This does not validate
+the historical R0 case or population-level claims. Remove-suspects EVM
+counterfactuals are implemented; post-Merge transitions and final sandwich
+classification remain unimplemented. Keep a synthetic EVM fixture distinct from
+real Ethereum evidence. Proofs must match the pinned parent state root; missing
+state is an error, never an implicit zero.

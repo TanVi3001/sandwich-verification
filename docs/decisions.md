@@ -10,6 +10,7 @@
 | 27/10/2026 | Không cấp nhãn sandwich ở Task 00 | Chưa có tiêu chí lợi ích ròng/linkage được đánh giá và EVM replay |
 | 27/10/2026 | Chưa implement selective replay/AI | Chưa qua gate replay thật hoặc xác nhận gap; tránh dựng thuật toán trước bằng chứng |
 | 27/10/2026 | Chưa commit/push remote | Không thấy Git identity/remote; không tự gán danh tính tác giả hoặc công bố repo |
+| 02/11/2026 | Đóng băng hướng Ethereum và đánh giá proposal Solana riêng | Bảo toàn code, raw/run artifacts, manifests và checkpoint dở; không tính rescreen trên block cũ thành holdout; chỉ mở repo Solana sau khi chốt câu hỏi và feasibility với GVHD |
 
 Các câu hỏi mở: backend EVM nào hỗ trợ đúng historical block và hardfork; cách lấy state offline/witness đủ; kiểm tra scope token nào đủ thuyết phục; horizon/tiêu chí kinh tế cuối; baseline phiên bản nào dùng cùng can thiệp; liệu selective replay có lợi so full replay trong pilot.
 

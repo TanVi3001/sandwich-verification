@@ -1,0 +1,21 @@
+{
+  "bundle_manifest_path": "data/raw/20261102T101228890319Z_RPC12288721_480ee28a_e8e6f4c2/manifest.json",
+  "bundle_manifest_sha256": "55d0109659507babdd2f707ff1b93e33174b17705d2b402200cdba23bd9ebdbc",
+  "case_id": "RPC12288721_480ee28a",
+  "counterfactual_policy": "Run only after ORIGINAL_REPLAY_MATCHED and matched scope evidence.",
+  "counterfactual_report_sha256": "1b380839df895843caf691c4db9dc401dec95aca7dc751fd88ad981fc2e6aefe",
+  "counterfactual_run": "artifacts/runs/20261102T103248933184Z_evm_remove_suspects_57d9bf45",
+  "max_rpc_calls": 5000,
+  "max_transactions": 1000,
+  "original_report_sha256": "5240f4eb90e1708fdd19d1cebfdcb01d4fcb5c1759243f0761afd986afb72967",
+  "original_run": "artifacts/runs/20261102T101242282879Z_evm_original_76eedf64",
+  "pool_path": "data/manifests/registry4-rescreen-feasibility-20261102-pool.jsonl",
+  "pool_sha256": "d296c2a8a58d28e00db716b6451fb37fe97092cf75cfbe1d89ce75af58de8793",
+  "result_path": "data/manifests/rpc-case-replay-20261102T103259Z-RPC12288721_480ee28a.json",
+  "result_sha256": "8ddb07e189e753e0f7b756b88fd057e0513605818c611bc2b25f6de820162743",
+  "rpc_calls": 2040,
+  "rpc_source": "https://eth-mainnet.public.blastapi.io;https://rpc.mevblocker.io",
+  "schema_version": 1,
+  "scope_path": "data/manifests/registry4-rescreen-feasibility-20261102-scope.jsonl",
+  "scope_sha256": "eedd64d1d9b2d1841324f9696985703a20a5831ec4587c1043f6f187d214c36f"
+}
